@@ -1,0 +1,144 @@
+# QuickCV.cv — Project Plan & Roadmap
+
+> **Create CV → Share link → Download PDF.** No signup needed to start.
+> Free to launch, freemium later. Professional + modern, ATS-friendly templates.
+
+## 1. Vision
+
+QuickCV.cv helps job seekers build a polished CV in minutes, share it with a
+single link (e.g. for LinkedIn, WhatsApp, email applications), and download a
+clean PDF. Positioning: *"Your CV, ready before your coffee cools."*
+
+Target users: fresh graduates, professionals switching jobs, freelancers,
+and anyone applying fast — starting Cabo Verde (` .cv` = Cabo Verde), then
+global English/Portuguese audiences.
+
+## 2. Stack decision (locked)
+
+| Layer | Choice | Why |
+|---|---|---|
+| Framework | **Next.js 16 (App Router) + TypeScript** | SEO landing pages, shareable CV routes, one codebase |
+| UI | **React 19 + Tailwind CSS 4** | Fast styling, live preview |
+| Icons | lucide-react | Clean icons |
+| Hosting | **Vercel (free)** | Deploy in minutes, custom domain QuickCV.cv |
+| Database/Auth (Phase 3) | **Supabase (free tier)** | Postgres + optional accounts, no server to run |
+| PDF (MVP) | Browser print of the CV preview | Zero cost, true-to-preview; upgrade to server PDF later if needed |
+
+Cost at launch: **$0** (domain already owned). Upgrade only if traffic grows.
+
+## 3. MVP scope (Phase 1 — what we are building now)
+
+- [x] Landing page: hero, how-it-works, templates, features, FAQ, CTA
+- [x] Builder (`/builder`): personal info, summary, experience, education,
+      skills, projects, languages — add/remove entries, live preview
+- [x] 3 templates: **Professional**, **Modern** (sidebar), **Minimal**
+- [x] Accent colours (6 presets)
+- [x] Autosave to browser (`localStorage`) — no account needed
+- [x] Load sample CV / clear draft
+- [x] Completeness meter (nudges users to finish their CV)
+- [x] **Download PDF** (print stylesheet, A4)
+- [x] **Share link** (`/s?d=…` encoded CV data — MVP; short links in Phase 3)
+- [x] Share viewer page (`/s`) with download + "Create your own"
+
+Explicitly **out** of MVP: accounts, database, payments, AI writing, photo
+upload, multi-page CVs. These are Phases 3–5 so we launch fast and learn.
+
+## 4. Architecture
+
+```
+app/
+  layout.tsx        Root layout, SEO metadata for QuickCV.cv
+  page.tsx          Landing page (/)
+  builder/page.tsx  Builder route -> components/Builder.tsx
+  s/page.tsx        Public share viewer (/s?d=BASE64URL_CV_JSON)
+components/
+  Builder.tsx       Form + live preview + share/download (client)
+  CVPreview.tsx     Renders CVData in 3 templates (used by builder, share, landing)
+lib/
+  cv.ts             Types, sample CV, accents, encode/decode share payload
+```
+
+Data flow: form state (`CVData`) → live `CVPreview` → `window.print()` for
+PDF; `encodeCV()` → URL → `decodeCV()` on the share page. No server needed
+for MVP. Phase 3 replaces the encoded URL with a Supabase row + short slug
+(`/c/ana-silva`) and optional login to manage multiple CVs.
+
+### Phase 3 database sketch (Supabase Postgres)
+
+```sql
+create table cvs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users,     -- null for guest CVs
+  slug text unique not null,              -- /c/ana-silva
+  title text not null,
+  template text not null default 'professional',
+  accent text not null default '#1e3a5f',
+  data jsonb not null,                    -- the CVData object
+  is_public boolean not null default true,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+-- Row Level Security: public read when is_public, owner-only write.
+```
+
+## 5. Roadmap
+
+### Phase 0 — Setup ✅ (today)
+- [x] Scaffold Next.js + TypeScript + Tailwind in `~/quickcv`
+- [x] This plan, Git repo initialised
+
+### Phase 1 — MVP ✅ (today)
+See scope above. Verify: `npm run build` passes, builder works end-to-end.
+
+### Phase 2 — Polish & launch (next)
+- [ ] Run locally, fill in your real CV, test download/share on phone + desktop
+- [ ] Create GitHub repo, push code (`git push`) — backup + deploy source
+- [ ] Deploy to Vercel (import repo, free) → `*.vercel.app` preview
+- [ ] Attach domain: Vercel → Settings → Domains → `quickcv.cv` + `www`,
+      then at your registrar add the DNS records Vercel shows
+      (A record `quickcv.cv` → `76.76.21.21`; CNAME `www` → `cname.vercel-dns.com`)
+- [ ] Wait for SSL ("Valid Certificate"), test https://quickcv.cv
+- [ ] Add OG image + favicon/logo, basic analytics (Vercel Analytics free)
+
+### Phase 3 — Accounts + short share links
+- [ ] Supabase project (free), run schema above, enable RLS
+- [ ] Optional auth (Google + email) via Supabase Auth — guests still work
+- [ ] Save CVs to cloud, dashboard ("My CVs"), `/c/[slug]` short links,
+      edit/delete, view counts
+
+### Phase 4 — Growth features
+- [ ] More templates (incl. Portuguese/European CV style), photo option
+- [ ] AI assist: summary + bullet-point generator (paid API later)
+- [ ] One-click PDF improvements (server-side `@react-pdf/renderer`), QR code on share page
+- [ ] Job-title sample content, tips/SEO blog pages ("CV templates for…", PT+EN)
+- [ ] i18n: English ↔ Português toggle
+
+### Phase 5 — Monetisation (only after traction)
+- [ ] **QuickCV Pro** (e.g. $4–6/mo or one-off): premium templates, no-footer
+      PDF, custom slug, multiple saved CVs, AI credits
+- [ ] Payments via Stripe (international) — evaluate local options for CV market
+
+## 6. How we work together (your guide)
+
+1. **You run it:** `npm run dev` → open http://localhost:3000
+2. **You review:** tell me what to change ("make hero darker", "add photo field")
+3. **I build** the next phase, verify with `npm run build`, explain what changed
+4. **We ship:** you create GitHub/Vercel accounts once (5 min), I give exact clicks/DNS
+
+Learn-as-you-go concepts per phase: components/state (P1), Git/deploy/DNS
+(P2), databases/auth (P3), APIs/AI (P4), payments (P5). Ask me to explain any
+file line-by-line.
+
+## 7. Risks & mitigations
+
+- Long share URLs (MVP encoding) → ugly but functional; Phase 3 short slugs.
+- Print-PDF differs slightly per browser → instruct "Save as PDF, A4, no margins";
+  upgrade path noted in stack table.
+- SEO takes time → ship landing + template pages early, blog in Phase 4.
+- Scope creep → MVP list above is frozen; new ideas go to Phase 4 backlog.
+
+## 8. Immediate next actions for you
+
+1. `cd ~/quickcv && npm run dev` and try the builder (Phase 1).
+2. Create a free GitHub account/repo → we push code in Phase 2.
+3. Create a free Vercel account with that GitHub → deploy + domain steps above.

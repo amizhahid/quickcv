@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QuickCV.cv
 
-## Getting Started
+**Create CV → Share link → Download PDF.** Free, no signup needed.
 
-First, run the development server:
+Build a professional CV in your browser: fill the form, watch a live A4
+preview, pick from 3 templates (Professional · Modern · Minimal) and 6 accent
+colours, download a print-ready PDF, or copy a share link for LinkedIn,
+WhatsApp and email.
+
+See [PLAN.md](./PLAN.md) for the full project plan, roadmap (accounts +
+short links via Supabase in Phase 3, freemium later) and deployment guide
+for the `QuickCV.cv` domain on Vercel.
+
+## Quick start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 — the landing page. Go to `/builder` to create a CV
+(it starts with a sample you can edit or clear).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it works (MVP)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/page.tsx` — landing page (hero, templates, FAQ)
+- `app/builder/page.tsx` + `components/Builder.tsx` — form + live preview,
+  autosaves to `localStorage`, completeness meter
+- `components/CVPreview.tsx` — renders the CV in 3 templates; also used by
+  the share page and landing hero
+- `app/s/page.tsx` — public share viewer (`/s?d=…`), anyone with the link
+  can view/download the CV
+- `lib/cv.ts` — types, sample CV, share-link encode/decode, completeness score
+- Download = print stylesheet (`app/globals.css`): choose “Save as PDF”,
+  A4, margins “None”, enable “Background graphics”
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local dev server (Turbopack) |
+| `npm run build` | Production build |
+| `npm start` | Run production build |
+| `npm run lint` | ESLint |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Roadmap
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **MVP (done)** — builder, 3 templates, PDF download, encoded share links
+2. **Launch** — GitHub push, deploy to Vercel, attach `QuickCV.cv` domain
+3. **Accounts** — Supabase optional login, cloud save, short `/c/[slug]` links
+4. **Growth** — more templates, AI assist, PT/EN toggle, blog/SEO pages
+5. **Pro** — premium templates/features (freemium, only after traction)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Stack: Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · lucide-react
