@@ -6,6 +6,7 @@ import {
   Camera, Check, Download, Eraser, Link2, Plus, Save, Sparkles, Trash2,
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
+import QrCard from "@/components/QrCard";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
 import { useUser } from "@/components/useUser";
@@ -367,6 +368,7 @@ export default function Builder() {
                 </button>
               )}
             </div>
+            {savedSlug && <QrCard path={`/c/${savedSlug}`} title={`quickcv.cv/c/${savedSlug}`} />}
             {cloudMsg && (
               <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-medium ${cloudMsg.startsWith("Saved") || cloudMsg.startsWith("Updated") ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`}>
                 {cloudMsg}

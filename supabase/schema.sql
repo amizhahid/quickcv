@@ -11,6 +11,7 @@ create table if not exists public.cvs (
   accent text not null default '#1e3a5f',
   data jsonb not null,                     -- full CVData object from lib/cv.ts
   is_public boolean not null default true,
+  views integer not null default 0,          -- view counter for /c/<slug>
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -38,3 +39,21 @@ drop policy if exists "cvs owner delete" on public.cvs;
 create policy "cvs owner delete"
   on public.cvs for delete
   using (auth.uid() = user_id);
+
+-- Atomic public view counter (see migration-views.sql for existing projects)
+alter table public.cvs add column if not exists views integer not null default 0;
+
+create or replace function public.increment_cv_views(p_slug text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  update public.cvs
+  set views = coalesce(views, 0) + 1
+  where slug = p_slug and is_public;
+end;
+$$;
+
+grant execute on function public.increment_cv_views(text) to anon, authenticated;

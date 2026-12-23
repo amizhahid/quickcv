@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Copy, ExternalLink, FileText, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import { Check, Copy, ExternalLink, Eye, FileText, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import AuthNav from "@/components/AuthNav";
 import Logo from "@/components/Logo";
 import { useUser } from "@/components/useUser";
@@ -109,6 +109,7 @@ export default function DashboardPage() {
                     <p className="truncate text-sm text-slate-500">
                       <span className="font-mono text-indigo-600">quickcv.cv/c/{row.slug}</span>
                       {" · "}{row.template} · Updated {new Date(row.updated_at).toLocaleDateString()}
+                      {" · "}<Eye size={12} className="inline -mt-0.5" /> {row.views ?? 0} views
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">

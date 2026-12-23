@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   ArrowRight, CheckCircle2, Download, Link2, MousePointerClick,
@@ -7,31 +9,11 @@ import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
 import { TEMPLATES, sampleCV, type TemplateId } from "@/lib/cv";
+import { useLanguage } from "@/components/LanguageProvider";
+import { LANDING_STRINGS } from "@/lib/i18n";
 
-const steps = [
-  {
-    icon: MousePointerClick,
-    title: "1. Fill in the form",
-    text: "Name, experience, education, skills — type on the left and watch your CV appear live on the right. No design skills needed.",
-  },
-  {
-    icon: Sparkles,
-    title: "2. Pick a template",
-    text: "Six templates — Professional, Modern, Minimal, Executive, Creative and Compact — in ten colours, with an optional photo. Every template is clean and ready to send to employers.",
-  },
-  {
-    icon: Download,
-    title: "3. Download or share",
-    text: "Download a polished PDF for applications, or copy a share link for LinkedIn, WhatsApp and email. Done in minutes.",
-  },
-];
-
-const features = [
-  { icon: Download, title: "Free PDF download", text: "No watermark, no paywall to see your CV. Download a print-ready A4 PDF." },
-  { icon: Link2, title: "One-link sharing", text: "Send recruiters a single QuickCV link instead of attaching files that get lost." },
-  { icon: ShieldCheck, title: "No signup needed", text: "Start instantly as a guest. Your draft auto-saves in your browser." },
-  { icon: Wallet, title: "Free first", text: "QuickCV.cv is free to launch. Optional Pro features may come later — the basics stay free." },
-];
+const stepIcons = [MousePointerClick, Sparkles, Download];
+const featureIcons = [Download, Link2, ShieldCheck, Wallet];
 
 function TemplateMock({ id }: { id: TemplateId }) {
   if (id === "modern") {
@@ -138,6 +120,8 @@ function TemplateMock({ id }: { id: TemplateId }) {
 }
 
 export default function Home() {
+  const { lang } = useLanguage();
+  const L = LANDING_STRINGS[lang];
   return (
     <div className="min-h-screen bg-white text-slate-900">
       {/* Nav */}
@@ -147,14 +131,14 @@ export default function Home() {
             <Logo />
           </Link>
           <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-            <a href="#how" className="hover:text-slate-900">How it works</a>
-            <a href="#templates" className="hover:text-slate-900">Templates</a>
-            <a href="#faq" className="hover:text-slate-900">FAQ</a>
+            <a href="#how" className="hover:text-slate-900">{L.navHow}</a>
+            <a href="#templates" className="hover:text-slate-900">{L.navTemplates}</a>
+            <a href="#faq" className="hover:text-slate-900">{L.navFaq}</a>
           </nav>
           <div className="flex items-center gap-4">
             <AuthNav />
             <Link href="/builder" className="flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
-              Create my CV <ArrowRight size={16} />
+              {L.createMyCv} <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -164,26 +148,25 @@ export default function Home() {
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 lg:grid-cols-2 lg:pt-20">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
-            <CheckCircle2 size={14} /> Free · No signup · Ready in minutes
+            <CheckCircle2 size={14} /> {L.badge}
           </span>
           <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-            Create a CV that gets you{" "}
-            <span className="text-indigo-600">hired</span> — share it with one link.
+            {L.heroTitleA}{" "}
+            <span className="text-indigo-600">{L.heroTitleAccent}</span> {L.heroTitleB}
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">
-            Fill in your details, watch a professional CV build itself live,
-            then download the PDF or send a QuickCV share link to any employer.
+            {L.heroBody}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/builder" className="flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-500">
-              Build my CV — it&apos;s free <ArrowRight size={18} />
+              {L.heroCta} <ArrowRight size={18} />
             </Link>
             <a href="#templates" className="rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">
-              See templates
+              {L.seeTemplates}
             </a>
           </div>
           <ul className="mt-6 space-y-1.5 text-sm text-slate-500">
-            {["ATS-friendly layouts employers' systems can read", "Works on phone, tablet and computer", "Your draft auto-saves as you type"].map((t) => (
+            {L.bullets.map((t) => (
               <li key={t} className="flex items-center gap-2"><CheckCircle2 size={16} className="shrink-0 text-emerald-500" /> {t}</li>
             ))}
           </ul>
@@ -199,7 +182,7 @@ export default function Home() {
             <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent" />
           </div>
           <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-lg">
-            <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-500" /> Live preview — this is a real QuickCV template
+            <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-500" /> {L.liveBadge}
           </div>
         </div>
       </section>
@@ -207,24 +190,27 @@ export default function Home() {
       {/* How it works */}
       <section id="how" className="border-y border-slate-100 bg-slate-50 py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-center text-3xl font-bold">Ready in three steps</h2>
-          <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">Most people finish their first CV on QuickCV.cv in under ten minutes.</p>
+          <h2 className="text-center text-3xl font-bold">{L.howTitle}</h2>
+          <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">{L.howSub}</p>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {steps.map((s) => (
-              <div key={s.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><s.icon size={22} /></span>
-                <h3 className="mt-4 font-bold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.text}</p>
-              </div>
-            ))}
+            {L.steps.map((s, i) => {
+              const Icon = stepIcons[i] ?? Sparkles;
+              return (
+                <div key={s.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><Icon size={22} /></span>
+                  <h3 className="mt-4 font-bold">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.text}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Templates */}
       <section id="templates" className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-center text-3xl font-bold">Pick your style</h2>
-        <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">Six professional templates, ten accent colours and an optional photo. Switch anytime; your words stay the same.</p>
+        <h2 className="text-center text-3xl font-bold">{L.templatesTitle}</h2>
+        <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">{L.templatesSub}</p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {TEMPLATES.map((t) => (
             <div key={t.id} className="rounded-2xl border border-slate-200 p-5 shadow-sm transition hover:shadow-md">
@@ -232,7 +218,7 @@ export default function Home() {
               <h3 className="mt-4 font-bold">{t.name}</h3>
               <p className="mt-1 text-sm text-slate-600">{t.blurb}</p>
               <Link href={`/builder?template=${t.id}`} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
-                Use this template <ArrowRight size={16} />
+                {L.useTemplate} <ArrowRight size={16} />
               </Link>
             </div>
           ))}
@@ -242,29 +228,27 @@ export default function Home() {
       {/* Features */}
       <section className="border-y border-slate-100 bg-slate-50 py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-center text-3xl font-bold">Why QuickCV.cv?</h2>
+          <h2 className="text-center text-3xl font-bold">{L.featuresTitle}</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((f) => (
-              <div key={f.title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><f.icon size={20} /></span>
-                <h3 className="mt-3 font-bold">{f.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{f.text}</p>
-              </div>
-            ))}
+            {L.features.map((f, i) => {
+              const Icon = featureIcons[i] ?? ShieldCheck;
+              return (
+                <div key={f.title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><Icon size={20} /></span>
+                  <h3 className="mt-3 font-bold">{f.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{f.text}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* FAQ */}
       <section id="faq" className="mx-auto max-w-3xl px-4 py-16">
-        <h2 className="text-center text-3xl font-bold">Frequently asked questions</h2>
+        <h2 className="text-center text-3xl font-bold">{L.faqTitle}</h2>
         <div className="mt-8 space-y-3">
-          {[
-            ["Is QuickCV.cv really free?", "Yes — creating, downloading PDFs and sharing links are free. We may add optional Pro templates later, but the core builder will stay free."],
-            ["Do I need to create an account?", "No. Open the builder and start typing. Your draft auto-saves in your browser. Accounts for cloud saving are planned for a later phase."],
-            ["How does the share link work?", "Click Share in the builder and we copy a link to your clipboard. Anyone with the link sees your CV and can download it as a PDF."],
-            ["Will my CV work with application systems (ATS)?", "Our templates use standard headings and real, selectable text, so applicant tracking systems can read them. Compact is the densest ATS-safe choice; Professional and Minimal are also excellent."],
-          ].map(([q, a]) => (
+          {L.faqs.map(([q, a]) => (
             <details key={q} className="group rounded-2xl border border-slate-200 p-5 [&_summary::-webkit-details-marker]:hidden">
               <summary className="cursor-pointer font-semibold">{q}</summary>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{a}</p>
@@ -272,10 +256,10 @@ export default function Home() {
           ))}
         </div>
         <div className="mt-12 rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white">
-          <h2 className="text-2xl font-bold sm:text-3xl">Your next job starts with a better CV.</h2>
-          <p className="mx-auto mt-2 max-w-md text-indigo-100">Build it, download it, share it — all before your coffee cools.</p>
+          <h2 className="text-2xl font-bold sm:text-3xl">{L.ctaTitle}</h2>
+          <p className="mx-auto mt-2 max-w-md text-indigo-100">{L.ctaBody}</p>
           <Link href="/builder" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">
-            Create my free CV <ArrowRight size={18} />
+            {L.ctaButton} <ArrowRight size={18} />
           </Link>
         </div>
       </section>
@@ -283,10 +267,10 @@ export default function Home() {
       <footer className="border-t border-slate-100 py-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-sm text-slate-500">
           <Logo markSize={28} />
-          <p>Create · Share · Download — made with ♥ for job seekers everywhere.</p>
+          <p>{L.footerTagline}</p>
           <span className="flex items-center gap-4">
             <AuthNav />
-            <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link>
+            <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">{L.startCv}</Link>
           </span>
         </div>
       </footer>

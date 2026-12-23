@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Download, Loader2, PenLine } from "lucide-react";
 import AuthNav from "@/components/AuthNav";
 import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
-import { getCVBySlug, type SavedCVRow } from "@/lib/cloud-cvs";
+import { getCVBySlug, incrementCVViews, type SavedCVRow } from "@/lib/cloud-cvs";
+import QrCard from "@/components/QrCard";
 import type { CVData } from "@/lib/cv";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
@@ -21,6 +22,21 @@ export default function PublicCV({ slug }: { slug: string }) {
   );
   const [pdfBusy, setPdfBusy] = useState(false);
   const { t } = useLanguage();
+  const countedRef = useRef(false);
+
+  /** Count this view once per browser session (refreshes don't inflate it). */
+  const countView = useCallback(() => {
+    if (countedRef.current) return;
+    countedRef.current = true;
+    try {
+      const key = `qv-${slug}`;
+      if (window.sessionStorage.getItem(key)) return;
+      window.sessionStorage.setItem(key, "1");
+    } catch {
+      /* storage unavailable — count anyway */
+    }
+    void incrementCVViews(slug);
+  }, [slug]);
 
   async function downloadPdf() {
     if (!data || pdfBusy) return;
@@ -48,6 +64,7 @@ export default function PublicCV({ slug }: { slug: string }) {
         setRow(result);
         setData(result.data);
         setState("ok");
+        countView();
       } catch {
         if (!cancelled) setState("error");
       }
@@ -55,7 +72,7 @@ export default function PublicCV({ slug }: { slug: string }) {
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [slug, countView]);
 
   return (
     <div className="min-h-screen bg-slate-100 py-8 print:min-h-0 print:py-0">
@@ -126,9 +143,12 @@ export default function PublicCV({ slug }: { slug: string }) {
       </div>
 
       {state === "ok" && row && (
-        <p className="print:hidden mx-auto mt-6 max-w-md px-4 text-center text-xs text-slate-400">
-          {row.title} — shared via QuickCV.cv/c/{row.slug}. Create your own professional CV free, no signup needed.
-        </p>
+        <>
+          <p className="print:hidden mx-auto mt-6 max-w-md px-4 text-center text-xs text-slate-400">
+            {row.title} — shared via QuickCV.cv/c/{row.slug}. Create your own professional CV free, no signup needed.
+          </p>
+          <QrCard path={`/c/${slug}`} title={`quickcv.cv/c/${slug}`} />
+        </>
       )}
     </div>
   );

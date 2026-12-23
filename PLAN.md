@@ -142,12 +142,24 @@ Code complete & deployed in guest-ready mode; activates when env vars are set:
       `lib/pdf/CVDocument.tsx`): exact A4, selectable text, clickable links,
       embedded photo, metadata + `Name-CV.pdf` filename;
       verified 1-page normal / 2-page long CVs in every template
-- [ ] QR code on share page
+- [x] QR code on share pages (`components/QrCard.tsx`, react-qr-code): shown on
+      public short links, guest share pages (short URLs only) and in the
+      Builder after a cloud save — "Scan to open on your phone"
+- [x] View counts: `views` column + atomic `increment_cv_views` RPC
+      (`supabase/migration-views.sql` — owner runs it once); public page counts
+      once per browser session; Dashboard shows 👁 views per CV.
+      Code degrades gracefully until the migration is applied
 - [ ] Job-title sample content, tips/SEO blog pages ("CV templates for…", PT+EN)
 - [x] i18n: EN / PT / ES / FR switcher (header + builder) — translates the main
-      UI (nav, builder, share/public download) and CV section headings
-      (Profile/Experience/…) in preview + PDF; CV `language` saved with the CV.
-      Landing-page body copy remains English for now
+      UI (nav, builder, share/public download), CV section headings
+      (Profile/Experience/…) in preview + PDF, **and the full landing page**
+      (hero/steps/templates/features/FAQ/CTA via `LANDING_STRINGS`);
+      CV `language` saved with the CV; browser language auto-detected
+- [ ] Google sign-in: `/login` button + OAuth wiring done. **Owner setup:**
+      (1) Google Cloud Console → create OAuth 2.0 Web client with redirect URI
+      `https://srkajatpalsjjmqnbxyh.supabase.co/auth/v1/callback`;
+      (2) Supabase → Authentication → Providers → Google → enable + paste
+      client ID/secret; (3) confirm redirect `https://quickcv.cv/dashboard`
 - [x] Auth header: signed-in users see Dashboard + avatar + **Log out**
       (never "Sign in"); guests see Sign in. Footer now uses the same
       auth-aware nav; /login no longer flashes the form to signed-in users

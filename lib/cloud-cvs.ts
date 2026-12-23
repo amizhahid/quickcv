@@ -10,6 +10,7 @@ export interface SavedCVRow {
   accent: string;
   data: CVData;
   is_public: boolean;
+  views?: number;
   created_at: string;
   updated_at: string;
 }
@@ -88,6 +89,20 @@ export async function getCVBySlug(slug: string): Promise<SavedCVRow | null> {
   const { data, error } = await db.from("cvs").select("*").eq("slug", slug).maybeSingle();
   if (error) throw friendlyError(error);
   return (data as SavedCVRow) ?? null;
+}
+
+/**
+ * Count one view of a public CV via the increment_cv_views RPC.
+ * Fire-and-forget: failures (e.g. migration not yet applied) are ignored
+ * so viewing a CV never breaks.
+ */
+export async function incrementCVViews(slug: string): Promise<void> {
+  if (!supabase) return;
+  try {
+    await supabase.rpc("increment_cv_views", { p_slug: slug });
+  } catch {
+    /* migration pending or offline — ignore */
+  }
 }
 
 /** All cloud CVs owned by the signed-in user, newest first. */

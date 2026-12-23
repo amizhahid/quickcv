@@ -10,6 +10,7 @@ import AuthNav from "@/components/AuthNav";
 import { decodeCV } from "@/lib/cv";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 import { useLanguage } from "@/components/LanguageProvider";
+import QrCard from "@/components/QrCard";
 
 function ShareViewer() {
   const searchParams = useSearchParams();
@@ -80,9 +81,12 @@ function ShareViewer() {
       </div>
 
       {data && (
-        <p className="print:hidden mx-auto mt-6 max-w-md px-4 text-center text-xs text-slate-400">
-          Shared via QuickCV.cv — create your own professional CV free, no signup needed.
-        </p>
+        <>
+          <p className="print:hidden mx-auto mt-6 max-w-md px-4 text-center text-xs text-slate-400">
+            Shared via QuickCV.cv — create your own professional CV free, no signup needed.
+          </p>
+          <QrCard />
+        </>
       )}
     </div>
   );
