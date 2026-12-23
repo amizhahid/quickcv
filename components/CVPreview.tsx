@@ -35,7 +35,8 @@ function SectionTitle({ children, accent, light, center }: { children: string; a
   );
 }
 
-export default function CVPreview({ data }: { data: CVData }) {
+export default function CVPreview({ data, printArea = false }: { data: CVData; printArea?: boolean }) {
+  const printId = printArea ? "cv-print" : undefined;
   const accent = data.accent;
   const contact = [data.email, data.phone, data.location, data.website].filter(Boolean).join("  ·  ");
   const hasExp = data.experience.some((e) => e.role || e.company);
@@ -134,7 +135,7 @@ export default function CVPreview({ data }: { data: CVData }) {
   if (data.template === "modern") {
     return (
       <div
-        id="cv-print"
+        id={printId}
         className="grid min-h-[297mm] w-full grid-cols-[32%_1fr] bg-white text-left shadow-xl [print-color-adjust:exact]"
         style={{ width: "210mm" }}
       >
@@ -174,7 +175,7 @@ export default function CVPreview({ data }: { data: CVData }) {
   /* ---------- MINIMAL ---------- */
   if (data.template === "minimal") {
     return (
-      <div id="cv-print" className="min-h-[297mm] bg-white p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
         <p className="font-serif text-[26px] font-semibold text-slate-900">{name}</p>
         {data.title && <p className="mt-1 text-[12px] uppercase tracking-[0.25em]" style={{ color: accent }}>{data.title}</p>}
         {contact && <p className="mt-3 text-[11.5px] text-slate-500">{contact}</p>}
@@ -199,7 +200,7 @@ export default function CVPreview({ data }: { data: CVData }) {
 
   /* ---------- PROFESSIONAL (default) ---------- */
   return (
-    <div id="cv-print" className="min-h-[297mm] bg-white p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+    <div id={printId} className="min-h-[297mm] bg-white p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
       <header className="border-b-2 pb-4 text-center" style={{ borderColor: accent }}>
         <p className="text-[26px] font-bold leading-tight text-slate-900">{name}</p>
         {data.title && <p className="mt-1 text-[13px] font-semibold uppercase tracking-widest" style={{ color: accent }}>{data.title}</p>}

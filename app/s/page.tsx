@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Download, PenLine } from "lucide-react";
@@ -8,14 +8,31 @@ import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
 import { decodeCV } from "@/lib/cv";
+import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 
 function ShareViewer() {
   const searchParams = useSearchParams();
   const encoded = searchParams.get("d");
   const data = encoded ? decodeCV(encoded) : null;
+  const [pdfBusy, setPdfBusy] = useState(false);
+
+  async function downloadPdf() {
+    if (!data || pdfBusy) return;
+    setPdfBusy(true);
+    try {
+      await downloadCVPdf(data);
+    } catch {
+      printCV(data);
+    } finally {
+      setPdfBusy(false);
+    }
+  }
 
   return (
-    <div className="min-h-screen bg-slate-100 py-8">
+    <div className="min-h-screen bg-slate-100 py-8 print:min-h-0 print:py-0">
+      <div className="hidden print:block">
+        {data && <CVPreview data={data} printArea />}
+      </div>
       <div className="print:hidden mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4">
         <Link href="/" aria-label="QuickCV.cv home">
           <Logo />
@@ -24,10 +41,11 @@ function ShareViewer() {
           <AuthNav />
           {data && (
             <button
-              onClick={() => window.print()}
-              className="flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+              onClick={() => void downloadPdf()}
+              disabled={pdfBusy}
+              className="flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
             >
-              <Download size={16} /> Download PDF
+              <Download size={16} /> {pdfBusy ? "Preparing…" : "Download PDF"}
             </button>
           )}
           <Link
@@ -39,7 +57,7 @@ function ShareViewer() {
         </div>
       </div>
 
-      <div className="px-4">
+      <div className="px-4 print:hidden">
         {!data ? (
           <div className="mx-auto max-w-md rounded-2xl bg-white p-8 text-center shadow">
             <h1 className="text-xl font-bold">This link doesn&apos;t look valid</h1>

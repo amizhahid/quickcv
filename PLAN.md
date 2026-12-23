@@ -22,7 +22,7 @@ global English/Portuguese audiences.
 | Icons | lucide-react | Clean icons |
 | Hosting | **Vercel (free)** | Deploy in minutes, custom domain QuickCV.cv |
 | Database/Auth (Phase 3) | **Supabase (free tier)** | Postgres + optional accounts, no server to run |
-| PDF (MVP) | Browser print of the CV preview | Zero cost, true-to-preview; upgrade to server PDF later if needed |
+| PDF | **Generated file** via `@react-pdf/renderer` (`POST /api/pdf`) | Exact A4, vector text, clickable links, named file — no browser print-dialog settings; print stylesheet kept only as fallback |
 
 Cost at launch: **$0** (domain already owned). Upgrade only if traffic grows.
 
@@ -36,7 +36,8 @@ Cost at launch: **$0** (domain already owned). Upgrade only if traffic grows.
 - [x] Autosave to browser (`localStorage`) — no account needed
 - [x] Load sample CV / clear draft
 - [x] Completeness meter (nudges users to finish their CV)
-- [x] **Download PDF** (print stylesheet, A4)
+- [x] **Download PDF** — generated A4 file (`/api/pdf`): one page for a typical
+      CV, page 2 only when content genuinely doesn't fit; print stylesheet fallback
 - [x] **Share link** (`/s?d=…` encoded CV data — MVP; short links in Phase 3)
 - [x] Share viewer page (`/s`) with download + "Create your own"
 
@@ -133,7 +134,10 @@ Code complete & deployed in guest-ready mode; activates when env vars are set:
 ### Phase 4 — Growth features
 - [ ] More templates (incl. Portuguese/European CV style), photo option
 - [ ] AI assist: summary + bullet-point generator (paid API later)
-- [ ] One-click PDF improvements (server-side `@react-pdf/renderer`), QR code on share page
+- [x] One-click generated PDF (server-side `@react-pdf/renderer` via `/api/pdf`,
+      `lib/pdf/CVDocument.tsx`): exact A4, selectable text, clickable links,
+      metadata + `Name-CV.pdf` filename; verified 1-page normal / 2-page long CVs
+- [ ] QR code on share page
 - [ ] Job-title sample content, tips/SEO blog pages ("CV templates for…", PT+EN)
 - [ ] i18n: English ↔ Português toggle
 
@@ -156,8 +160,8 @@ file line-by-line.
 ## 7. Risks & mitigations
 
 - Long share URLs (MVP encoding) → ugly but functional; Phase 3 short slugs.
-- Print-PDF differs slightly per browser → instruct "Save as PDF, A4, no margins";
-  upgrade path noted in stack table.
+- Browser print-PDF differed per device (scaling/backgrounds/blank page 2) →
+  solved by generating the PDF server-side; print CSS is only a fallback.
 - SEO takes time → ship landing + template pages early, blog in Phase 4.
 - Scope creep → MVP list above is frozen; new ideas go to Phase 4 backlog.
 

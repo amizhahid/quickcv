@@ -11,6 +11,7 @@ import AuthNav from "@/components/AuthNav";
 import { useUser } from "@/components/useUser";
 import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
+import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 import {
   ACCENTS, TEMPLATES, completeness, emptyCV, emptyEducation, emptyExperience,
   emptyProject, encodeCV, sampleCV, uid,
@@ -36,6 +37,8 @@ export default function Builder() {
   const [cloudMsg, setCloudMsg] = useState("");
   const [cloudBusy, setCloudBusy] = useState(false);
   const [cloudCopied, setCloudCopied] = useState(false);
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfMsg, setPdfMsg] = useState("");
 
   // Load draft + initial template (?template=modern) once on mount.
   // One-time sync from localStorage (external browser store) after mount;
@@ -160,12 +163,32 @@ export default function Builder() {
     }
   }
 
+  async function downloadPdf() {
+    if (pdfBusy) return;
+    setPdfBusy(true);
+    setPdfMsg("");
+    try {
+      await downloadCVPdf(data);
+    } catch {
+      // Server PDF unavailable (offline etc.) — fall back to the print sheet,
+      // which is tuned to print the same clean one-page A4.
+      setPdfMsg("Opening the print dialog instead — choose “Save as PDF”, A4, margins: None.");
+      printCV(data);
+    } finally {
+      setPdfBusy(false);
+    }
+  }
+
   const score = completeness(data);
 
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="min-h-screen bg-slate-100 print:min-h-0">
+      {/* Dedicated print copy (unscaled — see globals.css print rules) */}
+      <div className="hidden print:block">
+        <CVPreview data={data} printArea />
+      </div>
       {/* Builder top bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-3">
           <Link href="/" aria-label="QuickCV.cv home">
             <Logo />
@@ -192,17 +215,17 @@ export default function Builder() {
             <button onClick={share} className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
               {copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? "Link copied!" : "Share"}
             </button>
-            <button onClick={() => window.print()} className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
-              <Download size={16} /> Download PDF
+            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60">
+              <Download size={16} /> {pdfBusy ? "Preparing PDF…" : "Download PDF"}
             </button>
           </div>
         </div>
         <p className="border-t border-slate-100 px-4 py-1.5 text-center text-xs text-slate-500 md:hidden">
-          {score}% complete · Tip: when downloading, choose “Save as PDF”, A4, margins: None
+          {score}% complete · PDF downloads as a clean one-page A4 file
         </p>
       </header>
 
-      <main className="mx-auto grid max-w-[1600px] gap-6 p-4 lg:grid-cols-[520px_1fr]">
+      <main className="mx-auto grid max-w-[1600px] gap-6 p-4 lg:grid-cols-[520px_1fr] print:hidden">
         {/* ---------- FORM ---------- */}
         <div className="space-y-5">
           {/* Template + accent */}
@@ -445,12 +468,12 @@ export default function Builder() {
             <button onClick={share} className="flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
               <Link2 size={16} /> {copied ? "Link copied — paste anywhere!" : "Copy share link"}
             </button>
-            <button onClick={() => window.print()} className="flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500">
-              <Download size={16} /> Download PDF
+            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60">
+              <Download size={16} /> {pdfBusy ? "Preparing PDF…" : "Download PDF"}
             </button>
           </div>
           <p className="print:hidden mx-auto mt-3 max-w-md text-center text-xs text-slate-400">
-            Download tip: in the print dialog choose “Save as PDF”, paper A4, margins “None”, and enable “Background graphics”.
+            {pdfMsg || "Your PDF is generated as a clean A4 file — one page for a typical CV, with a second page only if the content doesn't fit."}
           </p>
         </div>
       </main>

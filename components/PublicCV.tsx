@@ -9,6 +9,7 @@ import Logo from "@/components/Logo";
 import { getCVBySlug, type SavedCVRow } from "@/lib/cloud-cvs";
 import type { CVData } from "@/lib/cv";
 import { isSupabaseConfigured } from "@/lib/supabase";
+import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 
 /** Public short-link CV viewer content: quickcv.cv/c/<slug> */
 export default function PublicCV({ slug }: { slug: string }) {
@@ -17,6 +18,19 @@ export default function PublicCV({ slug }: { slug: string }) {
   const [state, setState] = useState<"loading" | "ok" | "missing" | "error">(
     isSupabaseConfigured ? "loading" : "error",
   );
+  const [pdfBusy, setPdfBusy] = useState(false);
+
+  async function downloadPdf() {
+    if (!data || pdfBusy) return;
+    setPdfBusy(true);
+    try {
+      await downloadCVPdf(data);
+    } catch {
+      printCV(data);
+    } finally {
+      setPdfBusy(false);
+    }
+  }
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -42,17 +56,21 @@ export default function PublicCV({ slug }: { slug: string }) {
   }, [slug]);
 
   return (
-    <div className="min-h-screen bg-slate-100 py-8">
+    <div className="min-h-screen bg-slate-100 py-8 print:min-h-0 print:py-0">
+      <div className="hidden print:block">
+        {data && <CVPreview data={data} printArea />}
+      </div>
       <div className="print:hidden mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4">
         <Link href="/" aria-label="QuickCV.cv home"><Logo /></Link>
         <div className="flex items-center gap-3">
           <AuthNav />
           {state === "ok" && (
             <button
-              onClick={() => window.print()}
-              className="flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+              onClick={() => void downloadPdf()}
+              disabled={pdfBusy}
+              className="flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
             >
-              <Download size={16} /> Download PDF
+              <Download size={16} /> {pdfBusy ? "Preparing…" : "Download PDF"}
             </button>
           )}
           <Link
@@ -64,7 +82,7 @@ export default function PublicCV({ slug }: { slug: string }) {
         </div>
       </div>
 
-      <div className="px-4">
+      <div className="px-4 print:hidden">
         {state === "loading" && (
           <p className="flex items-center justify-center gap-2 py-16 text-slate-500">
             <Loader2 size={18} className="animate-spin" /> Loading CV…
