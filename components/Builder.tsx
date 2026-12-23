@@ -277,6 +277,13 @@ export default function Builder() {
                 to enable cloud saving.
               </p>
             )}
+            {user && (
+              <p className="mt-3 text-sm text-slate-600">
+                Signed in as <span className="font-medium text-slate-800">{user.email}</span> —{" "}
+                <Link href="/dashboard" className="font-semibold text-indigo-600 hover:text-indigo-500">open your Dashboard</Link>{" "}
+                to manage all saved CVs.
+              </p>
+            )}
             {!isSupabaseConfigured && (
               <p className="mt-3 text-sm text-slate-500">Cloud accounts are being connected — the builder works fully as a guest meanwhile.</p>
             )}

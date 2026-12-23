@@ -230,7 +230,11 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-sm text-slate-500">
           <Logo markSize={28} />
           <p>Create · Share · Download — made with ♥ for job seekers everywhere.</p>
-          <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link>
+          <span className="flex items-center gap-4">
+            <Link href="/login" className="font-semibold text-slate-600 hover:text-indigo-600">Sign in</Link>
+            <Link href="/dashboard" className="font-semibold text-slate-600 hover:text-indigo-600">Dashboard</Link>
+            <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link>
+          </span>
         </div>
       </footer>
     </div>
