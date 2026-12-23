@@ -156,7 +156,14 @@ Code complete & deployed in guest-ready mode; activates when env vars are set:
       overflow at 320px (CTA hidden <sm), 16px form inputs (no iOS zoom),
       small‑screen CV preview scaling (Builder/share/public/template pages),
       Dashboard actions as 2‑col grid with 40px targets, anchor scroll‑margin
-- [ ] Job‑title sample content, tips/SEO blog pages ("CV templates for…", PT+EN)
+- [x] Job‑specific example pages: `/examples` + `/examples/<job>` (marketing,
+      teacher, developer, administrator, designer, sales) with tailored sample
+      CVs (`lib/examples.ts`), live previews, FAQ/breadcrumb JSON‑LD, sitemap
+      entries, and Builder deep‑link `/builder?example=<job>`
+- [x] Photo crop drag: upload → draggable square cropper (pointer/touch,
+      clamped) → stored 640px square JPEG for preview/PDF/cloud
+- [x] Analytics: Vercel Analytics (`@vercel/analytics` in root layout)
+- [ ] Tips/SEO blog pages ("CV templates for…", PT+EN), more job examples
 - [x] i18n: EN / PT / ES / FR switcher (header + builder) — translates the main
       UI (nav, builder, share/public download), CV section headings
       (Profile/Experience/…) in preview + PDF, **and the full landing page**

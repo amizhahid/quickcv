@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { TEMPLATE_IDS } from "@/lib/cv";
+import { JOB_EXAMPLES } from "@/lib/examples";
 
 const BASE = "https://quickcv.cv";
 
@@ -11,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE}/templates/${id}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    { url: `${BASE}/examples`, changeFrequency: "weekly" as const, priority: 0.85 },
+    ...JOB_EXAMPLES.map((e) => ({
+      url: `${BASE}/examples/${e.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
     })),
     { url: `${BASE}/builder`, changeFrequency: "monthly", priority: 0.7 },
   ];

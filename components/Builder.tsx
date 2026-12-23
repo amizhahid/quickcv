@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Camera, Check, Download, Eraser, Link2, Plus, Save, Sparkles, Trash2,
@@ -13,6 +13,7 @@ import { useUser } from "@/components/useUser";
 import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
+import { getJobExample } from "@/lib/examples";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
 import { UI_LANGUAGES, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
@@ -25,6 +26,8 @@ const STORAGE_KEY = "quickcv-draft-v1";
 const inputCls =
   "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 placeholder:text-slate-400 sm:text-sm";
 const labelCls = "mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500";
+const CROP_BOX = 176; // px, on-screen crop square
+const CROP_OUTPUT = 640; // px, stored square JPEG size (print-sharp)
 
 function parseList(text: string): string[] {
   return text.split(/[,;\n]/).map((s) => s.trim()).filter(Boolean);
@@ -44,6 +47,11 @@ export default function Builder() {
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfMsg, setPdfMsg] = useState("");
   const [photoMsg, setPhotoMsg] = useState("");
+  const [cropUrl, setCropUrl] = useState("");
+  const [cropOffset, setCropOffset] = useState({ x: 0, y: 0 });
+  const [cropDisp, setCropDisp] = useState({ w: 0, h: 0 });
+  const cropImgRef = useRef<HTMLImageElement | null>(null);
+  const cropDragRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
 
   // Load draft + initial template (?template=modern) once on mount.
   // One-time sync from localStorage (external browser store) after mount;
@@ -77,6 +85,14 @@ export default function Builder() {
         })
         .catch(() => setData(withLang(sampleCV)))
         .finally(() => setLoaded(true));
+      return;
+    }
+
+    // Job example deep link: /builder?example=marketing (from /examples pages)
+    const example = params.get("example") ? getJobExample(params.get("example")!) : undefined;
+    if (example) {
+      setData(withLang(validTpl ? { ...example.data, template: validTpl } : example.data));
+      setLoaded(true);
       return;
     }
 
@@ -116,7 +132,10 @@ export default function Builder() {
     setData((d) => ({ ...d, [key]: d[key].filter((item) => item.id !== id) }));
   }
 
-  /** Resize/crop an uploaded photo to a 640×640 JPEG data URL (print-sharp, small enough to save). */
+  /**
+   * Photo flow: pick a file → draggable square cropper → Apply stores a
+   * 640×640 JPEG data URL (print-sharp, small enough to save in drafts/cloud).
+   */
   async function onPhotoFile(file: File | undefined) {
     if (!file) return;
     setPhotoMsg("");
@@ -136,24 +155,50 @@ export default function Builder() {
         el.onerror = () => reject(new Error("load failed"));
         el.src = url;
       });
-      const size = 640;
-      const canvas = document.createElement("canvas");
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("canvas unavailable");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, size, size);
-      const scale = Math.max(size / img.naturalWidth, size / img.naturalHeight);
-      const w = img.naturalWidth * scale;
-      const h = img.naturalHeight * scale;
-      ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
-      set({ photo: canvas.toDataURL("image/jpeg", 0.9) });
+      const cover = Math.max(CROP_BOX / img.naturalWidth, CROP_BOX / img.naturalHeight);
+      const disp = { w: img.naturalWidth * cover, h: img.naturalHeight * cover };
+      cropImgRef.current = img;
+      setCropDisp(disp);
+      setCropOffset({ x: (CROP_BOX - disp.w) / 2, y: (CROP_BOX - disp.h) / 2 });
+      setCropUrl(url);
     } catch {
-      setPhotoMsg("Could not read that photo — please try a JPG or PNG.");
-    } finally {
       URL.revokeObjectURL(url);
+      setPhotoMsg("Could not read that photo — please try a JPG or PNG.");
     }
+  }
+
+  function endCrop() {
+    if (cropUrl) URL.revokeObjectURL(cropUrl);
+    setCropUrl("");
+    cropImgRef.current = null;
+    cropDragRef.current = null;
+  }
+
+  function applyCrop() {
+    const img = cropImgRef.current;
+    if (!img) return;
+    const cover = cropDisp.w / img.naturalWidth || 1;
+    const sw = CROP_BOX / cover;
+    const canvas = document.createElement("canvas");
+    canvas.width = CROP_OUTPUT;
+    canvas.height = CROP_OUTPUT;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, CROP_OUTPUT, CROP_OUTPUT);
+    ctx.drawImage(
+      img,
+      -cropOffset.x / cover,
+      -cropOffset.y / cover,
+      sw,
+      sw,
+      0,
+      0,
+      CROP_OUTPUT,
+      CROP_OUTPUT,
+    );
+    set({ photo: canvas.toDataURL("image/jpeg", 0.9) });
+    endCrop();
   }
 
   function addLanguage(langName: string) {
@@ -398,6 +443,57 @@ export default function Builder() {
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <span className={labelCls}>{t.photo}</span>
+                {cropUrl && (
+                  <div>
+                    <div
+                      role="img"
+                      aria-label={t.dragPhoto}
+                      className="relative cursor-grab touch-none overflow-hidden rounded-2xl border-2 border-indigo-300 bg-slate-100 active:cursor-grabbing"
+                      style={{ width: CROP_BOX, height: CROP_BOX }}
+                      onPointerDown={(e) => {
+                        e.currentTarget.setPointerCapture(e.pointerId);
+                        cropDragRef.current = { startX: e.clientX, startY: e.clientY, origX: cropOffset.x, origY: cropOffset.y };
+                      }}
+                      onPointerMove={(e) => {
+                        const d = cropDragRef.current;
+                        if (!d) return;
+                        const clamp = (v: number, min: number) => Math.min(0, Math.max(min, v));
+                        setCropOffset({
+                          x: clamp(d.origX + (e.clientX - d.startX), CROP_BOX - cropDisp.w),
+                          y: clamp(d.origY + (e.clientY - d.startY), CROP_BOX - cropDisp.h),
+                        });
+                      }}
+                      onPointerUp={() => { cropDragRef.current = null; }}
+                      onPointerCancel={() => { cropDragRef.current = null; }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={cropUrl}
+                        alt=""
+                        draggable={false}
+                        className="absolute max-w-none select-none"
+                        style={{ width: cropDisp.w, height: cropDisp.h, left: cropOffset.x, top: cropOffset.y }}
+                      />
+                    </div>
+                    <p className="mt-2 text-sm font-medium text-slate-600">{t.dragPhoto}</p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <button
+                        onClick={applyCrop}
+                        className="min-h-[40px] rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+                      >
+                        {t.applyCrop}
+                      </button>
+                      <button
+                        onClick={endCrop}
+                        className="min-h-[40px] rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                      >
+                        {t.cancel}
+                      </button>
+                    </div>
+                    {photoMsg && <p className="mt-1 text-xs font-medium text-rose-600">{photoMsg}</p>}
+                  </div>
+                )}
+                {!cropUrl && (
                 <div className="flex flex-wrap items-center gap-4">
                   {data.photo ? (
                     <div
@@ -442,6 +538,7 @@ export default function Builder() {
                     {photoMsg && <p className="mt-1 text-xs font-medium text-rose-600">{photoMsg}</p>}
                   </div>
                 </div>
+                )}
               </div>
               <div className="sm:col-span-2">
                 <label className={labelCls} htmlFor="fullName">{t.fullName}</label>

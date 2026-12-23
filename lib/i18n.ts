@@ -71,6 +71,9 @@ export interface UiStrings {
   shortLinkSlug: string;
   scanToOpen: string;
   qrHint: string;
+  dragPhoto: string;
+  applyCrop: string;
+  cancel: string;
 }
 
 export const UI_STRINGS: Record<UiLang, UiStrings> = {
@@ -122,6 +125,9 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     shortLinkSlug: "Short link slug",
     scanToOpen: "Scan to open on your phone",
     qrHint: "Point your camera at the code",
+    dragPhoto: "Drag to reposition your photo",
+    applyCrop: "Use this crop",
+    cancel: "Cancel",
   },
   pt: {
     signIn: "Entrar",
@@ -171,6 +177,9 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     shortLinkSlug: "Slug do link curto",
     scanToOpen: "Leia o código para abrir no telemóvel",
     qrHint: "Aponte a câmara para o código",
+    dragPhoto: "Arraste para reposicionar a fotografia",
+    applyCrop: "Usar este corte",
+    cancel: "Cancelar",
   },
   es: {
     signIn: "Iniciar sesión",
@@ -220,6 +229,9 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     shortLinkSlug: "Slug del enlace corto",
     scanToOpen: "Escanea para abrir en tu teléfono",
     qrHint: "Apunta tu cámara al código",
+    dragPhoto: "Arrastra para reposicionar tu foto",
+    applyCrop: "Usar este recorte",
+    cancel: "Cancelar",
   },
   fr: {
     signIn: "Se connecter",
@@ -269,6 +281,9 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     shortLinkSlug: "Slug du lien court",
     scanToOpen: "Scannez pour ouvrir sur votre téléphone",
     qrHint: "Pointez votre appareil photo vers le code",
+    dragPhoto: "Faites glisser pour repositionner votre photo",
+    applyCrop: "Utiliser ce recadrage",
+    cancel: "Annuler",
   },
 };
 
@@ -339,6 +354,7 @@ export interface LandingStrings {
   ctaButton: string;
   footerTagline: string;
   startCv: string;
+  examplesLink: string;
 }
 
 export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
@@ -389,6 +405,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     ctaButton: "Create my free CV",
     footerTagline: "Create · Share · Download — made with ♥ for job seekers everywhere.",
     startCv: "Start your CV",
+    examplesLink: "CV examples by job",
   },
   pt: {
     navHow: "Como funciona",
@@ -437,6 +454,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     ctaButton: "Criar o meu CV grátis",
     footerTagline: "Criar · Partilhar · Descarregar — feito com ♥ para quem procura emprego.",
     startCv: "Começar o CV",
+    examplesLink: "Exemplos de CV por profissão",
   },
   es: {
     navHow: "Cómo funciona",
@@ -485,6 +503,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     ctaButton: "Crear mi CV gratis",
     footerTagline: "Crear · Compartir · Descargar — hecho con ♥ para quienes buscan empleo.",
     startCv: "Empezar mi CV",
+    examplesLink: "Ejemplos de CV por trabajo",
   },
   fr: {
     navHow: "Comment ça marche",
@@ -533,5 +552,6 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     ctaButton: "Créer mon CV gratuit",
     footerTagline: "Créer · Partager · Télécharger — fait avec ♥ pour les chercheurs d’emploi.",
     startCv: "Commencer mon CV",
+    examplesLink: "Exemples de CV par métier",
   },
 };

@@ -180,8 +180,8 @@ export default async function TemplatePage({ params }: { params: Promise<{ templ
             </p>
             <ScaledPreview
               data={{ ...sampleCV, template: tpl.id }}
-              heightClass="h-[337px] min-[400px]:h-[404px] sm:h-[640px] lg:h-[764px]"
-              innerClassName="scale-[0.30] min-[400px]:scale-[0.36] sm:scale-[0.57] lg:scale-[0.68]"
+              heightClass="h-[337px] min-[400px]:h-[404px] sm:h-[640px] lg:h-[696px]"
+              innerClassName="scale-[0.30] min-[400px]:scale-[0.36] sm:scale-[0.57] lg:scale-[0.62]"
             />
             <p className="mt-3 text-center text-sm text-slate-500">
               Your text replaces the sample — the layout stays exactly like this, on one A4 page.

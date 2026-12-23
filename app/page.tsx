@@ -223,9 +223,12 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p className="mt-8 text-center">
+        <p className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-center">
           <Link href="/templates" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
             {L.navTemplates} — {L.useTemplate.toLowerCase()} <ArrowRight size={16} />
+          </Link>
+          <Link href="/examples" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
+            {L.examplesLink} <ArrowRight size={16} />
           </Link>
         </p>
       </section>
