@@ -95,14 +95,13 @@ See scope above. Verify: `npm run build` passes, builder works end-to-end.
 - [x] Create GitHub repo, push code — **github.com/amizhahid/quickcv** (private)
 - [x] Deploy to Vercel (CLI, project `quickcv`) → **https://quickcv-green.vercel.app** (verified live, home + builder 200)
 - [x] Attach domains `quickcv.cv` + `www.quickcv.cv` to the Vercel project
-- [ ] **DNS at registrar (hola.cv panel) — your step:** add exactly:
-      - `A`  `@`   → `216.198.79.1`
-      - `A`  `@`   → `64.29.17.1`
-      - `CNAME` `www` → `bbd61489a97c1e62.vercel-dns-017.com`
-      (No existing A/MX records on the zone, so nothing to preserve.
-      Alternative: change nameservers to `ns1.vercel-dns.com` / `ns2.vercel-dns.com`.)
-- [ ] After DNS propagates: verify (`vercel domains verify quickcv.cv`),
-      SSL auto-issues, test https://quickcv.cv — then say "DNS done" and I'll verify for you
+- [x] **DNS at registrar (hola.cv panel):** added `A @ → 216.198.79.1`,
+      `A @ → 64.29.17.1`, `www` CNAME (hola AI pointed it at the apex
+      `quickcv.cv`, which resolves to the same Vercel IPs and Vercel accepts).
+      Nameservers unchanged (`ns1/ns2.hola.cv`).
+- [x] SSL issued manually (`vercel certs issue quickcv.cv` + `www.quickcv.cv`
+      — auto-issue didn't fire), propagated to all edge IPs.
+      **Verified live 2026-12-23: https://quickcv.cv + /builder + www all 200.**
 - [ ] Optional: connect GitHub in Vercel (Login Connection was missing — add via
       Vercel account settings) so every `git push` auto-deploys
 - [ ] Add OG image + favicon/logo, basic analytics (Vercel Analytics free)
