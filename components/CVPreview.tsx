@@ -1,8 +1,9 @@
-import type { CVData } from "@/lib/cv";
+import type { CVData, CvLanguage } from "@/lib/cv";
+import { cvLabels } from "@/lib/i18n";
 
-function dateRange(start: string, end: string, current?: boolean): string {
+function dateRange(start: string, end: string, current?: boolean, present = "Present"): string {
   if (!start && !end && !current) return "";
-  if (current) return `${start || "…"} — Present`;
+  if (current) return `${start || "…"} — ${present}`;
   if (start && end) return `${start} — ${end}`;
   return start || end || "";
 }
@@ -35,9 +36,24 @@ function SectionTitle({ children, accent, light, center }: { children: string; a
   );
 }
 
-export default function CVPreview({ data, printArea = false }: { data: CVData; printArea?: boolean }) {
+/** Uploaded photo rendered as a CSS background (data URL) — crisp in print/PDF. */
+function Photo({ src, className }: { src: string; className: string }) {
+  if (!src) return null;
+  return (
+    <div
+      role="img"
+      aria-label="CV photo"
+      className={`${className} shrink-0 bg-cover bg-center [print-color-adjust:exact]`}
+      style={{ backgroundImage: `url("${src}")` }}
+    />
+  );
+}
+
+export default function CVPreview({ data, printArea = false, language }: { data: CVData; printArea?: boolean; language?: CvLanguage }) {
   const printId = printArea ? "cv-print" : undefined;
   const accent = data.accent;
+  const photo = data.photo || "";
+  const labels = cvLabels(language ?? data.language);
   const contact = [data.email, data.phone, data.location, data.website].filter(Boolean).join("  ·  ");
   const hasExp = data.experience.some((e) => e.role || e.company);
   const hasEdu = data.education.some((e) => e.school);
@@ -46,13 +62,13 @@ export default function CVPreview({ data, printArea = false }: { data: CVData; p
   const experienceBlock = (light?: boolean) =>
     hasExp && (
       <section>
-        <SectionTitle accent={accent} light={light}>Experience</SectionTitle>
+        <SectionTitle accent={accent} light={light}>{labels.experience}</SectionTitle>
         <div className="mt-3 space-y-4">
           {data.experience.filter((e) => e.role || e.company).map((e) => (
             <div key={e.id}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <p className={`text-[13px] font-bold ${light ? "text-white" : "text-slate-900"}`}>{e.role || "Role"}</p>
-                <p className={`text-[11px] ${light ? "text-white/70" : "text-slate-500"}`}>{dateRange(e.start, e.end, e.current)}</p>
+                <p className={`text-[11px] ${light ? "text-white/70" : "text-slate-500"}`}>{dateRange(e.start, e.end, e.current, labels.present)}</p>
               </div>
               {e.company && <p className="text-[12px] font-medium" style={{ color: light ? "#fff" : accent }}>{e.company}</p>}
               <Bullets text={e.description} light={light} />
@@ -65,13 +81,13 @@ export default function CVPreview({ data, printArea = false }: { data: CVData; p
   const educationBlock = (light?: boolean) =>
     hasEdu && (
       <section>
-        <SectionTitle accent={accent} light={light}>Education</SectionTitle>
+        <SectionTitle accent={accent} light={light}>{labels.education}</SectionTitle>
         <div className="mt-3 space-y-3">
           {data.education.filter((e) => e.school).map((e) => (
             <div key={e.id}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <p className={`text-[13px] font-bold ${light ? "text-white" : "text-slate-900"}`}>{e.school}</p>
-                <p className={`text-[11px] ${light ? "text-white/70" : "text-slate-500"}`}>{dateRange(e.start, e.end)}</p>
+                <p className={`text-[11px] ${light ? "text-white/70" : "text-slate-500"}`}>{dateRange(e.start, e.end, false, labels.present)}</p>
               </div>
               <p className={`text-[12px] ${light ? "text-white/85" : "text-slate-600"}`}>
                 {[e.degree, e.field].filter(Boolean).join(", ")}
@@ -86,7 +102,7 @@ export default function CVPreview({ data, printArea = false }: { data: CVData; p
   const projectsBlock = (light?: boolean) =>
     data.projects.some((p) => p.name) && (
       <section>
-        <SectionTitle accent={accent} light={light}>Projects</SectionTitle>
+        <SectionTitle accent={accent} light={light}>{labels.projects}</SectionTitle>
         <div className="mt-3 space-y-3">
           {data.projects.filter((p) => p.name).map((p) => (
             <div key={p.id}>
@@ -104,7 +120,7 @@ export default function CVPreview({ data, printArea = false }: { data: CVData; p
   const skillsBlock = (light?: boolean) =>
     data.skills.length > 0 && (
       <section>
-        <SectionTitle accent={accent} light={light}>Skills</SectionTitle>
+        <SectionTitle accent={accent} light={light}>{labels.skills}</SectionTitle>
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {data.skills.map((s, i) => (
             <span
@@ -122,12 +138,20 @@ export default function CVPreview({ data, printArea = false }: { data: CVData; p
   const languagesBlock = (light?: boolean) =>
     data.languages.length > 0 && (
       <section>
-        <SectionTitle accent={accent} light={light}>Languages</SectionTitle>
+        <SectionTitle accent={accent} light={light}>{labels.languages}</SectionTitle>
         <ul className={`mt-2 space-y-1 text-[12px] ${light ? "text-white/85" : "text-slate-600"}`}>
           {data.languages.map((l, i) => (
             <li key={i}>• {l}</li>
           ))}
         </ul>
+      </section>
+    );
+
+  const profileBlock = (center = false) =>
+    data.summary && (
+      <section>
+        <SectionTitle accent={accent} center={center}>{labels.profile}</SectionTitle>
+        <p className={`${center ? "mx-auto max-w-2xl text-center" : ""} mt-2 text-[12.5px] leading-relaxed text-slate-600`}>{data.summary}</p>
       </section>
     );
 
@@ -140,11 +164,12 @@ export default function CVPreview({ data, printArea = false }: { data: CVData; p
         style={{ width: "210mm" }}
       >
         <aside className="p-7 text-white" style={{ backgroundColor: accent }}>
+          <Photo src={photo} className="mb-4 h-24 w-24 rounded-full border-2 border-white/50" />
           <p className="text-[22px] font-bold leading-tight">{name}</p>
           {data.title && <p className="mt-1 text-[12px] font-medium uppercase tracking-wider text-white/80">{data.title}</p>}
           {contact && (
             <div className="mt-6">
-              <SectionTitle accent="#fff" light>Contact</SectionTitle>
+              <SectionTitle accent="#fff" light>{labels.contact}</SectionTitle>
               <ul className="mt-2 space-y-1.5 break-words text-[11.5px] leading-relaxed text-white/85">
                 {[data.email, data.phone, data.location, data.website].filter(Boolean).map((c, i) => (
                   <li key={i}>{c}</li>
@@ -158,12 +183,7 @@ export default function CVPreview({ data, printArea = false }: { data: CVData; p
           </div>
         </aside>
         <div className="space-y-6 p-7">
-          {data.summary && (
-            <section>
-              <SectionTitle accent={accent}>Profile</SectionTitle>
-              <p className="mt-2 text-[12px] leading-relaxed text-slate-600">{data.summary}</p>
-            </section>
-          )}
+          {profileBlock()}
           {experienceBlock()}
           {educationBlock()}
           {projectsBlock()}
@@ -176,16 +196,16 @@ export default function CVPreview({ data, printArea = false }: { data: CVData; p
   if (data.template === "minimal") {
     return (
       <div id={printId} className="min-h-[297mm] bg-white p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
-        <p className="font-serif text-[26px] font-semibold text-slate-900">{name}</p>
-        {data.title && <p className="mt-1 text-[12px] uppercase tracking-[0.25em]" style={{ color: accent }}>{data.title}</p>}
-        {contact && <p className="mt-3 text-[11.5px] text-slate-500">{contact}</p>}
+        <div className="flex items-start justify-between gap-6">
+          <div>
+            <p className="font-serif text-[26px] font-semibold text-slate-900">{name}</p>
+            {data.title && <p className="mt-1 text-[12px] uppercase tracking-[0.25em]" style={{ color: accent }}>{data.title}</p>}
+            {contact && <p className="mt-3 text-[11.5px] text-slate-500">{contact}</p>}
+          </div>
+          <Photo src={photo} className="h-20 w-20 rounded-full" />
+        </div>
         <div className="mt-8 space-y-7">
-          {data.summary && (
-            <section>
-              <SectionTitle accent={accent}>Profile</SectionTitle>
-              <p className="mt-2 max-w-xl text-[12.5px] leading-relaxed text-slate-600">{data.summary}</p>
-            </section>
-          )}
+          {profileBlock()}
           {experienceBlock()}
           {educationBlock()}
           {projectsBlock()}
@@ -198,21 +218,102 @@ export default function CVPreview({ data, printArea = false }: { data: CVData; p
     );
   }
 
+  /* ---------- EXECUTIVE (serif, fine rules) ---------- */
+  if (data.template === "executive") {
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+        <header className="flex items-start justify-between gap-6 border-b-2 pb-5" style={{ borderColor: accent }}>
+          <div>
+            <p className="font-serif text-[28px] font-bold leading-tight text-slate-900">{name}</p>
+            {data.title && <p className="mt-1.5 text-[12px] font-semibold uppercase tracking-[0.28em]" style={{ color: accent }}>{data.title}</p>}
+            {contact && <p className="mt-3 text-[11.5px] tracking-wide text-slate-500">{contact}</p>}
+          </div>
+          <Photo src={photo} className="h-24 w-24 rounded-full border-2" />
+        </header>
+        <div className="mt-1 border-b border-slate-200 pb-1" />
+        <div className="mt-7 space-y-7">
+          {profileBlock()}
+          {experienceBlock()}
+          {educationBlock()}
+          {projectsBlock()}
+          <div className="grid grid-cols-2 gap-6">
+            {skillsBlock()}
+            {languagesBlock()}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- CREATIVE (coloured header band) ---------- */
+  if (data.template === "creative") {
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+        <header className="flex items-center gap-5 p-8 text-white" style={{ backgroundColor: accent }}>
+          <Photo src={photo} className="h-24 w-24 rounded-full border-4 border-white/60" />
+          <div>
+            <p className="text-[26px] font-bold leading-tight">{name}</p>
+            {data.title && <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.22em] text-white/85">{data.title}</p>}
+            {contact && <p className="mt-2.5 text-[11.5px] leading-relaxed text-white/85">{contact}</p>}
+          </div>
+        </header>
+        <div className="space-y-6 p-8">
+          {profileBlock()}
+          {experienceBlock()}
+          {educationBlock()}
+          {projectsBlock()}
+          <div className="grid grid-cols-2 gap-6">
+            {skillsBlock()}
+            {languagesBlock()}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- COMPACT (dense, ATS-safe) ---------- */
+  if (data.template === "compact") {
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+        <header className="flex items-start justify-between gap-4 border-b border-slate-300 pb-3">
+          <div>
+            <p className="text-[22px] font-bold leading-tight text-slate-900">{name}</p>
+            {data.title && <p className="mt-0.5 text-[12px] font-semibold uppercase tracking-wider text-slate-700">{data.title}</p>}
+            {contact && <p className="mt-1.5 text-[11px] text-slate-500">{contact}</p>}
+          </div>
+          <Photo src={photo} className="h-16 w-16 rounded-lg grayscale" />
+        </header>
+        <div className="mt-4 space-y-4">
+          {profileBlock()}
+          {experienceBlock()}
+          {educationBlock()}
+          {projectsBlock()}
+          {data.skills.length > 0 && (
+            <p className="text-[12px] leading-relaxed text-slate-700">
+              <strong className="font-bold text-slate-900">{labels.skills}:</strong> {data.skills.join(" · ")}
+            </p>
+          )}
+          {data.languages.length > 0 && (
+            <p className="text-[12px] leading-relaxed text-slate-700">
+              <strong className="font-bold text-slate-900">{labels.languages}:</strong> {data.languages.join(" · ")}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   /* ---------- PROFESSIONAL (default) ---------- */
   return (
     <div id={printId} className="min-h-[297mm] bg-white p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
       <header className="border-b-2 pb-4 text-center" style={{ borderColor: accent }}>
+        <Photo src={photo} className="mx-auto mb-3 h-20 w-20 rounded-full" />
         <p className="text-[26px] font-bold leading-tight text-slate-900">{name}</p>
         {data.title && <p className="mt-1 text-[13px] font-semibold uppercase tracking-widest" style={{ color: accent }}>{data.title}</p>}
         {contact && <p className="mt-2 text-[11.5px] text-slate-500">{contact}</p>}
       </header>
       <div className="mt-6 space-y-6">
-        {data.summary && (
-          <section>
-            <SectionTitle accent={accent} center>Profile</SectionTitle>
-            <p className="mx-auto mt-2 max-w-2xl text-center text-[12.5px] leading-relaxed text-slate-600">{data.summary}</p>
-          </section>
-        )}
+        {profileBlock(true)}
         {experienceBlock()}
         {educationBlock()}
         {projectsBlock()}

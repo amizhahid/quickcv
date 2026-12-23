@@ -72,6 +72,17 @@ export default function LoginPage() {
     }
   }
 
+  // Never flash the sign-in form to a signed-in user — send them to their dashboard.
+  if (loading || user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
+        <p className="flex items-center gap-2 text-slate-600">
+          <Loader2 size={18} className="animate-spin" /> Loading…
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-100 px-4 py-10">
       <div className="mx-auto w-full max-w-md">

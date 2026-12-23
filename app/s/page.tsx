@@ -9,12 +9,14 @@ import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
 import { decodeCV } from "@/lib/cv";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
+import { useLanguage } from "@/components/LanguageProvider";
 
 function ShareViewer() {
   const searchParams = useSearchParams();
   const encoded = searchParams.get("d");
   const data = encoded ? decodeCV(encoded) : null;
   const [pdfBusy, setPdfBusy] = useState(false);
+  const { t } = useLanguage();
 
   async function downloadPdf() {
     if (!data || pdfBusy) return;
@@ -45,7 +47,7 @@ function ShareViewer() {
               disabled={pdfBusy}
               className="flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
             >
-              <Download size={16} /> {pdfBusy ? "Preparing…" : "Download PDF"}
+              <Download size={16} /> {pdfBusy ? t.preparingPdf : t.downloadPdf}
             </button>
           )}
           <Link

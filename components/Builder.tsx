@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Check, Download, Eraser, Link2, Plus, Save, Sparkles, Trash2,
+  Camera, Check, Download, Eraser, Link2, Plus, Save, Sparkles, Trash2,
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
@@ -12,9 +12,11 @@ import { useUser } from "@/components/useUser";
 import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
+import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
+import { UI_LANGUAGES, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
-  ACCENTS, TEMPLATES, completeness, emptyCV, emptyEducation, emptyExperience,
-  emptyProject, encodeCV, sampleCV, uid,
+  ACCENTS, COMMON_LANGUAGES, TEMPLATES, completeness, emptyCV, emptyEducation, emptyExperience,
+  emptyProject, encodeCV, isTemplateId, sampleCV, sanitizePhoto, uid,
   type CVData, type TemplateId,
 } from "@/lib/cv";
 
@@ -32,6 +34,7 @@ export default function Builder() {
   const [loaded, setLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
   const { user } = useUser();
+  const { lang, setLang, t } = useLanguage();
   const [slugInput, setSlugInput] = useState("");
   const [savedSlug, setSavedSlug] = useState("");
   const [cloudMsg, setCloudMsg] = useState("");
@@ -39,6 +42,7 @@ export default function Builder() {
   const [cloudCopied, setCloudCopied] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfMsg, setPdfMsg] = useState("");
+  const [photoMsg, setPhotoMsg] = useState("");
 
   // Load draft + initial template (?template=modern) once on mount.
   // One-time sync from localStorage (external browser store) after mount;
@@ -47,8 +51,15 @@ export default function Builder() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const tpl = params.get("template");
-    const validTpl: TemplateId | null =
-      tpl === "modern" || tpl === "minimal" || tpl === "professional" ? tpl : null;
+    const validTpl: TemplateId | null = isTemplateId(tpl) ? tpl : null;
+    let storedLang: UiLang | null = null;
+    try {
+      const rawLang = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      storedLang = rawLang ? detectUiLang(rawLang, navigator.language) : null;
+    } catch {
+      /* storage unavailable */
+    }
+    const withLang = (d: CVData): CVData => (storedLang ? { ...d, language: storedLang } : d);
 
     // Editing a cloud CV from the dashboard: /builder?load=<slug>
     const loadSlug = params.get("load");
@@ -56,14 +67,14 @@ export default function Builder() {
       getCVBySlug(loadSlug)
         .then((row) => {
           if (row) {
-            setData({ ...emptyCV(), ...row.data });
+            setData(withLang({ ...emptyCV(), ...row.data, photo: sanitizePhoto(row.data?.photo) }));
             setSlugInput(row.slug);
             setSavedSlug(row.slug);
           } else {
-            setData(validTpl ? { ...sampleCV, template: validTpl } : sampleCV);
+            setData(withLang(validTpl ? { ...sampleCV, template: validTpl } : sampleCV));
           }
         })
-        .catch(() => setData(sampleCV))
+        .catch(() => setData(withLang(sampleCV)))
         .finally(() => setLoaded(true));
       return;
     }
@@ -72,7 +83,7 @@ export default function Builder() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const saved = JSON.parse(raw) as CVData;
-        setData({ ...emptyCV(), ...saved, ...(validTpl ? { template: validTpl } : {}) });
+        setData(withLang({ ...emptyCV(), ...saved, photo: sanitizePhoto(saved.photo), ...(validTpl ? { template: validTpl } : {}) }));
         setLoaded(true);
         return;
       }
@@ -80,7 +91,7 @@ export default function Builder() {
       /* corrupted draft -> start fresh */
     }
     // First visit: show a filled example they can edit (in the requested template)
-    setData(validTpl ? { ...sampleCV, template: validTpl } : sampleCV);
+    setData(withLang(validTpl ? { ...sampleCV, template: validTpl } : sampleCV));
     setLoaded(true);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -104,8 +115,54 @@ export default function Builder() {
     setData((d) => ({ ...d, [key]: d[key].filter((item) => item.id !== id) }));
   }
 
+  /** Resize/crop an uploaded photo to a 640×640 JPEG data URL (print-sharp, small enough to save). */
+  async function onPhotoFile(file: File | undefined) {
+    if (!file) return;
+    setPhotoMsg("");
+    if (!file.type.startsWith("image/")) {
+      setPhotoMsg("Please choose an image file (JPG or PNG).");
+      return;
+    }
+    if (file.size > 12 * 1024 * 1024) {
+      setPhotoMsg("That image is too large — please choose one under 12 MB.");
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error("load failed"));
+        el.src = url;
+      });
+      const size = 640;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("canvas unavailable");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      const scale = Math.max(size / img.naturalWidth, size / img.naturalHeight);
+      const w = img.naturalWidth * scale;
+      const h = img.naturalHeight * scale;
+      ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+      set({ photo: canvas.toDataURL("image/jpeg", 0.9) });
+    } catch {
+      setPhotoMsg("Could not read that photo — please try a JPG or PNG.");
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  function addLanguage(langName: string) {
+    const base = langName.split(" (")[0].trim().toLowerCase();
+    if (data.languages.some((l) => l.toLowerCase().startsWith(base))) return;
+    set({ languages: [...data.languages, langName] });
+  }
+
   async function share() {
-    const url = `${window.location.origin}/s?d=${encodeCV(data)}`;
+    const url = `${window.location.origin}/s?d=${encodeCV({ ...data, language: lang })}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -130,6 +187,7 @@ export default function Builder() {
     }
     const slug = slugify(slugInput || data.fullName) || "my-cv";
     const title = [data.fullName, data.title].filter(Boolean).join(" — ") || "My CV";
+    const payload: CVData = { ...data, language: lang };
     setCloudBusy(true);
     try {
       const existing = await getCVBySlug(slug).catch(() => null);
@@ -137,10 +195,10 @@ export default function Builder() {
         throw new Error("That short link is already taken by another user — change the slug and try again.");
       }
       if (existing) {
-        await updateCVInCloud({ id: existing.id, title, data });
+        await updateCVInCloud({ id: existing.id, title, data: payload });
         setCloudMsg(`Updated! Short link: quickcv.cv/c/${slug}`);
       } else {
-        await saveCVToCloud({ userId: user.id, slug, title, data });
+        await saveCVToCloud({ userId: user.id, slug, title, data: payload });
         setCloudMsg(`Saved! Short link: quickcv.cv/c/${slug}`);
       }
       setSlugInput(slug);
@@ -167,13 +225,14 @@ export default function Builder() {
     if (pdfBusy) return;
     setPdfBusy(true);
     setPdfMsg("");
+    const payload: CVData = { ...data, language: lang };
     try {
-      await downloadCVPdf(data);
+      await downloadCVPdf(payload);
     } catch {
       // Server PDF unavailable (offline etc.) — fall back to the print sheet,
       // which is tuned to print the same clean one-page A4.
       setPdfMsg("Opening the print dialog instead — choose “Save as PDF”, A4, margins: None.");
-      printCV(data);
+      printCV(payload);
     } finally {
       setPdfBusy(false);
     }
@@ -185,7 +244,7 @@ export default function Builder() {
     <div className="min-h-screen bg-slate-100 print:min-h-0">
       {/* Dedicated print copy (unscaled — see globals.css print rules) */}
       <div className="hidden print:block">
-        <CVPreview data={data} printArea />
+        <CVPreview data={data} printArea language={lang} />
       </div>
       {/* Builder top bar */}
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur print:hidden">
@@ -198,30 +257,30 @@ export default function Builder() {
             <div className="h-2 w-40 overflow-hidden rounded-full bg-slate-200">
               <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${score}%` }} />
             </div>
-            <span className="text-sm font-medium text-slate-600">{score}% complete</span>
+            <span className="text-sm font-medium text-slate-600">{score}% {t.complete}</span>
           </div>
 
           <div className="ml-auto flex flex-wrap items-center gap-2">
             <AuthNav className="mr-1" />
-            <button onClick={() => setData(sampleCV)} className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-              <Sparkles size={16} /> Sample
+            <button onClick={() => setData({ ...sampleCV, language: lang })} className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+              <Sparkles size={16} /> {t.sample}
             </button>
-            <button onClick={() => setData(emptyCV())} className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-              <Eraser size={16} /> Clear
+            <button onClick={() => setData({ ...emptyCV(), language: lang })} className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+              <Eraser size={16} /> {t.clear}
             </button>
             <button onClick={() => void saveCloud()} disabled={cloudBusy} className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-60">
-              <Save size={16} /> {cloudBusy ? "Saving…" : "Save"}
+              <Save size={16} /> {cloudBusy ? t.saving : t.save}
             </button>
             <button onClick={share} className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
-              {copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? "Link copied!" : "Share"}
+              {copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? t.linkCopied : t.share}
             </button>
             <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60">
-              <Download size={16} /> {pdfBusy ? "Preparing PDF…" : "Download PDF"}
+              <Download size={16} /> {pdfBusy ? t.preparingPdf : t.downloadPdf}
             </button>
           </div>
         </div>
         <p className="border-t border-slate-100 px-4 py-1.5 text-center text-xs text-slate-500 md:hidden">
-          {score}% complete · PDF downloads as a clean one-page A4 file
+          {score}% {t.complete} · PDF downloads as a clean one-page A4 file
         </p>
       </header>
 
@@ -230,20 +289,39 @@ export default function Builder() {
         <div className="space-y-5">
           {/* Template + accent */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-bold text-slate-900">Template & colour</h2>
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              {TEMPLATES.map((t) => (
+            <h2 className="font-bold text-slate-900">{t.templateColour}</h2>
+            <div className="mt-3 flex items-center gap-3">
+              <label htmlFor="uiLang" className="text-sm font-medium text-slate-600">{t.language}</label>
+              <select
+                id="uiLang"
+                value={lang}
+                onChange={(e) => {
+                  const next = e.target.value as UiLang;
+                  setLang(next);
+                  set({ language: next });
+                }}
+                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+              >
+                {UI_LANGUAGES.map((l) => (
+                  <option key={l.id} value={l.id}>{l.label}</option>
+                ))}
+              </select>
+              <span className="text-xs text-slate-400">Interface + CV headings</span>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {TEMPLATES.map((tpl) => (
                 <button
-                  key={t.id}
-                  onClick={() => set({ template: t.id })}
-                  className={`rounded-xl border px-2 py-2.5 text-sm font-semibold transition ${data.template === t.id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}
+                  key={tpl.id}
+                  title={tpl.blurb}
+                  onClick={() => set({ template: tpl.id })}
+                  className={`rounded-xl border px-2 py-2.5 text-sm font-semibold transition ${data.template === tpl.id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}
                 >
-                  {t.name}
+                  {tpl.name}
                 </button>
               ))}
             </div>
-            <div className="mt-4 flex items-center gap-2">
-              <span className="text-sm text-slate-600">Accent:</span>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="text-sm text-slate-600">{t.accent}:</span>
               {ACCENTS.map((a) => (
                 <button
                   key={a.id}
@@ -258,13 +336,13 @@ export default function Builder() {
 
           {/* Cloud save (Phase 3) */}
           <section className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
-            <h2 className="font-bold text-slate-900">Cloud save &amp; short link</h2>
+            <h2 className="font-bold text-slate-900">{t.cloudTitle}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
               With a free account, save this CV online and share a clean link like{" "}
               <span className="font-mono font-semibold text-indigo-600">quickcv.cv/c/{effectiveSlug}</span>.
               Guests can still use Share/Download below without an account.
             </p>
-            <label className={labelCls} htmlFor="cloudSlug">Short link slug</label>
+            <label className={labelCls} htmlFor="cloudSlug">{t.shortLinkSlug}</label>
             <div className="flex items-center gap-2">
               <span className="shrink-0 font-mono text-sm text-slate-400">/c/</span>
               <input
@@ -314,34 +392,81 @@ export default function Builder() {
 
           {/* Personal */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-bold text-slate-900">Personal details</h2>
+            <h2 className="font-bold text-slate-900">{t.personalDetails}</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className={labelCls} htmlFor="fullName">Full name</label>
+                <span className={labelCls}>{t.photo}</span>
+                <div className="flex flex-wrap items-center gap-4">
+                  {data.photo ? (
+                    <div
+                      role="img"
+                      aria-label="Uploaded CV photo"
+                      className="h-16 w-16 shrink-0 rounded-full bg-cover bg-center ring-2 ring-indigo-100"
+                      style={{ backgroundImage: `url("${data.photo}")` }}
+                    />
+                  ) : (
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+                      <Camera size={22} />
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label
+                        htmlFor="cvPhoto"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+                      >
+                        <Camera size={15} /> {data.photo ? t.changePhoto : t.uploadPhoto}
+                      </label>
+                      <input
+                        id="cvPhoto"
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          void onPhotoFile(e.target.files?.[0]);
+                          e.target.value = "";
+                        }}
+                      />
+                      {data.photo && (
+                        <button
+                          onClick={() => { set({ photo: "" }); setPhotoMsg(""); }}
+                          className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-100"
+                        >
+                          {t.removePhoto}
+                        </button>
+                      )}
+                    </div>
+                    <p className="mt-2 max-w-sm text-xs leading-relaxed text-slate-400">{t.photoHint}</p>
+                    {photoMsg && <p className="mt-1 text-xs font-medium text-rose-600">{photoMsg}</p>}
+                  </div>
+                </div>
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelCls} htmlFor="fullName">{t.fullName}</label>
                 <input id="fullName" className={inputCls} value={data.fullName} onChange={(e) => set({ fullName: e.target.value })} placeholder="Ana Silva" />
               </div>
               <div className="sm:col-span-2">
-                <label className={labelCls} htmlFor="title">Job title</label>
+                <label className={labelCls} htmlFor="title">{t.jobTitle}</label>
                 <input id="title" className={inputCls} value={data.title} onChange={(e) => set({ title: e.target.value })} placeholder="Marketing Specialist" />
               </div>
               <div>
-                <label className={labelCls} htmlFor="email">Email</label>
+                <label className={labelCls} htmlFor="email">{t.email}</label>
                 <input id="email" type="email" className={inputCls} value={data.email} onChange={(e) => set({ email: e.target.value })} placeholder="you@email.com" />
               </div>
               <div>
-                <label className={labelCls} htmlFor="phone">Phone</label>
+                <label className={labelCls} htmlFor="phone">{t.phone}</label>
                 <input id="phone" className={inputCls} value={data.phone} onChange={(e) => set({ phone: e.target.value })} placeholder="+238 991 00 00" />
               </div>
               <div>
-                <label className={labelCls} htmlFor="location">Location</label>
+                <label className={labelCls} htmlFor="location">{t.location}</label>
                 <input id="location" className={inputCls} value={data.location} onChange={(e) => set({ location: e.target.value })} placeholder="Praia, Cabo Verde" />
               </div>
               <div>
-                <label className={labelCls} htmlFor="website">Website / LinkedIn</label>
+                <label className={labelCls} htmlFor="website">{t.website}</label>
                 <input id="website" className={inputCls} value={data.website} onChange={(e) => set({ website: e.target.value })} placeholder="linkedin.com/in/you" />
               </div>
               <div className="sm:col-span-2">
-                <label className={labelCls} htmlFor="summary">Professional summary</label>
+                <label className={labelCls} htmlFor="summary">{t.summary}</label>
                 <textarea id="summary" rows={4} className={inputCls} value={data.summary} onChange={(e) => set({ summary: e.target.value })} placeholder="2–4 sentences: who you are, your experience, and your biggest strengths…" />
               </div>
             </div>
@@ -350,12 +475,12 @@ export default function Builder() {
           {/* Experience */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <h2 className="font-bold text-slate-900">Work experience</h2>
+              <h2 className="font-bold text-slate-900">{t.workExperience}</h2>
               <button onClick={() => set({ experience: [...data.experience, emptyExperience(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
-                <Plus size={15} /> Add
+                <Plus size={15} /> {t.add}
               </button>
             </div>
-            <p className="mt-1 text-xs text-slate-500">One achievement per line in “Details” — each line becomes a bullet point.</p>
+            <p className="mt-1 text-xs text-slate-500">{t.experienceHint}</p>
             <div className="mt-4 space-y-4">
               {data.experience.map((e) => (
                 <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
@@ -369,11 +494,11 @@ export default function Builder() {
                   </div>
                   <label className="mt-2 flex items-center gap-2 text-sm text-slate-600">
                     <input type="checkbox" checked={e.current} onChange={(ev) => updateItem("experience", e.id, { current: ev.target.checked })} className="h-4 w-4 accent-indigo-600" />
-                    I currently work here
+                    {t.currentJob}
                   </label>
                   <textarea rows={3} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("experience", e.id, { description: ev.target.value })} placeholder={"Key achievements, one per line…\nGrew sales by 30%"} />
                   <button onClick={() => removeItem("experience", e.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
-                    <Trash2 size={14} /> Remove
+                    <Trash2 size={14} /> {t.remove}
                   </button>
                 </div>
               ))}
@@ -383,9 +508,9 @@ export default function Builder() {
           {/* Education */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <h2 className="font-bold text-slate-900">Education</h2>
+              <h2 className="font-bold text-slate-900">{t.education}</h2>
               <button onClick={() => set({ education: [...data.education, emptyEducation(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
-                <Plus size={15} /> Add
+                <Plus size={15} /> {t.add}
               </button>
             </div>
             <div className="mt-4 space-y-4">
@@ -402,7 +527,7 @@ export default function Builder() {
                   </div>
                   <textarea rows={2} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("education", e.id, { description: ev.target.value })} placeholder="Optional notes (thesis, honours…)" />
                   <button onClick={() => removeItem("education", e.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
-                    <Trash2 size={14} /> Remove
+                    <Trash2 size={14} /> {t.remove}
                   </button>
                 </div>
               ))}
@@ -412,9 +537,9 @@ export default function Builder() {
           {/* Projects */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <h2 className="font-bold text-slate-900">Projects <span className="text-sm font-normal text-slate-400">(optional)</span></h2>
+              <h2 className="font-bold text-slate-900">{t.projects} <span className="text-sm font-normal text-slate-400">({t.optional})</span></h2>
               <button onClick={() => set({ projects: [...data.projects, emptyProject(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
-                <Plus size={15} /> Add
+                <Plus size={15} /> {t.add}
               </button>
             </div>
             <div className="mt-4 space-y-4">
@@ -426,7 +551,7 @@ export default function Builder() {
                   </div>
                   <textarea rows={2} className={`${inputCls} mt-2`} value={p.description} onChange={(ev) => updateItem("projects", p.id, { description: ev.target.value })} placeholder="What was it? What was the result?" />
                   <button onClick={() => removeItem("projects", p.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
-                    <Trash2 size={14} /> Remove
+                    <Trash2 size={14} /> {t.remove}
                   </button>
                 </div>
               ))}
@@ -435,15 +560,33 @@ export default function Builder() {
 
           {/* Skills & languages */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-bold text-slate-900">Skills & languages</h2>
+            <h2 className="font-bold text-slate-900">{t.skillsLanguages}</h2>
             <div className="mt-4 grid gap-3">
               <div>
-                <label className={labelCls} htmlFor="skills">Skills (separated by commas)</label>
+                <label className={labelCls} htmlFor="skills">{t.skills} (separated by commas)</label>
                 <textarea id="skills" rows={2} className={inputCls} value={data.skills.join(", ")} onChange={(e) => set({ skills: parseList(e.target.value) })} placeholder="Excel, Customer service, Photoshop…" />
               </div>
               <div>
-                <label className={labelCls} htmlFor="languages">Languages</label>
-                <input id="languages" className={inputCls} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder="Portuguese (Native), English (Fluent)" />
+                <label className={labelCls} htmlFor="languages">{t.languages}</label>
+                <input id="languages" list="common-languages" className={inputCls} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder="Portuguese (Native), English (Fluent)" />
+                <datalist id="common-languages">
+                  {COMMON_LANGUAGES.map((l) => (
+                    <option key={l} value={l} />
+                  ))}
+                </datalist>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs text-slate-400">{t.languagesHint}</span>
+                  {COMMON_LANGUAGES.map((l) => (
+                    <button
+                      key={l}
+                      type="button"
+                      onClick={() => addLanguage(l)}
+                      className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                    >
+                      {l}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
             <p className="mt-3 text-xs text-slate-500">
@@ -456,20 +599,20 @@ export default function Builder() {
         {/* ---------- PREVIEW ---------- */}
         <div className="lg:sticky lg:top-20 lg:self-start">
           <p className="print:hidden mb-2 text-center text-xs font-medium uppercase tracking-wide text-slate-400">
-            Live preview — A4 — updates as you type
+            {t.livePreview}
           </p>
           {/* Scaled A4 preview: outer box reserves the scaled height (297mm ≈ 1123px × scale) */}
           <div className="relative mx-auto h-[472px] w-full max-w-[210mm] overflow-hidden sm:h-[764px] lg:h-[842px] xl:h-[1033px] 2xl:h-[1123px]">
             <div className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.42] sm:scale-[0.68] lg:scale-[0.75] xl:scale-[0.92] 2xl:scale-100">
-              <CVPreview data={data} />
+              <CVPreview data={data} language={lang} />
             </div>
           </div>
           <div className="print:hidden mx-auto mt-6 flex max-w-md flex-wrap justify-center gap-2">
             <button onClick={share} className="flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
-              <Link2 size={16} /> {copied ? "Link copied — paste anywhere!" : "Copy share link"}
+              <Link2 size={16} /> {copied ? t.copiedShare : t.copyShareLink}
             </button>
             <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60">
-              <Download size={16} /> {pdfBusy ? "Preparing PDF…" : "Download PDF"}
+              <Download size={16} /> {pdfBusy ? t.preparingPdf : t.downloadPdf}
             </button>
           </div>
           <p className="print:hidden mx-auto mt-3 max-w-md text-center text-xs text-slate-400">

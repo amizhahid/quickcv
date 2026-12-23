@@ -1,7 +1,7 @@
 import { renderToBuffer } from "@react-pdf/renderer";
 import CVDocument from "@/lib/pdf/CVDocument";
 import { pdfFilename } from "@/lib/download-pdf";
-import { ACCENTS, emptyCV, type CVData, type TemplateId } from "@/lib/cv";
+import { ACCENTS, emptyCV, isCvLanguage, isTemplateId, sanitizePhoto, type CVData, type TemplateId } from "@/lib/cv";
 
 function str(value: unknown, max: number): string {
   return typeof value === "string" ? value.slice(0, max) : "";
@@ -24,10 +24,7 @@ function idOf(value: unknown, fallback: string): string {
 function sanitizeCV(input: unknown): CVData {
   const raw = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
   const base = emptyCV();
-  const template: TemplateId =
-    raw.template === "modern" || raw.template === "minimal" || raw.template === "professional"
-      ? raw.template
-      : "professional";
+  const template: TemplateId = isTemplateId(raw.template) ? raw.template : "professional";
   const accent =
     typeof raw.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(raw.accent) ? raw.accent : ACCENTS[0].value;
 
@@ -79,6 +76,8 @@ function sanitizeCV(input: unknown): CVData {
     }),
     template,
     accent,
+    photo: sanitizePhoto(raw.photo),
+    language: isCvLanguage(raw.language) ? raw.language : "en",
   };
 }
 

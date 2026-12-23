@@ -10,6 +10,7 @@ import { getCVBySlug, type SavedCVRow } from "@/lib/cloud-cvs";
 import type { CVData } from "@/lib/cv";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
+import { useLanguage } from "@/components/LanguageProvider";
 
 /** Public short-link CV viewer content: quickcv.cv/c/<slug> */
 export default function PublicCV({ slug }: { slug: string }) {
@@ -19,6 +20,7 @@ export default function PublicCV({ slug }: { slug: string }) {
     isSupabaseConfigured ? "loading" : "error",
   );
   const [pdfBusy, setPdfBusy] = useState(false);
+  const { t } = useLanguage();
 
   async function downloadPdf() {
     if (!data || pdfBusy) return;
@@ -70,7 +72,7 @@ export default function PublicCV({ slug }: { slug: string }) {
               disabled={pdfBusy}
               className="flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
             >
-              <Download size={16} /> {pdfBusy ? "Preparing…" : "Download PDF"}
+              <Download size={16} /> {pdfBusy ? t.preparingPdf : t.downloadPdf}
             </button>
           )}
           <Link

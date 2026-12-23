@@ -132,14 +132,28 @@ Code complete & deployed in guest-ready mode; activates when env vars are set:
 - [ ] Later: view counts, private/draft toggle UI
 
 ### Phase 4 — Growth features
-- [ ] More templates (incl. Portuguese/European CV style), photo option
+- [x] More templates + styles: Executive, Creative, Compact (6 total), 10 accent
+      colours; landing showcase updated
+- [x] Photo upload (`CVData.photo`): client-side square-crop/resize to 640px JPEG,
+      shown in preview + embedded in the generated PDF in all templates;
+      guest share links strip the photo (cloud short links keep it)
 - [ ] AI assist: summary + bullet-point generator (paid API later)
 - [x] One-click generated PDF (server-side `@react-pdf/renderer` via `/api/pdf`,
       `lib/pdf/CVDocument.tsx`): exact A4, selectable text, clickable links,
-      metadata + `Name-CV.pdf` filename; verified 1-page normal / 2-page long CVs
+      embedded photo, metadata + `Name-CV.pdf` filename;
+      verified 1-page normal / 2-page long CVs in every template
 - [ ] QR code on share page
 - [ ] Job-title sample content, tips/SEO blog pages ("CV templates for…", PT+EN)
-- [ ] i18n: English ↔ Português toggle
+- [x] i18n: EN / PT / ES / FR switcher (header + builder) — translates the main
+      UI (nav, builder, share/public download) and CV section headings
+      (Profile/Experience/…) in preview + PDF; CV `language` saved with the CV.
+      Landing-page body copy remains English for now
+- [x] Auth header: signed-in users see Dashboard + avatar + **Log out**
+      (never "Sign in"); guests see Sign in. Footer now uses the same
+      auth-aware nav; /login no longer flashes the form to signed-in users
+- [x] Most-used CV languages: quick-add chips + datalist suggestions
+      (Portuguese, English, French, Spanish, German, Italian, Dutch, Arabic,
+      Russian, Mandarin, Japanese, Hindi)
 
 ### Phase 5 — Monetisation (only after traction)
 - [ ] **QuickCV Pro** (e.g. $4–6/mo or one-off): premium templates, no-footer

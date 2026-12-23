@@ -1,4 +1,16 @@
-export type TemplateId = "professional" | "modern" | "minimal";
+export const TEMPLATE_IDS = ["professional", "modern", "minimal", "executive", "creative", "compact"] as const;
+export type TemplateId = (typeof TEMPLATE_IDS)[number];
+
+export const CV_LANGUAGES = ["en", "pt", "es", "fr"] as const;
+export type CvLanguage = (typeof CV_LANGUAGES)[number];
+
+export function isTemplateId(value: unknown): value is TemplateId {
+  return typeof value === "string" && (TEMPLATE_IDS as readonly string[]).includes(value);
+}
+
+export function isCvLanguage(value: unknown): value is CvLanguage {
+  return typeof value === "string" && (CV_LANGUAGES as readonly string[]).includes(value);
+}
 
 export interface Experience {
   id: string;
@@ -42,7 +54,35 @@ export interface CVData {
   projects: Project[];
   template: TemplateId;
   accent: string; // hex colour
+  photo: string; // data URL (JPEG/PNG) or https URL — "" when none
+  language: CvLanguage; // UI/CV heading language: en | pt | es | fr
 }
+
+/** Keep only safe photo values (bounded data URLs or https URLs). */
+export function sanitizePhoto(value: unknown): string {
+  if (typeof value !== "string") return "";
+  if (/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/=\s]+$/.test(value) && value.length <= 400_000) {
+    return value.replace(/\s/g, "");
+  }
+  if (/^https:\/\/\S+$/.test(value) && value.length <= 600) return value;
+  return "";
+}
+
+/** Most-used languages offered as quick-add chips in the builder. */
+export const COMMON_LANGUAGES = [
+  "Portuguese (Native)",
+  "English (Fluent)",
+  "French",
+  "Spanish",
+  "German",
+  "Italian",
+  "Dutch",
+  "Arabic",
+  "Russian",
+  "Mandarin Chinese",
+  "Japanese",
+  "Hindi",
+] as const;
 
 export const ACCENTS = [
   { id: "navy", label: "Navy", value: "#1e3a5f" },
@@ -51,6 +91,10 @@ export const ACCENTS = [
   { id: "rose", label: "Rose", value: "#be123c" },
   { id: "teal", label: "Teal", value: "#0f766e" },
   { id: "slate", label: "Slate", value: "#334155" },
+  { id: "royal", label: "Royal blue", value: "#1d4ed8" },
+  { id: "burgundy", label: "Burgundy", value: "#7f1d1d" },
+  { id: "forest", label: "Forest", value: "#166534" },
+  { id: "bronze", label: "Bronze", value: "#b45309" },
 ] as const;
 
 export const TEMPLATES: { id: TemplateId; name: string; blurb: string }[] = [
@@ -68,6 +112,21 @@ export const TEMPLATES: { id: TemplateId; name: string; blurb: string }[] = [
     id: "minimal",
     name: "Minimal",
     blurb: "Lots of whitespace, clean typography. Understated and elegant.",
+  },
+  {
+    id: "executive",
+    name: "Executive",
+    blurb: "Serif elegance with fine rules and generous spacing. Boardroom-ready.",
+  },
+  {
+    id: "creative",
+    name: "Creative",
+    blurb: "Bold coloured header band. Great for design, marketing and portfolios.",
+  },
+  {
+    id: "compact",
+    name: "Compact",
+    blurb: "Dense single-column layout that fits more on one page. Fully ATS-safe text.",
   },
 ];
 
@@ -105,6 +164,8 @@ export function emptyCV(): CVData {
     projects: [],
     template: "professional",
     accent: ACCENTS[0].value,
+    photo: "",
+    language: "en",
   };
 }
 
@@ -162,11 +223,17 @@ export const sampleCV: CVData = {
   ],
   template: "professional",
   accent: ACCENTS[0].value,
+  photo: "",
+  language: "en",
 };
 
-/** Encode a CV into a URL-safe string for MVP share links (/s?d=…). */
+/**
+ * Encode a CV into a URL-safe string for guest share links (/s?d=…).
+ * The photo is stripped: a data-URL photo would make the link unusably
+ * long. Photos survive in cloud saves (short links) and downloaded PDFs.
+ */
 export function encodeCV(data: CVData): string {
-  const json = JSON.stringify(data);
+  const json = JSON.stringify({ ...data, photo: "" });
   const b64 = btoa(unescape(encodeURIComponent(json)));
   return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
@@ -187,10 +254,10 @@ export function decodeCV(encoded: string): CVData | null {
       experience: Array.isArray(parsed.experience) ? parsed.experience : [],
       education: Array.isArray(parsed.education) ? parsed.education : [],
       projects: Array.isArray(parsed.projects) ? parsed.projects : [],
-      template: ["professional", "modern", "minimal"].includes(parsed.template ?? "")
-        ? (parsed.template as TemplateId)
-        : "professional",
+      template: isTemplateId(parsed.template) ? parsed.template : "professional",
       accent: typeof parsed.accent === "string" && parsed.accent ? parsed.accent : ACCENTS[0].value,
+      photo: sanitizePhoto(parsed.photo),
+      language: isCvLanguage(parsed.language) ? parsed.language : "en",
     };
   } catch {
     return null;

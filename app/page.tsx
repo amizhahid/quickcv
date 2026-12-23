@@ -17,7 +17,7 @@ const steps = [
   {
     icon: Sparkles,
     title: "2. Pick a template",
-    text: "Professional, Modern or Minimal, in six colours. Every template is clean, ATS-friendly and ready to send to employers.",
+    text: "Six templates — Professional, Modern, Minimal, Executive, Creative and Compact — in ten colours, with an optional photo. Every template is clean and ready to send to employers.",
   },
   {
     icon: Download,
@@ -51,6 +51,60 @@ function TemplateMock({ id }: { id: TemplateId }) {
           <div className="h-1.5 w-full rounded bg-slate-200" />
           <div className="h-1.5 w-2/3 rounded bg-slate-200" />
           <div className="pt-2 h-1.5 w-full rounded bg-slate-200" />
+          <div className="h-1.5 w-5/6 rounded bg-slate-200" />
+        </div>
+      </div>
+    );
+  }
+  if (id === "executive") {
+    return (
+      <div className="h-40 rounded-lg border border-slate-200 bg-white p-4 text-left">
+        <div className="mx-auto h-3 w-1/2 rounded bg-slate-800" />
+        <div className="mx-auto mt-2 h-1.5 w-1/3 rounded bg-slate-300" />
+        <div className="mt-3 space-y-0.5">
+          <div className="h-px w-full bg-indigo-700" />
+          <div className="h-px w-full bg-slate-300" />
+        </div>
+        <div className="mt-4 space-y-2">
+          <div className="h-1.5 w-full rounded bg-slate-200" />
+          <div className="h-1.5 w-5/6 rounded bg-slate-200" />
+          <div className="h-1.5 w-2/3 rounded bg-slate-200" />
+        </div>
+      </div>
+    );
+  }
+  if (id === "creative") {
+    return (
+      <div className="h-40 overflow-hidden rounded-lg border border-slate-200 bg-white text-left">
+        <div className="flex items-center gap-3 bg-indigo-700 p-3">
+          <div className="h-9 w-9 shrink-0 rounded-full bg-white/70" />
+          <div className="space-y-1.5">
+            <div className="h-2.5 w-24 rounded bg-white/90" />
+            <div className="h-1.5 w-16 rounded bg-white/50" />
+          </div>
+        </div>
+        <div className="space-y-2 p-3">
+          <div className="h-1.5 w-full rounded bg-slate-200" />
+          <div className="h-1.5 w-full rounded bg-slate-200" />
+          <div className="h-1.5 w-2/3 rounded bg-slate-200" />
+        </div>
+      </div>
+    );
+  }
+  if (id === "compact") {
+    return (
+      <div className="h-40 rounded-lg border border-slate-200 bg-white p-3 text-left">
+        <div className="flex items-center justify-between">
+          <div className="h-2.5 w-1/3 rounded bg-slate-800" />
+          <div className="h-6 w-6 rounded bg-slate-200" />
+        </div>
+        <div className="mt-1 h-px w-full bg-slate-300" />
+        <div className="mt-3 space-y-1.5">
+          <div className="h-1.5 w-full rounded bg-slate-200" />
+          <div className="h-1.5 w-full rounded bg-slate-200" />
+          <div className="h-1.5 w-4/5 rounded bg-slate-200" />
+          <div className="h-1.5 w-full rounded bg-slate-200" />
+          <div className="h-1.5 w-3/5 rounded bg-slate-200" />
           <div className="h-1.5 w-5/6 rounded bg-slate-200" />
         </div>
       </div>
@@ -170,7 +224,7 @@ export default function Home() {
       {/* Templates */}
       <section id="templates" className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="text-center text-3xl font-bold">Pick your style</h2>
-        <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">Three professional templates to start — more on the way. Switch anytime; your words stay the same.</p>
+        <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">Six professional templates, ten accent colours and an optional photo. Switch anytime; your words stay the same.</p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {TEMPLATES.map((t) => (
             <div key={t.id} className="rounded-2xl border border-slate-200 p-5 shadow-sm transition hover:shadow-md">
@@ -209,7 +263,7 @@ export default function Home() {
             ["Is QuickCV.cv really free?", "Yes — creating, downloading PDFs and sharing links are free. We may add optional Pro templates later, but the core builder will stay free."],
             ["Do I need to create an account?", "No. Open the builder and start typing. Your draft auto-saves in your browser. Accounts for cloud saving are planned for a later phase."],
             ["How does the share link work?", "Click Share in the builder and we copy a link to your clipboard. Anyone with the link sees your CV and can download it as a PDF."],
-            ["Will my CV work with application systems (ATS)?", "Our templates use standard headings and real text (not images), so applicant tracking systems can read them. Professional and Minimal are the safest ATS choices."],
+            ["Will my CV work with application systems (ATS)?", "Our templates use standard headings and real, selectable text, so applicant tracking systems can read them. Compact is the densest ATS-safe choice; Professional and Minimal are also excellent."],
           ].map(([q, a]) => (
             <details key={q} className="group rounded-2xl border border-slate-200 p-5 [&_summary::-webkit-details-marker]:hidden">
               <summary className="cursor-pointer font-semibold">{q}</summary>
@@ -231,8 +285,7 @@ export default function Home() {
           <Logo markSize={28} />
           <p>Create · Share · Download — made with ♥ for job seekers everywhere.</p>
           <span className="flex items-center gap-4">
-            <Link href="/login" className="font-semibold text-slate-600 hover:text-indigo-600">Sign in</Link>
-            <Link href="/dashboard" className="font-semibold text-slate-600 hover:text-indigo-600">Dashboard</Link>
+            <AuthNav />
             <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link>
           </span>
         </div>

@@ -1,5 +1,6 @@
-import { Document, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import { Document, Image as PdfImage, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import type { CVData } from "@/lib/cv";
+import { cvLabels } from "@/lib/i18n";
 
 const INK = "#0f172a";
 const BODY = "#475569";
@@ -8,11 +9,22 @@ const FAINT = "#94a3b8";
 const CHIP_BG = "#f1f5f9";
 const CHIP_TX = "#334155";
 
-function dateRange(start: string, end: string, current?: boolean): string {
+function dateRange(start: string, end: string, current?: boolean, present = "Present"): string {
   if (!start && !end && !current) return "";
-  if (current) return `${start || "…"} — Present`;
+  if (current) return `${start || "…"} — ${present}`;
   if (start && end) return `${start} — ${end}`;
   return start || end || "";
+}
+
+/** @react-pdf image source for an uploaded photo (data URL or https URL). */
+function photoSrc(photo: string): string | { data: Buffer; format: "jpg" | "png" } | undefined {
+  if (!photo) return undefined;
+  const match = photo.match(/^data:image\/(jpeg|png);base64,(.+)$/);
+  if (match) {
+    return { data: Buffer.from(match[2], "base64"), format: match[1] === "png" ? "png" : "jpg" };
+  }
+  if (/^https:\/\//.test(photo)) return photo;
+  return undefined;
 }
 
 function bulletLines(text: string): string[] {
@@ -159,6 +171,57 @@ function makeStyles(accent: string) {
     sidebarContactItem: { fontSize: 9.5, lineHeight: 1.5, color: "#f1f5f9", marginTop: 4 },
     sidebarLink: { fontSize: 9.5, lineHeight: 1.5, color: "#ffffff", textDecoration: "none", marginTop: 4 },
     mainCol: { marginLeft: 191, paddingTop: 26, paddingBottom: 26, paddingLeft: 24, paddingRight: 24 },
+    // Photos
+    photoCircle: { width: 64, height: 64, borderRadius: 32 },
+    photoSidebar: { width: 76, height: 76, borderRadius: 38, borderWidth: 2, borderColor: "#ffffff80", marginBottom: 12 },
+    photoSquare: { width: 52, height: 52, borderRadius: 6 },
+    // Executive
+    execPage: { paddingTop: 36, paddingBottom: 36, paddingLeft: 40, paddingRight: 40, backgroundColor: "#ffffff" },
+    execName: { fontFamily: "Times-Bold", fontSize: 26, lineHeight: 1.15, color: INK },
+    execTitle: {
+      fontFamily: "Helvetica-Bold",
+      fontSize: 10,
+      letterSpacing: 2.6,
+      textTransform: "uppercase",
+      color: accent,
+      marginTop: 5,
+    },
+    // Creative
+    creativePage: { backgroundColor: "#ffffff", paddingTop: 0, paddingBottom: 0, paddingLeft: 0, paddingRight: 0 },
+    creativeBand: {
+      backgroundColor: accent,
+      paddingTop: 24,
+      paddingBottom: 24,
+      paddingLeft: 30,
+      paddingRight: 30,
+      flexDirection: "row",
+      alignItems: "center",
+    },
+    creativeBody: { paddingTop: 24, paddingBottom: 30, paddingLeft: 30, paddingRight: 30 },
+    creativeName: { fontFamily: "Helvetica-Bold", fontSize: 23, lineHeight: 1.2, color: "#ffffff" },
+    creativeTitle: {
+      fontFamily: "Helvetica-Bold",
+      fontSize: 10,
+      letterSpacing: 2,
+      textTransform: "uppercase",
+      color: "#e2e8f0",
+      marginTop: 4,
+    },
+    creativeContact: { fontSize: 9.5, lineHeight: 1.5, color: "#f1f5f9", marginTop: 7 },
+    // Compact
+    compactPage: { paddingTop: 28, paddingBottom: 28, paddingLeft: 32, paddingRight: 32, backgroundColor: "#ffffff" },
+    compactName: { fontFamily: "Helvetica-Bold", fontSize: 19, lineHeight: 1.2, color: INK },
+    compactTitle: {
+      fontFamily: "Helvetica-Bold",
+      fontSize: 9.5,
+      letterSpacing: 1.6,
+      textTransform: "uppercase",
+      color: BODY,
+      marginTop: 3,
+    },
+    compactContact: { fontSize: 9, color: MUTED, marginTop: 5 },
+    compactInline: { fontSize: 9.5, lineHeight: 1.5, color: BODY, marginTop: 11 },
+    compactInlineStrong: { fontFamily: "Helvetica-Bold", color: INK },
   });
 }
 
@@ -202,12 +265,12 @@ function ExperienceBlock({ s, data }: { s: Styles; data: CVData }) {
   if (items.length === 0) return null;
   return (
     <View style={s.section}>
-      <SectionTitle s={s}>Experience</SectionTitle>
+      <SectionTitle s={s}>{cvLabels(data.language).experience}</SectionTitle>
       {items.map((e) => (
         <View key={e.id} style={s.entry} wrap={false}>
           <View style={s.entryHead}>
             <Text style={s.entryTitle}>{e.role || "Role"}</Text>
-            <Text style={s.entryDate}>{dateRange(e.start, e.end, e.current)}</Text>
+            <Text style={s.entryDate}>{dateRange(e.start, e.end, e.current, cvLabels(data.language).present)}</Text>
           </View>
           {e.company ? <Text style={s.entryOrg}>{e.company}</Text> : null}
           <Bullets s={s} text={e.description} />
@@ -222,7 +285,7 @@ function EducationBlock({ s, data }: { s: Styles; data: CVData }) {
   if (items.length === 0) return null;
   return (
     <View style={s.section}>
-      <SectionTitle s={s}>Education</SectionTitle>
+      <SectionTitle s={s}>{cvLabels(data.language).education}</SectionTitle>
       {items.map((e) => (
         <View key={e.id} style={s.entry} wrap={false}>
           <View style={s.entryHead}>
@@ -244,7 +307,7 @@ function ProjectsBlock({ s, data }: { s: Styles; data: CVData }) {
   if (items.length === 0) return null;
   return (
     <View style={s.section}>
-      <SectionTitle s={s}>Projects</SectionTitle>
+      <SectionTitle s={s}>{cvLabels(data.language).projects}</SectionTitle>
       {items.map((p) => {
         const href = p.link ? safeHttpsUrl(p.link) : undefined;
         return (
@@ -271,7 +334,7 @@ function SkillsBlock({ s, data, light = false }: { s: Styles; data: CVData; ligh
   if (data.skills.length === 0) return null;
   return (
     <View>
-      <SectionTitle s={s} light={light}>Skills</SectionTitle>
+      <SectionTitle s={s} light={light}>{cvLabels(data.language).skills}</SectionTitle>
       <View style={s.chipRow}>
         {data.skills.map((skill, i) => (
           <View key={i} style={light ? s.chipLight : s.chip}>
@@ -287,7 +350,7 @@ function LanguagesBlock({ s, data, light = false }: { s: Styles; data: CVData; l
   if (data.languages.length === 0) return null;
   return (
     <View>
-      <SectionTitle s={s} light={light}>Languages</SectionTitle>
+      <SectionTitle s={s} light={light}>{cvLabels(data.language).languages}</SectionTitle>
       <View style={{ marginTop: 5 }}>
         {data.languages.map((lang, i) => (
           <View key={i} style={s.langItem}>
@@ -324,6 +387,8 @@ export default function CVDocument({ data }: { data: CVData }) {
   const s = makeStyles(accent);
   const name = data.fullName.trim() || "Your Name";
   const docTitle = `${name}${data.title.trim() ? ` — ${data.title.trim()}` : ""} — CV`;
+  const labels = cvLabels(data.language);
+  const photo = photoSrc(data.photo);
 
   if (data.template === "modern") {
     const contacts = contactItems(data);
@@ -331,11 +396,12 @@ export default function CVDocument({ data }: { data: CVData }) {
       <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
         <Page size="A4" style={s.modernPage}>
           <View style={s.sidebar} fixed>
+            {photo ? <PdfImage src={photo} style={s.photoSidebar} cache /> : null}
             <Text style={s.sidebarName}>{name}</Text>
             {data.title.trim() ? <Text style={s.sidebarTitle}>{data.title}</Text> : null}
             {contacts.length > 0 ? (
               <View style={s.sidebarSection}>
-                <SectionTitle s={s} light>Contact</SectionTitle>
+                <SectionTitle s={s} light>{labels.contact}</SectionTitle>
                 <View style={{ marginTop: 3 }}>
                   {contacts.map((item) =>
                     item.href ? (
@@ -359,7 +425,7 @@ export default function CVDocument({ data }: { data: CVData }) {
           <View style={s.mainCol}>
             {data.summary.trim() ? (
               <View>
-                <SectionTitle s={s}>Profile</SectionTitle>
+                <SectionTitle s={s}>{labels.profile}</SectionTitle>
                 <Text style={s.summary}>{data.summary}</Text>
               </View>
             ) : null}
@@ -377,12 +443,17 @@ export default function CVDocument({ data }: { data: CVData }) {
     return (
       <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
         <Page size="A4" style={s.minPage}>
-          <Text style={s.minName}>{name}</Text>
-          {data.title.trim() ? <Text style={s.minTitle}>{data.title}</Text> : null}
-          {contacts ? <Text style={s.minContact}>{contacts}</Text> : null}
+          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
+            <View style={{ flex: 1, paddingRight: 16 }}>
+              <Text style={s.minName}>{name}</Text>
+              {data.title.trim() ? <Text style={s.minTitle}>{data.title}</Text> : null}
+              {contacts ? <Text style={s.minContact}>{contacts}</Text> : null}
+            </View>
+            {photo ? <PdfImage src={photo} style={s.photoCircle} cache /> : null}
+          </View>
           {data.summary.trim() ? (
             <View style={s.section}>
-              <SectionTitle s={s}>Profile</SectionTitle>
+              <SectionTitle s={s}>{labels.profile}</SectionTitle>
               <Text style={s.minSummary}>{data.summary}</Text>
             </View>
           ) : null}
@@ -402,17 +473,150 @@ export default function CVDocument({ data }: { data: CVData }) {
     );
   }
 
+  if (data.template === "executive") {
+    const contacts = contactItems(data).map((c) => c.label).join("  ·  ");
+    return (
+      <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
+        <Page size="A4" style={s.execPage}>
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignItems: "flex-start",
+              borderBottomWidth: 2,
+              borderBottomColor: accent,
+              paddingBottom: 13,
+            }}
+          >
+            <View style={{ flex: 1, paddingRight: 16 }}>
+              <Text style={s.execName}>{name}</Text>
+              {data.title.trim() ? <Text style={s.execTitle}>{data.title}</Text> : null}
+              {contacts ? <Text style={s.minContact}>{contacts}</Text> : null}
+            </View>
+            {photo ? <PdfImage src={photo} style={[s.photoCircle, { borderWidth: 1.5, borderColor: accent }]} cache /> : null}
+          </View>
+          <View style={{ borderBottomWidth: 0.5, borderBottomColor: "#cbd5e1", marginTop: 3 }} />
+          {data.summary.trim() ? (
+            <View style={s.section}>
+              <SectionTitle s={s}>{labels.profile}</SectionTitle>
+              <Text style={s.minSummary}>{data.summary}</Text>
+            </View>
+          ) : null}
+          <ExperienceBlock s={s} data={data} />
+          <EducationBlock s={s} data={data} />
+          <ProjectsBlock s={s} data={data} />
+          <View style={s.twoCol}>
+            <View style={s.twoColLeft}>
+              <SkillsBlock s={s} data={data} />
+            </View>
+            <View style={s.twoColRight}>
+              <LanguagesBlock s={s} data={data} />
+            </View>
+          </View>
+        </Page>
+      </Document>
+    );
+  }
+
+  if (data.template === "creative") {
+    const contacts = contactItems(data).map((c) => c.label).join("  ·  ");
+    return (
+      <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
+        <Page size="A4" style={s.creativePage}>
+          <View style={s.creativeBand}>
+            {photo ? (
+              <PdfImage src={photo} style={[s.photoCircle, { marginRight: 16, borderWidth: 2, borderColor: "#ffffff99" }]} cache />
+            ) : null}
+            <View style={{ flex: 1 }}>
+              <Text style={s.creativeName}>{name}</Text>
+              {data.title.trim() ? <Text style={s.creativeTitle}>{data.title}</Text> : null}
+              {contacts ? <Text style={s.creativeContact}>{contacts}</Text> : null}
+            </View>
+          </View>
+          <View style={s.creativeBody}>
+            {data.summary.trim() ? (
+              <View>
+                <SectionTitle s={s}>{labels.profile}</SectionTitle>
+                <Text style={s.summary}>{data.summary}</Text>
+              </View>
+            ) : null}
+            <ExperienceBlock s={s} data={data} />
+            <EducationBlock s={s} data={data} />
+            <ProjectsBlock s={s} data={data} />
+            <View style={s.twoCol}>
+              <View style={s.twoColLeft}>
+                <SkillsBlock s={s} data={data} />
+              </View>
+              <View style={s.twoColRight}>
+                <LanguagesBlock s={s} data={data} />
+              </View>
+            </View>
+          </View>
+        </Page>
+      </Document>
+    );
+  }
+
+  if (data.template === "compact") {
+    const contacts = contactItems(data).map((c) => c.label).join("  ·  ");
+    return (
+      <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
+        <Page size="A4" style={s.compactPage}>
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignItems: "flex-start",
+              borderBottomWidth: 0.5,
+              borderBottomColor: "#cbd5e1",
+              paddingBottom: 9,
+            }}
+          >
+            <View style={{ flex: 1, paddingRight: 12 }}>
+              <Text style={s.compactName}>{name}</Text>
+              {data.title.trim() ? <Text style={s.compactTitle}>{data.title}</Text> : null}
+              {contacts ? <Text style={s.compactContact}>{contacts}</Text> : null}
+            </View>
+            {photo ? <PdfImage src={photo} style={s.photoSquare} cache /> : null}
+          </View>
+          {data.summary.trim() ? (
+            <View style={{ marginTop: 11 }}>
+              <SectionTitle s={s}>{labels.profile}</SectionTitle>
+              <Text style={s.summary}>{data.summary}</Text>
+            </View>
+          ) : null}
+          <ExperienceBlock s={s} data={data} />
+          <EducationBlock s={s} data={data} />
+          <ProjectsBlock s={s} data={data} />
+          {data.skills.length > 0 ? (
+            <Text style={s.compactInline}>
+              <Text style={s.compactInlineStrong}>{`${labels.skills}: `}</Text>
+              {data.skills.join(" · ")}
+            </Text>
+          ) : null}
+          {data.languages.length > 0 ? (
+            <Text style={s.compactInline}>
+              <Text style={s.compactInlineStrong}>{`${labels.languages}: `}</Text>
+              {data.languages.join(" · ")}
+            </Text>
+          ) : null}
+        </Page>
+      </Document>
+    );
+  }
+
   return (
     <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
       <Page size="A4" style={s.proPage}>
         <View style={s.proHeader}>
+          {photo ? <PdfImage src={photo} style={[s.photoCircle, { marginBottom: 8 }]} cache /> : null}
           <Text style={s.proName}>{name}</Text>
           {data.title.trim() ? <Text style={s.proTitle}>{data.title}</Text> : null}
           <ContactLine s={s} data={data} />
         </View>
         {data.summary.trim() ? (
           <View style={s.section}>
-            <SectionTitle s={s} center>Profile</SectionTitle>
+            <SectionTitle s={s} center>{labels.profile}</SectionTitle>
             <Text style={s.proSummary}>{data.summary}</Text>
           </View>
         ) : null}
