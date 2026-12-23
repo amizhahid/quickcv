@@ -92,12 +92,19 @@ See scope above. Verify: `npm run build` passes, builder works end-to-end.
 
 ### Phase 2 — Polish & launch (next)
 - [ ] Run locally, fill in your real CV, test download/share on phone + desktop
-- [ ] Create GitHub repo, push code (`git push`) — backup + deploy source
-- [ ] Deploy to Vercel (import repo, free) → `*.vercel.app` preview
-- [ ] Attach domain: Vercel → Settings → Domains → `quickcv.cv` + `www`,
-      then at your registrar add the DNS records Vercel shows
-      (A record `quickcv.cv` → `76.76.21.21`; CNAME `www` → `cname.vercel-dns.com`)
-- [ ] Wait for SSL ("Valid Certificate"), test https://quickcv.cv
+- [x] Create GitHub repo, push code — **github.com/amizhahid/quickcv** (private)
+- [x] Deploy to Vercel (CLI, project `quickcv`) → **https://quickcv-green.vercel.app** (verified live, home + builder 200)
+- [x] Attach domains `quickcv.cv` + `www.quickcv.cv` to the Vercel project
+- [ ] **DNS at registrar (hola.cv panel) — your step:** add exactly:
+      - `A`  `@`   → `216.198.79.1`
+      - `A`  `@`   → `64.29.17.1`
+      - `CNAME` `www` → `bbd61489a97c1e62.vercel-dns-017.com`
+      (No existing A/MX records on the zone, so nothing to preserve.
+      Alternative: change nameservers to `ns1.vercel-dns.com` / `ns2.vercel-dns.com`.)
+- [ ] After DNS propagates: verify (`vercel domains verify quickcv.cv`),
+      SSL auto-issues, test https://quickcv.cv — then say "DNS done" and I'll verify for you
+- [ ] Optional: connect GitHub in Vercel (Login Connection was missing — add via
+      Vercel account settings) so every `git push` auto-deploys
 - [ ] Add OG image + favicon/logo, basic analytics (Vercel Analytics free)
 
 ### Phase 3 — Accounts + short share links
