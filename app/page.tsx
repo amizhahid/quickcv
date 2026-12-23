@@ -1,9 +1,10 @@
 import Link from "next/link";
 import {
-  ArrowRight, CheckCircle2, Download, FileText, Link2, MousePointerClick,
+  ArrowRight, CheckCircle2, Download, Link2, MousePointerClick,
   ShieldCheck, Sparkles, Wallet,
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
+import Logo from "@/components/Logo";
 import { TEMPLATES, sampleCV, type TemplateId } from "@/lib/cv";
 
 const steps = [
@@ -87,9 +88,8 @@ export default function Home() {
       {/* Nav */}
       <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <Link href="/" className="flex items-center gap-2 font-bold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white"><FileText size={18} /></span>
-            QuickCV<span className="text-indigo-600">.cv</span>
+          <Link href="/" aria-label="QuickCV.cv home">
+            <Logo />
           </Link>
           <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
             <a href="#how" className="hover:text-slate-900">How it works</a>
@@ -224,10 +224,7 @@ export default function Home() {
 
       <footer className="border-t border-slate-100 py-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-sm text-slate-500">
-          <p className="flex items-center gap-2 font-semibold text-slate-700">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white"><FileText size={15} /></span>
-            QuickCV.cv
-          </p>
+          <Logo markSize={28} />
           <p>Create · Share · Download — made with ♥ for job seekers everywhere.</p>
           <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link>
         </div>

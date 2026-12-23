@@ -3,8 +3,9 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Download, FileText, PenLine } from "lucide-react";
+import { Download, PenLine } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
+import Logo from "@/components/Logo";
 import { decodeCV } from "@/lib/cv";
 
 function ShareViewer() {
@@ -15,9 +16,8 @@ function ShareViewer() {
   return (
     <div className="min-h-screen bg-slate-100 py-8">
       <div className="print:hidden mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4">
-        <Link href="/" className="flex items-center gap-2 font-bold text-slate-900">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white"><FileText size={18} /></span>
-          QuickCV<span className="text-indigo-600">.cv</span>
+        <Link href="/" aria-label="QuickCV.cv home">
+          <Logo />
         </Link>
         <div className="flex gap-2">
           {data && (

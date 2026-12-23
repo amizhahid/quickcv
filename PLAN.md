@@ -106,6 +106,13 @@ See scope above. Verify: `npm run build` passes, builder works end-to-end.
       Vercel account settings) so every `git push` auto-deploys
 - [ ] Add OG image + favicon/logo, basic analytics (Vercel Analytics free)
 
+### Phase 2.5 — Polish ✅
+- [x] Logo + favicon (`components/Logo.tsx`, `app/icon.svg` — doc + check badge)
+- [x] Social-share images (`app/opengraph-image.tsx`, `app/twitter-image.tsx`, 1200×630)
+- [x] `www.quickcv.cv` → apex 308 redirect (`proxy.ts`, Host-header based)
+- [x] Mobile QA: home / builder / share screenshots at 390px (all usable)
+- [x] Redeployed to production, verified live
+
 ### Phase 3 — Accounts + short share links
 - [ ] Supabase project (free), run schema above, enable RLS
 - [ ] Optional auth (Google + email) via Supabase Auth — guests still work

@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Check, Download, Eraser, FileText, Link2, Plus, Sparkles, Trash2,
+  Check, Download, Eraser, Link2, Plus, Sparkles, Trash2,
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
+import Logo from "@/components/Logo";
 import {
   ACCENTS, TEMPLATES, completeness, emptyCV, emptyEducation, emptyExperience,
   emptyProject, encodeCV, sampleCV, uid,
@@ -90,9 +91,8 @@ export default function Builder() {
       {/* Builder top bar */}
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-3">
-          <Link href="/" className="flex items-center gap-2 font-bold text-slate-900">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white"><FileText size={18} /></span>
-            QuickCV<span className="text-indigo-600">.cv</span>
+          <Link href="/" aria-label="QuickCV.cv home">
+            <Logo />
           </Link>
 
           <div className="mx-auto hidden items-center gap-2 md:flex" title="CV completeness">
