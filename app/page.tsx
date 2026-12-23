@@ -132,12 +132,12 @@ export default function Home() {
           </Link>
           <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
             <a href="#how" className="hover:text-slate-900">{L.navHow}</a>
-            <a href="#templates" className="hover:text-slate-900">{L.navTemplates}</a>
+            <Link href="/templates" className="hover:text-slate-900">{L.navTemplates}</Link>
             <a href="#faq" className="hover:text-slate-900">{L.navFaq}</a>
           </nav>
           <div className="flex items-center gap-4">
             <AuthNav />
-            <Link href="/builder" className="flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+            <Link href="/builder" className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 sm:flex">
               {L.createMyCv} <ArrowRight size={16} />
             </Link>
           </div>
@@ -173,10 +173,10 @@ export default function Home() {
         </div>
 
         {/* Live product preview */}
-        <div className="relative hidden md:block" aria-hidden>
+        <div className="relative" aria-hidden>
           <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-indigo-100 via-white to-emerald-50" />
-          <div className="relative h-[540px] overflow-hidden">
-            <div className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.5]">
+          <div className="relative h-[410px] overflow-hidden sm:h-[540px]">
+            <div className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.36] sm:scale-[0.5]">
               <CVPreview data={sampleCV} />
             </div>
             <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent" />
@@ -188,7 +188,7 @@ export default function Home() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="border-y border-slate-100 bg-slate-50 py-16">
+      <section id="how" className="scroll-mt-24 border-y border-slate-100 bg-slate-50 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-center text-3xl font-bold">{L.howTitle}</h2>
           <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">{L.howSub}</p>
@@ -208,7 +208,7 @@ export default function Home() {
       </section>
 
       {/* Templates */}
-      <section id="templates" className="mx-auto max-w-6xl px-4 py-16">
+      <section id="templates" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16">
         <h2 className="text-center text-3xl font-bold">{L.templatesTitle}</h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">{L.templatesSub}</p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -223,6 +223,11 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <p className="mt-8 text-center">
+          <Link href="/templates" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
+            {L.navTemplates} — {L.useTemplate.toLowerCase()} <ArrowRight size={16} />
+          </Link>
+        </p>
       </section>
 
       {/* Features */}
@@ -245,7 +250,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-3xl px-4 py-16">
+      <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-16">
         <h2 className="text-center text-3xl font-bold">{L.faqTitle}</h2>
         <div className="mt-8 space-y-3">
           {L.faqs.map(([q, a]) => (

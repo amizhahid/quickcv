@@ -23,7 +23,7 @@ import {
 
 const STORAGE_KEY = "quickcv-draft-v1";
 const inputCls =
-  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 placeholder:text-slate-400";
+  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 placeholder:text-slate-400 sm:text-sm";
 const labelCls = "mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500";
 
 function parseList(text: string): string[] {
@@ -604,8 +604,8 @@ export default function Builder() {
             {t.livePreview}
           </p>
           {/* Scaled A4 preview: outer box reserves the scaled height (297mm ≈ 1123px × scale) */}
-          <div className="relative mx-auto h-[472px] w-full max-w-[210mm] overflow-hidden sm:h-[764px] lg:h-[842px] xl:h-[1033px] 2xl:h-[1123px]">
-            <div className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.42] sm:scale-[0.68] lg:scale-[0.75] xl:scale-[0.92] 2xl:scale-100">
+          <div className="relative mx-auto h-[404px] w-full max-w-[210mm] overflow-hidden min-[400px]:h-[472px] sm:h-[764px] lg:h-[842px] xl:h-[1033px] 2xl:h-[1123px]">
+            <div className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.36] min-[400px]:scale-[0.42] sm:scale-[0.68] lg:scale-[0.75] xl:scale-[0.92] 2xl:scale-100">
               <CVPreview data={data} language={lang} />
             </div>
           </div>

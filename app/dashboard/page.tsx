@@ -112,18 +112,18 @@ export default function DashboardPage() {
                       {" · "}<Eye size={12} className="inline -mt-0.5" /> {row.views ?? 0} views
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Link href={`/c/${row.slug}`} className="flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                  <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
+                    <Link href={`/c/${row.slug}`} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
                       <ExternalLink size={14} /> View
                     </Link>
-                    <button onClick={() => void copyLink(row.slug, row.id)} className="flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    <button onClick={() => void copyLink(row.slug, row.id)} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
                       {copiedId === row.id ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                       {copiedId === row.id ? "Copied" : "Copy link"}
                     </button>
-                    <Link href={`/builder?load=${row.slug}`} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
+                    <Link href={`/builder?load=${row.slug}`} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
                       <Pencil size={14} /> Edit
                     </Link>
-                    <button onClick={() => void remove(row)} className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-rose-600 hover:bg-rose-50">
+                    <button onClick={() => void remove(row)} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-rose-600 hover:bg-rose-50">
                       <Trash2 size={14} /> Delete
                     </button>
                   </div>

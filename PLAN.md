@@ -149,7 +149,14 @@ Code complete & deployed in guest-ready mode; activates when env vars are set:
       (`supabase/migration-views.sql` — owner runs it once); public page counts
       once per browser session; Dashboard shows 👁 views per CV.
       Code degrades gracefully until the migration is applied
-- [ ] Job-title sample content, tips/SEO blog pages ("CV templates for…", PT+EN)
+- [x] SEO template pages: `/templates` index + `/templates/<id>` detail pages
+      (static, metadata + FAQ/breadcrumb JSON‑LD, live sample preview, colour
+      shortcuts, cross‑links) and `/sitemap.xml`; home nav links to them
+- [x] Mobile‑friendly pass: hero preview now visible on phones, header no
+      overflow at 320px (CTA hidden <sm), 16px form inputs (no iOS zoom),
+      small‑screen CV preview scaling (Builder/share/public/template pages),
+      Dashboard actions as 2‑col grid with 40px targets, anchor scroll‑margin
+- [ ] Job‑title sample content, tips/SEO blog pages ("CV templates for…", PT+EN)
 - [x] i18n: EN / PT / ES / FR switcher (header + builder) — translates the main
       UI (nav, builder, share/public download), CV section headings
       (Profile/Experience/…) in preview + PDF, **and the full landing page**

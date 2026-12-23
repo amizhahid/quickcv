@@ -97,36 +97,60 @@ export const ACCENTS = [
   { id: "bronze", label: "Bronze", value: "#b45309" },
 ] as const;
 
-export const TEMPLATES: { id: TemplateId; name: string; blurb: string }[] = [
+export const TEMPLATES: {
+  id: TemplateId;
+  name: string;
+  blurb: string;
+  bestFor: string[];
+  seoDescription: string;
+}[] = [
   {
     id: "professional",
     name: "Professional",
     blurb: "Classic, centered header. Safe for any industry and ATS-friendly.",
+    bestFor: ["Corporate roles", "Finance & administration", "First CVs"],
+    seoDescription:
+      "A free, ATS-friendly professional CV template with a classic centred header. Download a clean one‑page A4 PDF in minutes — no signup, no watermark.",
   },
   {
     id: "modern",
     name: "Modern",
     blurb: "Coloured sidebar layout. Bold, contemporary, great for tech & marketing.",
+    bestFor: ["Tech & startups", "Marketing", "Designers"],
+    seoDescription:
+      "A free modern CV template with a coloured sidebar, skills chips and space for your photo. Generates a polished one‑page PDF instantly.",
   },
   {
     id: "minimal",
     name: "Minimal",
     blurb: "Lots of whitespace, clean typography. Understated and elegant.",
+    bestFor: ["Experienced professionals", "Academia", "Consultants"],
+    seoDescription:
+      "A free minimal CV template with generous whitespace and elegant serif typography. Understated, ATS‑safe and ready to download as PDF.",
   },
   {
     id: "executive",
     name: "Executive",
     blurb: "Serif elegance with fine rules and generous spacing. Boardroom-ready.",
+    bestFor: ["Managers & senior roles", "Finance & law", "Senior leadership"],
+    seoDescription:
+      "A free executive CV template with serif elegance, fine rules and generous spacing. Boardroom‑ready and downloadable as a one‑page PDF.",
   },
   {
     id: "creative",
     name: "Creative",
     blurb: "Bold coloured header band. Great for design, marketing and portfolios.",
+    bestFor: ["Design & portfolios", "Marketing & social media", "Media & content"],
+    seoDescription:
+      "A free creative CV template with a bold coloured header band and optional photo. Perfect for designers and marketers — download the PDF free.",
   },
   {
     id: "compact",
     name: "Compact",
     blurb: "Dense single-column layout that fits more on one page. Fully ATS-safe text.",
+    bestFor: ["ATS applications", "Long work histories", "One‑page constraints"],
+    seoDescription:
+      "A free compact CV template that fits more experience on one page while staying fully ATS‑readable. Download a dense, clean A4 PDF free.",
   },
 ];
 

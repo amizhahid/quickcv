@@ -72,8 +72,8 @@ function ShareViewer() {
             </Link>
           </div>
         ) : (
-          <div className="relative mx-auto h-[472px] w-full max-w-[210mm] overflow-hidden sm:h-[764px] lg:h-[1033px] xl:h-[1123px]">
-            <div className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.42] sm:scale-[0.68] lg:scale-[0.92] xl:scale-100">
+          <div className="relative mx-auto h-[404px] w-full max-w-[210mm] overflow-hidden min-[400px]:h-[472px] sm:h-[764px] lg:h-[1033px] xl:h-[1123px]">
+            <div className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.36] min-[400px]:scale-[0.42] sm:scale-[0.68] lg:scale-[0.92] xl:scale-100">
               <CVPreview data={data} />
             </div>
           </div>
