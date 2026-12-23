@@ -1,0 +1,137 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Check, Copy, ExternalLink, FileText, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import AuthNav from "@/components/AuthNav";
+import Logo from "@/components/Logo";
+import { useUser } from "@/components/useUser";
+import { deleteCV, listUserCVs, type SavedCVRow } from "@/lib/cloud-cvs";
+import { isSupabaseConfigured } from "@/lib/supabase";
+
+export default function DashboardPage() {
+  const { user, loading } = useUser();
+  const router = useRouter();
+  const [rows, setRows] = useState<SavedCVRow[] | null>(null);
+  const [error, setError] = useState("");
+  const [copiedId, setCopiedId] = useState("");
+
+  useEffect(() => {
+    if (isSupabaseConfigured && !loading && !user) router.replace("/login");
+  }, [loading, user, router]);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const result = await listUserCVs(user.id);
+        if (!cancelled) setRows(result);
+      } catch (e) {
+        if (!cancelled) setError(e instanceof Error ? e.message : "Could not load your CVs.");
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  async function copyLink(slug: string, id: string) {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/c/${slug}`);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(""), 2000);
+    } catch {
+      /* clipboard unavailable */
+    }
+  }
+
+  async function remove(row: SavedCVRow) {
+    if (!window.confirm(`Delete "${row.title}" (short link ${row.slug})? This cannot be undone.`)) return;
+    try {
+      await deleteCV(row.id);
+      setRows((r) => (r ?? []).filter((x) => x.id !== row.id));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not delete this CV.");
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-100">
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+          <Link href="/" aria-label="QuickCV.cv home"><Logo /></Link>
+          <div className="flex items-center gap-4">
+            <AuthNav />
+            <Link href="/builder" className="flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+              <Plus size={16} /> New CV
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-5xl px-4 py-8">
+        <h1 className="text-2xl font-bold text-slate-900">My CVs</h1>
+        <p className="mt-1 text-sm text-slate-600">
+          Cloud-saved CVs with short links you can share anywhere. New saves start in the builder.
+        </p>
+
+        {!isSupabaseConfigured ? (
+          <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900">
+            <h2 className="font-bold">Cloud accounts are not set up yet</h2>
+            <p className="mt-1 text-sm">The Supabase project still needs to be created and connected (URL + anon key env vars). Guest mode keeps working meanwhile.</p>
+          </div>
+        ) : loading || (user && rows === null) ? (
+          <p className="mt-10 flex items-center gap-2 text-slate-500"><Loader2 size={18} className="animate-spin" /> Loading your CVs…</p>
+        ) : error && rows === null ? (
+          <p className="mt-6 rounded-xl bg-rose-50 px-4 py-3 font-medium text-rose-700">{error}</p>
+        ) : rows && rows.length === 0 ? (
+          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+            <FileText className="mx-auto text-indigo-300" size={44} />
+            <h2 className="mt-3 font-bold text-slate-900">No saved CVs yet</h2>
+            <p className="mx-auto mt-1 max-w-sm text-sm text-slate-600">
+              Build your CV, then use <strong>Save to cloud</strong> in the builder to get a short link like <span className="font-mono">quickcv.cv/c/ana-silva</span>.
+            </p>
+            <Link href="/builder" className="mt-5 inline-block rounded-full bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500">
+              Create my first CV
+            </Link>
+          </div>
+        ) : (
+          <>
+            {error && <p className="mt-4 rounded-xl bg-rose-50 px-4 py-3 font-medium text-rose-700">{error}</p>}
+            <div className="mt-6 space-y-3">
+              {(rows ?? []).map((row) => (
+                <div key={row.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><FileText size={19} /></span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-bold text-slate-900">{row.title}</p>
+                    <p className="truncate text-sm text-slate-500">
+                      <span className="font-mono text-indigo-600">quickcv.cv/c/{row.slug}</span>
+                      {" · "}{row.template} · Updated {new Date(row.updated_at).toLocaleDateString()}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link href={`/c/${row.slug}`} className="flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                      <ExternalLink size={14} /> View
+                    </Link>
+                    <button onClick={() => void copyLink(row.slug, row.id)} className="flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                      {copiedId === row.id ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+                      {copiedId === row.id ? "Copied" : "Copy link"}
+                    </button>
+                    <Link href={`/builder?load=${row.slug}`} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
+                      <Pencil size={14} /> Edit
+                    </Link>
+                    <button onClick={() => void remove(row)} className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-rose-600 hover:bg-rose-50">
+                      <Trash2 size={14} /> Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </main>
+    </div>
+  );
+}

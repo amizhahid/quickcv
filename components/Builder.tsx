@@ -3,10 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Check, Download, Eraser, Link2, Plus, Sparkles, Trash2,
+  Check, Download, Eraser, Link2, Plus, Save, Sparkles, Trash2,
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
+import AuthNav from "@/components/AuthNav";
+import { useUser } from "@/components/useUser";
+import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/cloud-cvs";
+import { isSupabaseConfigured } from "@/lib/supabase";
 import {
   ACCENTS, TEMPLATES, completeness, emptyCV, emptyEducation, emptyExperience,
   emptyProject, encodeCV, sampleCV, uid,
@@ -26,6 +30,12 @@ export default function Builder() {
   const [data, setData] = useState<CVData>(emptyCV);
   const [loaded, setLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
+  const { user } = useUser();
+  const [slugInput, setSlugInput] = useState("");
+  const [savedSlug, setSavedSlug] = useState("");
+  const [cloudMsg, setCloudMsg] = useState("");
+  const [cloudBusy, setCloudBusy] = useState(false);
+  const [cloudCopied, setCloudCopied] = useState(false);
 
   // Load draft + initial template (?template=modern) once on mount.
   // One-time sync from localStorage (external browser store) after mount;
@@ -36,6 +46,24 @@ export default function Builder() {
     const tpl = params.get("template");
     const validTpl: TemplateId | null =
       tpl === "modern" || tpl === "minimal" || tpl === "professional" ? tpl : null;
+
+    // Editing a cloud CV from the dashboard: /builder?load=<slug>
+    const loadSlug = params.get("load");
+    if (loadSlug && isSupabaseConfigured) {
+      getCVBySlug(loadSlug)
+        .then((row) => {
+          if (row) {
+            setData({ ...emptyCV(), ...row.data });
+            setSlugInput(row.slug);
+            setSavedSlug(row.slug);
+          } else {
+            setData(validTpl ? { ...sampleCV, template: validTpl } : sampleCV);
+          }
+        })
+        .catch(() => setData(sampleCV))
+        .finally(() => setLoaded(true));
+      return;
+    }
 
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -84,6 +112,54 @@ export default function Builder() {
     }
   }
 
+  const effectiveSlug = slugify(slugInput || data.fullName) || "your-name";
+
+  async function saveCloud() {
+    setCloudMsg("");
+    setCloudCopied(false);
+    if (!isSupabaseConfigured) {
+      setCloudMsg("Cloud accounts are being set up — guest Share/Download work meanwhile.");
+      return;
+    }
+    if (!user) {
+      setCloudMsg("Sign in first to save to the cloud (free account, top right).");
+      return;
+    }
+    const slug = slugify(slugInput || data.fullName) || "my-cv";
+    const title = [data.fullName, data.title].filter(Boolean).join(" — ") || "My CV";
+    setCloudBusy(true);
+    try {
+      const existing = await getCVBySlug(slug).catch(() => null);
+      if (existing && existing.user_id !== user.id) {
+        throw new Error("That short link is already taken by another user — change the slug and try again.");
+      }
+      if (existing) {
+        await updateCVInCloud({ id: existing.id, title, data });
+        setCloudMsg(`Updated! Short link: quickcv.cv/c/${slug}`);
+      } else {
+        await saveCVToCloud({ userId: user.id, slug, title, data });
+        setCloudMsg(`Saved! Short link: quickcv.cv/c/${slug}`);
+      }
+      setSlugInput(slug);
+      setSavedSlug(slug);
+    } catch (e) {
+      setCloudMsg(e instanceof Error ? e.message : "Could not save to the cloud.");
+    } finally {
+      setCloudBusy(false);
+    }
+  }
+
+  async function copyCloudLink() {
+    if (!savedSlug) return;
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/c/${savedSlug}`);
+      setCloudCopied(true);
+      setTimeout(() => setCloudCopied(false), 2500);
+    } catch {
+      window.prompt("Copy your short link:", `${window.location.origin}/c/${savedSlug}`);
+    }
+  }
+
   const score = completeness(data);
 
   return (
@@ -103,11 +179,15 @@ export default function Builder() {
           </div>
 
           <div className="ml-auto flex flex-wrap items-center gap-2">
+            <AuthNav className="mr-1" />
             <button onClick={() => setData(sampleCV)} className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
               <Sparkles size={16} /> Sample
             </button>
             <button onClick={() => setData(emptyCV())} className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
               <Eraser size={16} /> Clear
+            </button>
+            <button onClick={() => void saveCloud()} disabled={cloudBusy} className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-60">
+              <Save size={16} /> {cloudBusy ? "Saving…" : "Save"}
             </button>
             <button onClick={share} className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
               {copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? "Link copied!" : "Share"}
@@ -151,6 +231,55 @@ export default function Builder() {
                 />
               ))}
             </div>
+          </section>
+
+          {/* Cloud save (Phase 3) */}
+          <section className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
+            <h2 className="font-bold text-slate-900">Cloud save &amp; short link</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              With a free account, save this CV online and share a clean link like{" "}
+              <span className="font-mono font-semibold text-indigo-600">quickcv.cv/c/{effectiveSlug}</span>.
+              Guests can still use Share/Download below without an account.
+            </p>
+            <label className={labelCls} htmlFor="cloudSlug">Short link slug</label>
+            <div className="flex items-center gap-2">
+              <span className="shrink-0 font-mono text-sm text-slate-400">/c/</span>
+              <input
+                id="cloudSlug"
+                className={inputCls}
+                value={slugInput}
+                onChange={(e) => { setSlugInput(e.target.value); setSavedSlug(""); }}
+                placeholder={effectiveSlug}
+              />
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                onClick={() => void saveCloud()}
+                disabled={cloudBusy}
+                className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
+              >
+                <Save size={15} /> {cloudBusy ? "Saving…" : savedSlug ? "Update cloud copy" : "Save to cloud"}
+              </button>
+              {savedSlug && (
+                <button onClick={() => void copyCloudLink()} className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white ${cloudCopied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
+                  {cloudCopied ? <Check size={15} /> : <Link2 size={15} />} {cloudCopied ? "Short link copied!" : "Copy short link"}
+                </button>
+              )}
+            </div>
+            {cloudMsg && (
+              <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-medium ${cloudMsg.startsWith("Saved") || cloudMsg.startsWith("Updated") ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`}>
+                {cloudMsg}
+              </p>
+            )}
+            {isSupabaseConfigured && !user && (
+              <p className="mt-3 text-sm text-slate-600">
+                <Link href="/login" className="font-semibold text-indigo-600 hover:text-indigo-500">Sign in / create a free account</Link>{" "}
+                to enable cloud saving.
+              </p>
+            )}
+            {!isSupabaseConfigured && (
+              <p className="mt-3 text-sm text-slate-500">Cloud accounts are being connected — the builder works fully as a guest meanwhile.</p>
+            )}
           </section>
 
           {/* Personal */}

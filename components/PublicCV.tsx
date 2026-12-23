@@ -1,0 +1,115 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Download, Loader2, PenLine } from "lucide-react";
+import AuthNav from "@/components/AuthNav";
+import CVPreview from "@/components/CVPreview";
+import Logo from "@/components/Logo";
+import { getCVBySlug, type SavedCVRow } from "@/lib/cloud-cvs";
+import type { CVData } from "@/lib/cv";
+import { isSupabaseConfigured } from "@/lib/supabase";
+
+/** Public short-link CV viewer content: quickcv.cv/c/<slug> */
+export default function PublicCV({ slug }: { slug: string }) {
+  const [data, setData] = useState<CVData | null>(null);
+  const [row, setRow] = useState<SavedCVRow | null>(null);
+  const [state, setState] = useState<"loading" | "ok" | "missing" | "error">(
+    isSupabaseConfigured ? "loading" : "error",
+  );
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const result = await getCVBySlug(slug);
+        if (cancelled) return;
+        if (!result) {
+          setState("missing");
+          return;
+        }
+        setRow(result);
+        setData(result.data);
+        setState("ok");
+      } catch {
+        if (!cancelled) setState("error");
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [slug]);
+
+  return (
+    <div className="min-h-screen bg-slate-100 py-8">
+      <div className="print:hidden mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4">
+        <Link href="/" aria-label="QuickCV.cv home"><Logo /></Link>
+        <div className="flex items-center gap-3">
+          <AuthNav />
+          {state === "ok" && (
+            <button
+              onClick={() => window.print()}
+              className="flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+            >
+              <Download size={16} /> Download PDF
+            </button>
+          )}
+          <Link
+            href="/builder"
+            className="flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+          >
+            <PenLine size={16} /> Create your own CV
+          </Link>
+        </div>
+      </div>
+
+      <div className="px-4">
+        {state === "loading" && (
+          <p className="flex items-center justify-center gap-2 py-16 text-slate-500">
+            <Loader2 size={18} className="animate-spin" /> Loading CV…
+          </p>
+        )}
+
+        {state === "missing" && (
+          <div className="mx-auto max-w-md rounded-2xl bg-white p-8 text-center shadow">
+            <h1 className="text-xl font-bold text-slate-900">CV not found</h1>
+            <p className="mt-2 text-sm text-slate-600">
+              No public CV exists at <span className="font-mono font-semibold">quickcv.cv/c/{slug}</span>.
+              Check the link, or create your own CV free below.
+            </p>
+            <Link href="/builder" className="mt-5 inline-block rounded-full bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500">
+              Create your CV instead
+            </Link>
+          </div>
+        )}
+
+        {state === "error" && (
+          <div className="mx-auto max-w-md rounded-2xl bg-white p-8 text-center shadow">
+            <h1 className="text-xl font-bold text-slate-900">Couldn’t load this CV</h1>
+            <p className="mt-2 text-sm text-slate-600">
+              Cloud CVs aren’t available right now. Guest links created with the Share button keep working.
+            </p>
+            <Link href="/builder" className="mt-5 inline-block rounded-full bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500">
+              Create your CV instead
+            </Link>
+          </div>
+        )}
+
+        {state === "ok" && data && (
+          <div className="relative mx-auto h-[472px] w-full max-w-[210mm] overflow-hidden sm:h-[764px] lg:h-[1033px] xl:h-[1123px]">
+            <div className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.42] sm:scale-[0.68] lg:scale-[0.92] xl:scale-100">
+              <CVPreview data={data} />
+            </div>
+          </div>
+        )}
+      </div>
+
+      {state === "ok" && row && (
+        <p className="print:hidden mx-auto mt-6 max-w-md px-4 text-center text-xs text-slate-400">
+          {row.title} — shared via QuickCV.cv/c/{row.slug}. Create your own professional CV free, no signup needed.
+        </p>
+      )}
+    </div>
+  );
+}

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Download, PenLine } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
+import AuthNav from "@/components/AuthNav";
 import { decodeCV } from "@/lib/cv";
 
 function ShareViewer() {
@@ -19,7 +20,8 @@ function ShareViewer() {
         <Link href="/" aria-label="QuickCV.cv home">
           <Logo />
         </Link>
-        <div className="flex gap-2">
+        <div className="flex items-center gap-3">
+          <AuthNav />
           {data && (
             <button
               onClick={() => window.print()}

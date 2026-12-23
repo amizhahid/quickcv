@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
+import AuthNav from "@/components/AuthNav";
 import { TEMPLATES, sampleCV, type TemplateId } from "@/lib/cv";
 
 const steps = [
@@ -96,9 +97,12 @@ export default function Home() {
             <a href="#templates" className="hover:text-slate-900">Templates</a>
             <a href="#faq" className="hover:text-slate-900">FAQ</a>
           </nav>
-          <Link href="/builder" className="flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
-            Create my CV <ArrowRight size={16} />
-          </Link>
+          <div className="flex items-center gap-4">
+            <AuthNav />
+            <Link href="/builder" className="flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+              Create my CV <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
       </header>
 

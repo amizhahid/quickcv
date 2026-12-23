@@ -114,10 +114,21 @@ See scope above. Verify: `npm run build` passes, builder works end-to-end.
 - [x] Redeployed to production, verified live
 
 ### Phase 3 — Accounts + short share links
-- [ ] Supabase project (free), run schema above, enable RLS
-- [ ] Optional auth (Google + email) via Supabase Auth — guests still work
-- [ ] Save CVs to cloud, dashboard ("My CVs"), `/c/[slug]` short links,
-      edit/delete, view counts
+Code complete & deployed in guest-ready mode; activates when env vars are set:
+- [x] Supabase client layer (`lib/supabase.ts`, `lib/cloud-cvs.ts`) — null-safe when unconfigured
+- [x] Schema + RLS ready to paste: `supabase/schema.sql` (public read / owner-only write)
+- [x] Auth pages: `/login` (email+password, Google-ready), header Sign in / Dashboard / Sign out
+- [x] Builder cloud save: slug input, insert-or-update own CV, copy short link (`/builder?load=<slug>` reopens it)
+- [x] Dashboard `/dashboard`: list, view, copy link, edit, delete my CVs
+- [x] Public viewer `/c/[slug]` (server wrapper + client fetch, print/PDF works)
+- [ ] **Your step:** create free Supabase project `quickcv` (sign up with GitHub),
+      SQL Editor → paste `supabase/schema.sql` → Run; Authentication → URL config
+      (Site URL `https://quickcv.cv`, redirect `https://quickcv.cv/dashboard`);
+      send Project URL + anon key (Settings → API) — never the service_role key
+- [ ] Then: set `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+      in Vercel (Production + Preview), redeploy, test signup → save → short link
+- [ ] Optional: enable Google provider (needs Google OAuth client id/secret in Supabase)
+- [ ] Later: view counts, private/draft toggle UI
 
 ### Phase 4 — Growth features
 - [ ] More templates (incl. Portuguese/European CV style), photo option
