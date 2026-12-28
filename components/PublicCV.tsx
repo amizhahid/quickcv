@@ -8,7 +8,7 @@ import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
 import { getCVBySlug, incrementCVViews, type SavedCVRow } from "@/lib/cloud-cvs";
 import QrCard from "@/components/QrCard";
-import type { CVData } from "@/lib/cv";
+import { sanitizeCVData, type CVData } from "@/lib/cv";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -62,7 +62,7 @@ export default function PublicCV({ slug }: { slug: string }) {
           return;
         }
         setRow(result);
-        setData(result.data);
+        setData(sanitizeCVData(result.data));
         setState("ok");
         countView();
       } catch {

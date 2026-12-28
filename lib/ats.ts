@@ -114,7 +114,7 @@ export function cvToText(data: CVData): string {
   return [
     data.fullName, data.title, data.email, data.phone, data.location, data.website,
     "Profile", data.summary, "Experience",
-    ...data.experience.map((entry) => "• " + entry.role + " " + entry.company + " " + entry.start + " " + entry.end + "\n" + entry.description),
+    ...data.experience.map((entry) => "• " + entry.role + " " + entry.company + " " + entry.start + " " + entry.end + "\n" + entry.description.split(/\r?\n/).map((line) => "• " + line).join("\n")),
     "Education", ...data.education.map((entry) => entry.school + " " + entry.degree + " " + entry.field + " " + entry.description),
     "Projects", ...data.projects.map((entry) => entry.name + " " + entry.link + " " + entry.description),
     "Skills", data.skills.join(", "), "Languages", data.languages.join(", "),

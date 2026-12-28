@@ -20,7 +20,7 @@ import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider
 import { UI_LANGUAGES, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
   ACCENTS, COMMON_LANGUAGES, TEMPLATES, completeness, emptyCV, emptyEducation, emptyExperience,
-  emptyProject, encodeCV, isTemplateId, sampleCV, sanitizePhoto, uid,
+  emptyProject, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
   type CVData, type TemplateId,
 } from "@/lib/cv";
 
@@ -88,7 +88,7 @@ export default function Builder() {
       getCVBySlug(loadSlug)
         .then((row) => {
           if (row) {
-            setData(withLang({ ...emptyCV(), ...row.data, photo: sanitizePhoto(row.data?.photo), ...accentPatch }));
+            setData(withLang({ ...sanitizeCVData(row.data), ...accentPatch }));
             setSlugInput(row.slug);
             setSavedSlug(row.slug);
             setIsPublic(row.is_public === true);
@@ -112,8 +112,8 @@ export default function Builder() {
     try {
       const raw = localStorage.getItem(GUEST_STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
       if (raw) {
-        const saved = JSON.parse(raw) as CVData;
-        setData(withLang({ ...emptyCV(), ...saved, photo: sanitizePhoto(saved.photo), ...accentPatch, ...(validTpl ? { template: validTpl } : {}) }));
+        const saved = sanitizeCVData(JSON.parse(raw));
+        setData(withLang({ ...saved, ...accentPatch, ...(validTpl ? { template: validTpl } : {}) }));
         setLoaded(true);
         return;
       }
