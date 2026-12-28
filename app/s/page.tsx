@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Download, PenLine } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
@@ -11,16 +11,26 @@ import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 import { useLanguage } from "@/components/LanguageProvider";
 import QrCard from "@/components/QrCard";
 
+function subscribeToShareUrl(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  window.addEventListener("popstate", onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener("popstate", onChange);
+  };
+}
+function getSharePayload(): string {
+  // New links keep CV payloads in the URL fragment, which browsers do not
+  // send to the web server in HTTP requests or Referer headers. Support
+  // legacy query-string links for backwards compatibility.
+  const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const query = new URLSearchParams(window.location.search);
+  return fragment.get("d") || query.get("d") || "";
+}
+function getServerSharePayload(): string { return ""; }
+
 function ShareViewer() {
-  const [encoded, setEncoded] = useState<string | null | undefined>(undefined);
-  useEffect(() => {
-    // New links keep CV payloads in the URL fragment, which browsers do not
-    // send to the web server in HTTP requests or Referer headers. Support
-    // legacy query-string links for backwards compatibility.
-    const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-    const query = new URLSearchParams(window.location.search);
-    setEncoded(fragment.get("d") || query.get("d"));
-  }, []);
+  const encoded = useSyncExternalStore(subscribeToShareUrl, getSharePayload, getServerSharePayload);
   const data = encoded ? decodeCV(encoded) : null;
   const [pdfBusy, setPdfBusy] = useState(false);
   const { t } = useLanguage();
@@ -67,9 +77,7 @@ function ShareViewer() {
       </div>
 
       <div className="px-4 print:hidden">
-        {encoded === undefined ? (
-          <p className="py-16 text-center text-slate-500">Loading CV…</p>
-        ) : !data ? (
+        {!data ? (
           <div className="mx-auto max-w-md rounded-2xl bg-white p-8 text-center shadow">
             <h1 className="text-xl font-bold">This link doesn&apos;t look valid</h1>
             <p className="mt-2 text-sm text-slate-600">
