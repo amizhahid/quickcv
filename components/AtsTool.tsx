@@ -45,7 +45,7 @@ export default function AtsTool() {
             rows={10}
             value={jdText}
             onChange={(e) => { setJdText(e.target.value); setSubmitted(false); }}
-            placeholder="Paste the full job advert here — the more detail, the more accurate the score…"
+            placeholder="Paste the full job advert here — the more detail, the more useful the comparison…"
             className={areaCls}
           />
         </div>
@@ -56,7 +56,7 @@ export default function AtsTool() {
         disabled={cvText.trim().length <= 30 || jdText.trim().length <= 30}
         className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        <ScanSearch size={18} /> Check my ATS score
+        <ScanSearch size={18} /> Check job match
       </button>
       <p className="mt-2 text-xs text-slate-400">Free · Runs in your browser · Nothing is stored or uploaded.</p>
 

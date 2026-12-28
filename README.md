@@ -27,7 +27,7 @@ Open http://localhost:3000 — the landing page. Go to `/builder` to create a CV
 - `app/page.tsx` — landing page (hero, templates, FAQ)
 - `app/builder/page.tsx` + `components/Builder.tsx` — form + live preview,
   autosaves to `localStorage`, completeness meter
-- `components/CVPreview.tsx` — renders the CV in 3 templates; also used by
+- `components/CVPreview.tsx` — renders the CV in 6 templates; also used by
   the share page and landing hero
 - `app/s/page.tsx` — public share viewer (`/s?d=…`), anyone with the link
   can view/download the CV
@@ -46,10 +46,10 @@ Open http://localhost:3000 — the landing page. Go to `/builder` to create a CV
 
 ## Roadmap
 
-1. **MVP (done)** — builder, 3 templates, PDF download, encoded share links
-2. **Launch** — GitHub push, deploy to Vercel, attach `QuickCV.cv` domain
-3. **Accounts** — Supabase optional login, cloud save, short `/c/[slug]` links
-4. **Growth** — more templates, AI assist, PT/EN toggle, blog/SEO pages
+1. **MVP (done)** — builder, 6 templates, server PDF generation, encoded guest share links
+2. **Launch** — Vercel deployment and `QuickCV.cv` domain
+3. **Accounts** — Supabase login, cloud save, private/public short `/c/[slug]` links
+4. **Growth** — ATS job-match estimate, job examples, guides, multilingual UI and SEO pages
 5. **Pro** — premium templates/features (freemium, only after traction)
 
 Stack: Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · lucide-react
