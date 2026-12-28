@@ -83,6 +83,11 @@ export async function POST(request: Request) {
       status: tooLarge ? 413 : 400,
     });
   }
+  if (activeRenders >= MAX_CONCURRENT_RENDERS) {
+    return Response.json({ error: "PDF service is busy. Please try again shortly." }, {
+      status: 503, headers: { "Retry-After": "10", "Cache-Control": "no-store" },
+    });
+  }
   activeRenders += 1;
   try {
     const buffer = await renderToBuffer(CVDocument({ data }));

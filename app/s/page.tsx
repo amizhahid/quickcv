@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Download, PenLine } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
@@ -67,7 +67,9 @@ function ShareViewer() {
       </div>
 
       <div className="px-4 print:hidden">
-        {!data ? (
+        {encoded === undefined ? (
+          <p className="py-16 text-center text-slate-500">Loading CV…</p>
+        ) : !data ? (
           <div className="mx-auto max-w-md rounded-2xl bg-white p-8 text-center shadow">
             <h1 className="text-xl font-bold">This link doesn&apos;t look valid</h1>
             <p className="mt-2 text-sm text-slate-600">
