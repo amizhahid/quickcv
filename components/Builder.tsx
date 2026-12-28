@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Camera, Check, Download, Eraser, Link2, Plus, Save, Sparkles, Trash2,
+  Camera, Check, Download, Eraser, Link2, Plus, Save, Sparkles, Trash2, X,
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
 import QrCard from "@/components/QrCard";
@@ -14,6 +14,8 @@ import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/clou
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 import { getJobExample } from "@/lib/examples";
+import { analyzeCVData } from "@/lib/ats";
+import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
 import { UI_LANGUAGES, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
@@ -48,6 +50,7 @@ export default function Builder() {
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfMsg, setPdfMsg] = useState("");
   const [photoMsg, setPhotoMsg] = useState("");
+  const [jdText, setJdText] = useState("");
   const [cropUrl, setCropUrl] = useState("");
   const [cropOffset, setCropOffset] = useState({ x: 0, y: 0 });
   const [cropDisp, setCropDisp] = useState({ w: 0, h: 0 });
@@ -62,6 +65,10 @@ export default function Builder() {
     const params = new URLSearchParams(window.location.search);
     const tpl = params.get("template");
     const validTpl: TemplateId | null = isTemplateId(tpl) ? tpl : null;
+    const accentParam = params.get("accent");
+    const validAccent =
+      accentParam && /^#[0-9a-fA-F]{6}$/.test(accentParam) ? accentParam : null;
+    const accentPatch = validAccent ? { accent: validAccent } : {};
     let storedLang: UiLang | null = null;
     try {
       const rawLang = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -77,15 +84,15 @@ export default function Builder() {
       getCVBySlug(loadSlug)
         .then((row) => {
           if (row) {
-            setData(withLang({ ...emptyCV(), ...row.data, photo: sanitizePhoto(row.data?.photo) }));
+            setData(withLang({ ...emptyCV(), ...row.data, photo: sanitizePhoto(row.data?.photo), ...accentPatch }));
             setSlugInput(row.slug);
             setSavedSlug(row.slug);
             setIsPublic(row.is_public !== false);
           } else {
-            setData(withLang(validTpl ? { ...sampleCV, template: validTpl } : sampleCV));
+            setData(withLang(validTpl ? { ...sampleCV, template: validTpl, ...accentPatch } : { ...sampleCV, ...accentPatch }));
           }
         })
-        .catch(() => setData(withLang(sampleCV)))
+        .catch(() => setData(withLang({ ...sampleCV, ...accentPatch })))
         .finally(() => setLoaded(true));
       return;
     }
@@ -93,7 +100,7 @@ export default function Builder() {
     // Job example deep link: /builder?example=marketing (from /examples pages)
     const example = params.get("example") ? getJobExample(params.get("example")!) : undefined;
     if (example) {
-      setData(withLang(validTpl ? { ...example.data, template: validTpl } : example.data));
+      setData(withLang(validTpl ? { ...example.data, template: validTpl, ...accentPatch } : { ...example.data, ...accentPatch }));
       setLoaded(true);
       return;
     }
@@ -102,7 +109,7 @@ export default function Builder() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const saved = JSON.parse(raw) as CVData;
-        setData(withLang({ ...emptyCV(), ...saved, photo: sanitizePhoto(saved.photo), ...(validTpl ? { template: validTpl } : {}) }));
+        setData(withLang({ ...emptyCV(), ...saved, photo: sanitizePhoto(saved.photo), ...accentPatch, ...(validTpl ? { template: validTpl } : {}) }));
         setLoaded(true);
         return;
       }
@@ -110,7 +117,7 @@ export default function Builder() {
       /* corrupted draft -> start fresh */
     }
     // First visit: show a filled example they can edit (in the requested template)
-    setData(withLang(validTpl ? { ...sampleCV, template: validTpl } : sampleCV));
+    setData(withLang(validTpl ? { ...sampleCV, template: validTpl, ...accentPatch } : { ...sampleCV, ...accentPatch }));
     setLoaded(true);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -287,6 +294,22 @@ export default function Builder() {
   }
 
   const score = completeness(data);
+
+  const atsAnalysis = useMemo(
+    () => (jdText.trim().length > 30 ? analyzeCVData(data, jdText) : null),
+    [data, jdText],
+  );
+
+  const bulletLines = data.experience.flatMap((e) => e.description.split("\n").map((l) => l.trim()).filter(Boolean));
+  const quantified = bulletLines.filter((l) => /\d/.test(l)).length;
+  const scoreChecks = [
+    { label: "Name + job title", ok: Boolean(data.fullName.trim() && data.title.trim()) },
+    { label: "Email + phone contact", ok: /\S+@\S+\.\S+/.test(data.email) && data.phone.trim().length > 3 },
+    { label: "Summary (2+ sentences)", ok: data.summary.trim().length >= 80 },
+    { label: "Quantified achievement bullets", ok: bulletLines.length > 0 && quantified / bulletLines.length >= 0.4 },
+    { label: "6+ skills listed", ok: data.skills.length >= 6 },
+    { label: "Education added", ok: data.education.some((e) => e.school.trim()) },
+  ];
 
   return (
     <div className="min-h-screen bg-slate-100 print:min-h-0">
@@ -707,6 +730,32 @@ export default function Builder() {
             </p>
             <p className="mt-1 text-xs text-slate-400">Tip: download your PDF before closing a private/incognito window — drafts are saved in this browser only (cloud accounts arrive in Phase 3).</p>
           </section>
+
+          {/* ATS Match */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 className="font-bold text-slate-900">ATS Match</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              Paste a job description and we’ll score how well your CV matches it — keywords, sections and specific fixes.
+              Nothing leaves your browser.
+            </p>
+            <textarea
+              id="jdText"
+              rows={5}
+              value={jdText}
+              onChange={(e) => setJdText(e.target.value)}
+              placeholder="Paste the job advert here…"
+              className={`${inputCls} mt-3`}
+            />
+            {atsAnalysis ? (
+              <div className="mt-5">
+                <AtsResults analysis={atsAnalysis} />
+              </div>
+            ) : (
+              <p className="mt-3 text-xs text-slate-400">
+                Add a few sentences of the job advert to see your match score. Longer adverts give a more accurate result.
+              </p>
+            )}
+          </section>
         </div>
 
         {/* ---------- PREVIEW ---------- */}
@@ -731,6 +780,29 @@ export default function Builder() {
           <p className="print:hidden mx-auto mt-3 max-w-md text-center text-xs text-slate-400">
             {pdfMsg || "Your PDF is generated as a clean A4 file — one page for a typical CV, with a second page only if the content doesn't fit."}
           </p>
+          <div className="print:hidden mx-auto mt-5 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm">
+            <div className="flex items-baseline justify-between">
+              <h3 className="font-bold text-slate-900">Resume Score</h3>
+              <span className={`text-xl font-bold ${score >= 80 ? "text-emerald-600" : score >= 50 ? "text-amber-600" : "text-rose-600"}`}>
+                {score}%
+              </span>
+            </div>
+            <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-200">
+              <div
+                className={`h-full rounded-full transition-all ${score >= 80 ? "bg-emerald-500" : score >= 50 ? "bg-amber-500" : "bg-rose-500"}`}
+                style={{ width: `${score}%` }}
+              />
+            </div>
+            <ul className="mt-3 space-y-1.5">
+              {scoreChecks.map((c) => (
+                <li key={c.label} className={`flex items-center gap-2 text-sm ${c.ok ? "text-slate-700" : "text-slate-400"}`}>
+                  {c.ok ? <Check size={15} className="shrink-0 text-emerald-500" /> : <X size={15} className="shrink-0 text-rose-400" />}
+                  {c.label}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-slate-400">Tip: paste a job advert into “ATS Match” (left column) for keyword-level fixes.</p>
+          </div>
         </div>
       </main>
     </div>

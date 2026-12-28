@@ -2,9 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import Logo from "@/components/Logo";
-import AuthNav from "@/components/AuthNav";
+import SiteHeader from "@/components/SiteHeader";
 import ScaledPreview from "@/components/ScaledPreview";
-import { TEMPLATES, sampleCV } from "@/lib/cv";
+import { TEMPLATES, sampleCV, type TemplateId } from "@/lib/cv";
+
+const PRESETS: { template: TemplateId; accent: string; label: string }[] = [
+  { template: "professional", accent: "#1e3a5f", label: "Professional · Navy" },
+  { template: "modern", accent: "#1d4ed8", label: "Modern · Royal Blue" },
+  { template: "creative", accent: "#7f1d1d", label: "Creative · Burgundy" },
+  { template: "executive", accent: "#b45309", label: "Executive · Bronze" },
+  { template: "minimal", accent: "#334155", label: "Minimal · Slate" },
+  { template: "compact", accent: "#0f766e", label: "Compact · Teal" },
+];
 
 export const metadata: Metadata = {
   title: "Free CV Templates — Professional, Modern, Executive & More | QuickCV.cv",
@@ -16,26 +25,7 @@ export const metadata: Metadata = {
 export default function TemplatesPage() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" aria-label="QuickCV.cv home">
-            <Logo />
-          </Link>
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-            <Link href="/#how" className="hover:text-slate-900">How it works</Link>
-            <Link href="/templates" className="text-slate-900">Templates</Link>
-          </nav>
-          <div className="flex items-center gap-3">
-            <AuthNav />
-            <Link
-              href="/builder"
-              className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 sm:flex"
-            >
-              Create my CV <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader active="templates" />
 
       <main className="mx-auto max-w-6xl px-4 py-12">
         <p className="text-center text-sm font-semibold uppercase tracking-wide text-indigo-600">Free CV templates</p>
@@ -77,6 +67,28 @@ export default function TemplatesPage() {
           ))}
         </div>
 
+        <section className="mt-16">
+          <h2 className="text-center text-2xl font-bold">Popular styles</h2>
+          <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">
+            Every template × colour combination is one click away in the builder. Start with a preset, change anything later.
+          </p>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PRESETS.map((p) => (
+              <Link
+                key={p.label}
+                href={`/builder?template=${p.template}&accent=${encodeURIComponent(p.accent)}`}
+                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+              >
+                <ScaledPreview data={{ ...sampleCV, template: p.template, accent: p.accent }} heightClass="h-[240px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
+                <span className="flex items-center justify-between p-4">
+                  <span className="font-bold">{p.label}</span>
+                  <ArrowRight size={16} className="text-indigo-600 transition group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <div className="mt-14 rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white">
           <h2 className="text-2xl font-bold sm:text-3xl">Not sure which template fits?</h2>
           <p className="mx-auto mt-2 max-w-md text-indigo-100">
@@ -92,7 +104,7 @@ export default function TemplatesPage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-sm text-slate-500">
           <Logo markSize={28} />
           <p>Create · Share · Download — made with ♥ for job seekers everywhere.</p>
-          <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link>
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-1"><Link href="/privacy" className="hover:text-indigo-600">Privacy</Link><Link href="/terms" className="hover:text-indigo-600">Terms</Link><Link href="/contact" className="hover:text-indigo-600">Contact</Link><Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link></span>
         </div>
       </footer>
     </div>

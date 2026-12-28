@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import Logo from "@/components/Logo";
-import AuthNav from "@/components/AuthNav";
+import SiteHeader from "@/components/SiteHeader";
 import ScaledPreview from "@/components/ScaledPreview";
 import { ACCENTS, TEMPLATES, TEMPLATE_IDS, isTemplateId, sampleCV, type TemplateId } from "@/lib/cv";
 
@@ -89,26 +89,7 @@ export default async function TemplatePage({ params }: { params: Promise<{ templ
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" aria-label="QuickCV.cv home">
-            <Logo />
-          </Link>
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-            <Link href="/#how" className="hover:text-slate-900">How it works</Link>
-            <Link href="/templates" className="text-slate-900">Templates</Link>
-          </nav>
-          <div className="flex items-center gap-3">
-            <AuthNav />
-            <Link
-              href={`/builder?template=${tpl.id}`}
-              className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 sm:flex"
-            >
-              Use template <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader active="templates" />
 
       <main className="mx-auto max-w-6xl px-4 py-10">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-slate-500">
@@ -163,7 +144,7 @@ export default async function TemplatePage({ params }: { params: Promise<{ templ
               {ACCENTS.map((a) => (
                 <Link
                   key={a.id}
-                  href={`/builder?template=${tpl.id}`}
+                  href={`/builder?template=${tpl.id}&accent=${a.value}`}
                   title={a.label}
                   aria-label={`${tpl.name} template in ${a.label}`}
                   className="h-9 w-9 rounded-full border-2 border-transparent transition hover:scale-110 hover:border-slate-900"
@@ -233,7 +214,7 @@ export default async function TemplatePage({ params }: { params: Promise<{ templ
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-sm text-slate-500">
           <Logo markSize={28} />
           <p>Create · Share · Download — made with ♥ for job seekers everywhere.</p>
-          <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link>
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-1"><Link href="/privacy" className="hover:text-indigo-600">Privacy</Link><Link href="/terms" className="hover:text-indigo-600">Terms</Link><Link href="/contact" className="hover:text-indigo-600">Contact</Link><Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link></span>
         </div>
       </footer>
     </div>

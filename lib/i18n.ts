@@ -356,6 +356,7 @@ export interface LandingStrings {
   startCv: string;
   examplesLink: string;
   guidesLink: string;
+  stats: string[];
 }
 
 export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
@@ -408,6 +409,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Start your CV",
     examplesLink: "CV examples by job",
     guidesLink: "CV guides",
+    stats: ["6 templates", "14 job examples", "Free 1‑page PDF", "No watermark"],
   },
   pt: {
     navHow: "Como funciona",
@@ -458,6 +460,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Começar o CV",
     examplesLink: "Exemplos de CV por profissão",
     guidesLink: "Guias de CV",
+    stats: ["6 modelos", "14 exemplos de CV", "PDF grátis de 1 página", "Sem marca de água"],
   },
   es: {
     navHow: "Cómo funciona",
@@ -508,6 +511,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Empezar mi CV",
     examplesLink: "Ejemplos de CV por trabajo",
     guidesLink: "Guías de CV",
+    stats: ["6 plantillas", "14 ejemplos de CV", "PDF gratuito de 1 página", "Sin marca de agua"],
   },
   fr: {
     navHow: "Comment ça marche",
@@ -558,5 +562,6 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Commencer mon CV",
     examplesLink: "Exemples de CV par métier",
     guidesLink: "Guides de CV",
+    stats: ["6 modèles", "14 exemples de CV", "PDF gratuit d’1 page", "Sans filigrane"],
   },
 };

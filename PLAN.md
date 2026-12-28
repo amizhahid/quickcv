@@ -171,7 +171,15 @@ Code complete & deployed in guest-ready mode; activates when env vars are set:
 - [x] Guides: `/guides` + `/guides/<slug>` (cv-summary, ats-keywords,
       one-page-cv) with examples, FAQ/Article JSON‑LD, sitemap entries; home
       links to them; Guides nav
-- [ ] Tips/SEO blog pages (more guides, PT+EN), more job examples
+- [x] Tips/SEO blog pages (more guides, PT+EN), more job examples
+- [x] Benchmark vs quickcv.org improvements: **ATS Match** in Builder (paste job
+      description → keyword/section scores + fixes, `lib/ats.ts`), standalone
+      `/ats` checker page (in‑browser, nothing stored), **Resume Score card**
+      with checklist in Builder preview, shared `SiteHeader` (Templates ·
+      Examples · Guides · ATS) on all marketing pages, Privacy/Terms/Contact
+      pages + footer links, honest stats strip on home, real CV previews in
+      home template cards (no more mock bars), named colour presets on
+      `/templates` + `?accent=` builder deep links
 - [x] i18n: EN / PT / ES / FR switcher (header + builder) — translates the main
       UI (nav, builder, share/public download), CV section headings
       (Profile/Experience/…) in preview + PDF, **and the full landing page**

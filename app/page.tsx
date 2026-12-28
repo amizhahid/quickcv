@@ -8,6 +8,8 @@ import {
 import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
+import SiteHeader from "@/components/SiteHeader";
+import ScaledPreview from "@/components/ScaledPreview";
 import { TEMPLATES, sampleCV, type TemplateId } from "@/lib/cv";
 import { useLanguage } from "@/components/LanguageProvider";
 import { LANDING_STRINGS } from "@/lib/i18n";
@@ -16,105 +18,9 @@ const stepIcons = [MousePointerClick, Sparkles, Download];
 const featureIcons = [Download, Link2, ShieldCheck, Wallet];
 
 function TemplateMock({ id }: { id: TemplateId }) {
-  if (id === "modern") {
-    return (
-      <div className="flex h-40 overflow-hidden rounded-lg border border-slate-200 bg-white text-left">
-        <div className="w-1/3 space-y-2 bg-indigo-900 p-3">
-          <div className="h-2.5 w-3/4 rounded bg-white/80" />
-          <div className="h-1.5 w-1/2 rounded bg-white/40" />
-          <div className="pt-3 space-y-1.5">
-            <div className="h-1.5 w-full rounded bg-white/50" />
-            <div className="h-1.5 w-5/6 rounded bg-white/50" />
-            <div className="h-1.5 w-4/6 rounded bg-white/50" />
-          </div>
-        </div>
-        <div className="flex-1 space-y-2 p-3">
-          <div className="h-1.5 w-full rounded bg-slate-200" />
-          <div className="h-1.5 w-full rounded bg-slate-200" />
-          <div className="h-1.5 w-2/3 rounded bg-slate-200" />
-          <div className="pt-2 h-1.5 w-full rounded bg-slate-200" />
-          <div className="h-1.5 w-5/6 rounded bg-slate-200" />
-        </div>
-      </div>
-    );
-  }
-  if (id === "executive") {
-    return (
-      <div className="h-40 rounded-lg border border-slate-200 bg-white p-4 text-left">
-        <div className="mx-auto h-3 w-1/2 rounded bg-slate-800" />
-        <div className="mx-auto mt-2 h-1.5 w-1/3 rounded bg-slate-300" />
-        <div className="mt-3 space-y-0.5">
-          <div className="h-px w-full bg-indigo-700" />
-          <div className="h-px w-full bg-slate-300" />
-        </div>
-        <div className="mt-4 space-y-2">
-          <div className="h-1.5 w-full rounded bg-slate-200" />
-          <div className="h-1.5 w-5/6 rounded bg-slate-200" />
-          <div className="h-1.5 w-2/3 rounded bg-slate-200" />
-        </div>
-      </div>
-    );
-  }
-  if (id === "creative") {
-    return (
-      <div className="h-40 overflow-hidden rounded-lg border border-slate-200 bg-white text-left">
-        <div className="flex items-center gap-3 bg-indigo-700 p-3">
-          <div className="h-9 w-9 shrink-0 rounded-full bg-white/70" />
-          <div className="space-y-1.5">
-            <div className="h-2.5 w-24 rounded bg-white/90" />
-            <div className="h-1.5 w-16 rounded bg-white/50" />
-          </div>
-        </div>
-        <div className="space-y-2 p-3">
-          <div className="h-1.5 w-full rounded bg-slate-200" />
-          <div className="h-1.5 w-full rounded bg-slate-200" />
-          <div className="h-1.5 w-2/3 rounded bg-slate-200" />
-        </div>
-      </div>
-    );
-  }
-  if (id === "compact") {
-    return (
-      <div className="h-40 rounded-lg border border-slate-200 bg-white p-3 text-left">
-        <div className="flex items-center justify-between">
-          <div className="h-2.5 w-1/3 rounded bg-slate-800" />
-          <div className="h-6 w-6 rounded bg-slate-200" />
-        </div>
-        <div className="mt-1 h-px w-full bg-slate-300" />
-        <div className="mt-3 space-y-1.5">
-          <div className="h-1.5 w-full rounded bg-slate-200" />
-          <div className="h-1.5 w-full rounded bg-slate-200" />
-          <div className="h-1.5 w-4/5 rounded bg-slate-200" />
-          <div className="h-1.5 w-full rounded bg-slate-200" />
-          <div className="h-1.5 w-3/5 rounded bg-slate-200" />
-          <div className="h-1.5 w-5/6 rounded bg-slate-200" />
-        </div>
-      </div>
-    );
-  }
-  if (id === "minimal") {
-    return (
-      <div className="h-40 rounded-lg border border-slate-200 bg-white p-4 text-left">
-        <div className="h-3 w-1/2 rounded bg-slate-700" />
-        <div className="mt-2 h-1.5 w-1/3 rounded bg-slate-300" />
-        <div className="mt-5 space-y-2">
-          <div className="h-1.5 w-full rounded bg-slate-100 border border-slate-100" />
-          <div className="h-1.5 w-full rounded bg-slate-100 border border-slate-100" />
-          <div className="h-1.5 w-2/3 rounded bg-slate-100 border border-slate-100" />
-        </div>
-      </div>
-    );
-  }
   return (
-    <div className="h-40 rounded-lg border border-slate-200 bg-white p-4 text-left">
-      <div className="mx-auto h-3 w-1/2 rounded bg-slate-800" />
-      <div className="mx-auto mt-2 h-1.5 w-1/3 rounded bg-indigo-300" />
-      <div className="mx-auto mt-3 h-px w-full bg-indigo-600" />
-      <div className="mt-4 space-y-2">
-        <div className="h-1.5 w-full rounded bg-slate-200" />
-        <div className="h-1.5 w-full rounded bg-slate-200" />
-        <div className="h-1.5 w-2/3 rounded bg-slate-200" />
-      </div>
+    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+      <ScaledPreview data={{ ...sampleCV, template: id }} heightClass="h-[168px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
     </div>
   );
 }
@@ -125,24 +31,18 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       {/* Nav */}
-      <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <Link href="/" aria-label="QuickCV.cv home">
-            <Logo />
-          </Link>
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-            <a href="#how" className="hover:text-slate-900">{L.navHow}</a>
-            <Link href="/templates" className="hover:text-slate-900">{L.navTemplates}</Link>
-            <a href="#faq" className="hover:text-slate-900">{L.navFaq}</a>
-          </nav>
-          <div className="flex items-center gap-4">
-            <AuthNav />
-            <Link href="/builder" className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 sm:flex">
-              {L.createMyCv} <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader
+        active="home"
+        showAnchors
+        labels={{
+          how: L.navHow,
+          templates: L.navTemplates,
+          examples: L.examplesLink,
+          guides: L.guidesLink,
+          faq: L.navFaq,
+          create: L.createMyCv,
+        }}
+      />
 
       {/* Hero */}
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 lg:grid-cols-2 lg:pt-20">
@@ -170,6 +70,13 @@ export default function Home() {
               <li key={t} className="flex items-center gap-2"><CheckCircle2 size={16} className="shrink-0 text-emerald-500" /> {t}</li>
             ))}
           </ul>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {L.stats.map((s) => (
+              <span key={s} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
+                {s}
+              </span>
+            ))}
+          </div>
         </div>
 
         {/* Live product preview */}
@@ -279,8 +186,11 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-sm text-slate-500">
           <Logo markSize={28} />
           <p>{L.footerTagline}</p>
-          <span className="flex items-center gap-4">
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <AuthNav />
+            <Link href="/privacy" className="hover:text-indigo-600">Privacy</Link>
+            <Link href="/terms" className="hover:text-indigo-600">Terms</Link>
+            <Link href="/contact" className="hover:text-indigo-600">Contact</Link>
             <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">{L.startCv}</Link>
           </span>
         </div>
