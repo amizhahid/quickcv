@@ -3,53 +3,52 @@
 **Create CV → Share link → Download PDF.** Free, no signup needed.
 
 Build a professional CV in your browser: fill the form, watch a live A4
-preview, pick from 6 templates (Professional · Modern · Minimal · Executive · Creative · Compact) and 10 accent
-colours, download a print-ready PDF, or copy a share link for LinkedIn,
-WhatsApp and email.
+preview, pick from 6 templates (Professional · Modern · Minimal · Executive ·
+Creative · Compact) and 10 accent colours, download a print-ready PDF, or
+copy a share link for LinkedIn, WhatsApp and email.
 
-See [PLAN.md](./PLAN.md) for the project plan and deployment notes.
-Cloud accounts, private/public CV links, ATS text matching, guides, job examples
-and server-generated PDFs are implemented; configure Supabase environment
-variables to enable cloud accounts.
+Cloud accounts, private/public CV links, ATS text matching, guides, job
+examples and server-generated PDFs are implemented. Configure Supabase
+environment variables to enable cloud accounts.
 
 ## Quick start
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000 — the landing page. Go to `/builder` to create a CV
-(it starts with a sample you can edit or clear).
+Open http://localhost:3000 — the landing page. Go to `/builder` to create a CV.
 
-## How it works (MVP)
+## Production environment
 
-- `app/page.tsx` — landing page (hero, templates, FAQ)
-- `app/builder/page.tsx` + `components/Builder.tsx` — form + live preview,
-  autosaves to `localStorage`, completeness meter
-- `components/CVPreview.tsx` — renders the CV in 6 templates; also used by
-  the share page and landing hero
-- `app/s/page.tsx` — public share viewer (`/s?d=…`), anyone with the link
-  can view/download the CV
-- `lib/cv.ts` — types, sample CV, share-link encode/decode, completeness score
-- Download = print stylesheet (`app/globals.css`): choose “Save as PDF”,
-  A4, margins “None”, enable “Background graphics”
+Configure the following environment variables in Vercel:
+
+- `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` for cloud accounts.
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for the shared PDF rate limiter.
+
+The PDF endpoint fails closed with HTTP 503 if the Upstash credentials are
+missing or the shared limiter is unavailable. This prevents expensive PDF
+generation from running without global rate limiting. Use the Upstash HTTPS
+REST endpoint and Standard token; never add either value to client-side code.
+
+After setting the variables, redeploy and test PDF generation. The limiter
+allows 12 PDF requests per client IP per 60-second window. It uses an atomic
+Redis Lua script and stores only a SHA-256 hash of the client IP.
 
 ## Scripts
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Local dev server (Turbopack) |
+| `npm run dev` | Local development server |
 | `npm run build` | Production build |
-| `npm start` | Run production build |
 | `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check |
 
-## Roadmap
+## Security deployment checklist
 
-1. **MVP (done)** — builder, 6 templates, server PDF generation, encoded guest share links
-2. **Launch** — Vercel deployment and `QuickCV.cv` domain
-3. **Accounts** — Supabase login, cloud save, private/public short `/c/[slug]` links
-4. **Growth** — ATS job-match estimate, job examples, guides, multilingual UI and SEO pages
-5. **Pro** — premium templates/features (freemium, only after traction)
-
-Stack: Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · lucide-react
+1. Apply `supabase/migration-privacy-default.sql` in the Supabase SQL Editor.
+2. Add the Upstash REST URL and Standard token to Vercel Production and Preview.
+3. Redeploy Preview and verify PDF download, private CV creation and sharing.
+4. Confirm existing CV visibility values have not changed.
+5. Promote only after the browser smoke tests pass.
