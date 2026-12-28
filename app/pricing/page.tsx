@@ -20,7 +20,7 @@ const FREE = [
   "Share links + QR codes",
   "Cloud saving, dashboard & view counts",
   "ATS Match checker in the Builder",
-  "14 job examples + CV guides",
+  "20 job examples + CV guides",
 ];
 
 const PRO = [

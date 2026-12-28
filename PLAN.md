@@ -172,6 +172,10 @@ Code complete & deployed in guest-ready mode; activates when env vars are set:
       one-page-cv) with examples, FAQ/Article JSON‑LD, sitemap entries; home
       links to them; Guides nav
 - [x] Tips/SEO blog pages (more guides, PT+EN), more job examples
+- [x] More English content: 4 guides (cover-letter, cv-mistakes,
+      career-change-cv, no-experience-cv — 7 total) and 6 job examples
+      (chef, electrician, cashier, security-guard, hairdresser,
+      project-manager — 20 total); stats/pricing copy updated to 20
 - [x] Benchmark vs quickcv.org improvements: **ATS Match** in Builder (paste job
       description → keyword/section scores + fixes, `lib/ats.ts`), standalone
       `/ats` checker page (in‑browser, nothing stored), **Resume Score card**

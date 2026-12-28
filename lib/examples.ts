@@ -503,6 +503,218 @@ export const JOB_EXAMPLES: JobExample[] = [
       projects: [],
     },
   },
+  {
+    slug: "chef",
+    heading: "Chef CV Example",
+    jobLabel: "Chef / Cook",
+    description:
+      "A chef CV example for hotel and restaurant kitchens — covers served, cuisine specialities and hygiene certifications, in a warm Professional layout.",
+    highlights: [
+      "Covers per service and kitchen size quantified",
+      "HACCP/food‑safety certification front and centre",
+      "Cuisine specialities matched to the venue’s menu",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Dinis Pereira",
+      title: "Chef de Partie",
+      email: "dinis.pereira@email.com",
+      phone: "+238 991 77 66",
+      location: "Santa Maria, Sal",
+      website: "",
+      template: "professional",
+      accent: "#be123c",
+      summary:
+        "Chef de partie with 6 years in resort kitchens — 200‑cover services, fresh fish and Cape Verdean classics alongside international menus. HACCP certified, calm at peak.",
+      skills: ["Cape Verdean Cuisine", "Seafood", "Grill & à la Carte", "HACCP / Food Safety", "Stock Control", "Menu Costing", "Team Training"],
+      languages: ["Portuguese (Native)", "English (Fluent)", "French (Basic)"],
+      experience: [
+        exp("ch-exp-1", "Chef de Partie", "Hotel Maré Azul", "2022", "", true, "Run grill section for 200‑cover dinner services nightly\nCut food waste 18% with daily specials from surplus stock\nTrained 3 junior commis to independent section standard"),
+        exp("ch-exp-2", "Cook", "Restaurante Sabor Crioulo", "2019", "2022", false, "Prep and à la minute cooking for 120‑cover lunches\nOwn HACCP logs and supplier deliveries"),
+      ],
+      education: [
+        { id: "ch-edu-1", school: "Escola Profissional de Hotelaria do Sal", degree: "Professional Course", field: "Culinary Arts", start: "2017", end: "2019", description: "HACCP certification; best practical grade in cohort." },
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "electrician",
+    heading: "Electrician CV Example",
+    jobLabel: "Electrician",
+    description:
+      "An electrician CV example with certifications, voltage experience and safety record — compact layout that fits licences and sites employers screen for.",
+    highlights: [
+      "Certifications and voltage levels listed up front",
+      "Installations completed and fault‑response times quantified",
+      "Compact ATS layout for agency and contractor applications",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Nuno Cardoso",
+      title: "Electrician (Licensed)",
+      email: "nuno.cardoso@email.com",
+      phone: "+238 991 55 44",
+      location: "Praia, Cabo Verde",
+      website: "",
+      template: "compact",
+      accent: "#1d4ed8",
+      summary:
+        "Licensed electrician with 7 years — domestic, commercial and hotel installations up to 400V. Clean safety record, fast fault‑finding, tidy paperwork.",
+      skills: ["Residential Wiring", "Commercial Installations", "Fault Diagnosis", "Panel Boards", "Solar PV Basics", "Safety Regulations", "Reading Schematics"],
+      languages: ["Portuguese (Native)", "Cape Verdean Creole (Native)"],
+      experience: [
+        exp("el-exp-1", "Electrician", "Electra Serviços", "2020", "", true, "Installations for 60+ homes and 8 commercial sites yearly\nAverage fault response under 4 hours\nZero safety incidents in 4 years"),
+        exp("el-exp-2", "Electrician Assistant", "Construtora Atlântico", "2017", "2020", false, "First‑fix and second‑fix on a 120‑unit housing project\nCable pulling and containment for hotel wings"),
+      ],
+      education: [
+        { id: "el-edu-1", school: "Centro de Formação Profissional da Praia", degree: "Professional Certificate", field: "Electrical Installation", start: "2015", end: "2017", description: "Licensed installer; low‑voltage certification." },
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "cashier",
+    heading: "Cashier CV Example",
+    jobLabel: "Cashier",
+    description:
+      "A cashier CV example led by accuracy — till reconciliation, queue speed and loss prevention — in a clean Professional layout retail managers trust.",
+    highlights: [
+      "Till accuracy and cash‑up record quantified",
+      "POS systems and payment types named for ATS",
+      "Professional template suited to retail chains",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Beatriz Mendes",
+      title: "Cashier",
+      email: "beatriz.mendes@email.com",
+      phone: "+238 991 88 77",
+      location: "Praia, Cabo Verde",
+      website: "",
+      template: "professional",
+      accent: "#0f766e",
+      summary:
+        "Cashier with 3 years in busy supermarkets and fuel stations. Balances to the centavo, keeps queues moving, and spots refund fraud before it clears.",
+      skills: ["POS Systems", "Cash Handling", "Card Payments", "Reconciliation", "Loss Prevention", "Customer Service"],
+      languages: ["Portuguese (Native)", "English (Conversational)"],
+      experience: [
+        exp("ca-exp-1", "Cashier", "Supermercado Atlântico", "2022", "", true, "1,000+ transactions weekly, till variances under 0.1%\nTrained 5 new cashiers on POS and cash‑up\nPromoted to lead cashier on weekend shifts"),
+        exp("ca-exp-2", "Shop Assistant", "Praia Shopping Centre", "2021", "2022", false, "Assisted at till during peaks; restocking and facing"),
+      ],
+      education: [
+        { id: "ca-edu-1", school: "Escola Secundária Platô", degree: "Secondary", field: "Humanities", start: "2018", end: "2021", description: "Maths distinction; cash‑handling coursework." },
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "security-guard",
+    heading: "Security Guard CV Example",
+    jobLabel: "Security Guard",
+    description:
+      "A security guard CV example with licence, incident record and post experience — concise Professional layout for agencies and venues.",
+    highlights: [
+      "Licence and clean‑record statements up front",
+      "Posts, hours and incidents handled quantified",
+      "Professional layout that reads trustworthy to HR",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Hélder Rocha",
+      title: "Security Guard",
+      email: "helder.rocha@email.com",
+      phone: "+238 991 33 22",
+      location: "Praia, Cabo Verde",
+      website: "",
+      template: "professional",
+      accent: "#334155",
+      summary:
+        "Security guard with 5 years — hotels, events and industrial sites, days and nights. Licensed, calm in incidents, immaculate incident logs.",
+      skills: ["Access Control", "Patrols & CCTV", "Incident Reporting", "Crowd Safety", "First Aid Basics", "Conflict Resolution"],
+      languages: ["Portuguese (Native)", "Cape Verdean Creole (Native)", "English (Basic)"],
+      experience: [
+        exp("sg-exp-1", "Security Guard", "SecureCV Lda", "2021", "", true, "Night post at logistics depot: 40‑vehicle movements nightly\nAll incidents logged and handed over in writing\nZero shrinkage attributed to post in 3 years"),
+        exp("sg-exp-2", "Event Security", "Festival Atlântico (Seasonal)", "2019", "2021", false, "Crowd control for audiences up to 3,000\nBag checks and entry lanes at peak ingress"),
+      ],
+      education: [
+        { id: "sg-edu-1", school: "Centro de Formação Segurança", degree: "Professional Certificate", field: "Private Security", start: "2019", end: "2020", description: "Licensed guard; first‑aid certified." },
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "hairdresser",
+    heading: "Hairdresser CV Example",
+    jobLabel: "Hairdresser / Barber",
+    description:
+      "A hairdresser CV example with clients per day, services and chair experience — Creative layout that shows style while staying readable for salon owners.",
+    highlights: [
+      "Clients/day and rebooking rate quantified",
+      "Services (cuts, colour, braids, barbering) listed plainly",
+      "Creative header that fits a style‑led profession",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Micaela Semedo",
+      title: "Hairdresser",
+      email: "micaela.semedo@email.com",
+      phone: "+238 991 66 44",
+      location: "Mindelo, São Vicente",
+      website: "instagram.com/micaela.hair.cv",
+      template: "creative",
+      accent: "#86198f",
+      summary:
+        "Hairdresser with 5 years — cuts, colour, braids and barbering in busy Mindelo salons. 70% rebooking rate, clients who book a month ahead.",
+      skills: ["Haircuts (Women & Men)", "Colour & Balayage", "Braiding", "Barbering", "Client Consultation", "Retail Sales"],
+      languages: ["Portuguese (Native)", "Cape Verdean Creole (Native)", "English (Basic)"],
+      experience: [
+        exp("hd-exp-1", "Hairdresser", "Salão Beleza Crioula", "2021", "", true, "14–18 clients daily; 70% rebook before leaving\nColour specialist: balayage, treatments, extensions\nRetail sales up 25% after product training"),
+        exp("hd-exp-2", "Junior Hairdresser", "Studio Look", "2019", "2021", false, "Assisted senior stylists; shampoo, blow‑dry, treatments\nWalk‑in Saturdays solo (waiting list formed)"),
+      ],
+      education: [
+        { id: "hd-edu-1", school: "Escola de Beleza de Mindelo", degree: "Professional Certificate", field: "Hairdressing", start: "2018", end: "2019", description: "Top practical marks; colour theory distinction." },
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "project-manager",
+    heading: "Project Manager CV Example",
+    jobLabel: "Project Manager",
+    description:
+      "A project manager CV example led by budgets, deadlines and team sizes delivered — Executive layout for programme and operations roles.",
+    highlights: [
+      "Budget, scope and on‑time delivery quantified per project",
+      "Methodologies (Agile/Waterfall) named for HR screening",
+      "Executive layout suited to steering‑committee readers",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Renato Tavares",
+      title: "Project Manager",
+      email: "renato.tavares@email.com",
+      phone: "+238 991 44 88",
+      location: "Praia, Cabo Verde (Hybrid)",
+      website: "linkedin.com/in/renatotavares",
+      template: "executive",
+      accent: "#1e3a5f",
+      summary:
+        "Project manager with 8 years delivering IT and operations projects (€200k–€1.5M). 90% on‑time record across 25+ launches, fluent with both boardrooms and backlogs.",
+      skills: ["Agile / Scrum", "Budgets & Forecasting", "Stakeholder Management", "Risk Management", "Jira / MS Project", "Vendor Selection"],
+      languages: ["Portuguese (Native)", "English (Professional)", "French (Basic)"],
+      experience: [
+        exp("pm-exp-1", "Senior Project Manager", "Telecom CV (Vendor)", "2021", "", true, "Delivered billing‑system migration (€900k) 2 weeks early\nLed 18‑person cross‑functional team across 3 vendors\nSteering‑committee reporting monthly to C‑level"),
+        exp("pm-exp-2", "Project Coordinator", "Agência Digital Atlântico", "2017", "2021", false, "Coordinated 30+ client launches (web, app, campaigns)\nCut change‑request delays by introducing weekly planning"),
+      ],
+      education: [
+        { id: "pm-edu-1", school: "Universidade de Cabo Verde", degree: "Master", field: "Project Management", start: "2015", end: "2017", description: "PMP‑aligned curriculum; capstone scored 19/20." },
+      ],
+      projects: [
+        { id: "pm-proj-1", name: "Island Rollout Programme", link: "", description: "Coordinated rollout across 5 islands; trained 200+ local users." },
+      ],
+    },
+  },
 ];
 
 export function getJobExample(slug: string): JobExample | undefined {

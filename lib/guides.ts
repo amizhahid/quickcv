@@ -164,6 +164,188 @@ export const GUIDES: Guide[] = [
       ["Which template fits the most?", "Compact (dense single column, inline skills). It’s built exactly for long histories on one page."],
     ],
   },
+  {
+    slug: "cover-letter",
+    title: "How to Write a Cover Letter (With a Template That Works)",
+    description:
+      "A cover letter is 3–4 short paragraphs: why this company, why you, proof you can do the job. Here’s the structure hiring managers actually read, with opening lines that avoid “Dear Sir/Madam”.",
+    minutes: "5 min read",
+    sections: [
+      {
+        heading: "The only structure you need",
+        paragraphs: ["Every good cover letter answers three questions, in order:"],
+        bullets: [
+          "Paragraph 1 — Why this company, why now: show you know something specific about them",
+          "Paragraph 2 — Why you: your strongest relevant proof, with one number",
+          "Paragraph 3 — Fit + next step: why the pairing makes sense, and a confident close",
+        ],
+      },
+      {
+        heading: "Opening lines that don’t bore anyone",
+        paragraphs: [
+          "“I am writing to apply…” tells the reader nothing. Open with a specific hook instead: a recent launch, a value they publish, a problem they’re hiring to solve.",
+        ],
+        bullets: [
+          "“Your new Sal route needs someone who can fill seats fast — my campaign work grew bookings 40% in a season.”",
+          "“I read you’re expanding the kitchen team for events season. I’m a chef who has run 200‑cover services without missing a ticket.”",
+          "If the advert names a person, address them by name — never “Dear Sir/Madam”.",
+        ],
+      },
+      {
+        heading: "The proof paragraph (where most letters fail)",
+        paragraphs: [
+          "One achievement beats five adjectives. Pick the bullet from your CV with the biggest number and expand it into two sentences: what was hard, what you did, what changed. Then stop — let the CV carry the detail.",
+        ],
+        bullets: [
+          "Weak: “I am hardworking and a team player.”",
+          "Strong: “In my last role I cut check‑in errors below 1% by redesigning the handover sheet — guests noticed, reviews mentioned it by name.”",
+        ],
+      },
+      {
+        heading: "Length and format",
+        paragraphs: [
+          "One page, 250–350 words, same fonts as your CV. PDF it with a sensible filename (Firstname_Lastname_Cover_Letter.pdf). If the advert says “no cover letter”, believe it — send only the CV.",
+          "Tip: reuse your QuickCV summary as the spine of paragraph 2, then tailor paragraph 1 to each employer. Our ATS guide explains the keyword side.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Is a cover letter still needed in 2026?", "Only when asked — then it matters a lot, because few applicants bother. When optional, a tight one‑pager still differentiates you."],
+      ["Should I mention salary expectations?", "Not unless the advert asks. Keep the letter about fit and proof; salary belongs in negotiation."],
+      ["Can I reuse the same letter everywhere?", "No — paragraph 1 must name something specific about each employer. That’s the paragraph recruiters actually check."],
+    ],
+  },
+  {
+    slug: "cv-mistakes",
+    title: "7 CV Mistakes That Cost You Interviews",
+    description:
+      "Vague bullets, missing numbers, a generic summary, typos in your email… these small errors quietly filter good candidates out. Here are the seven most common — and the 2‑minute fix for each.",
+    minutes: "4 min read",
+    sections: [
+      {
+        heading: "The mistakes (and fixes)",
+        paragraphs: ["Work through your CV top to bottom with this list:"],
+        bullets: [
+          "1. Duties instead of achievements — rewrite every bullet as “did X, result Y” with a number",
+          "2. Generic summary (“hardworking team player”) — replace with role + years + biggest proof",
+          "3. Wrong email — firstname.lastname@ is safe; avoid nicknames and old employers’ domains",
+          "4. Missing keywords from the advert — run your CV through the ATS Match checker",
+          "5. Everything at the same importance — your best, most relevant work goes first and largest",
+          "6. Photo problems — a cropped head, sunglasses selfie or pixelated image undermines the whole page",
+          "7. Typos — read it aloud, then have a friend proofread; one typo can signal carelessness",
+        ],
+      },
+      {
+        heading: "The 10‑minute final check",
+        paragraphs: ["Before you hit send, run this sequence:"],
+        bullets: [
+          "Read only the top third — would a stranger know your role and best proof in 5 seconds?",
+          "Count the numbers on the page. Fewer than five? Add results: %, counts, money, time saved",
+          "Check every job title matches the advert’s language (ATS copies titles verbatim)",
+          "Open the PDF on your phone — if it needs pinch‑zooming, your layout is too dense",
+        ],
+      },
+      {
+        heading: "What recruiters forgive (and what they don’t)",
+        paragraphs: [
+          "Career gaps explained honestly, modest beginnings, and a career change are all forgivable — they’re human. Carelessness is not: wrong company name in the cover letter, the other employer’s name copied into a bullet, or a filename like “CV final FINAL2.pdf”. Rename exports properly (QuickCV names yours Name‑CV.pdf automatically).",
+        ],
+      },
+    ],
+    faqs: [
+      ["Is one typo really a dealbreaker?", "Alone, maybe not — but typos cluster with careless bullets. Proofread like the job depends on it, because for detail‑heavy roles it does."],
+      ["Should I include hobbies?", "Only if they prove a job‑relevant skill (marathon → endurance for shift work is a stretch; captain of a team → leadership is fair game)."],
+      ["How many numbers should a CV have?", "Aim for at least one per experience bullet. If a bullet has no number, ask: how much, how many, how fast, how often?"],
+    ],
+  },
+  {
+    slug: "career-change-cv",
+    title: "Career Change CV: Reframe Your Experience",
+    description:
+      "Changing careers? Your experience isn’t irrelevant — it’s mislabelled. This guide shows how to reframe duties as transferable skills, lead with a functional‑hybrid structure, and write a summary that makes the switch sound like a promotion.",
+    minutes: "5 min read",
+    sections: [
+      {
+        heading: "Reframe, don’t apologise",
+        paragraphs: [
+          "Hiring managers don’t fear career changers; they fear unexplained gaps and doubt. Your summary should state the switch as a decision with a reason rooted in proof: “5 years in retail management, now moving my ops and people skills into logistics.”",
+        ],
+      },
+      {
+        heading: "Translate your old bullets",
+        paragraphs: ["Every duty has a transferable twin. Rewrite with the new industry’s vocabulary:"],
+        bullets: [
+          "Retail → “managed a team of 8, rotas and stock worth €40k/month” = operations + budgeting",
+          "Teacher → “planned lessons for 28 pupils” = project planning, stakeholder communication",
+          "Driver → “120 deliveries daily, zero claims” = route optimisation, reliability, cash handling",
+          "Call centre → “96% CSAT” = client success, de‑escalation, CRM discipline",
+        ],
+      },
+      {
+        heading: "Structure that reassures",
+        paragraphs: [
+          "Lead with a Skills section matched to the target advert (ATS‑friendly), then Experience reframed as above, then Education/courses. Add a Projects section for anything you’ve built in the new field — a course project, freelance work, volunteering — it bridges the credibility gap better than promises.",
+        ],
+      },
+      {
+        heading: "Address the gap head‑on (briefly)",
+        paragraphs: [
+          "One sentence in the summary is enough: what prompted the move and what you’ve done since (course, certification, portfolio). Don’t hide your previous industry — employers in it will find it in your history anyway, and the reframing shows you’ve thought it through.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Should I hide unrelated jobs?", "No — list them briefly with transferable bullets. Unexplained gaps worry recruiters more than honest history."],
+      ["Functional or chronological CV?", "Hybrid: Skills first (matched to the advert), then chronological experience reframed. Pure functional CVs make recruiters do too much work."],
+      ["What if I have zero experience in the new field?", "Projects, volunteering, freelance and courses count. Build one real artefact (site, portfolio, event) before applying."],
+    ],
+  },
+  {
+    slug: "no-experience-cv",
+    title: "CV With No Experience: Your First Job Guide",
+    description:
+      "No work history yet? Education, projects, volunteering and skills are a complete CV — if you present them like experience. Here’s the exact structure for students and first‑job seekers, with examples.",
+    minutes: "5 min read",
+    sections: [
+      {
+        heading: "What “experience” means at 18–25",
+        paragraphs: [
+          "Employers hiring for first jobs aren’t looking for a decade of history — they’re looking for evidence you show up, learn fast and treat people well. School projects, volunteering, part‑time work, family business help and clubs all count as evidence when written properly.",
+        ],
+      },
+      {
+        heading: "The structure that works",
+        paragraphs: ["Use this order on one page (the Minimal or Professional template fits perfectly):"],
+        bullets: [
+          "1. Name + target title (“Business Student — Seeking Internship”)",
+          "2. Summary: course, year, top skills, availability",
+          "3. Education first — school, course, grades/projects that shine",
+          "4. Projects & volunteering — written like jobs, with numbers",
+          "5. Skills (tools, languages, software) — ATS keywords live here",
+        ],
+      },
+      {
+        heading: "Write projects like jobs",
+        paragraphs: [
+          "A group project becomes: “Led a 5‑person team; delivered campaign plan graded 18/20; owned budget and slides.” Volunteering becomes: “Registration desk for 200‑person events; participant lists in Excel; zero lost sign‑ins.” Same verbs, same numbers, same credibility.",
+        ],
+      },
+      {
+        heading: "Skills employers actually hire students for",
+        paragraphs: ["Be specific and honest — level matters less than clarity:"],
+        bullets: [
+          "Tools: Excel/Sheets, Word, Canva, POS systems, social schedulers",
+          "Languages spoken at home — list all of them (a real Cape Verdean advantage)",
+          "Soft proof: punctuality (attendance award), responsibility (cash handling, keys held)",
+        ],
+      },
+    ],
+    faqs: [
+      ["Should I leave the Experience section empty?", "No — rename its contents: use Projects/Volunteering entries written as experience. An empty section looks unfinished; reframed projects look capable."],
+      ["Is a photo a good idea for a first CV?", "Optional. A neat, cropped photo helps in hospitality/retail; omit it for office/technical roles if you prefer."],
+      ["How long should a student CV be?", "One page, always. With less history, density is your friend — Compact or Minimal templates work beautifully."],
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
