@@ -238,7 +238,7 @@ export default function Builder() {
   }
 
   async function share() {
-    const url = `${window.location.origin}/s?d=${encodeCV({ ...data, language: lang })}`;
+    const url = `${window.location.origin}/s#d=${encodeCV({ ...data, language: lang })}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
