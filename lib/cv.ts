@@ -75,7 +75,13 @@ function safeText(value: unknown, max: number): string {
   return typeof value === "string" ? value.slice(0, max) : "";
 }
 function safeTextList(value: unknown, count: number, max: number): string[] {
-  return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string").slice(0, count).map((item) => item.slice(0, max)) : [];
+  return Array.isArray(value)
+    ? value
+        .filter((item): item is string => typeof item === "string")
+        .map((item) => item.slice(0, max).trim())
+        .filter((item) => item.length > 0)
+        .slice(0, count)
+    : [];
 }
 
 /** Normalize untrusted shared, imported, or cloud CV data before rendering. */

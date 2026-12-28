@@ -1,0 +1,71 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { extractKeywords, analyzeCVData } from "../lib/ats.ts";
+import { sanitizeCVData, sanitizePhoto } from "../lib/cv.ts";
+
+const JD =
+  "Marketing Specialist required. SEO and Google Analytics experience essential. Copywriting and social media skills required. We are looking for a strong communicator to join our team.";
+
+test("extractKeywords finds repeated terms and named skills, drops stopwords", () => {
+  const kw = extractKeywords(JD);
+  assert.ok(kw.includes("seo"), kw.join(","));
+  assert.ok(kw.includes("google analytics"), kw.join(","));
+  assert.ok(kw.includes("copywriting"), kw.join(","));
+  assert.ok(!kw.includes("the"));
+});
+
+test("analyzeCVData scores a matching CV higher than an unrelated one", () => {
+  const good = {
+    fullName: "Ana Silva", title: "Marketing Specialist", email: "ana@test.com", phone: "+238 991 00 00",
+    location: "Praia", website: "", photo: "", language: "en",
+    summary: "Marketing specialist with 4 years of experience growing local brands through SEO, Google Analytics and copywriting campaigns that lifted engagement 80%.",
+    skills: ["SEO", "Google Analytics", "Copywriting", "Social Media", "Email Marketing", "Content"],
+    languages: ["English"],
+    experience: [{ id: "e1", role: "Marketing Specialist", company: "Agency", start: "2022", end: "", current: true, description: "Grew engagement 80%\nRan campaigns with 3x ROAS" }],
+    education: [{ id: "d1", school: "UniCV", degree: "Bachelor", field: "Marketing", start: "2018", end: "2022", description: "" }],
+    projects: [], template: "professional", accent: "#1e3a5f",
+  };
+  const weak = { ...good, summary: "Hardworking team player looking for a job.", skills: ["Cooking"], experience: [{ id: "e1", role: "Helper", company: "Shop", start: "2022", end: "", current: true, description: "Helped out" }] };
+  const a = analyzeCVData(good, JD);
+  const b = analyzeCVData(weak, JD);
+  assert.ok(a.score > b.score, `${a.score} vs ${b.score}`);
+  assert.ok(a.matched.includes("seo") || a.matched.includes("google analytics"));
+  assert.ok(a.tips.length >= 1);
+});
+
+test("analyzeCVData tolerates empty job description", () => {
+  const result = analyzeCVData(
+    { fullName: "X", title: "", email: "", phone: "", location: "", website: "", photo: "", language: "en", summary: "", skills: [], languages: [], experience: [], education: [], projects: [], template: "professional", accent: "#000000" },
+    "",
+  );
+  assert.ok(result.score >= 0 && result.score <= 100);
+});
+
+test("sanitizePhoto rejects remote URLs and oversized data", () => {
+  // Remote URLs are rejected outright so the PDF renderer can never be
+  // tricked into fetching attacker-controlled images (SSRF).
+  assert.equal(sanitizePhoto("https://example.com/photo.jpg"), "");
+  assert.equal(sanitizePhoto("javascript:alert(1)"), "");
+  assert.equal(sanitizePhoto("data:text/html;base64,PHNjcmlwdD4="), "");
+  assert.equal(sanitizePhoto("data:image/png;base64," + "A".repeat(500000)), "");
+  assert.ok(sanitizePhoto("data:image/jpeg;base64,/9j/abc=") !== "");
+});
+
+test("sanitizeCVData bounds untrusted input", () => {
+  const dirty = sanitizeCVData({
+    fullName: "x".repeat(500),
+    template: "not-a-template",
+    language: "xx",
+    accent: "red",
+    photo: "https://example.com/a.jpg",
+    skills: ["ok", 42, ""],
+    experience: [{ role: "Dev", company: "Co", start: "2020", end: "", current: "yes", description: "Did things" }],
+  });
+  assert.equal(dirty.fullName.length, 120);
+  assert.equal(dirty.template, "professional");
+  assert.equal(dirty.language, "en");
+  assert.deepEqual(dirty.skills, ["ok"]);
+  assert.equal(dirty.experience[0].current, false);
+  // Remote photo URLs are stripped during sanitization (SSRF-safe).
+  assert.equal(dirty.photo, "");
+});
