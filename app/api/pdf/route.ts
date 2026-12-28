@@ -3,7 +3,6 @@ import CVDocument from "@/lib/pdf/CVDocument";
 import { pdfFilename } from "@/lib/download-pdf";
 import { sanitizeCVData, type CVData } from "@/lib/cv";
 
-export const runtime = "nodejs";
 const MAX_BODY_BYTES = 1_000_000;
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 12;
