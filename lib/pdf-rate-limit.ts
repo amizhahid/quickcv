@@ -15,22 +15,36 @@ const RATE_LIMIT_SCRIPT = [
  * Vercel overwrites x-forwarded-for with the visitor's public IP.
  * Only a keyed HMAC of that address is stored in Redis.
  */
-export async function isPdfRateLimited(request: Request): Promise<boolean> {
-  const url = process.env.UPSTASH_REDIS_REST_URL?.trim().replace(/\/$/, "");
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
-  if (!url || !token) {
-    throw new Error("PDF rate limiting is not configured.");
+/**
+ * Resolve the Upstash credentials pair to use. Production is configured
+ * with UPSTASH_REDIS_REST_*; Vercel Marketplace Redis (Preview) injects
+ * KV_REST_API_*. A pair is only used when its URL parses as HTTPS, so a
+ * stale/invalid primary entry falls through to the Marketplace pair
+ * instead of failing every request.
+ */
+function envPair(): { url: string; token: string } {
+  const candidates: [string | undefined, string | undefined][] = [
+    [process.env.UPSTASH_REDIS_REST_URL, process.env.UPSTASH_REDIS_REST_TOKEN],
+    [process.env.KV_REST_API_URL, process.env.KV_REST_API_TOKEN],
+  ];
+  let sawInvalid = false;
+  for (const [rawUrl, rawToken] of candidates) {
+    const url = rawUrl?.trim().replace(/\/$/, "");
+    const token = rawToken?.trim();
+    if (!url || !token) continue;
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === "https:") return { url, token };
+      sawInvalid = true;
+    } catch {
+      sawInvalid = true;
+    }
   }
+  throw new Error(sawInvalid ? "Upstash Redis REST URL is invalid." : "PDF rate limiting is not configured.");
+}
 
-  let parsedUrl: URL;
-  try {
-    parsedUrl = new URL(url);
-  } catch {
-    throw new Error("UPSTASH_REDIS_REST_URL is invalid.");
-  }
-  if (parsedUrl.protocol !== "https:") {
-    throw new Error("Upstash Redis REST URL must use HTTPS.");
-  }
+export async function isPdfRateLimited(request: Request): Promise<boolean> {
+  const { url, token } = envPair();
 
   const forwardedFor = request.headers.get("x-forwarded-for");
   const ip = forwardedFor?.split(",")[0]?.trim();
