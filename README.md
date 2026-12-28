@@ -3,13 +3,14 @@
 **Create CV → Share link → Download PDF.** Free, no signup needed.
 
 Build a professional CV in your browser: fill the form, watch a live A4
-preview, pick from 3 templates (Professional · Modern · Minimal) and 6 accent
+preview, pick from 6 templates (Professional · Modern · Minimal · Executive · Creative · Compact) and 10 accent
 colours, download a print-ready PDF, or copy a share link for LinkedIn,
 WhatsApp and email.
 
-See [PLAN.md](./PLAN.md) for the full project plan, roadmap (accounts +
-short links via Supabase in Phase 3, freemium later) and deployment guide
-for the `QuickCV.cv` domain on Vercel.
+See [PLAN.md](./PLAN.md) for the project plan and deployment notes.
+Cloud accounts, private/public CV links, ATS text matching, guides, job examples
+and server-generated PDFs are implemented; configure Supabase environment
+variables to enable cloud accounts.
 
 ## Quick start
 
