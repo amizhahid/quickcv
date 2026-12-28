@@ -34,7 +34,7 @@ REST endpoint and Standard token; never add either value to client-side code.
 
 After setting the variables, redeploy and test PDF generation. The limiter
 allows 12 PDF requests per client IP per 60-second window. It uses an atomic
-Redis Lua script and stores only a SHA-256 hash of the client IP.
+Redis Lua script and stores only a keyed HMAC of the client IP.
 
 ## Scripts
 
