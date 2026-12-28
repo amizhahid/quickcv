@@ -16,35 +16,37 @@ const RATE_LIMIT_SCRIPT = [
  * Only a keyed HMAC of that address is stored in Redis.
  */
 /**
- * Resolve the Upstash credentials pair to use. Production is configured
- * with UPSTASH_REDIS_REST_*; Vercel Marketplace Redis (Preview) injects
- * KV_REST_API_*. A pair is only used when its URL parses as HTTPS, so a
- * stale/invalid primary entry falls through to the Marketplace pair
- * instead of failing every request.
+ * Credential pairs to try, in order. Vercel Marketplace Redis injects
+ * KV_REST_API_* (Preview, provider-managed and verified working);
+ * Production is configured with UPSTASH_REDIS_*. A pair is only attempted
+ * when its URL parses as HTTPS, and auth failures (401/403) fall through
+ * to the next pair — so a stale/mismatched manual entry can never wedge
+ * the limiter when a working pair exists alongside it.
  */
-function envPair(): { url: string; token: string } {
+function envPairs(): { url: string; token: string }[] {
   const candidates: [string | undefined, string | undefined][] = [
-    [process.env.UPSTASH_REDIS_REST_URL, process.env.UPSTASH_REDIS_REST_TOKEN],
     [process.env.KV_REST_API_URL, process.env.KV_REST_API_TOKEN],
+    [process.env.UPSTASH_REDIS_REST_URL, process.env.UPSTASH_REDIS_REST_TOKEN],
   ];
-  let sawInvalid = false;
+  const pairs: { url: string; token: string }[] = [];
   for (const [rawUrl, rawToken] of candidates) {
     const url = rawUrl?.trim().replace(/\/$/, "");
     const token = rawToken?.trim();
     if (!url || !token) continue;
     try {
-      const parsed = new URL(url);
-      if (parsed.protocol === "https:") return { url, token };
-      sawInvalid = true;
+      if (new URL(url).protocol === "https:") pairs.push({ url, token });
     } catch {
-      sawInvalid = true;
+      /* try next candidate */
     }
   }
-  throw new Error(sawInvalid ? "Upstash Redis REST URL is invalid." : "PDF rate limiting is not configured.");
+  return pairs;
 }
 
 export async function isPdfRateLimited(request: Request): Promise<boolean> {
-  const { url, token } = envPair();
+  const pairs = envPairs();
+  if (pairs.length === 0) {
+    throw new Error("PDF rate limiting is not configured.");
+  }
 
   const forwardedFor = request.headers.get("x-forwarded-for");
   const ip = forwardedFor?.split(",")[0]?.trim();
@@ -52,45 +54,61 @@ export async function isPdfRateLimited(request: Request): Promise<boolean> {
     throw new Error("Trusted client IP is unavailable.");
   }
 
-  const ipHash = createHmac("sha256", token).update(ip).digest("hex");
   const window = Math.floor(Date.now() / WINDOW_MS);
-  const key = `quickcv:pdf:${ipHash}:${window}`;
+  let lastError: Error | null = null;
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify([
-      "EVAL",
-      RATE_LIMIT_SCRIPT,
-      "1",
-      key,
-      String(WINDOW_TTL_SECONDS),
-    ]),
-    cache: "no-store",
-    signal: AbortSignal.timeout(2_500),
-  });
+  for (const { url, token } of pairs) {
+    const ipHash = createHmac("sha256", token).update(ip).digest("hex");
+    const key = `quickcv:pdf:${ipHash}:${window}`;
 
-  if (!response.ok) {
-    throw new Error(`Upstash rate limiter returned HTTP ${response.status}.`);
+    let response: Response;
+    try {
+      response = await fetch(url, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify([
+          "EVAL",
+          RATE_LIMIT_SCRIPT,
+          "1",
+          key,
+          String(WINDOW_TTL_SECONDS),
+        ]),
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_500),
+      });
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error("Upstash fetch failed.");
+      continue;
+    }
+
+    if (response.status === 401 || response.status === 403) {
+      lastError = new Error(`Upstash rate limiter returned HTTP ${response.status}.`);
+      continue;
+    }
+    if (!response.ok) {
+      throw new Error(`Upstash rate limiter returned HTTP ${response.status}.`);
+    }
+
+    const payload: unknown = await response.json();
+    if (
+      !payload ||
+      typeof payload !== "object" ||
+      !("result" in payload) ||
+      (typeof payload.result !== "number" && typeof payload.result !== "string")
+    ) {
+      throw new Error("Upstash returned an invalid rate-limit response.");
+    }
+
+    const count = Number(payload.result);
+    if (!Number.isSafeInteger(count) || count < 1) {
+      throw new Error("Upstash returned an invalid request count.");
+    }
+
+    return count > MAX_REQUESTS_PER_WINDOW;
   }
 
-  const payload: unknown = await response.json();
-  if (
-    !payload ||
-    typeof payload !== "object" ||
-    !("result" in payload) ||
-    (typeof payload.result !== "number" && typeof payload.result !== "string")
-  ) {
-    throw new Error("Upstash returned an invalid rate-limit response.");
-  }
-
-  const count = Number(payload.result);
-  if (!Number.isSafeInteger(count) || count < 1) {
-    throw new Error("Upstash returned an invalid request count.");
-  }
-
-  return count > MAX_REQUESTS_PER_WINDOW;
+  throw lastError ?? new Error("PDF rate limiting is not configured.");
 }
