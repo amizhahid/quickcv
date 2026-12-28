@@ -55,7 +55,7 @@ export async function saveCVToCloud(params: {
       template: params.data.template,
       accent: params.data.accent,
       data: params.data,
-      is_public: params.isPublic ?? true,
+      is_public: params.isPublic ?? false,
       updated_at: new Date().toISOString(),
     })
     .select()

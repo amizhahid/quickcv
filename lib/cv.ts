@@ -58,14 +58,57 @@ export interface CVData {
   language: CvLanguage; // UI/CV heading language: en | pt | es | fr
 }
 
-/** Keep only safe photo values (bounded data URLs or https URLs). */
+/** Only bounded inline JPEG/PNG data is accepted. Remote image URLs are rejected
+ * so PDF generation never fetches attacker-controlled server-side URLs.
+ */
 export function sanitizePhoto(value: unknown): string {
-  if (typeof value !== "string") return "";
-  if (/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/=\s]+$/.test(value) && value.length <= 400_000) {
-    return value.replace(/\s/g, "");
-  }
-  if (/^https:\/\/\S+$/.test(value) && value.length <= 600) return value;
-  return "";
+  if (typeof value !== "string" || value.length > 400_000) return "";
+  const match = value.match(/^data:image\/(jpeg|png);base64,([a-zA-Z0-9+/]*={0,2})$/);
+  if (!match || match[2].length % 4 !== 0) return "";
+  return value;
+}
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};
+}
+function safeText(value: unknown, max: number): string {
+  return typeof value === "string" ? value.slice(0, max) : "";
+}
+function safeTextList(value: unknown, count: number, max: number): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string").slice(0, count).map((item) => item.slice(0, max)) : [];
+}
+
+/** Normalize untrusted shared, imported, or cloud CV data before rendering. */
+export function sanitizeCVData(value: unknown): CVData {
+  const raw = asRecord(value);
+  const base = emptyCV();
+  const items = (v: unknown) => Array.isArray(v) ? v.slice(0, 30).map(asRecord) : [];
+  return {
+    ...base,
+    fullName: safeText(raw.fullName, 120), title: safeText(raw.title, 160),
+    email: safeText(raw.email, 160), phone: safeText(raw.phone, 60),
+    location: safeText(raw.location, 160), website: safeText(raw.website, 240),
+    summary: safeText(raw.summary, 4000),
+    skills: safeTextList(raw.skills, 60, 100), languages: safeTextList(raw.languages, 30, 100),
+    experience: items(raw.experience).map((e, i) => ({
+      id: safeText(e.id, 80) || `exp-${i + 1}`, role: safeText(e.role, 160),
+      company: safeText(e.company, 200), start: safeText(e.start, 40),
+      end: safeText(e.end, 40), current: e.current === true, description: safeText(e.description, 6000),
+    })),
+    education: items(raw.education).map((e, i) => ({
+      id: safeText(e.id, 80) || `edu-${i + 1}`, school: safeText(e.school, 200),
+      degree: safeText(e.degree, 160), field: safeText(e.field, 200),
+      start: safeText(e.start, 40), end: safeText(e.end, 40), description: safeText(e.description, 3000),
+    })),
+    projects: items(raw.projects).map((p, i) => ({
+      id: safeText(p.id, 80) || `proj-${i + 1}`, name: safeText(p.name, 200),
+      link: safeText(p.link, 300), description: safeText(p.description, 4000),
+    })),
+    template: isTemplateId(raw.template) ? raw.template : "professional",
+    accent: typeof raw.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(raw.accent) ? raw.accent : ACCENTS[0].value,
+    photo: sanitizePhoto(raw.photo),
+    language: isCvLanguage(raw.language) ? raw.language : "en",
+  };
 }
 
 /** Most-used languages offered as quick-add chips in the builder. */
@@ -265,24 +308,12 @@ export function encodeCV(data: CVData): string {
 /** Decode a share payload. Returns null on any invalid/corrupt input. */
 export function decodeCV(encoded: string): CVData | null {
   try {
+    if (typeof encoded !== "string" || encoded.length === 0 || encoded.length > 120_000 || !/^[A-Za-z0-9_-]+$/.test(encoded)) return null;
     const b64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
     const padded = b64.padEnd(b64.length + ((4 - (b64.length % 4)) % 4), "=");
     const json = decodeURIComponent(escape(atob(padded)));
-    const parsed = JSON.parse(json) as Partial<CVData>;
-    const base = emptyCV();
-    return {
-      ...base,
-      ...parsed,
-      skills: Array.isArray(parsed.skills) ? parsed.skills : [],
-      languages: Array.isArray(parsed.languages) ? parsed.languages : [],
-      experience: Array.isArray(parsed.experience) ? parsed.experience : [],
-      education: Array.isArray(parsed.education) ? parsed.education : [],
-      projects: Array.isArray(parsed.projects) ? parsed.projects : [],
-      template: isTemplateId(parsed.template) ? parsed.template : "professional",
-      accent: typeof parsed.accent === "string" && parsed.accent ? parsed.accent : ACCENTS[0].value,
-      photo: sanitizePhoto(parsed.photo),
-      language: isCvLanguage(parsed.language) ? parsed.language : "en",
-    };
+    if (json.length > 90_000) return null;
+    return sanitizeCVData(JSON.parse(json));
   } catch {
     return null;
   }

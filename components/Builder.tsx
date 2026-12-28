@@ -24,7 +24,9 @@ import {
   type CVData, type TemplateId,
 } from "@/lib/cv";
 
-const STORAGE_KEY = "quickcv-draft-v1";
+const GUEST_STORAGE_KEY = "quickcv:guest-draft:v2";
+const LEGACY_STORAGE_KEY = "quickcv-draft-v1";
+const CLOUD_STORAGE_PREFIX = "quickcv:cloud-draft:";
 const inputCls =
   "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 placeholder:text-slate-400 sm:text-sm";
 const labelCls = "mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500";
@@ -43,7 +45,7 @@ export default function Builder() {
   const { lang, setLang, t } = useLanguage();
   const [slugInput, setSlugInput] = useState("");
   const [savedSlug, setSavedSlug] = useState("");
-  const [isPublic, setIsPublic] = useState(true);
+  const [isPublic, setIsPublic] = useState(false);
   const [cloudMsg, setCloudMsg] = useState("");
   const [cloudBusy, setCloudBusy] = useState(false);
   const [cloudCopied, setCloudCopied] = useState(false);
@@ -89,7 +91,7 @@ export default function Builder() {
             setData(withLang({ ...emptyCV(), ...row.data, photo: sanitizePhoto(row.data?.photo), ...accentPatch }));
             setSlugInput(row.slug);
             setSavedSlug(row.slug);
-            setIsPublic(row.is_public !== false);
+            setIsPublic(row.is_public === true);
           } else {
             setData(withLang(validTpl ? { ...sampleCV, template: validTpl, ...accentPatch } : { ...sampleCV, ...accentPatch }));
           }
@@ -108,7 +110,7 @@ export default function Builder() {
     }
 
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(GUEST_STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
       if (raw) {
         const saved = JSON.parse(raw) as CVData;
         setData(withLang({ ...emptyCV(), ...saved, photo: sanitizePhoto(saved.photo), ...accentPatch, ...(validTpl ? { template: validTpl } : {}) }));
@@ -128,13 +130,16 @@ export default function Builder() {
   useEffect(() => {
     if (!loaded) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      // Keep cloud working copies separate from the guest draft.
+      const key = savedSlug ? `${CLOUD_STORAGE_PREFIX}${savedSlug}` : GUEST_STORAGE_KEY;
+      localStorage.setItem(key, JSON.stringify(data));
+      if (!savedSlug) localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch {
       /* storage full/unavailable */
     }
     const timer = window.setTimeout(() => setSavedAt(Date.now()), 350);
     return () => window.clearTimeout(timer);
-  }, [data, loaded]);
+  }, [data, loaded, savedSlug]);
 
   const set = (patch: Partial<CVData>) => setData((d) => ({ ...d, ...patch }));
 
@@ -152,7 +157,7 @@ export default function Builder() {
   async function onPhotoFile(file: File | undefined) {
     if (!file) return;
     setPhotoMsg("");
-    if (!file.type.startsWith("image/")) {
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
       setPhotoMsg("Please choose an image file (JPG or PNG).");
       return;
     }
@@ -222,7 +227,7 @@ export default function Builder() {
     setData({ ...ex.data, language: lang });
     setSavedSlug("");
     setSlugInput("");
-    setIsPublic(true);
+    setIsPublic(false);
     setPhotoMsg("");
   }
 
