@@ -180,6 +180,13 @@ Code complete & deployed in guest-ready mode; activates when env vars are set:
       pages + footer links, honest stats strip on home, real CV previews in
       home template cards (no more mock bars), named colour presets on
       `/templates` + `?accent=` builder deep links
+- [x] Builder **job presets** ("Start from a job" picker over the 14 examples,
+      with overwrite confirm) + **autosave indicator** (Saved HH:MM in header)
+- [x] Dashboard **rename + slug edit** (`updateCVMetadata`, inline edit form,
+      uniqueness check before save)
+- [x] **Pricing page** `/pricing`: Free forever vs Pro (coming soon, planned
+      from €6/mo) with email waitlist (mailto — no DB table yet); Pricing in
+      shared header + sitemap
 - [x] i18n: EN / PT / ES / FR switcher (header + builder) — translates the main
       UI (nav, builder, share/public download), CV section headings
       (Profile/Experience/…) in preview + PDF, **and the full landing page**

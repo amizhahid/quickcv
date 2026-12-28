@@ -13,7 +13,7 @@ import { useUser } from "@/components/useUser";
 import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
-import { getJobExample } from "@/lib/examples";
+import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
 import { analyzeCVData } from "@/lib/ats";
 import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
@@ -51,6 +51,8 @@ export default function Builder() {
   const [pdfMsg, setPdfMsg] = useState("");
   const [photoMsg, setPhotoMsg] = useState("");
   const [jdText, setJdText] = useState("");
+  const [presetSlug, setPresetSlug] = useState("");
+  const [savedAt, setSavedAt] = useState<number | null>(null);
   const [cropUrl, setCropUrl] = useState("");
   const [cropOffset, setCropOffset] = useState({ x: 0, y: 0 });
   const [cropDisp, setCropDisp] = useState({ w: 0, h: 0 });
@@ -122,7 +124,7 @@ export default function Builder() {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  // Autosave
+  // Autosave (with a debounced "saved" timestamp for the indicator)
   useEffect(() => {
     if (!loaded) return;
     try {
@@ -130,6 +132,8 @@ export default function Builder() {
     } catch {
       /* storage full/unavailable */
     }
+    const timer = window.setTimeout(() => setSavedAt(Date.now()), 350);
+    return () => window.clearTimeout(timer);
   }, [data, loaded]);
 
   const set = (patch: Partial<CVData>) => setData((d) => ({ ...d, ...patch }));
@@ -208,6 +212,18 @@ export default function Builder() {
     );
     set({ photo: canvas.toDataURL("image/jpeg", 0.9) });
     endCrop();
+  }
+
+  function loadPreset() {
+    const ex = getJobExample(presetSlug);
+    if (!ex) return;
+    const hasContent = Boolean(data.fullName.trim() || data.experience.some((e) => e.role.trim() || e.company.trim()));
+    if (hasContent && !window.confirm(`Replace your current draft with the ${ex.jobLabel} example? Your current text will be replaced.`)) return;
+    setData({ ...ex.data, language: lang });
+    setSavedSlug("");
+    setSlugInput("");
+    setIsPublic(true);
+    setPhotoMsg("");
   }
 
   function addLanguage(langName: string) {
@@ -310,6 +326,7 @@ export default function Builder() {
     { label: "6+ skills listed", ok: data.skills.length >= 6 },
     { label: "Education added", ok: data.education.some((e) => e.school.trim()) },
   ];
+  const savedLabel = savedAt ? new Date(savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : null;
 
   return (
     <div className="min-h-screen bg-slate-100 print:min-h-0">
@@ -328,7 +345,10 @@ export default function Builder() {
             <div className="h-2 w-40 overflow-hidden rounded-full bg-slate-200">
               <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${score}%` }} />
             </div>
-            <span className="text-sm font-medium text-slate-600">{score}% {t.complete}</span>
+            <span className="text-sm font-medium text-slate-600">
+              {score}% {t.complete}
+              {savedLabel && <span className="font-normal text-slate-400"> · Saved {savedLabel}</span>}
+            </span>
           </div>
 
           <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -351,13 +371,42 @@ export default function Builder() {
           </div>
         </div>
         <p className="border-t border-slate-100 px-4 py-1.5 text-center text-xs text-slate-500 md:hidden">
-          {score}% {t.complete} · PDF downloads as a clean one-page A4 file
+          {score}% {t.complete}
+          {savedLabel ? ` · Saved ${savedLabel}` : ""} · PDF downloads as a clean one-page A4 file
         </p>
       </header>
 
       <main className="mx-auto grid max-w-[1600px] gap-6 p-4 lg:grid-cols-[520px_1fr] print:hidden">
         {/* ---------- FORM ---------- */}
         <div className="space-y-5">
+          {/* Job preset */}
+          <section className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
+            <h2 className="font-bold text-slate-900">Start from a job</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              Load a tailored example for your role, then make it yours — title, summary, skills and bullets included.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <select
+                aria-label="Choose a job example"
+                value={presetSlug}
+                onChange={(e) => setPresetSlug(e.target.value)}
+                className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-base text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
+              >
+                <option value="">Choose a job…</option>
+                {JOB_EXAMPLES.map((ex) => (
+                  <option key={ex.slug} value={ex.slug}>{ex.jobLabel}</option>
+                ))}
+              </select>
+              <button
+                onClick={loadPreset}
+                disabled={!presetSlug}
+                className="min-h-[40px] rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Load example
+              </button>
+            </div>
+          </section>
+
           {/* Template + accent */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="font-bold text-slate-900">{t.templateColour}</h2>

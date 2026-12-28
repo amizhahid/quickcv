@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Copy, ExternalLink, Eye, Files, FileText, Globe, Loader2, Lock, Pencil, Plus, Trash2 } from "lucide-react";
+import { Check, Copy, ExternalLink, Eye, Files, FileText, Globe, Loader2, Lock, Pencil, Plus, Tag, Trash2 } from "lucide-react";
 import AuthNav from "@/components/AuthNav";
 import Logo from "@/components/Logo";
 import { useUser } from "@/components/useUser";
-import { deleteCV, getCVBySlug, listUserCVs, saveCVToCloud, setCVVisibility, type SavedCVRow } from "@/lib/cloud-cvs";
+import { deleteCV, getCVBySlug, listUserCVs, saveCVToCloud, setCVVisibility, slugify, updateCVMetadata, type SavedCVRow } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
 
 export default function DashboardPage() {
@@ -16,6 +16,10 @@ export default function DashboardPage() {
   const [rows, setRows] = useState<SavedCVRow[] | null>(null);
   const [error, setError] = useState("");
   const [copiedId, setCopiedId] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editSlug, setEditSlug] = useState("");
+  const [editBusy, setEditBusy] = useState(false);
 
   useEffect(() => {
     if (isSupabaseConfigured && !loading && !user) router.replace("/login");
@@ -44,6 +48,38 @@ export default function DashboardPage() {
       setTimeout(() => setCopiedId(""), 2000);
     } catch {
       /* clipboard unavailable */
+    }
+  }
+
+  function startEdit(row: SavedCVRow) {
+    setError("");
+    setEditingId(row.id);
+    setEditTitle(row.title);
+    setEditSlug(row.slug);
+  }
+
+  async function saveEdit(row: SavedCVRow) {
+    const title = editTitle.trim() || row.title;
+    const slug = slugify(editSlug);
+    if (!slug) {
+      setError("The short link cannot be empty — use letters, numbers and hyphens.");
+      return;
+    }
+    setEditBusy(true);
+    try {
+      if (slug !== row.slug) {
+        const existing = await getCVBySlug(slug).catch(() => null);
+        if (existing && existing.id !== row.id) {
+          throw new Error("That short link is already taken — choose another slug.");
+        }
+      }
+      await updateCVMetadata({ id: row.id, title, slug });
+      setRows((rs) => (rs ? rs.map((r) => (r.id === row.id ? { ...r, title, slug, updated_at: new Date().toISOString() } : r)) : rs));
+      setEditingId(null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not save those changes.");
+    } finally {
+      setEditBusy(false);
     }
   }
 
@@ -136,26 +172,64 @@ export default function DashboardPage() {
               {(rows ?? []).map((row) => (
                 <div key={row.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
                   <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><FileText size={19} /></span>
-                  <div className="min-w-0 flex-1">
-                    <p className="flex flex-wrap items-center gap-2 font-bold text-slate-900">
-                      <span className="max-w-full truncate">{row.title}</span>
-                      <span
-                        className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                          row.is_public ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"
-                        }`}
+                  {editingId === row.id ? (
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <input
+                        aria-label="CV title"
+                        value={editTitle}
+                        onChange={(e) => setEditTitle(e.target.value)}
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base font-medium text-slate-900 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
+                      />
+                      <div className="flex items-center gap-1.5">
+                        <span className="shrink-0 font-mono text-sm text-slate-400">/c/</span>
+                        <input
+                          aria-label="Short link slug"
+                          value={editSlug}
+                          onChange={(e) => setEditSlug(e.target.value)}
+                          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-base text-slate-900 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="min-w-0 flex-1">
+                      <p className="flex flex-wrap items-center gap-2 font-bold text-slate-900">
+                        <span className="max-w-full truncate">{row.title}</span>
+                        <span
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                            row.is_public ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"
+                          }`}
+                        >
+                          {row.is_public ? <Globe size={11} /> : <Lock size={11} />}
+                          {row.is_public ? "Public" : "Private"}
+                        </span>
+                      </p>
+                      <p className="truncate text-sm text-slate-500">
+                        <span className="font-mono text-indigo-600">quickcv.cv/c/{row.slug}</span>
+                        {" · "}{row.template} · Updated {new Date(row.updated_at).toLocaleDateString()}
+                        {" · "}<Eye size={12} className="inline -mt-0.5" /> {row.views ?? 0} views
+                      </p>
+                    </div>
+                  )}
+                  {editingId === row.id ? (
+                    <div className="flex w-full gap-2 sm:w-auto">
+                      <button
+                        onClick={() => void saveEdit(row)}
+                        disabled={editBusy}
+                        className="flex min-h-[40px] flex-1 items-center justify-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60 sm:flex-initial"
                       >
-                        {row.is_public ? <Globe size={11} /> : <Lock size={11} />}
-                        {row.is_public ? "Public" : "Private"}
-                      </span>
-                    </p>
-                    <p className="truncate text-sm text-slate-500">
-                      <span className="font-mono text-indigo-600">quickcv.cv/c/{row.slug}</span>
-                      {" · "}{row.template} · Updated {new Date(row.updated_at).toLocaleDateString()}
-                      {" · "}<Eye size={12} className="inline -mt-0.5" /> {row.views ?? 0} views
-                    </p>
-                  </div>
-                  <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
-                    <Link href={`/c/${row.slug}`} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                        <Check size={14} /> {editBusy ? "Saving…" : "Save"}
+                      </button>
+                      <button
+                        onClick={() => setEditingId(null)}
+                        disabled={editBusy}
+                        className="flex min-h-[40px] flex-1 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 sm:flex-initial"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
+                      <Link href={`/c/${row.slug}`} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
                       <ExternalLink size={14} /> View
                     </Link>
                     <button onClick={() => void copyLink(row.slug, row.id)} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
@@ -176,10 +250,14 @@ export default function DashboardPage() {
                       {row.is_public ? <Lock size={14} /> : <Globe size={14} />}
                       {row.is_public ? "Make private" : "Make public"}
                     </button>
+                    <button onClick={() => startEdit(row)} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                      <Tag size={14} /> Rename
+                    </button>
                     <button onClick={() => void remove(row)} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-rose-600 hover:bg-rose-50">
                       <Trash2 size={14} /> Delete
                     </button>
-                  </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

@@ -84,6 +84,16 @@ export async function updateCVInCloud(params: {
   if (error) throw friendlyError(error);
 }
 
+/** Rename a CV and/or change its short-link slug (owner only, RLS + unique constraint). */
+export async function updateCVMetadata(params: { id: string; title?: string; slug?: string }): Promise<void> {
+  const db = requireClient();
+  const patch: Record<string, unknown> = { updated_at: new Date().toISOString() };
+  if (params.title !== undefined) patch.title = params.title;
+  if (params.slug !== undefined) patch.slug = params.slug;
+  const { error } = await db.from("cvs").update(patch).eq("id", params.id);
+  if (error) throw friendlyError(error);
+}
+
 /** Toggle a CV between public (anyone with the link) and private (owner only). */
 export async function setCVVisibility(id: string, isPublic: boolean): Promise<void> {
   const db = requireClient();

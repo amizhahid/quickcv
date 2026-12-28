@@ -9,6 +9,7 @@ export interface SiteHeaderLabels {
   examples?: string;
   guides?: string;
   ats?: string;
+  pricing?: string;
   faq?: string;
   create?: string;
 }
@@ -19,7 +20,7 @@ export default function SiteHeader({
   labels = {},
   showAnchors = false,
 }: {
-  active?: "templates" | "examples" | "guides" | "ats" | "home";
+  active?: "templates" | "examples" | "guides" | "ats" | "pricing" | "home";
   labels?: SiteHeaderLabels;
   showAnchors?: boolean;
 }) {
@@ -39,6 +40,7 @@ export default function SiteHeader({
           <Link href="/examples" className={cls("examples")}>{labels.examples ?? "Examples"}</Link>
           <Link href="/guides" className={cls("guides")}>{labels.guides ?? "Guides"}</Link>
           <Link href="/ats" className={cls("ats")}>{labels.ats ?? "ATS Checker"}</Link>
+          <Link href="/pricing" className={cls("pricing")}>{labels.pricing ?? "Pricing"}</Link>
           {showAnchors && (
             <a href="#faq" className={cls("faq")}>{labels.faq ?? "FAQ"}</a>
           )}
