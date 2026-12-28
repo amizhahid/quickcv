@@ -1,104 +1,96 @@
 import { renderToBuffer } from "@react-pdf/renderer";
 import CVDocument from "@/lib/pdf/CVDocument";
 import { pdfFilename } from "@/lib/download-pdf";
-import { ACCENTS, emptyCV, isCvLanguage, isTemplateId, sanitizePhoto, type CVData, type TemplateId } from "@/lib/cv";
+import { sanitizeCVData, type CVData } from "@/lib/cv";
 
-function str(value: unknown, max: number): string {
-  return typeof value === "string" ? value.slice(0, max) : "";
+export const runtime = "nodejs";
+const MAX_BODY_BYTES = 1_000_000;
+const WINDOW_MS = 60_000;
+const MAX_REQUESTS_PER_WINDOW = 12;
+const MAX_CONCURRENT_RENDERS = 3;
+// Per-instance burst protection. Serverless instances do not share memory;
+// configure a shared edge/KV limiter for a strict global quota.
+const requests = new Map<string, { start: number; count: number }>();
+let activeRenders = 0;
+
+function requestKey(request: Request): string {
+  const ip = request.headers.get("x-vercel-forwarded-for") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") || "unknown";
+  return ip.slice(0, 100);
 }
-
-function strList(value: unknown, maxItems: number, maxLen: number): string[] {
-  if (!Array.isArray(value)) return [];
-  return value
-    .filter((v): v is string => typeof v === "string")
-    .map((v) => v.slice(0, maxLen))
-    .filter((v) => v.trim().length > 0)
-    .slice(0, maxItems);
+function isRateLimited(request: Request): boolean {
+  const key = requestKey(request);
+  const now = Date.now();
+  const current = requests.get(key);
+  if (!current || now - current.start >= WINDOW_MS) {
+    requests.set(key, { start: now, count: 1 });
+    if (requests.size > 2_000) {
+      for (const [entry, value] of requests) if (now - value.start >= WINDOW_MS) requests.delete(entry);
+    }
+    return false;
+  }
+  current.count += 1;
+  return current.count > MAX_REQUESTS_PER_WINDOW;
 }
-
-function idOf(value: unknown, fallback: string): string {
-  return typeof value === "string" && value.trim() ? value.slice(0, 80) : fallback;
-}
-
-/** Coerce an untrusted request body into a bounded, well-formed CVData. */
-function sanitizeCV(input: unknown): CVData {
-  const raw = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
-  const base = emptyCV();
-  const template: TemplateId = isTemplateId(raw.template) ? raw.template : "professional";
-  const accent =
-    typeof raw.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(raw.accent) ? raw.accent : ACCENTS[0].value;
-
-  const listOf = (value: unknown) => (Array.isArray(value) ? value.slice(0, 30) : []);
-
-  return {
-    ...base,
-    fullName: str(raw.fullName, 120),
-    title: str(raw.title, 160),
-    email: str(raw.email, 160),
-    phone: str(raw.phone, 60),
-    location: str(raw.location, 160),
-    website: str(raw.website, 240),
-    summary: str(raw.summary, 4000),
-    skills: strList(raw.skills, 60, 100),
-    languages: strList(raw.languages, 30, 100),
-    experience: listOf(raw.experience).map((item, i) => {
-      const e = (item && typeof item === "object" ? item : {}) as Record<string, unknown>;
-      return {
-        id: idOf(e.id, `exp-${i + 1}`),
-        role: str(e.role, 160),
-        company: str(e.company, 200),
-        start: str(e.start, 40),
-        end: str(e.end, 40),
-        current: e.current === true,
-        description: str(e.description, 6000),
-      };
-    }),
-    education: listOf(raw.education).map((item, i) => {
-      const e = (item && typeof item === "object" ? item : {}) as Record<string, unknown>;
-      return {
-        id: idOf(e.id, `edu-${i + 1}`),
-        school: str(e.school, 200),
-        field: str(e.field, 200),
-        degree: str(e.degree, 160),
-        start: str(e.start, 40),
-        end: str(e.end, 40),
-        description: str(e.description, 3000),
-      };
-    }),
-    projects: listOf(raw.projects).map((item, i) => {
-      const p = (item && typeof item === "object" ? item : {}) as Record<string, unknown>;
-      return {
-        id: idOf(p.id, `proj-${i + 1}`),
-        name: str(p.name, 200),
-        link: str(p.link, 300),
-        description: str(p.description, 4000),
-      };
-    }),
-    template,
-    accent,
-    photo: sanitizePhoto(raw.photo),
-    language: isCvLanguage(raw.language) ? raw.language : "en",
-  };
+async function readBoundedJson(request: Request): Promise<unknown> {
+  const declared = Number(request.headers.get("content-length") || 0);
+  if (declared > MAX_BODY_BYTES) throw new Error("BODY_TOO_LARGE");
+  if (!request.body) throw new Error("INVALID_BODY");
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const part = await reader.read();
+      if (part.done) break;
+      total += part.value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel();
+        throw new Error("BODY_TOO_LARGE");
+      }
+      chunks.push(part.value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return JSON.parse(new TextDecoder().decode(bytes));
 }
 
 export async function POST(request: Request) {
+  if (request.headers.get("content-type")?.toLowerCase().split(";")[0] !== "application/json") {
+    return Response.json({ error: "Content-Type must be application/json." }, { status: 415 });
+  }
+  if (isRateLimited(request)) {
+    return Response.json({ error: "Too many PDF requests. Please wait a minute and try again." }, {
+      status: 429, headers: { "Retry-After": "60", "Cache-Control": "no-store" },
+    });
+  }
+  if (activeRenders >= MAX_CONCURRENT_RENDERS) {
+    return Response.json({ error: "PDF service is busy. Please try again shortly." }, {
+      status: 503, headers: { "Retry-After": "10", "Cache-Control": "no-store" },
+    });
+  }
   let data: CVData;
   try {
-    data = sanitizeCV(await request.json());
-  } catch {
-    return Response.json({ error: "Invalid CV data." }, { status: 400 });
+    data = sanitizeCVData(await readBoundedJson(request));
+  } catch (error) {
+    const tooLarge = error instanceof Error && error.message === "BODY_TOO_LARGE";
+    return Response.json({ error: tooLarge ? "CV data is too large. Reduce photo or content size." : "Invalid CV data." }, {
+      status: tooLarge ? 413 : 400,
+    });
   }
-
+  activeRenders += 1;
   try {
-    // @react-pdf requires the <Document> element itself; CVDocument is a
-    // pure function (no hooks) returning that element.
     const buffer = await renderToBuffer(CVDocument({ data }));
     const filename = pdfFilename(data);
     return new Response(new Uint8Array(buffer), {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition":
-          `attachment; filename="${filename}"; filename*=UTF-8''${encodeURIComponent(filename)}`,
+        "Content-Disposition": "attachment; filename=\"" + filename + "\"; filename*=UTF-8''" + encodeURIComponent(filename),
         "Content-Length": String(buffer.length),
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
@@ -107,5 +99,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("[api/pdf] generation failed", error);
     return Response.json({ error: "Could not generate the PDF." }, { status: 500 });
+  } finally {
+    activeRenders -= 1;
   }
 }
