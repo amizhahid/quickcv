@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
 
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 12;
@@ -13,7 +13,7 @@ const RATE_LIMIT_SCRIPT = [
 /**
  * Shared, atomic PDF rate limit backed by Upstash Redis REST.
  * Vercel overwrites x-forwarded-for with the visitor's public IP.
- * Only a one-way hash of that address is stored in Redis.
+ * Only a keyed HMAC of that address is stored in Redis.
  */
 export async function isPdfRateLimited(request: Request): Promise<boolean> {
   const url = process.env.UPSTASH_REDIS_REST_URL?.trim().replace(/\/$/, "");
@@ -38,7 +38,7 @@ export async function isPdfRateLimited(request: Request): Promise<boolean> {
     throw new Error("Trusted client IP is unavailable.");
   }
 
-  const ipHash = createHash("sha256").update(ip).digest("hex");
+  const ipHash = createHmac("sha256", token).update(ip).digest("hex");
   const window = Math.floor(Date.now() / WINDOW_MS);
   const key = `quickcv:pdf:${ipHash}:${window}`;
 
