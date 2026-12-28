@@ -43,6 +43,7 @@ export async function saveCVToCloud(params: {
   slug: string;
   title: string;
   data: CVData;
+  isPublic?: boolean;
 }): Promise<SavedCVRow> {
   const db = requireClient();
   const { data, error } = await db
@@ -54,7 +55,7 @@ export async function saveCVToCloud(params: {
       template: params.data.template,
       accent: params.data.accent,
       data: params.data,
-      is_public: true,
+      is_public: params.isPublic ?? true,
       updated_at: new Date().toISOString(),
     })
     .select()
@@ -68,18 +69,28 @@ export async function updateCVInCloud(params: {
   id: string;
   title: string;
   data: CVData;
+  isPublic?: boolean;
 }): Promise<void> {
+  const db = requireClient();
+  const patch: Record<string, unknown> = {
+    title: params.title,
+    template: params.data.template,
+    accent: params.data.accent,
+    data: params.data,
+    updated_at: new Date().toISOString(),
+  };
+  if (typeof params.isPublic === "boolean") patch.is_public = params.isPublic;
+  const { error } = await db.from("cvs").update(patch).eq("id", params.id);
+  if (error) throw friendlyError(error);
+}
+
+/** Toggle a CV between public (anyone with the link) and private (owner only). */
+export async function setCVVisibility(id: string, isPublic: boolean): Promise<void> {
   const db = requireClient();
   const { error } = await db
     .from("cvs")
-    .update({
-      title: params.title,
-      template: params.data.template,
-      accent: params.data.accent,
-      data: params.data,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", params.id);
+    .update({ is_public: isPublic, updated_at: new Date().toISOString() })
+    .eq("id", id);
   if (error) throw friendlyError(error);
 }
 

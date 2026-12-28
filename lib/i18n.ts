@@ -355,6 +355,7 @@ export interface LandingStrings {
   footerTagline: string;
   startCv: string;
   examplesLink: string;
+  guidesLink: string;
 }
 
 export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
@@ -406,6 +407,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     footerTagline: "Create · Share · Download — made with ♥ for job seekers everywhere.",
     startCv: "Start your CV",
     examplesLink: "CV examples by job",
+    guidesLink: "CV guides",
   },
   pt: {
     navHow: "Como funciona",
@@ -455,6 +457,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     footerTagline: "Criar · Partilhar · Descarregar — feito com ♥ para quem procura emprego.",
     startCv: "Começar o CV",
     examplesLink: "Exemplos de CV por profissão",
+    guidesLink: "Guias de CV",
   },
   es: {
     navHow: "Cómo funciona",
@@ -504,6 +507,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     footerTagline: "Crear · Compartir · Descargar — hecho con ♥ para quienes buscan empleo.",
     startCv: "Empezar mi CV",
     examplesLink: "Ejemplos de CV por trabajo",
+    guidesLink: "Guías de CV",
   },
   fr: {
     navHow: "Comment ça marche",
@@ -553,5 +557,6 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     footerTagline: "Créer · Partager · Télécharger — fait avec ♥ pour les chercheurs d’emploi.",
     startCv: "Commencer mon CV",
     examplesLink: "Exemples de CV par métier",
+    guidesLink: "Guides de CV",
   },
 };

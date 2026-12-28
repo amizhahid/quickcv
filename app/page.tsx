@@ -230,6 +230,9 @@ export default function Home() {
           <Link href="/examples" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
             {L.examplesLink} <ArrowRight size={16} />
           </Link>
+          <Link href="/guides" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
+            {L.guidesLink} <ArrowRight size={16} />
+          </Link>
         </p>
       </section>
 

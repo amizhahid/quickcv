@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Copy, ExternalLink, Eye, FileText, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import { Check, Copy, ExternalLink, Eye, Files, FileText, Globe, Loader2, Lock, Pencil, Plus, Trash2 } from "lucide-react";
 import AuthNav from "@/components/AuthNav";
 import Logo from "@/components/Logo";
 import { useUser } from "@/components/useUser";
-import { deleteCV, listUserCVs, type SavedCVRow } from "@/lib/cloud-cvs";
+import { deleteCV, getCVBySlug, listUserCVs, saveCVToCloud, setCVVisibility, type SavedCVRow } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
 
 export default function DashboardPage() {
@@ -44,6 +44,38 @@ export default function DashboardPage() {
       setTimeout(() => setCopiedId(""), 2000);
     } catch {
       /* clipboard unavailable */
+    }
+  }
+
+  async function toggleVisibility(row: SavedCVRow) {
+    const next = !row.is_public;
+    try {
+      await setCVVisibility(row.id, next);
+      setRows((rs) => (rs ? rs.map((r) => (r.id === row.id ? { ...r, is_public: next } : r)) : rs));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not change visibility.");
+    }
+  }
+
+  async function duplicate(row: SavedCVRow) {
+    if (!user) return;
+    try {
+      let candidate = `${row.slug}-copy`;
+      let n = 2;
+      while (await getCVBySlug(candidate).catch(() => null)) {
+        candidate = `${row.slug}-copy-${n}`;
+        n += 1;
+        if (n > 20) throw new Error("Could not find a free short link for the copy — rename the original slug first.");
+      }
+      const saved = await saveCVToCloud({
+        userId: user.id,
+        slug: candidate,
+        title: `${row.title} (copy)`,
+        data: JSON.parse(JSON.stringify(row.data)),
+        isPublic: row.is_public,
+      });
+      setRows((rs) => [saved, ...(rs ?? [])]);    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not duplicate this CV.");
     }
   }
 
@@ -105,7 +137,17 @@ export default function DashboardPage() {
                 <div key={row.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
                   <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><FileText size={19} /></span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold text-slate-900">{row.title}</p>
+                    <p className="flex flex-wrap items-center gap-2 font-bold text-slate-900">
+                      <span className="max-w-full truncate">{row.title}</span>
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          row.is_public ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"
+                        }`}
+                      >
+                        {row.is_public ? <Globe size={11} /> : <Lock size={11} />}
+                        {row.is_public ? "Public" : "Private"}
+                      </span>
+                    </p>
                     <p className="truncate text-sm text-slate-500">
                       <span className="font-mono text-indigo-600">quickcv.cv/c/{row.slug}</span>
                       {" · "}{row.template} · Updated {new Date(row.updated_at).toLocaleDateString()}
@@ -123,6 +165,17 @@ export default function DashboardPage() {
                     <Link href={`/builder?load=${row.slug}`} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
                       <Pencil size={14} /> Edit
                     </Link>
+                    <button onClick={() => void duplicate(row)} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                      <Files size={14} /> Duplicate
+                    </button>
+                    <button
+                      onClick={() => void toggleVisibility(row)}
+                      title={row.is_public ? "Anyone with the link can view this CV" : "Only you (signed in) can view this CV"}
+                      className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      {row.is_public ? <Lock size={14} /> : <Globe size={14} />}
+                      {row.is_public ? "Make private" : "Make public"}
+                    </button>
                     <button onClick={() => void remove(row)} className="flex min-h-[40px] items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-rose-600 hover:bg-rose-50">
                       <Trash2 size={14} /> Delete
                     </button>

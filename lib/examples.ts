@@ -221,6 +221,288 @@ export const JOB_EXAMPLES: JobExample[] = [
       projects: [],
     },
   },
+  {
+    slug: "nurse",
+    heading: "Nurse CV Example",
+    jobLabel: "Registered Nurse",
+    description:
+      "A nurse CV example for hospital and clinic roles — clinical skills, certifications and patient outcomes up front, in a calm professional layout.",
+    highlights: [
+      "Licences, certifications and clinical skills listed first",
+      "Patient‑load and outcome numbers hiring managers look for",
+      "Professional template that prints cleanly for HR files",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Edna Monteiro",
+      title: "Registered Nurse",
+      email: "edna.monteiro@email.com",
+      phone: "+238 991 33 44",
+      location: "Praia, Cabo Verde",
+      website: "",
+      template: "professional",
+      accent: "#047857",
+      summary:
+        "Registered nurse with 5 years in medical‑surgical and emergency care. Calm under pressure, meticulous with medication and records, and trusted by patients and families.",
+      skills: ["Patient Care", "Medication Administration", "IV Therapy", "Triage", "Wound Care", "Patient Records", "BLS Certified"],
+      languages: ["Portuguese (Native)", "Cape Verdean Creole (Native)", "English (Conversational)"],
+      experience: [
+        exp("n-exp-1", "Registered Nurse — Medical/Surgical", "Hospital Dr. Agostinho Neto", "2022", "", true, "Care for 8–10 patients per shift, including post‑operative monitoring\nZero medication errors in 3 years (double‑check audits)\nPrecepted 4 new graduate nurses"),
+        exp("n-exp-2", "Nurse — Emergency Department", "Hospital Dr. Agostinho Neto", "2020", "2022", false, "Triaged 30+ patients daily during peak periods\nSupported trauma and cardiac emergency protocols"),
+      ],
+      education: [
+        { id: "n-edu-1", school: "Universidade de Cabo Verde", degree: "Bachelor", field: "Nursing", start: "2015", end: "2019", description: "Licensed by the Ordem dos Enfermeiros. BLS/ACLS certified." },
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "accountant",
+    heading: "Accountant CV Example",
+    jobLabel: "Accountant",
+    description:
+      "An accountant CV example built on accuracy and software — reconciliations, VAT, payroll and audit support in the Compact ATS‑safe layout.",
+    highlights: [
+      "Reconciliation, VAT and payroll keywords for ATS matching",
+      "Software stack (Excel, Primavera/Sage‑style tools) up front",
+      "Compact one‑page layout suits long, precise histories",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Pedro Tavares",
+      title: "Accountant",
+      email: "pedro.tavares@email.com",
+      phone: "+238 991 55 66",
+      location: "Praia, Cabo Verde",
+      website: "",
+      template: "compact",
+      accent: "#1e3a5f",
+      summary:
+        "Accountant with 6 years in SMEs and audit support — monthly closings, VAT and payroll for 40+ companies. Accurate to the centavo, calm at deadlines.",
+      skills: ["Financial Reporting", "VAT & Tax", "Payroll", "Reconciliations", "Excel (Advanced)", "Primavera", "Audit Support"],
+      languages: ["Portuguese (Native)", "English (Professional)"],
+      experience: [
+        exp("ac-exp-1", "Accountant", "Contabilidade Atlântico Lda", "2021", "", true, "Monthly closing for 40+ SME clients, always on deadline\nVAT filings reconciled with zero penalties in 2024\nReduced closing time from 12 to 7 days with checklists"),
+        exp("ac-exp-2", "Accounting Assistant", "Hotel Group — Finance Dept.", "2018", "2021", false, "Daily cash‑up and bank reconciliations (3 properties)\nAccounts payable: 200+ invoices monthly"),
+      ],
+      education: [
+        { id: "ac-edu-1", school: "Universidade de Cabo Verde", degree: "Bachelor", field: "Accounting & Finance", start: "2014", end: "2018", description: "Member‑track training in national GAAP (SNCR)." },
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "engineer",
+    heading: "Engineer CV Example",
+    jobLabel: "Civil Engineer",
+    description:
+      "An engineer CV example for construction and infrastructure roles — projects, sites and certifications quantified, in the Modern layout engineers recognise.",
+    highlights: [
+      "Project sizes, budgets and deadlines in every bullet",
+      "Licences and site certifications easy to find",
+      "Modern sidebar keeps skills scannable for recruiters",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Miguel Duarte",
+      title: "Civil Engineer",
+      email: "miguel.duarte@email.com",
+      phone: "+238 991 77 88",
+      location: "Praia, Cabo Verde",
+      website: "linkedin.com/in/miguelduarte",
+      template: "modern",
+      accent: "#1d4ed8",
+      summary:
+        "Civil engineer with 7 years delivering roads, water networks and buildings across Santiago and Sal. I manage sites, budgets and contractors — safely and on schedule.",
+      skills: ["Project Management", "AutoCAD", "Site Supervision", "Budgeting", "Water Networks", "Health & Safety", "Tendering"],
+      languages: ["Portuguese (Native)", "English (Fluent)", "French (Basic)"],
+      experience: [
+        exp("e-exp-1", "Civil Engineer — Site Manager", "Construtora Atlântico", "2021", "", true, "Delivered €2.4M road rehabilitation, 6 weeks early\nCoordinated 45‑person site team, zero lost‑time accidents\nCut material waste 12% via revised ordering"),
+        exp("e-exp-2", "Design Engineer", "Engenharia Municipal", "2017", "2021", false, "Designed drainage for 3 municipal zones (8 km network)\nAutoCAD shop drawings for 20+ structures"),
+      ],
+      education: [
+        { id: "e-edu-1", school: "Instituto Superior de Engenharia de Lisboa", degree: "Master", field: "Civil Engineering", start: "2012", end: "2017", description: "Specialisation in hydraulics. Ordem dos Engenheiros member." },
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "customer-service",
+    heading: "Customer Service CV Example",
+    jobLabel: "Customer Service Representative",
+    description:
+      "A customer service CV example focused on satisfaction scores, first‑contact resolution and languages — in the friendly Professional template.",
+    highlights: [
+      "CSAT, response‑time and resolution numbers up front",
+      "Languages and channels (phone, chat, email) made explicit",
+      "Warm Professional layout that suits service brands",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Sandra Lopes",
+      title: "Customer Service Representative",
+      email: "sandra.lopes@email.com",
+      phone: "+238 991 99 00",
+      location: "Sal, Cabo Verde (Remote)",
+      website: "",
+      template: "professional",
+      accent: "#0f766e",
+      summary:
+        "Customer service representative with 4 years in travel and telecom support. 96% CSAT, calm on difficult calls, fluent in PT/EN/FR — customers ask for me by name.",
+      skills: ["Customer Support", "Complaint Handling", "Live Chat", "CRM Systems", "Active Listening", "De‑escalation"],
+      languages: ["Portuguese (Native)", "English (Fluent)", "French (Fluent)", "German (Basic)"],
+      experience: [
+        exp("cs-exp-1", "Customer Service Representative", "Tour Operator — Remote", "2022", "", true, "96% CSAT across 3,000+ contacts (phone/chat/email)\n88% first‑contact resolution\nTrained 6 new agents on de‑escalation scripts"),
+        exp("cs-exp-2", "Support Agent", "Telecom Retail", "2020", "2022", false, "Handled billing queries: 60+ per day, <2% escalations\nPromoted from shop floor to phone support in 8 months"),
+      ],
+      education: [
+        { id: "cs-edu-1", school: "Escola Secundária do Sal", degree: "Secondary", field: "Humanities", start: "2016", end: "2019", description: "Customer‑service excellence award, final year." },
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "student",
+    heading: "Student CV Example (First Job)",
+    jobLabel: "Student / First Job",
+    description:
+      "A student CV example with no work history yet — education, projects, volunteering and skills presented so a first employer can say yes with confidence.",
+    highlights: [
+      "Projects and volunteering instead of missing experience",
+      "Skills and languages employers hire students for",
+      "Minimal template that looks polished with little history",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Aline Barros",
+      title: "Business Student — Seeking Internship",
+      email: "aline.barros@email.com",
+      phone: "+238 991 11 22",
+      location: "Praia, Cabo Verde",
+      website: "linkedin.com/in/alinebarros",
+      template: "minimal",
+      accent: "#6d28d9",
+      summary:
+        "Business student (Year 3) looking for a first internship. Organised, quick with Excel and social media, and already tested through volunteering and group projects.",
+      skills: ["Microsoft Excel", "Social Media", "Research", "Teamwork", "Canva", "Event Support", "Data Entry"],
+      languages: ["Portuguese (Native)", "English (Fluent)"],
+      experience: [
+        exp("st-exp-1", "Volunteer — Events Team", "Câmara Municipal da Praia", "2023", "2024", false, "Helped run 5 community events (200+ attendees)\nRegistration desk and participant lists in Excel"),
+        exp("st-exp-2", "Group Project Lead — Marketing", "Universidade de Cabo Verde", "2024", "", true, "Led 5‑person team; delivered campaign plan graded 18/20\nSplit research, budget and presentation roles"),
+      ],
+      education: [
+        { id: "st-edu-1", school: "Universidade de Cabo Verde", degree: "Bachelor (in progress)", field: "Business Administration", start: "2022", end: "2026", description: "GPA 15/20. Marketing and entrepreneurship focus." },
+      ],
+      projects: [
+        { id: "st-proj-1", name: "Student Market Day", link: "", description: "Organised a student‑run market stall event; recruited 12 vendors." },
+      ],
+    },
+  },
+  {
+    slug: "receptionist",
+    heading: "Receptionist CV Example",
+    jobLabel: "Receptionist",
+    description:
+      "A receptionist CV example highlighting first impressions, switchboard and booking systems, and languages — in a tidy Minimal layout hotels love.",
+    highlights: [
+      "Front‑desk systems (PMS, switchboard, bookings) named",
+      "Grooming‑appropriate, concise one‑page presentation",
+      "Languages front and centre for guest‑facing roles",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Jessica Fortes",
+      title: "Receptionist",
+      email: "jessica.fortes@email.com",
+      phone: "+238 991 44 33",
+      location: "Santa Maria, Sal",
+      website: "",
+      template: "minimal",
+      accent: "#334155",
+      summary:
+        "Receptionist with 3 years in hotels and clinics — the calm first voice of the business. Fast check‑ins, accurate bookings, guests who remember my name.",
+      skills: ["Front Desk", "PMS / Booking Systems", "Switchboard", "Check‑in/out", "Cash Handling", "Guest Relations"],
+      languages: ["Portuguese (Native)", "English (Fluent)", "French (Conversational)", "German (Basic)"],
+      experience: [
+        exp("r-exp-1", "Receptionist", "Hotel Residencial Atlântico", "2022", "", true, "First contact for 80+ guests daily across PT/EN/FR\nCheck‑in errors under 1% (audit counts)\nNight audit support and cash balancing"),
+        exp("r-exp-2", "Clinic Receptionist", "Clínica Santa Maria", "2021", "2022", false, "Scheduled 40+ appointments daily, reminder calls cut no‑shows 30%"),
+      ],
+      education: [
+        { id: "r-edu-1", school: "Escola Profissional do Sal", degree: "Professional Course", field: "Tourism & Hospitality", start: "2019", end: "2021", description: "Front‑office operations specialisation." },
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "manager",
+    heading: "Manager CV Example",
+    jobLabel: "Operations Manager",
+    description:
+      "A manager CV example for operations and team leads — budgets owned, teams grown and processes improved, in the Executive template.",
+    highlights: [
+      "Budget size, team size and savings quantified",
+      "Leadership scope clear in the first two lines",
+      "Executive layout for credibility with directors",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "António Delgado",
+      title: "Operations Manager",
+      email: "antonio.delgado@email.com",
+      phone: "+238 991 66 55",
+      location: "Praia, Cabo Verde",
+      website: "linkedin.com/in/antoniodelgado",
+      template: "executive",
+      accent: "#7f1d1d",
+      summary:
+        "Operations manager with 8 years running logistics and service teams (up to 35 people, €1.2M budgets). I find the bottleneck, fix the process, and bring the numbers with me.",
+      skills: ["Team Leadership", "Budget Management", "Process Improvement", "KPI Reporting", "Suppliers & Procurement", "Change Management"],
+      languages: ["Portuguese (Native)", "English (Professional)"],
+      experience: [
+        exp("mg-exp-1", "Operations Manager", "Logística Atlântico Lda", "2021", "", true, "Manage 32 staff and €1.2M annual operating budget\nCut delivery costs 14% by renegotiating carrier contracts\nLaunched weekly KPI dashboard for directors"),
+        exp("mg-exp-2", "Team Supervisor", "Distribuidora Santiago", "2017", "2021", false, "Supervised 12‑person picking/packing team\nAbsenteeism halved via fairer rostering"),
+      ],
+      education: [
+        { id: "mg-edu-1", school: "Universidade de Cabo Verde", degree: "Master", field: "Business Administration (MBA)", start: "2016", end: "2018", description: "Operations and supply‑chain modules with distinction." },
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "driver",
+    heading: "Driver CV Example",
+    jobLabel: "Professional Driver",
+    description:
+      "A driver CV example with licence categories, clean record and route experience — compact, ATS‑friendly, and ready for transport employers.",
+    highlights: [
+      "Licence categories and clean driving record up front",
+      "Routes, vehicles and years of experience quantified",
+      "Compact one‑pager for agency and fleet applications",
+    ],
+    data: {
+      ...sampleCV,
+      fullName: "Manuel Cardoso",
+      title: "Professional Driver (Licence B/C)",
+      email: "manuel.cardoso@email.com",
+      phone: "+238 991 22 11",
+      location: "Assomada, Santiago",
+      website: "",
+      template: "compact",
+      accent: "#166534",
+      summary:
+        "Professional driver with 9 years — vans, minibuses and light trucks across Santiago and inter‑island ferries. Clean record, careful with cargo, available for shifts.",
+      skills: ["Defensive Driving", "Route Planning", "Vehicle Checks", "Cargo Handling", "GPS Navigation", "Basic Mechanics"],
+      languages: ["Portuguese (Native)", "Cape Verdean Creole (Native)"],
+      experience: [
+        exp("dr-exp-1", "Driver / Courier", "Transporte Rápido CV", "2020", "", true, "120+ deliveries daily across Praia–Assomada corridor\nZero accidents or cargo claims in 4 years\nVehicle daily checks: tyres, fluids, lights"),
+        exp("dr-exp-2", "Minibus Driver", "Transporte Interurbano", "2015", "2020", false, "Scheduled passenger routes, 40+ passengers/day\nFares reconciliation and cash handling"),
+      ],
+      education: [
+        { id: "dr-edu-1", school: "Escola de Condução Atlântico", degree: "Licence B + C", field: "Professional Driving", start: "2014", end: "2015", description: "Clean licence, no points or infractions to date." },
+      ],
+      projects: [],
+    },
+  },
 ];
 
 export function getJobExample(slug: string): JobExample | undefined {

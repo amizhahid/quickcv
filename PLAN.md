@@ -156,14 +156,22 @@ Code complete & deployed in guest-ready mode; activates when env vars are set:
       overflow at 320px (CTA hidden <sm), 16px form inputs (no iOS zoom),
       small‑screen CV preview scaling (Builder/share/public/template pages),
       Dashboard actions as 2‑col grid with 40px targets, anchor scroll‑margin
-- [x] Job‑specific example pages: `/examples` + `/examples/<job>` (marketing,
-      teacher, developer, administrator, designer, sales) with tailored sample
-      CVs (`lib/examples.ts`), live previews, FAQ/breadcrumb JSON‑LD, sitemap
-      entries, and Builder deep‑link `/builder?example=<job>`
+- [x] Job‑specific example pages: `/examples` + `/examples/<job>` (14 jobs:
+      marketing, teacher, developer, administrator, designer, sales, nurse,
+      accountant, engineer, customer‑service, student, receptionist, manager,
+      driver) with tailored sample CVs, live previews, FAQ/breadcrumb JSON‑LD,
+      sitemap entries, and Builder deep‑link `/builder?example=<job>`
 - [x] Photo crop drag: upload → draggable square cropper (pointer/touch,
       clamped) → stored 640px square JPEG for preview/PDF/cloud
 - [x] Analytics: Vercel Analytics (`@vercel/analytics` in root layout)
-- [ ] Tips/SEO blog pages ("CV templates for…", PT+EN), more job examples
+- [x] Public/private CV toggle: Builder checkbox on save (is_public), Dashboard
+      Public/Private badge + Make private/public button, private CVs only
+      visible to the owner (RLS already enforces); Duplicate CV button on
+      Dashboard (unique `-copy` slug)
+- [x] Guides: `/guides` + `/guides/<slug>` (cv-summary, ats-keywords,
+      one-page-cv) with examples, FAQ/Article JSON‑LD, sitemap entries; home
+      links to them; Guides nav
+- [ ] Tips/SEO blog pages (more guides, PT+EN), more job examples
 - [x] i18n: EN / PT / ES / FR switcher (header + builder) — translates the main
       UI (nav, builder, share/public download), CV section headings
       (Profile/Experience/…) in preview + PDF, **and the full landing page**

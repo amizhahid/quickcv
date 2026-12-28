@@ -41,6 +41,7 @@ export default function Builder() {
   const { lang, setLang, t } = useLanguage();
   const [slugInput, setSlugInput] = useState("");
   const [savedSlug, setSavedSlug] = useState("");
+  const [isPublic, setIsPublic] = useState(true);
   const [cloudMsg, setCloudMsg] = useState("");
   const [cloudBusy, setCloudBusy] = useState(false);
   const [cloudCopied, setCloudCopied] = useState(false);
@@ -79,6 +80,7 @@ export default function Builder() {
             setData(withLang({ ...emptyCV(), ...row.data, photo: sanitizePhoto(row.data?.photo) }));
             setSlugInput(row.slug);
             setSavedSlug(row.slug);
+            setIsPublic(row.is_public !== false);
           } else {
             setData(withLang(validTpl ? { ...sampleCV, template: validTpl } : sampleCV));
           }
@@ -241,10 +243,10 @@ export default function Builder() {
         throw new Error("That short link is already taken by another user — change the slug and try again.");
       }
       if (existing) {
-        await updateCVInCloud({ id: existing.id, title, data: payload });
+        await updateCVInCloud({ id: existing.id, title, data: payload, isPublic });
         setCloudMsg(`Updated! Short link: quickcv.cv/c/${slug}`);
       } else {
-        await saveCVToCloud({ userId: user.id, slug, title, data: payload });
+        await saveCVToCloud({ userId: user.id, slug, title, data: payload, isPublic });
         setCloudMsg(`Saved! Short link: quickcv.cv/c/${slug}`);
       }
       setSlugInput(slug);
@@ -399,6 +401,18 @@ export default function Builder() {
                 placeholder={effectiveSlug}
               />
             </div>
+            <label className="mt-3 flex items-start gap-2 text-sm text-slate-600">
+              <input
+                type="checkbox"
+                checked={isPublic}
+                onChange={(e) => setIsPublic(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-indigo-600"
+              />
+              <span>
+                <strong className="font-semibold text-slate-800">Public link</strong> — anyone with the short link can view
+                this CV. Untick to keep it private (only you, signed in, can open it).
+              </span>
+            </label>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 onClick={() => void saveCloud()}
