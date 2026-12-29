@@ -12,7 +12,8 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
     try { saved = localStorage.getItem(KEY) || "light"; } catch {}
     const enabled = saved === "dark";
     document.documentElement.classList.toggle("dark", enabled);
-    setDark(enabled);
+    const frame = window.requestAnimationFrame(() => setDark(enabled));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
   function toggle() {
     const next = !dark;
