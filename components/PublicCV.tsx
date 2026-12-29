@@ -22,7 +22,7 @@ export default function PublicCV({ slug }: { slug: string }) {
     isSupabaseConfigured ? "loading" : "error",
   );
   const [pdfBusy, setPdfBusy] = useState(false);
-  const { t } = useLanguage();
+  const { t, tr } = useLanguage();
   const countedRef = useRef(false);
 
   /** Count this view once per browser session (refreshes don't inflate it). */
@@ -81,7 +81,7 @@ export default function PublicCV({ slug }: { slug: string }) {
         {data && <CVPreview data={data} printArea />}
       </div>
       <div className="print:hidden mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4">
-        <Link href="/" aria-label="QuickCV.cv home"><Logo /></Link>
+        <Link href="/" aria-label={tr("common.quickcvHome")}><Logo /></Link>
         <div className="flex items-center gap-3">
           <ThemeToggle compact />
           <AuthNav />
@@ -98,7 +98,7 @@ export default function PublicCV({ slug }: { slug: string }) {
             href="/builder"
             className="flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
           >
-            <PenLine size={16} /> Create your own CV
+            <PenLine size={16} /> {tr("common.createOwnCv")}
           </Link>
         </div>
       </div>
@@ -106,31 +106,28 @@ export default function PublicCV({ slug }: { slug: string }) {
       <div className="px-4 print:hidden">
         {state === "loading" && (
           <p className="flex items-center justify-center gap-2 py-16 text-slate-500">
-            <Loader2 size={18} className="animate-spin" /> Loading CV…
+            <Loader2 size={18} className="animate-spin" /> {tr("common.loadingCv")}
           </p>
         )}
 
         {state === "missing" && (
           <div className="mx-auto max-w-md rounded-2xl bg-white p-8 text-center shadow">
-            <h1 className="text-xl font-bold text-slate-900">CV not found</h1>
+            <h1 className="text-xl font-bold text-slate-900">{tr("public.notFoundTitle")}</h1>
             <p className="mt-2 text-sm text-slate-600">
-              No public CV exists at <span className="font-mono font-semibold">quickcv.cv/c/{slug}</span>.
-              Check the link, or create your own CV free below.
+              {tr("public.notFoundBody", { url: `quickcv.cv/c/${slug}` })}
             </p>
             <Link href="/builder" className="mt-5 inline-block rounded-full bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500">
-              Create your CV instead
+              {tr("common.createCvInstead")}
             </Link>
           </div>
         )}
 
         {state === "error" && (
           <div className="mx-auto max-w-md rounded-2xl bg-white p-8 text-center shadow">
-            <h1 className="text-xl font-bold text-slate-900">Couldn’t load this CV</h1>
-            <p className="mt-2 text-sm text-slate-600">
-              Cloud CVs aren’t available right now. Guest links created with the Share button keep working.
-            </p>
+            <h1 className="text-xl font-bold text-slate-900">{tr("public.errorTitle")}</h1>
+            <p className="mt-2 text-sm text-slate-600">{tr("public.errorBody")}</p>
             <Link href="/builder" className="mt-5 inline-block rounded-full bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500">
-              Create your CV instead
+              {tr("common.createCvInstead")}
             </Link>
           </div>
         )}
@@ -147,7 +144,7 @@ export default function PublicCV({ slug }: { slug: string }) {
       {state === "ok" && row && (
         <>
           <p className="print:hidden mx-auto mt-6 max-w-md px-4 text-center text-xs text-slate-400">
-            {row.title} — shared via QuickCV.cv/c/{row.slug}. Create your own professional CV free, no signup needed.
+            {tr("public.sharedNote", { title: row.title, slug: row.slug })}
           </p>
           <QrCard path={`/c/${slug}`} title={`quickcv.cv/c/${slug}`} />
         </>

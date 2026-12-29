@@ -1,6 +1,7 @@
 import { Document, Image as PdfImage, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import type { CVData } from "@/lib/cv";
 import { cvLabels } from "@/lib/i18n";
+import { pdfFontFamily, pdfFontFamilyBold } from "@/lib/pdf/fonts";
 
 const INK = "#0f172a";
 const BODY = "#475569";
@@ -52,12 +53,12 @@ function contactItems(data: CVData): ContactItem[] {
   return items;
 }
 
-function makeStyles(accent: string) {
+function makeStyles(accent: string, fontFamily: string, fontFamilyBold: string) {
   return StyleSheet.create({
     // Generic blocks
     section: { marginTop: 17 },
     sectionTitle: {
-      fontFamily: "Helvetica-Bold",
+      fontFamily: fontFamilyBold,
       fontSize: 9.5,
       letterSpacing: 1.7,
       textTransform: "uppercase",
@@ -66,18 +67,18 @@ function makeStyles(accent: string) {
     sectionRule: { width: 23, height: 2, backgroundColor: accent, marginTop: 4 },
     entry: { marginTop: 10 },
     entryHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
-    entryTitle: { fontFamily: "Helvetica-Bold", fontSize: 11, color: INK, lineHeight: 1.25 },
+    entryTitle: { fontFamily: fontFamilyBold, fontSize: 11, color: INK, lineHeight: 1.25 },
     entryDate: { fontSize: 9, color: MUTED, marginLeft: 12 },
-    entryOrg: { fontFamily: "Helvetica-Bold", fontSize: 9.5, color: accent, marginTop: 1 },
+    entryOrg: { fontFamily: fontFamilyBold, fontSize: 9.5, color: accent, marginTop: 1 },
     entryMeta: { fontSize: 9.5, color: BODY, marginTop: 1, lineHeight: 1.4 },
     projectLink: { fontSize: 9, color: accent, marginLeft: 8, textDecoration: "none" },
     bullets: { marginTop: 4 },
     bulletRow: { flexDirection: "row", alignItems: "flex-start", marginTop: 2 },
     bulletDot: { width: 11, fontSize: 9.5, lineHeight: 1.45, color: BODY },
-    bulletText: { flex: 1, fontSize: 9.5, lineHeight: 1.45, color: BODY },
+    bulletText: { flex: 1, fontFamily: fontFamily, fontSize: 9.5, lineHeight: 1.45, color: BODY },
     bulletDotLight: { width: 11, fontSize: 9.5, lineHeight: 1.45, color: "#f1f5f9" },
-    bulletTextLight: { flex: 1, fontSize: 9.5, lineHeight: 1.45, color: "#f1f5f9" },
-    summary: { fontSize: 10, lineHeight: 1.5, color: BODY, marginTop: 7 },
+    bulletTextLight: { flex: 1, fontFamily: fontFamily, fontSize: 9.5, lineHeight: 1.45, color: "#f1f5f9" },
+    summary: { fontFamily: fontFamily, fontSize: 10, lineHeight: 1.5, color: BODY, marginTop: 7 },
     // Skills / languages
     chipRow: { flexDirection: "row", flexWrap: "wrap", marginTop: 7 },
     chip: {
@@ -90,7 +91,7 @@ function makeStyles(accent: string) {
       marginRight: 5,
       marginBottom: 5,
     },
-    chipText: { fontFamily: "Helvetica", fontSize: 9, color: CHIP_TX },
+    chipText: { fontFamily: fontFamily, fontSize: 9, color: CHIP_TX },
     chipLight: {
       borderWidth: 0.5,
       borderColor: "#ffffff80",
@@ -100,16 +101,16 @@ function makeStyles(accent: string) {
       marginRight: 5,
       marginBottom: 5,
     },
-    chipTextLight: { fontFamily: "Helvetica", fontSize: 9, color: "#ffffff" },
+    chipTextLight: { fontFamily: fontFamily, fontSize: 9, color: "#ffffff" },
     langItem: { flexDirection: "row", marginTop: 3 },
-    langText: { fontSize: 9.5, lineHeight: 1.45, color: BODY },
-    langTextLight: { fontSize: 9.5, lineHeight: 1.45, color: "#f1f5f9" },
+    langText: { fontFamily: fontFamily, fontSize: 9.5, lineHeight: 1.45, color: BODY },
+    langTextLight: { fontFamily: fontFamily, fontSize: 9.5, lineHeight: 1.45, color: "#f1f5f9" },
     // Professional header
     proPage: { paddingTop: 34, paddingBottom: 34, paddingLeft: 38, paddingRight: 38, backgroundColor: "#ffffff" },
     proHeader: { alignItems: "center", borderBottomWidth: 2, borderBottomColor: accent, paddingBottom: 11 },
-    proName: { fontFamily: "Helvetica-Bold", fontSize: 24, lineHeight: 1.15, color: INK, textAlign: "center" },
+    proName: { fontFamily: fontFamilyBold, fontSize: 24, lineHeight: 1.15, color: INK, textAlign: "center" },
     proTitle: {
-      fontFamily: "Helvetica-Bold",
+      fontFamily: fontFamilyBold,
       fontSize: 10.5,
       letterSpacing: 2.2,
       textTransform: "uppercase",
@@ -118,10 +119,10 @@ function makeStyles(accent: string) {
       marginTop: 4,
     },
     contactRow: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", marginTop: 7 },
-    contactText: { fontSize: 9.5, color: MUTED },
-    contactLink: { fontSize: 9.5, color: BODY, textDecoration: "none" },
-    contactSep: { fontSize: 9.5, color: FAINT, marginHorizontal: 5 },
-    proSummary: { fontSize: 10, lineHeight: 1.5, color: BODY, textAlign: "center", marginTop: 7, maxWidth: 470, alignSelf: "center" },
+    contactText: { fontFamily: fontFamily, fontSize: 9.5, color: MUTED },
+    contactLink: { fontFamily: fontFamily, fontSize: 9.5, color: BODY, textDecoration: "none" },
+    contactSep: { fontFamily: fontFamily, fontSize: 9.5, color: FAINT, marginHorizontal: 5 },
+    proSummary: { fontFamily: fontFamily, fontSize: 10, lineHeight: 1.5, color: BODY, textAlign: "center", marginTop: 7, maxWidth: 470, alignSelf: "center" },
     centerTitleWrap: { alignItems: "center" },
     twoCol: { flexDirection: "row", marginTop: 17 },
     twoColLeft: { width: "50%", paddingRight: 18 },
@@ -130,15 +131,15 @@ function makeStyles(accent: string) {
     minPage: { paddingTop: 40, paddingBottom: 40, paddingLeft: 42, paddingRight: 42, backgroundColor: "#ffffff" },
     minName: { fontFamily: "Times-Bold", fontSize: 25, lineHeight: 1.15, color: INK },
     minTitle: {
-      fontFamily: "Helvetica-Bold",
+      fontFamily: fontFamilyBold,
       fontSize: 10,
       letterSpacing: 2.8,
       textTransform: "uppercase",
       color: accent,
       marginTop: 5,
     },
-    minContact: { fontSize: 9.5, color: MUTED, marginTop: 9 },
-    minSummary: { fontSize: 10.5, lineHeight: 1.55, color: BODY, marginTop: 7, maxWidth: 440 },
+    minContact: { fontFamily: fontFamily, fontSize: 9.5, color: MUTED, marginTop: 9 },
+    minSummary: { fontFamily: fontFamily, fontSize: 10.5, lineHeight: 1.55, color: BODY, marginTop: 7, maxWidth: 440 },
     // Modern sidebar — fixed/absolute so it repeats cleanly if a long CV
     // flows to page 2 (instead of leaving an empty coloured column).
     modernPage: { backgroundColor: "#ffffff" },
@@ -154,9 +155,9 @@ function makeStyles(accent: string) {
       paddingLeft: 23,
       paddingRight: 23,
     },
-    sidebarName: { fontFamily: "Helvetica-Bold", fontSize: 20, lineHeight: 1.25, color: "#ffffff" },
+    sidebarName: { fontFamily: fontFamilyBold, fontSize: 20, lineHeight: 1.25, color: "#ffffff" },
     sidebarTitle: {
-      fontFamily: "Helvetica-Bold",
+      fontFamily: fontFamilyBold,
       fontSize: 9,
       letterSpacing: 1.4,
       textTransform: "uppercase",
@@ -165,10 +166,10 @@ function makeStyles(accent: string) {
       lineHeight: 1.4,
     },
     sidebarSection: { marginTop: 20 },
-    sidebarTitleText: { fontFamily: "Helvetica-Bold", fontSize: 9.5, letterSpacing: 1.7, textTransform: "uppercase", color: "#ffffff" },
+    sidebarTitleText: { fontFamily: fontFamilyBold, fontSize: 9.5, letterSpacing: 1.7, textTransform: "uppercase", color: "#ffffff" },
     sidebarRule: { width: 23, height: 2, backgroundColor: "#ffffff", marginTop: 4 },
-    sidebarContactItem: { fontSize: 9.5, lineHeight: 1.5, color: "#f1f5f9", marginTop: 4 },
-    sidebarLink: { fontSize: 9.5, lineHeight: 1.5, color: "#ffffff", textDecoration: "none", marginTop: 4 },
+    sidebarContactItem: { fontFamily: fontFamily, fontSize: 9.5, lineHeight: 1.5, color: "#f1f5f9", marginTop: 4 },
+    sidebarLink: { fontFamily: fontFamily, fontSize: 9.5, lineHeight: 1.5, color: "#ffffff", textDecoration: "none", marginTop: 4 },
     mainCol: { marginLeft: 191, paddingTop: 26, paddingBottom: 26, paddingLeft: 24, paddingRight: 24 },
     // Photos
     photoCircle: { width: 64, height: 64, borderRadius: 32 },
@@ -178,7 +179,7 @@ function makeStyles(accent: string) {
     execPage: { paddingTop: 36, paddingBottom: 36, paddingLeft: 40, paddingRight: 40, backgroundColor: "#ffffff" },
     execName: { fontFamily: "Times-Bold", fontSize: 26, lineHeight: 1.15, color: INK },
     execTitle: {
-      fontFamily: "Helvetica-Bold",
+      fontFamily: fontFamilyBold,
       fontSize: 10,
       letterSpacing: 2.6,
       textTransform: "uppercase",
@@ -197,30 +198,30 @@ function makeStyles(accent: string) {
       alignItems: "center",
     },
     creativeBody: { paddingTop: 24, paddingBottom: 30, paddingLeft: 30, paddingRight: 30 },
-    creativeName: { fontFamily: "Helvetica-Bold", fontSize: 23, lineHeight: 1.2, color: "#ffffff" },
+    creativeName: { fontFamily: fontFamilyBold, fontSize: 23, lineHeight: 1.2, color: "#ffffff" },
     creativeTitle: {
-      fontFamily: "Helvetica-Bold",
+      fontFamily: fontFamilyBold,
       fontSize: 10,
       letterSpacing: 2,
       textTransform: "uppercase",
       color: "#e2e8f0",
       marginTop: 4,
     },
-    creativeContact: { fontSize: 9.5, lineHeight: 1.5, color: "#f1f5f9", marginTop: 7 },
+    creativeContact: { fontFamily: fontFamily, fontSize: 9.5, lineHeight: 1.5, color: "#f1f5f9", marginTop: 7 },
     // Compact
     compactPage: { paddingTop: 28, paddingBottom: 28, paddingLeft: 32, paddingRight: 32, backgroundColor: "#ffffff" },
-    compactName: { fontFamily: "Helvetica-Bold", fontSize: 19, lineHeight: 1.2, color: INK },
+    compactName: { fontFamily: fontFamilyBold, fontSize: 19, lineHeight: 1.2, color: INK },
     compactTitle: {
-      fontFamily: "Helvetica-Bold",
+      fontFamily: fontFamilyBold,
       fontSize: 9.5,
       letterSpacing: 1.6,
       textTransform: "uppercase",
       color: BODY,
       marginTop: 3,
     },
-    compactContact: { fontSize: 9, color: MUTED, marginTop: 5 },
-    compactInline: { fontSize: 9.5, lineHeight: 1.5, color: BODY, marginTop: 11 },
-    compactInlineStrong: { fontFamily: "Helvetica-Bold", color: INK },
+    compactContact: { fontFamily: fontFamily, fontSize: 9, color: MUTED, marginTop: 5 },
+    compactInline: { fontFamily: fontFamily, fontSize: 9.5, lineHeight: 1.5, color: BODY, marginTop: 11 },
+    compactInlineStrong: { fontFamily: fontFamilyBold, color: INK },
   });
 }
 
@@ -381,9 +382,30 @@ function ContactLine({ s, data }: { s: Styles; data: CVData }) {
   );
 }
 
-export default function CVDocument({ data }: { data: CVData }) {
+/** Concatenate all user-entered text from CV data for Bengali script detection. */
+function allText(data: CVData): string {
+  const parts: string[] = [
+    data.fullName,
+    data.title,
+    data.email,
+    data.phone,
+    data.location,
+    data.website,
+    data.summary,
+    ...data.skills,
+    ...data.languages,
+    ...data.experience.map((e) => `${e.role} ${e.company} ${e.start} ${e.end} ${e.description}`),
+    ...data.education.map((e) => `${e.school} ${e.degree} ${e.field} ${e.start} ${e.end} ${e.description}`),
+    ...data.projects.map((p) => `${p.name} ${p.link} ${p.description}`),
+  ];
+  return parts.join(" ");
+}
+
+export default function CVDocument({ data, fontFamily }: { data: CVData; fontFamily?: string }) {
   const accent = data.accent;
-  const s = makeStyles(accent);
+  const ff = fontFamily || pdfFontFamily(allText(data));
+  const ffBold = fontFamily || pdfFontFamilyBold(allText(data));
+  const s = makeStyles(accent, ff, ffBold);
   const name = data.fullName.trim() || "Your Name";
   const docTitle = `${name}${data.title.trim() ? ` — ${data.title.trim()}` : ""} — CV`;
   const labels = cvLabels(data.language);

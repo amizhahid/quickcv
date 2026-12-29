@@ -54,7 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     >
       <body className="min-h-full flex flex-col">
         <Script id="qc-theme-init" strategy="beforeInteractive">
-          {`(function(){try{var t=localStorage.getItem('quickcv:theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`}
+          {`(function(){try{var t=localStorage.getItem('quickcv:theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}var l=localStorage.getItem('quickcv-lang');if(l&&l!=='en'&&['en','pt','es','fr','bn'].indexOf(l)!==-1){document.documentElement.lang=l;document.documentElement.classList.add('qc-i18n-pending');}}catch(e){}})();`}
         </Script>
         <LanguageProvider>{children}</LanguageProvider>
         <Analytics />

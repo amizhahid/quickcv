@@ -8,11 +8,13 @@ import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useUser } from "@/components/useUser";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const inputCls =
   "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 placeholder:text-slate-400 sm:text-sm";
 
 export default function LoginPage() {
+  const { tr } = useLanguage();
   const { user, loading } = useUser();
   const router = useRouter();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
@@ -41,7 +43,7 @@ export default function LoginPage() {
         });
         if (error) throw error;
         if (!data.session) {
-          setNotice("Account created — check your email to confirm your address, then sign in.");
+          setNotice(tr("login.noticeConfirm"));
         } else {
           router.push("/dashboard");
         }
@@ -51,7 +53,7 @@ export default function LoginPage() {
         router.push("/dashboard");
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setError(err instanceof Error ? err.message : tr("login.genericError"));
     } finally {
       setBusy(false);
     }
@@ -67,7 +69,7 @@ export default function LoginPage() {
     if (error) {
       setError(
         error.message.includes("not enabled")
-          ? "Google sign-in is not enabled yet in Supabase (Authentication → Providers → Google). Email sign-in works now."
+          ? tr("login.googleDisabled")
           : error.message,
       );
     }
@@ -78,7 +80,7 @@ export default function LoginPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#f3f5fb] px-4">
         <p className="flex items-center gap-2 text-slate-600">
-          <Loader2 size={18} className="animate-spin" /> Loading…
+          <Loader2 size={18} className="animate-spin" /> {tr("common.loading")}
         </p>
       </div>
     );
@@ -88,7 +90,7 @@ export default function LoginPage() {
     <div className="flex min-h-screen flex-col bg-[#f3f5fb] px-4 py-10">
       <div className="mx-auto w-full max-w-md">
         <div className="mb-8 flex items-center justify-between">
-        <Link href="/" className="flex justify-center" aria-label="QuickCV.cv home">
+        <Link href="/" className="flex justify-center" aria-label={tr("common.quickcvHome")}>
           <Logo markSize={40} textClassName="text-xl" />
         </Link>
         <ThemeToggle compact />
@@ -97,26 +99,24 @@ export default function LoginPage() {
         <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-[0_18px_55px_rgba(25,39,75,.09)] sm:p-9">
           {!isSupabaseConfigured ? (
             <>
-              <h1 className="text-xl font-bold text-slate-900">Accounts are being set up</h1>
+              <h1 className="text-xl font-bold text-slate-900">{tr("login.settingUpTitle")}</h1>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Cloud accounts (save CVs online, short share links) are coming in Phase 3 — the
-                project database is being created now. You can still build, download and share CVs
-                for free without an account.
+                {tr("login.settingUpBody")}
               </p>
               <Link
                 href="/builder"
                 className="mt-5 block rounded-xl bg-[#3157d5] px-4 py-3 text-center font-semibold text-white transition hover:bg-[#2446b7]"
               >
-                Create a CV (guest mode)
+                {tr("login.guestCreate")}
               </Link>
             </>
           ) : (
             <>
               <h1 className="text-xl font-bold text-slate-900">
-                {mode === "signin" ? "Welcome back" : "Create your account"}
+                {mode === "signin" ? tr("login.welcomeBack") : tr("login.createAccountTitle")}
               </h1>
               <p className="mt-1 text-sm text-slate-500">
-                Optional — guests can always create, download and share without signing in.
+                {tr("login.optional")}
               </p>
 
               <button
@@ -129,20 +129,24 @@ export default function LoginPage() {
                   <path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z" />
                   <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.2 1.64l3.15-3.15A11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z" />
                 </svg>
-                Continue with Google
+                {tr("login.google")}
               </button>
 
               <div className="my-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                <span className="h-px flex-1 bg-slate-200" /> or with email <span className="h-px flex-1 bg-slate-200" />
+                <span className="h-px flex-1 bg-slate-200" /> {tr("login.orEmail")} <span className="h-px flex-1 bg-slate-200" />
               </div>
 
               <form onSubmit={submit} className="space-y-3">
                 <div>
-                  <label htmlFor="email" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Email</label>
+                  <label htmlFor="email" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    {tr("login.email")}
+                  </label>
                   <input id="email" type="email" required className={inputCls} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" />
                 </div>
                 <div>
-                  <label htmlFor="password" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Password</label>
+                  <label htmlFor="password" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    {tr("login.password")}
+                  </label>
                   <input id="password" type="password" required minLength={6} className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
                 </div>
                 {error && <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700">{error}</p>}
@@ -153,23 +157,23 @@ export default function LoginPage() {
                   className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
                 >
                   {busy && <Loader2 size={17} className="animate-spin" />}
-                  {mode === "signin" ? "Sign in" : "Create account"}
+                  {mode === "signin" ? tr("login.signIn") : tr("login.createAccount")}
                 </button>
               </form>
 
               <p className="mt-5 text-center text-sm text-slate-600">
                 {mode === "signin" ? (
                   <>
-                    New to QuickCV?{" "}
+                    {tr("login.newTo")} {" "}
                     <button onClick={() => { setMode("signup"); setError(""); setNotice(""); }} className="font-semibold text-indigo-600 hover:text-indigo-500">
-                      Create an account
+                      {tr("login.createAccountLink")}
                     </button>
                   </>
                 ) : (
                   <>
-                    Already have an account?{" "}
+                    {tr("login.alreadyHave")} {" "}
                     <button onClick={() => { setMode("signin"); setError(""); setNotice(""); }} className="font-semibold text-indigo-600 hover:text-indigo-500">
-                      Sign in
+                      {tr("login.signIn")}
                     </button>
                   </>
                 )}

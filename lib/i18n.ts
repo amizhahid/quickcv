@@ -14,15 +14,20 @@ export function isUiLang(value: string | null | undefined): value is UiLang {
   return value === "en" || value === "pt" || value === "es" || value === "fr" || value === "bn";
 }
 
-/** Detect the stored/browser language, defaulting to English. */
-export function detectUiLang(stored: string | null, browser: string | undefined): UiLang {
-  if (isUiLang(stored)) return stored;
-  const b = (browser || "").toLowerCase();
-  if (b.startsWith("pt")) return "pt";
-  if (b.startsWith("es")) return "es";
-  if (b.startsWith("fr")) return "fr";
-  if (b.startsWith("bn")) return "bn";
-  return "en";
+/**
+ * Restore the saved UI language. New visitors always start in English (the
+ * browser locale is deliberately NOT used to pick a language — visitors opt
+ * in through the selector, which persists in localStorage).
+ */
+export function detectUiLang(stored: string | null, _browser?: string): UiLang {
+  return isUiLang(stored) ? stored : "en";
+}
+
+/** Replace {placeholders} in a translated string. */
+export function formatString(template: string, vars: Record<string, string | number> = {}): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key]) : match,
+  );
 }
 
 export interface UiStrings {
@@ -348,11 +353,11 @@ export function uiStrings(lang: UiLang): UiStrings {
 }
 
 const CV_LABELS: Record<CvLanguage, Record<string, string>> = {
-  en: { profile: "Profile", experience: "Experience", education: "Education", projects: "Projects", skills: "Skills", languages: "Languages", contact: "Contact", present: "Present" },
-  pt: { profile: "Perfil", experience: "Experiência", education: "Educação", projects: "Projetos", skills: "Competências", languages: "Idiomas", contact: "Contacto", present: "Atual" },
-  es: { profile: "Perfil", experience: "Experiencia", education: "Educación", projects: "Proyectos", skills: "Habilidades", languages: "Idiomas", contact: "Contacto", present: "Actual" },
-  fr: { profile: "Profil", experience: "Expérience", education: "Formation", projects: "Projets", skills: "Compétences", languages: "Langues", contact: "Contact", present: "Présent" },
-  bn: { profile: "প্রোফাইল", experience: "অভিজ্ঞতা", education: "শিক্ষা", projects: "প্রকল্প", skills: "দক্ষতা", languages: "ভাষা", contact: "যোগাযোগ", present: "বর্তমান" },
+  en: { profile: "Profile", experience: "Experience", education: "Education", projects: "Projects", skills: "Skills", languages: "Languages", contact: "Contact", present: "Present", yourName: "Your Name", role: "Role", photo: "CV photo" },
+  pt: { profile: "Perfil", experience: "Experiência", education: "Educação", projects: "Projetos", skills: "Competências", languages: "Idiomas", contact: "Contacto", present: "Atual", yourName: "O seu nome", role: "Cargo", photo: "Fotografia do CV" },
+  es: { profile: "Perfil", experience: "Experiencia", education: "Educación", projects: "Proyectos", skills: "Habilidades", languages: "Idiomas", contact: "Contacto", present: "Actual", yourName: "Su nombre", role: "Cargo", photo: "Foto del CV" },
+  fr: { profile: "Profil", experience: "Expérience", education: "Formation", projects: "Projets", skills: "Compétences", languages: "Langues", contact: "Contact", present: "Présent", yourName: "Votre nom", role: "Poste", photo: "Photo du CV" },
+  bn: { profile: "প্রোফাইল", experience: "অভিজ্ঞতা", education: "শিক্ষা", projects: "প্রকল্প", skills: "দক্ষতা", languages: "ভাষা", contact: "যোগাযোগ", present: "বর্তমান", yourName: "আপনার নাম", role: "পদ", photo: "CV-এর ছবি" },
 };
 
 export type CvLabels = {
@@ -364,6 +369,9 @@ export type CvLabels = {
   languages: string;
   contact: string;
   present: string;
+  yourName: string;
+  role: string;
+  photo: string;
 };
 
 export function cvLabels(lang: CvLanguage | undefined): CvLabels {
@@ -377,6 +385,9 @@ export function cvLabels(lang: CvLanguage | undefined): CvLabels {
     languages: l.languages,
     contact: l.contact,
     present: l.present,
+    yourName: l.yourName,
+    role: l.role,
+    photo: l.photo,
   };
 }
 

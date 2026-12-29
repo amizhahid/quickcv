@@ -3,10 +3,30 @@ import CVDocument from "@/lib/pdf/CVDocument";
 import { pdfFilename } from "@/lib/download-pdf";
 import { isPdfRateLimited } from "@/lib/pdf-rate-limit";
 import { sanitizeCVData, type CVData } from "@/lib/cv";
+import { registerBengaliFonts, pdfFontFamily } from "@/lib/pdf/fonts";
 
 const MAX_BODY_BYTES = 1_000_000;
 const MAX_CONCURRENT_RENDERS = 3;
 let activeRenders = 0;
+
+/** Concatenate all user-entered text from CV data for Bengali script detection. */
+function allTextFromData(data: CVData): string {
+  const parts: string[] = [
+    data.fullName,
+    data.title,
+    data.email,
+    data.phone,
+    data.location,
+    data.website,
+    data.summary,
+    ...data.skills,
+    ...data.languages,
+    ...data.experience.map((e) => `${e.role} ${e.company} ${e.start} ${e.end} ${e.description}`),
+    ...data.education.map((e) => `${e.school} ${e.degree} ${e.field} ${e.start} ${e.end} ${e.description}`),
+    ...data.projects.map((p) => `${p.name} ${p.link} ${p.description}`),
+  ];
+  return parts.join(" ");
+}
 
 async function readBoundedJson(request: Request): Promise<unknown> {
   const declared = Number(request.headers.get("content-length") || 0);
@@ -79,7 +99,12 @@ export async function POST(request: Request) {
 
   activeRenders += 1;
   try {
-    const buffer = await renderToBuffer(CVDocument({ data }));
+    // Detect Bengali script in CV content and register the Bengali font if needed.
+    const ff = pdfFontFamily(allTextFromData(data));
+    if (ff !== "Helvetica") {
+      registerBengaliFonts();
+    }
+    const buffer = await renderToBuffer(CVDocument({ data, fontFamily: ff }));
     const filename = pdfFilename(data);
     return new Response(new Uint8Array(buffer), {
       headers: {

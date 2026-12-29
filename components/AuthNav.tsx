@@ -9,13 +9,13 @@ import { UI_LANGUAGES, type UiLang } from "@/lib/i18n";
 
 /**
  * Header auth controls (visible at every screen size):
- * - language switcher (EN/PT/ES/FR)
+ * - language switcher (English / Português / Español / Français / বাংলা)
  * - guest: "Sign in"
  * - signed in: Dashboard + avatar initial + "Log out" (never "Sign in")
  */
 export default function AuthNav({ className = "" }: { className?: string }) {
   const { user, loading } = useUser();
-  const { lang, setLang, t } = useLanguage();
+  const { lang, setLang, t, tr } = useLanguage();
   const router = useRouter();
 
   const switcher = (
@@ -25,11 +25,11 @@ export default function AuthNav({ className = "" }: { className?: string }) {
         aria-label={t.language}
         value={lang}
         onChange={(e) => setLang(e.target.value as UiLang)}
-        className="cursor-pointer rounded-md bg-transparent py-1 text-xs font-semibold outline-none hover:text-indigo-600 sm:text-sm"
+        className="max-w-[122px] cursor-pointer rounded-md bg-transparent py-1 text-xs font-semibold outline-none hover:text-indigo-600 sm:text-sm"
       >
         {UI_LANGUAGES.map((l) => (
           <option key={l.id} value={l.id} title={l.label}>
-            {l.short}
+            {l.label}
           </option>
         ))}
       </select>
@@ -60,6 +60,7 @@ export default function AuthNav({ className = "" }: { className?: string }) {
   }
 
   const initial = (user.email || "?").trim().charAt(0).toUpperCase();
+  const logoutLabel = tr("auth.logOutEmail", { email: user.email || "" });
 
   return (
     <span className={`inline-flex items-center gap-3 whitespace-nowrap ${className}`}>
@@ -81,8 +82,8 @@ export default function AuthNav({ className = "" }: { className?: string }) {
           router.refresh();
         }}
         className="flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-rose-600"
-        title={`Log out (${user.email})`}
-        aria-label={`Log out (${user.email})`}
+        title={logoutLabel}
+        aria-label={logoutLabel}
       >
         <LogOut size={15} />
         <span>{t.logOut}</span>

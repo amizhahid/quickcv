@@ -7,8 +7,8 @@ import {
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
-import AuthNav from "@/components/AuthNav";
 import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import ScaledPreview from "@/components/ScaledPreview";
 import { TEMPLATES, sampleCV, type TemplateId } from "@/lib/cv";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -182,19 +182,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-100 py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-sm text-slate-500">
-          <Logo markSize={28} />
-          <p>{L.footerTagline}</p>
-          <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <AuthNav />
-            <Link href="/privacy" className="hover:text-indigo-600">Privacy</Link>
-            <Link href="/terms" className="hover:text-indigo-600">Terms</Link>
-            <Link href="/contact" className="hover:text-indigo-600">Contact</Link>
-            <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">{L.startCv}</Link>
-          </span>
-        </div>
-      </footer>
+      <SiteFooter showAuthNav />
     </div>
   );
 }

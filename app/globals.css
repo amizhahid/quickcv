@@ -27,6 +27,8 @@
   --font-mono: var(--font-geist-mono);
 }
 html { scroll-behavior: smooth; }
+/* Avoid an English flash on reload when a saved non-English UI language exists. */
+html.qc-i18n-pending body { visibility: hidden; }
 body {
   min-height: 100%;
   background: var(--qc-canvas);
@@ -34,6 +36,16 @@ body {
   font-family: var(--font-geist-sans), var(--font-bengali), Arial, Helvetica, sans-serif;
   text-rendering: optimizeLegibility;
 }
+/* Bengali typography: native glyph fallback everywhere, looser line height
+   for matras/ conjuncts, and no artificial letter-spacing that clips them. */
+.font-serif { font-family: Georgia, "Times New Roman", var(--font-bengali), serif; }
+html[lang="bn"] body { line-height: 1.7; }
+html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3, html[lang="bn"] h4, html[lang="bn"] .qc-heading,
+html[lang="bn"] button, html[lang="bn"] summary, html[lang="bn"] label {
+  letter-spacing: 0 !important;
+}
+html[lang="bn"] .qc-cv-paper { line-height: 1.7; }
+html[lang="bn"] .qc-cv-paper h3 { letter-spacing: 0 !important; }
 ::selection { background: #dce6ff; color: #172033; }
 :focus-visible { outline: 3px solid rgba(49,87,213,.28); outline-offset: 2px; }
 
