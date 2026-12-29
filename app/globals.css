@@ -3,17 +3,17 @@
 /* QuickCV unified design system */
 :root {
   color-scheme: light;
-  --background: #f7f8fc;
-  --foreground: #172033;
-  --qc-ink: #172033;
-  --qc-muted: #667085;
-  --qc-primary: #3157d5;
-  --qc-primary-dark: #2446b7;
-  --qc-primary-soft: #edf2ff;
-  --qc-accent: #12a889;
+  --background: #f5f4ff;
+  --foreground: #20243a;
+  --qc-ink: #20243a;
+  --qc-muted: #68708a;
+  --qc-primary: #635bff;
+  --qc-primary-dark: #5148e5;
+  --qc-primary-soft: #eeecff;
+  --qc-accent: #13b89a;
   --qc-surface: #ffffff;
-  --qc-canvas: #f7f8fc;
-  --qc-border: #e6e9f0;
+  --qc-canvas: #f5f4ff;
+  --qc-border: #e8e6f4;
   --qc-radius: 18px;
   --qc-shadow: 0 12px 34px rgba(25, 39, 75, .07);
 }
@@ -94,3 +94,45 @@ body {
   #cv-print { width:210mm !important; min-height:296mm !important; margin:0 !important; box-shadow:none !important; orphans:3; widows:3; }
   #cv-print section > div > div { break-inside:avoid; page-break-inside:avoid; }
 }
+
+
+/* QuickCV brand refresh: navy, electric indigo and teal */
+.qc-button-primary { background:var(--qc-primary); border-color:var(--qc-primary); box-shadow:0 7px 20px rgba(99,91,255,.22); }
+.qc-button-primary:hover { background:var(--qc-primary-dark); }
+.qc-eyebrow { color:var(--qc-primary); }
+
+/* Persistent dark theme. The CV paper itself intentionally stays white. */
+html.dark { color-scheme:dark; --background:#111426; --foreground:#eef0ff; --qc-ink:#eef0ff; --qc-muted:#a5abc2; --qc-primary:#918bff; --qc-primary-dark:#756dff; --qc-primary-soft:#292747; --qc-accent:#35d3b3; --qc-surface:#1b2035; --qc-canvas:#111426; --qc-border:#30364f; --qc-shadow:0 12px 34px rgba(0,0,0,.28); }
+html.dark body, html.dark .qc-page { background:var(--qc-canvas); color:var(--qc-ink); }
+html.dark .qc-card, html.dark .qc-site-header, html.dark .qc-mobile-menu { background:#1b2035; border-color:#30364f; color:#eef0ff; }
+html.dark .qc-site-header { background:rgba(24,29,49,.92); }
+html.dark .qc-button-secondary, html.dark .qc-input { background:#202640; border-color:#3a4260; color:#eef0ff; }
+html.dark .qc-button-secondary:hover { background:#29314d; }
+html.dark .qc-input::placeholder { color:#929ab5; }
+html.dark .qc-muted { color:#a5abc2; }
+html.dark .qc-heading { color:#f3f2ff; }
+html.dark .bg-white { background-color:#1b2035 !important; }
+html.dark .bg-slate-50, html.dark .bg-slate-100 { background-color:#202640 !important; }
+html.dark .bg-slate-200 { background-color:#303852 !important; }
+html.dark .bg-indigo-50 { background-color:#292747 !important; }
+html.dark .bg-indigo-100 { background-color:#35305e !important; }
+html.dark .bg-emerald-50 { background-color:#173d3a !important; }
+html.dark .bg-rose-50 { background-color:#482a3b !important; }
+html.dark .bg-amber-50 { background-color:#453923 !important; }
+html.dark .text-slate-900, html.dark .text-slate-800, html.dark .text-slate-700 { color:#eef0ff !important; }
+html.dark .text-slate-600, html.dark .text-slate-500 { color:#a5abc2 !important; }
+html.dark .text-indigo-700, html.dark .text-indigo-600 { color:#aaa5ff !important; }
+html.dark .text-emerald-700, html.dark .text-emerald-600 { color:#5de0c4 !important; }
+html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-200\/80, html.dark .border-slate-300 { border-color:#30364f !important; }
+html.dark .qc-mobile-menu:hover, html.dark .hover\\:bg-slate-50:hover { background:#29314d !important; }
+html.dark input, html.dark textarea, html.dark select { color-scheme:dark; }
+html.dark .qc-builder input:not([type="checkbox"]), html.dark .qc-builder select, html.dark .qc-builder textarea { background:#202640; color:#eef0ff; border-color:#3a4260; }
+html.dark .qc-builder header { background:rgba(24,29,49,.95); }
+html.dark .qc-builder .bg-slate-900 { background:#090d1d !important; }
+html.dark .qc-builder .text-slate-400 { color:#929ab5 !important; }
+html.dark .qc-builder .bg-indigo-50 { background:#292747 !important; }
+html.dark .qc-builder .bg-indigo-100 { background:#35305e !important; }
+html.dark .qc-builder .border-indigo-200 { border-color:#514b82 !important; }
+html.dark .qc-builder .text-indigo-700 { color:#aaa5ff !important; }
+html.dark .qc-builder .bg-gradient-to-t { --tw-gradient-from:#111426 var(--tw-gradient-from-position); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
