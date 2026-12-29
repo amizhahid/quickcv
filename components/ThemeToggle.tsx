@@ -23,7 +23,7 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
   }
   return (
     <button type="button" onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Light mode" : "Dark mode"}
-      className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 ${compact ? "w-10 px-0" : ""}`}>
+      className={`qc-theme-toggle inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 ${compact ? "w-10 px-0" : ""}`}>
       {dark ? <Sun size={17} /> : <Moon size={17} />}
       {!compact && <span>{dark ? "Light" : "Dark"}</span>}
     </button>

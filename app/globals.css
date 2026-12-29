@@ -80,7 +80,7 @@ body {
 @media (max-width: 640px) {
   .qc-builder header > div { align-items:center; }
   .qc-builder header > div > div:last-child { width:100%; justify-content:flex-start; gap:7px; }
-  .qc-builder header > div > div:last-child > button { flex:1 1 auto; justify-content:center; padding-inline:9px; font-size:12px; }
+  .qc-builder header > div > div:last-child > button:not(.qc-theme-toggle) { flex:1 1 auto; justify-content:center; padding-inline:9px; font-size:12px; }
   .qc-builder header > div > div:last-child > span { flex:1 1 100%; }
 }
 
@@ -91,7 +91,7 @@ body {
   body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body * { visibility:hidden; }
   #cv-print,#cv-print * { visibility:visible; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  #cv-print { width:210mm !important; min-height:296mm !important; margin:0 !important; box-shadow:none !important; orphans:3; widows:3; }
+  #cv-print { width:210mm !important; min-height:296mm !important; margin:0 !important; box-shadow:none !important; background:#ffffff !important; color:#0f172a !important; orphans:3; widows:3; }
   #cv-print section > div > div { break-inside:avoid; page-break-inside:avoid; }
 }
 
@@ -155,3 +155,13 @@ html.dark .qc-builder .bg-white { background-color:#1b2035 !important; }
 html.dark .qc-builder .text-slate-700, html.dark .qc-builder .text-slate-600 { color:#c4c9dc !important; }
 html.dark .qc-builder .border-slate-200 { border-color:#30364f !important; }
 html.dark .qc-builder .qc-button-primary { color:#fff; }
+/* CV paper always stays white (screen preview + print), in both themes. */
+html.dark .qc-builder .qc-cv-paper, html.dark .qc-cv-paper { background-color:#ffffff !important; color:#0f172a !important; }
+html.dark .qc-cv-paper .bg-white { background-color:#ffffff !important; }
+html.dark .qc-cv-paper .bg-slate-50 { background-color:#f8fafc !important; }
+html.dark .qc-cv-paper .bg-slate-100 { background-color:#f1f5f9 !important; }
+html.dark .qc-cv-paper .text-slate-900, html.dark .qc-cv-paper .text-slate-800 { color:#0f172a !important; }
+html.dark .qc-cv-paper .text-slate-700, html.dark .qc-cv-paper .text-slate-600, html.dark .qc-cv-paper .text-slate-500 { color:#475569 !important; }
+html.dark .qc-cv-paper .text-slate-400 { color:#94a3b8 !important; }
+html.dark .qc-cv-paper .border-slate-200, html.dark .qc-cv-paper .border-slate-300 { border-color:#cbd5e1 !important; }
+html.dark .qc-cv-paper header { background:transparent !important; }

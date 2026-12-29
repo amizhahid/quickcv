@@ -131,18 +131,19 @@ export default function DashboardPage() {
       <header className="qc-site-header">
         <div className="qc-site-header-inner">
           <Link href="/" aria-label="QuickCV.cv home"><Logo /></Link>
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <ThemeToggle compact />
             <AuthNav />
-            <Link href="/builder" className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7]">
-              <Plus size={16} /> New CV
+            <Link href="/builder" className="flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] sm:px-4">
+              <Plus size={16} /> <span className="hidden min-[430px]:inline">New CV</span>
             </Link>
           </div>
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-        <p className="qc-eyebrow">Your workspace</p>\n        <h1 className="qc-heading mt-2 text-3xl sm:text-4xl">My CVs</h1>
+        <p className="qc-eyebrow">Your workspace</p>
+        <h1 className="qc-heading mt-2 text-3xl sm:text-4xl">My CVs</h1>
         <p className="mt-1 text-sm text-slate-600">
           Cloud-saved CVs with short links you can share anywhere. New saves start in the builder.
         </p>
