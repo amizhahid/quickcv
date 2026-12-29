@@ -19,9 +19,10 @@ const RATE_LIMIT_SCRIPT = [
  * Credential pairs to try, in order. Vercel Marketplace Redis injects
  * KV_REST_API_* (Preview, provider-managed and verified working);
  * Production is configured with UPSTASH_REDIS_*. A pair is only attempted
- * when its URL parses as HTTPS, and auth failures (401/403) fall through
- * to the next pair — so a stale/mismatched manual entry can never wedge
- * the limiter when a working pair exists alongside it.
+ * when its URL parses as HTTPS. Only clear authentication failures
+ * (401/403) fall through to the next pair; network errors and other
+ * Redis errors fail closed immediately without switching databases
+ * (which would split the counters and weaken the limit).
  */
 function envPairs(): { url: string; token: string }[] {
   const candidates: [string | undefined, string | undefined][] = [
@@ -80,8 +81,10 @@ export async function isPdfRateLimited(request: Request): Promise<boolean> {
         signal: AbortSignal.timeout(2_500),
       });
     } catch (error) {
-      lastError = error instanceof Error ? error : new Error("Upstash fetch failed.");
-      continue;
+      // Transient network/DNS/timeout failures must NOT silently switch
+      // databases: that would split counters across stores and weaken
+      // the limit. Fail closed immediately (caller returns 503).
+      throw error instanceof Error ? error : new Error("Upstash fetch failed.");
     }
 
     if (response.status === 401 || response.status === 403) {
