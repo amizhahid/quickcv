@@ -75,7 +75,7 @@ export default function LoginPage() {
   // Never flash the sign-in form to a signed-in user — send them to their dashboard.
   if (loading || user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
+      <div className="flex min-h-screen items-center justify-center bg-[#f3f5fb] px-4">
         <p className="flex items-center gap-2 text-slate-600">
           <Loader2 size={18} className="animate-spin" /> Loading…
         </p>
@@ -84,13 +84,13 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-100 px-4 py-10">
+    <div className="flex min-h-screen flex-col bg-[#f3f5fb] px-4 py-10">
       <div className="mx-auto w-full max-w-md">
         <Link href="/" className="mb-8 flex justify-center" aria-label="QuickCV.cv home">
           <Logo markSize={40} textClassName="text-xl" />
         </Link>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-[0_18px_55px_rgba(25,39,75,.09)] sm:p-9">
           {!isSupabaseConfigured ? (
             <>
               <h1 className="text-xl font-bold text-slate-900">Accounts are being set up</h1>
@@ -101,7 +101,7 @@ export default function LoginPage() {
               </p>
               <Link
                 href="/builder"
-                className="mt-5 block rounded-lg bg-indigo-600 px-4 py-2.5 text-center font-semibold text-white hover:bg-indigo-500"
+                className="mt-5 block rounded-xl bg-[#3157d5] px-4 py-3 text-center font-semibold text-white transition hover:bg-[#2446b7]"
               >
                 Create a CV (guest mode)
               </Link>
@@ -117,7 +117,7 @@ export default function LoginPage() {
 
               <button
                 onClick={google}
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 font-semibold text-slate-700 hover:bg-slate-50"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 font-semibold text-slate-700 transition hover:bg-slate-50"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a2.54 2.54 0 0 1-1.08 1.66v2.76h8.63c.5-2.3.56-4.66.09-6.43z" />
