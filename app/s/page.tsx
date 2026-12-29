@@ -6,6 +6,7 @@ import { Download, PenLine } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
+import ThemeToggle from "@/components/ThemeToggle";
 import { decodeCV } from "@/lib/cv";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -57,6 +58,7 @@ function ShareViewer() {
           <Logo />
         </Link>
         <div className="flex items-center gap-3">
+          <ThemeToggle compact />
           <AuthNav />
           {data && (
             <button

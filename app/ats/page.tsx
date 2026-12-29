@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import Logo from "@/components/Logo";
-import AuthNav from "@/components/AuthNav";
+import SiteHeader from "@/components/SiteHeader";
 import AtsTool from "@/components/AtsTool";
 
 export const metadata: Metadata = {
@@ -31,30 +31,10 @@ export default function AtsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="qc-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" aria-label="QuickCV.cv home">
-            <Logo />
-          </Link>
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-            <Link href="/templates" className="hover:text-slate-900">Templates</Link>
-            <Link href="/examples" className="hover:text-slate-900">Examples</Link>
-            <Link href="/guides" className="hover:text-slate-900">Guides</Link>
-            <Link href="/ats" className="text-slate-900">ATS Checker</Link>
-          </nav>
-          <div className="flex items-center gap-3">
-            <AuthNav />
-            <Link
-              href="/builder"
-              className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 sm:flex"
-            >
-              Create my CV
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader active="ats" />
+
 
       <main className="mx-auto max-w-6xl px-4 py-12">
         <p className="text-center text-sm font-semibold uppercase tracking-wide text-indigo-600">Free ATS checker</p>
@@ -66,7 +46,7 @@ export default function AtsPage() {
           This is a text-based estimate, not a prediction of any employer’s screening decision.
         </p>
 
-        <div className="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-8" id="check-score">
+        <div className="mt-10 rounded-[24px] border border-slate-200/80 bg-white p-4 shadow-[0_10px_34px_rgba(25,39,75,.06)] sm:p-8" id="check-score">
           <AtsTool />
         </div>
 
@@ -74,7 +54,7 @@ export default function AtsPage() {
           <h2 className="text-center text-2xl font-bold">How it works</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {HOW.map((s, i) => (
-              <div key={s.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div key={s.title} className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_6px_22px_rgba(25,39,75,.045)]">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">{i + 1}</span>
                 <h3 className="mt-4 font-bold">{s.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{s.text}</p>

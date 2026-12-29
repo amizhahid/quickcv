@@ -34,7 +34,7 @@ const PRO = [
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="qc-page">
       <SiteHeader active="pricing" />
       <main className="mx-auto max-w-6xl px-4 py-12">
         <p className="text-center text-sm font-semibold uppercase tracking-wide text-indigo-600">Pricing</p>

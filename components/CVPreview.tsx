@@ -160,7 +160,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
     return (
       <div
         id={printId}
-        className="grid min-h-[297mm] w-full grid-cols-[32%_1fr] bg-white text-left shadow-xl [print-color-adjust:exact]"
+        className="grid min-h-[297mm] w-full grid-cols-[32%_1fr] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]"
         style={{ width: "210mm" }}
       >
         <aside className="p-7 text-white" style={{ backgroundColor: accent }}>
@@ -195,7 +195,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   /* ---------- MINIMAL ---------- */
   if (data.template === "minimal") {
     return (
-      <div id={printId} className="min-h-[297mm] bg-white p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
         <div className="flex items-start justify-between gap-6">
           <div>
             <p className="font-serif text-[26px] font-semibold text-slate-900">{name}</p>
@@ -221,7 +221,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   /* ---------- EXECUTIVE (serif, fine rules) ---------- */
   if (data.template === "executive") {
     return (
-      <div id={printId} className="min-h-[297mm] bg-white p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
         <header className="flex items-start justify-between gap-6 border-b-2 pb-5" style={{ borderColor: accent }}>
           <div>
             <p className="font-serif text-[28px] font-bold leading-tight text-slate-900">{name}</p>
@@ -248,7 +248,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   /* ---------- CREATIVE (coloured header band) ---------- */
   if (data.template === "creative") {
     return (
-      <div id={printId} className="min-h-[297mm] bg-white text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
         <header className="flex items-center gap-5 p-8 text-white" style={{ backgroundColor: accent }}>
           <Photo src={photo} className="h-24 w-24 rounded-full border-4 border-white/60" />
           <div>
@@ -274,7 +274,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   /* ---------- COMPACT (dense, ATS-safe) ---------- */
   if (data.template === "compact") {
     return (
-      <div id={printId} className="min-h-[297mm] bg-white p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
         <header className="flex items-start justify-between gap-4 border-b border-slate-300 pb-3">
           <div>
             <p className="text-[22px] font-bold leading-tight text-slate-900">{name}</p>
@@ -305,7 +305,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
 
   /* ---------- PROFESSIONAL (default) ---------- */
   return (
-    <div id={printId} className="min-h-[297mm] bg-white p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+    <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
       <header className="border-b-2 pb-4 text-center" style={{ borderColor: accent }}>
         <Photo src={photo} className="mx-auto mb-3 h-20 w-20 rounded-full" />
         <p className="text-[26px] font-bold leading-tight text-slate-900">{name}</p>

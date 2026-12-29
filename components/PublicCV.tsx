@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Download, Loader2, PenLine } from "lucide-react";
 import AuthNav from "@/components/AuthNav";
+import ThemeToggle from "@/components/ThemeToggle";
 import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
 import { getCVBySlug, incrementCVViews, type SavedCVRow } from "@/lib/cloud-cvs";
@@ -82,6 +83,7 @@ export default function PublicCV({ slug }: { slug: string }) {
       <div className="print:hidden mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4">
         <Link href="/" aria-label="QuickCV.cv home"><Logo /></Link>
         <div className="flex items-center gap-3">
+          <ThemeToggle compact />
           <AuthNav />
           {state === "ok" && (
             <button

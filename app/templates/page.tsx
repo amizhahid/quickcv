@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function TemplatesPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="qc-page">
       <SiteHeader active="templates" />
 
       <main className="mx-auto max-w-6xl px-4 py-12">
@@ -39,7 +39,7 @@ export default function TemplatesPage() {
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {TEMPLATES.map((tpl) => (
-            <article key={tpl.id} className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
+            <article key={tpl.id} className="flex flex-col overflow-hidden overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(25,39,75,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-xl">
               <ScaledPreview data={{ ...sampleCV, template: tpl.id }} heightClass="h-[240px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
               <div className="flex flex-1 flex-col p-5">
                 <h2 className="text-lg font-bold">{tpl.name}</h2>
@@ -54,7 +54,7 @@ export default function TemplatesPage() {
                 <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
                   <Link
                     href={`/builder?template=${tpl.id}`}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7]"
                   >
                     Use this template <ArrowRight size={15} />
                   </Link>
@@ -77,7 +77,7 @@ export default function TemplatesPage() {
               <Link
                 key={p.label}
                 href={`/builder?template=${p.template}&accent=${encodeURIComponent(p.accent)}`}
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+                className="group overflow-hidden overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(25,39,75,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-xl"
               >
                 <ScaledPreview data={{ ...sampleCV, template: p.template, accent: p.accent }} heightClass="h-[240px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
                 <span className="flex items-center justify-between p-4">
@@ -89,12 +89,12 @@ export default function TemplatesPage() {
           </div>
         </section>
 
-        <div className="mt-14 rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white">
+        <div className="mt-14 rounded-[28px] bg-gradient-to-br from-[#203d9b] via-[#3157d5] to-[#5578e8] px-6 py-12 text-center text-white shadow-xl shadow-blue-200/50">
           <h2 className="text-2xl font-bold sm:text-3xl">Not sure which template fits?</h2>
           <p className="mx-auto mt-2 max-w-md text-indigo-100">
             Start with Professional — it’s safe everywhere. You can switch templates anytime without retyping a word.
           </p>
-          <Link href="/builder" className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">
+          <Link href="/builder" className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-[#2446b7] shadow-md transition hover:-translate-y-0.5 hover:bg-blue-50">
             Build my CV — it’s free <ArrowRight size={18} />
           </Link>
         </div>

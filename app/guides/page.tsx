@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function GuidesPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="qc-page">
       <SiteHeader active="guides" />
 
       <main className="mx-auto max-w-6xl px-4 py-12">
@@ -28,7 +28,7 @@ export default function GuidesPage() {
 
         <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
           {GUIDES.map((g) => (
-            <article key={g.slug} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md">
+            <article key={g.slug} className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_6px_22px_rgba(25,39,75,.045)] transition hover:-translate-y-1 hover:shadow-lg">
               <h2 className="text-lg font-bold leading-snug">{g.title}</h2>
               <p className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-400">
                 <Clock size={12} /> {g.minutes}

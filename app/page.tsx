@@ -19,7 +19,7 @@ const featureIcons = [Download, Link2, ShieldCheck, Wallet];
 
 function TemplateMock({ id }: { id: TemplateId }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+    <div className="overflow-hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <ScaledPreview data={{ ...sampleCV, template: id }} heightClass="h-[168px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
     </div>
   );
@@ -29,7 +29,7 @@ export default function Home() {
   const { lang } = useLanguage();
   const L = LANDING_STRINGS[lang];
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="qc-page">
       {/* Nav */}
       <SiteHeader
         active="home"
@@ -45,12 +45,12 @@ export default function Home() {
       />
 
       {/* Hero */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 lg:grid-cols-2 lg:pt-20">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-12 lg:grid-cols-[1.02fr_.98fr] lg:pt-20">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
             <CheckCircle2 size={14} /> {L.badge}
           </span>
-          <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="qc-heading mt-5 text-4xl sm:text-6xl">
             {L.heroTitleA}{" "}
             <span className="text-indigo-600">{L.heroTitleAccent}</span> {L.heroTitleB}
           </h1>
@@ -58,10 +58,10 @@ export default function Home() {
             {L.heroBody}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/builder" className="flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-500">
+            <Link href="/builder" className="flex items-center gap-2 rounded-xl bg-[#3157d5] px-6 py-3 font-semibold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-[#2446b7]">
               {L.heroCta} <ArrowRight size={18} />
             </Link>
-            <a href="#templates" className="rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">
+            <a href="#templates" className="rounded-xl border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50">
               {L.seeTemplates}
             </a>
           </div>
@@ -95,7 +95,7 @@ export default function Home() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="scroll-mt-24 border-y border-slate-100 bg-slate-50 py-16">
+      <section id="how" className="scroll-mt-24 border-y border-slate-200/70 bg-[#f0f3fa] py-20">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-center text-3xl font-bold">{L.howTitle}</h2>
           <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">{L.howSub}</p>
@@ -103,7 +103,7 @@ export default function Home() {
             {L.steps.map((s, i) => {
               const Icon = stepIcons[i] ?? Sparkles;
               return (
-                <div key={s.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div key={s.title} className="qc-card p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><Icon size={22} /></span>
                   <h3 className="mt-4 font-bold">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.text}</p>
@@ -120,7 +120,7 @@ export default function Home() {
         <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">{L.templatesSub}</p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {TEMPLATES.map((t) => (
-            <div key={t.id} className="rounded-2xl border border-slate-200 p-5 shadow-sm transition hover:shadow-md">
+            <div key={t.id} className="qc-card p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
               <TemplateMock id={t.id} />
               <h3 className="mt-4 font-bold">{t.name}</h3>
               <p className="mt-1 text-sm text-slate-600">{t.blurb}</p>
@@ -144,7 +144,7 @@ export default function Home() {
       </section>
 
       {/* Features */}
-      <section className="border-y border-slate-100 bg-slate-50 py-16">
+      <section className="border-y border-slate-200/70 bg-[#f0f3fa] py-20">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-center text-3xl font-bold">{L.featuresTitle}</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

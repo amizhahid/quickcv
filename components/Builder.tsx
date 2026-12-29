@@ -9,6 +9,7 @@ import CVPreview from "@/components/CVPreview";
 import QrCard from "@/components/QrCard";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
+import ThemeToggle from "@/components/ThemeToggle";
 import { useUser } from "@/components/useUser";
 import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -334,13 +335,13 @@ export default function Builder() {
   const savedLabel = savedAt ? new Date(savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : null;
 
   return (
-    <div className="min-h-screen bg-slate-100 print:min-h-0">
+    <div className="qc-page qc-builder print:min-h-0">
       {/* Dedicated print copy (unscaled — see globals.css print rules) */}
       <div className="hidden print:block">
         <CVPreview data={data} printArea language={lang} />
       </div>
       {/* Builder top bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur print:hidden">
+      <header className="qc-site-header print:hidden">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-3">
           <Link href="/" aria-label="QuickCV.cv home">
             <Logo />
@@ -357,11 +358,12 @@ export default function Builder() {
           </div>
 
           <div className="ml-auto flex flex-wrap items-center gap-2">
+            <ThemeToggle compact />
             <AuthNav className="mr-1" />
-            <button onClick={() => setData({ ...sampleCV, language: lang })} className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+            <button onClick={() => setData({ ...sampleCV, language: lang })} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
               <Sparkles size={16} /> {t.sample}
             </button>
-            <button onClick={() => setData({ ...emptyCV(), language: lang })} className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+            <button onClick={() => setData({ ...emptyCV(), language: lang })} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
               <Eraser size={16} /> {t.clear}
             </button>
             <button onClick={() => void saveCloud()} disabled={cloudBusy} className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-60">
@@ -370,7 +372,7 @@ export default function Builder() {
             <button onClick={share} className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
               {copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? t.linkCopied : t.share}
             </button>
-            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60">
+            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60">
               <Download size={16} /> {pdfBusy ? t.preparingPdf : t.downloadPdf}
             </button>
           </div>
@@ -381,11 +383,11 @@ export default function Builder() {
         </p>
       </header>
 
-      <main className="mx-auto grid max-w-[1600px] gap-6 p-4 lg:grid-cols-[520px_1fr] print:hidden">
+      <main className="qc-builder-main mx-auto grid w-full max-w-[1600px] gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(390px,480px)_minmax(0,1fr)] print:hidden">
         {/* ---------- FORM ---------- */}
         <div className="space-y-5">
           {/* Job preset */}
-          <section className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">Start from a job</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
               Load a tailored example for your role, then make it yours — title, summary, skills and bullets included.
@@ -405,7 +407,7 @@ export default function Builder() {
               <button
                 onClick={loadPreset}
                 disabled={!presetSlug}
-                className="min-h-[40px] rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="min-h-[40px] rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Load example
               </button>
@@ -413,7 +415,7 @@ export default function Builder() {
           </section>
 
           {/* Template + accent */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.templateColour}</h2>
             <div className="mt-3 flex items-center gap-3">
               <label htmlFor="uiLang" className="text-sm font-medium text-slate-600">{t.language}</label>
@@ -445,7 +447,7 @@ export default function Builder() {
                 </button>
               ))}
             </div>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center gap-1.5">
               <span className="text-sm text-slate-600">{t.accent}:</span>
               {ACCENTS.map((a) => (
                 <button
@@ -460,7 +462,7 @@ export default function Builder() {
           </section>
 
           {/* Cloud save (Phase 3) */}
-          <section className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.cloudTitle}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
               With a free account, save this CV online and share a clean link like{" "}
@@ -494,7 +496,7 @@ export default function Builder() {
               <button
                 onClick={() => void saveCloud()}
                 disabled={cloudBusy}
-                className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
+                className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60"
               >
                 <Save size={15} /> {cloudBusy ? "Saving…" : savedSlug ? "Update cloud copy" : "Save to cloud"}
               </button>
@@ -529,7 +531,7 @@ export default function Builder() {
           </section>
 
           {/* Personal */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.personalDetails}</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
@@ -570,7 +572,7 @@ export default function Builder() {
                     <div className="mt-2 flex flex-wrap gap-2">
                       <button
                         onClick={applyCrop}
-                        className="min-h-[40px] rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+                        className="min-h-[40px] rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7]"
                       >
                         {t.applyCrop}
                       </button>
@@ -663,7 +665,7 @@ export default function Builder() {
           </section>
 
           {/* Experience */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-slate-900">{t.workExperience}</h2>
               <button onClick={() => set({ experience: [...data.experience, emptyExperience(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
@@ -696,7 +698,7 @@ export default function Builder() {
           </section>
 
           {/* Education */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-slate-900">{t.education}</h2>
               <button onClick={() => set({ education: [...data.education, emptyEducation(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
@@ -725,7 +727,7 @@ export default function Builder() {
           </section>
 
           {/* Projects */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-slate-900">{t.projects} <span className="text-sm font-normal text-slate-400">({t.optional})</span></h2>
               <button onClick={() => set({ projects: [...data.projects, emptyProject(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
@@ -749,7 +751,7 @@ export default function Builder() {
           </section>
 
           {/* Skills & languages */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.skillsLanguages}</h2>
             <div className="mt-4 grid gap-3">
               <div>
@@ -786,7 +788,7 @@ export default function Builder() {
           </section>
 
           {/* ATS Match */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">ATS Match</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
               Paste a job description and we’ll score how well your CV matches it — keywords, sections and specific fixes.
