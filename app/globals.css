@@ -170,3 +170,6 @@ html.dark .text-amber-900, html.dark .text-amber-800 { color:#fcd34d !important;
 html.dark .text-rose-700, html.dark .text-rose-600 { color:#fda4af !important; }
 html.dark .bg-indigo-600 .bg-white { background-color:#ffffff !important; color:#3730a3 !important; }
 html.dark .bg-gradient-to-br .bg-white { background-color:#ffffff !important; color:#2446b7 !important; }
+html.dark .bg-\[\#f3f5fb\] { background-color:#111426 !important; }
+html.dark .bg-\[\#f0f3fa\] { background-color:#171c31 !important; }
+html.dark .bg-\[\#edf2ff\] { background-color:#292747 !important; color:#aaa5ff !important; }
