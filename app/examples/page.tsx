@@ -30,7 +30,7 @@ export default function ExamplesPage() {
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {JOB_EXAMPLES.map((ex) => (
-            <article key={ex.slug} className="flex flex-col overflow-hidden overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(25,39,75,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+            <article key={ex.slug} className="flex flex-col overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(25,39,75,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-xl">
               <ScaledPreview data={ex.data} heightClass="h-[240px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
               <div className="flex flex-1 flex-col p-5">
                 <h2 className="text-lg font-bold">{ex.heading}</h2>
