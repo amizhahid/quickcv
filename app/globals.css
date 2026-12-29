@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark utilities follow the in-app .dark class (toggle), not OS media. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* QuickCV unified design system */
 :root {
   color-scheme: light;
