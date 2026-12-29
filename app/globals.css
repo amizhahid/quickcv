@@ -136,3 +136,22 @@ html.dark .qc-builder .border-indigo-200 { border-color:#514b82 !important; }
 html.dark .qc-builder .text-indigo-700 { color:#aaa5ff !important; }
 html.dark .qc-builder .bg-gradient-to-t { --tw-gradient-from:#111426 var(--tw-gradient-from-position); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+
+
+/* Brand accents for existing Tailwind-based page components */
+.bg-indigo-600, .bg-\\[\\#3157d5\\] { background-color:#635bff !important; }
+.text-indigo-600, .text-indigo-700 { color:#635bff; }
+.border-indigo-200 { border-color:#d9d6ff; }
+.shadow-blue-200 { --tw-shadow-color:rgba(99,91,255,.18); }
+html.dark .bg-indigo-600, html.dark .bg-\\[\\#3157d5\\] { background-color:#756dff !important; }
+html.dark .text-indigo-600, html.dark .text-indigo-700 { color:#aaa5ff !important; }
+html.dark .bg-indigo-50 { background-color:#292747 !important; }
+html.dark .bg-indigo-100 { background-color:#35305e !important; }
+html.dark .text-white { color:#fff !important; }
+html.dark .qc-site-header a, html.dark .qc-site-header button { color:inherit; }
+html.dark .qc-site-header .qc-button-primary { color:#fff; }
+html.dark .qc-site-header [class*="border-t"] { border-color:#30364f !important; }
+html.dark .qc-builder .bg-white { background-color:#1b2035 !important; }
+html.dark .qc-builder .text-slate-700, html.dark .qc-builder .text-slate-600 { color:#c4c9dc !important; }
+html.dark .qc-builder .border-slate-200 { border-color:#30364f !important; }
+html.dark .qc-builder .qc-button-primary { color:#fff; }
