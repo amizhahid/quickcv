@@ -165,3 +165,8 @@ html.dark .qc-cv-paper .text-slate-700, html.dark .qc-cv-paper .text-slate-600, 
 html.dark .qc-cv-paper .text-slate-400 { color:#94a3b8 !important; }
 html.dark .qc-cv-paper .border-slate-200, html.dark .qc-cv-paper .border-slate-300 { border-color:#cbd5e1 !important; }
 html.dark .qc-cv-paper header { background:transparent !important; }
+html.dark .text-slate-400 { color:#a5abc2 !important; }
+html.dark .text-amber-900, html.dark .text-amber-800 { color:#fcd34d !important; }
+html.dark .text-rose-700, html.dark .text-rose-600 { color:#fda4af !important; }
+html.dark .bg-indigo-600 .bg-white { background-color:#ffffff !important; color:#3730a3 !important; }
+html.dark .bg-gradient-to-br .bg-white { background-color:#ffffff !important; color:#2446b7 !important; }

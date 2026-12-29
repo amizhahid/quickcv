@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import LanguageProvider from "@/components/LanguageProvider";
 
 const geistSans = Geist({
@@ -43,6 +44,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <Script id="qc-theme-init" strategy="beforeInteractive">
+          {`(function(){try{var t=localStorage.getItem('quickcv:theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`}
+        </Script>
         <LanguageProvider>{children}</LanguageProvider>
         <Analytics />
       </body>

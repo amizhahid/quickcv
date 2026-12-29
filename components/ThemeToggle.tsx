@@ -8,9 +8,13 @@ const KEY = "quickcv:theme";
 export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const [dark, setDark] = useState(false);
   useEffect(() => {
-    let saved = "light";
-    try { saved = localStorage.getItem(KEY) || "light"; } catch {}
-    const enabled = saved === "dark";
+    let enabled = document.documentElement.classList.contains("dark");
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved === "dark") enabled = true;
+      else if (saved === "light") enabled = false;
+      else if (!enabled && window.matchMedia("(prefers-color-scheme: dark)").matches) enabled = true;
+    } catch {}
     document.documentElement.classList.toggle("dark", enabled);
     const frame = window.requestAnimationFrame(() => setDark(enabled));
     return () => window.cancelAnimationFrame(frame);
