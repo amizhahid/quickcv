@@ -19,7 +19,7 @@ export default function AtsResults({ analysis }: { analysis: AtsAnalysis }) {
       <div className="flex items-center gap-4">
         <p className={`text-4xl font-bold ${scoreColor(analysis.score)}`}>{analysis.score}%</p>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-slate-800">ATS match score</p>
+          <p className="text-sm font-semibold text-slate-800">Job match estimate</p>
           <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-200">
             <div className={`h-full rounded-full transition-all ${barColor(analysis.score)}`} style={{ width: `${analysis.score}%` }} />
           </div>
@@ -72,6 +72,7 @@ export default function AtsResults({ analysis }: { analysis: AtsAnalysis }) {
         </div>
       )}
 
+      <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-500">This is a keyword and CV-content estimate, not a test against an employer’s ATS software or a guarantee of selection.</p>
       <div>
         <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
           <Lightbulb size={15} className="text-indigo-500" /> What to fix first

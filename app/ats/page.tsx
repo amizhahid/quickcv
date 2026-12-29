@@ -6,9 +6,9 @@ import AuthNav from "@/components/AuthNav";
 import AtsTool from "@/components/AtsTool";
 
 export const metadata: Metadata = {
-  title: "Free ATS Checker — Is Your CV Good Enough? | QuickCV.cv",
+  title: "Free CV Job Match Checker | QuickCV.cv",
   description:
-    "Free ATS checker: paste your CV and a job description to get an ATS match score, missing keywords and specific fixes. No signup, nothing stored.",
+    "Free ATS checker: paste your CV and a job description to get a job-match estimate, missing keywords and specific fixes. No signup, nothing stored.",
   alternates: { canonical: "/ats" },
 };
 
@@ -59,11 +59,11 @@ export default function AtsPage() {
       <main className="mx-auto max-w-6xl px-4 py-12">
         <p className="text-center text-sm font-semibold uppercase tracking-wide text-indigo-600">Free ATS checker</p>
         <h1 className="mx-auto mt-2 max-w-2xl text-center text-3xl font-bold leading-tight sm:text-4xl">
-          Is your CV good enough to pass the filter?
+          How closely does your CV match this job?
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">
-          You applied and never heard back — chances are software filtered you out before a human looked.
-          Paste your CV and the job description to find out why, before you send the next one.
+          Compare your CV with a job description, identify relevant missing terms and find practical ways to improve your application.
+          This is a text-based estimate, not a prediction of any employer’s screening decision.
         </p>
 
         <div className="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-8" id="check-score">
@@ -98,7 +98,7 @@ export default function AtsPage() {
             ))}
           </ul>
           <p className="mt-6 text-center text-sm text-slate-500">
-            Aim for 75%+ as a floor; 85%+ is genuinely strong. The score is a signal, not a guarantee — use it to fix obvious gaps, then apply.
+            The score is a text-based estimate, not a measure of an employer’s ATS and not a guarantee of passing screening. Never add skills or experience you do not have.
           </p>
         </section>
 

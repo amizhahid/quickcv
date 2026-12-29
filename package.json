@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/ats.test.mjs tests/pdf-rate-limit.test.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",

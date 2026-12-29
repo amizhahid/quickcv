@@ -23,7 +23,6 @@ function photoSrc(photo: string): string | { data: Buffer; format: "jpg" | "png"
   if (match) {
     return { data: Buffer.from(match[2], "base64"), format: match[1] === "png" ? "png" : "jpg" };
   }
-  if (/^https:\/\//.test(photo)) return photo;
   return undefined;
 }
 

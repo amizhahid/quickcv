@@ -1,7 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Download, PenLine } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
@@ -12,9 +11,26 @@ import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 import { useLanguage } from "@/components/LanguageProvider";
 import QrCard from "@/components/QrCard";
 
+function subscribeToShareUrl(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  window.addEventListener("popstate", onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener("popstate", onChange);
+  };
+}
+function getSharePayload(): string {
+  // New links keep CV payloads in the URL fragment, which browsers do not
+  // send to the web server in HTTP requests or Referer headers. Support
+  // legacy query-string links for backwards compatibility.
+  const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const query = new URLSearchParams(window.location.search);
+  return fragment.get("d") || query.get("d") || "";
+}
+function getServerSharePayload(): string { return ""; }
+
 function ShareViewer() {
-  const searchParams = useSearchParams();
-  const encoded = searchParams.get("d");
+  const encoded = useSyncExternalStore(subscribeToShareUrl, getSharePayload, getServerSharePayload);
   const data = encoded ? decodeCV(encoded) : null;
   const [pdfBusy, setPdfBusy] = useState(false);
   const { t } = useLanguage();
@@ -82,7 +98,10 @@ function ShareViewer() {
 
       {data && (
         <>
-          <p className="print:hidden mx-auto mt-6 max-w-md px-4 text-center text-xs text-slate-400">
+          <p className="print:hidden mx-auto mt-6 max-w-md px-4 text-center text-xs text-slate-500">
+            Anyone with this link can view this CV. The link payload is encoded, not encrypted; share it only with people you trust.
+          </p>
+          <p className="print:hidden mx-auto mt-2 max-w-md px-4 text-center text-xs text-slate-400">
             Shared via QuickCV.cv — create your own professional CV free, no signup needed.
           </p>
           <QrCard />
@@ -93,9 +112,5 @@ function ShareViewer() {
 }
 
 export default function SharePage() {
-  return (
-    <Suspense fallback={<p className="py-16 text-center text-slate-500">Loading CV…</p>}>
-      <ShareViewer />
-    </Suspense>
-  );
+  return <ShareViewer />;
 }

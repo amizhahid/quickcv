@@ -10,7 +10,7 @@ create table if not exists public.cvs (
   template text not null default 'professional',
   accent text not null default '#1e3a5f',
   data jsonb not null,                     -- full CVData object from lib/cv.ts
-  is_public boolean not null default true,
+  is_public boolean not null default false,
   views integer not null default 0,          -- view counter for /c/<slug>
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
