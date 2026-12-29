@@ -91,6 +91,8 @@ export default function LoginPage() {
         <Link href="/" className="flex justify-center" aria-label="QuickCV.cv home">
           <Logo markSize={40} textClassName="text-xl" />
         </Link>
+        <ThemeToggle compact />
+        </div>
 
         <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-[0_18px_55px_rgba(25,39,75,.09)] sm:p-9">
           {!isSupabaseConfigured ? (
