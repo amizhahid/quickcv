@@ -31,7 +31,7 @@ body {
   min-height: 100%;
   background: var(--qc-canvas);
   color: var(--qc-ink);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), var(--font-bengali), Arial, Helvetica, sans-serif;
   text-rendering: optimizeLegibility;
 }
 ::selection { background: #dce6ff; color: #172033; }

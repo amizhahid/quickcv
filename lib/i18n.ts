@@ -7,10 +7,11 @@ export const UI_LANGUAGES: { id: UiLang; label: string; short: string }[] = [
   { id: "pt", label: "Português", short: "PT" },
   { id: "es", label: "Español", short: "ES" },
   { id: "fr", label: "Français", short: "FR" },
+  { id: "bn", label: "বাংলা", short: "BN" },
 ];
 
 export function isUiLang(value: string | null | undefined): value is UiLang {
-  return value === "en" || value === "pt" || value === "es" || value === "fr";
+  return value === "en" || value === "pt" || value === "es" || value === "fr" || value === "bn";
 }
 
 /** Detect the stored/browser language, defaulting to English. */
@@ -20,6 +21,7 @@ export function detectUiLang(stored: string | null, browser: string | undefined)
   if (b.startsWith("pt")) return "pt";
   if (b.startsWith("es")) return "es";
   if (b.startsWith("fr")) return "fr";
+  if (b.startsWith("bn")) return "bn";
   return "en";
 }
 
@@ -285,6 +287,58 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     applyCrop: "Utiliser ce recadrage",
     cancel: "Annuler",
   },
+  bn: {
+    signIn: "সাইন ইন",
+    dashboard: "ড্যাশবোর্ড",
+    logOut: "লগ আউট",
+    sample: "নমুনা",
+    clear: "মুছে ফেলুন",
+    save: "সংরক্ষণ করুন",
+    saving: "সংরক্ষণ হচ্ছে…",
+    share: "শেয়ার করুন",
+    linkCopied: "লিংক কপি হয়েছে!",
+    downloadPdf: "PDF ডাউনলোড করুন",
+    preparingPdf: "PDF তৈরি হচ্ছে…",
+    complete: "সম্পূর্ণ",
+    templateColour: "টেমপ্লেট ও রঙ",
+    accent: "অ্যাকসেন্ট রঙ",
+    language: "ভাষা",
+    personalDetails: "ব্যক্তিগত তথ্য",
+    fullName: "পুরো নাম",
+    jobTitle: "পদের নাম",
+    email: "ইমেইল",
+    phone: "ফোন",
+    location: "অবস্থান",
+    website: "ওয়েবসাইট / LinkedIn",
+    summary: "পেশাদার সারসংক্ষেপ",
+    photo: "ছবি",
+    uploadPhoto: "ছবি আপলোড করুন",
+    changePhoto: "ছবি পরিবর্তন করুন",
+    removePhoto: "সরান",
+    photoHint: "বর্গাকার পেশাদার ছবি — প্রিভিউ ও ডাউনলোড করা PDF-তে দেখা যাবে। গেস্ট শেয়ার লিংকে এটি বাদ দেওয়া হয় যাতে লিংক ছোট থাকে; ক্লাউড শর্ট লিংকে থাকে।",
+    workExperience: "কাজের অভিজ্ঞতা",
+    education: "শিক্ষা",
+    projects: "প্রকল্প",
+    optional: "ঐচ্ছিক",
+    add: "যোগ করুন",
+    remove: "সরান",
+    skillsLanguages: "দক্ষতা ও ভাষা",
+    skills: "দক্ষতা",
+    languages: "ভাষাসমূহ",
+    languagesHint: "সাধারণ ভাষা যোগ করতে ট্যাপ করুন:",
+    currentJob: "আমি বর্তমানে এখানে কাজ করি",
+    experienceHint: "“বিবরণ”-এ প্রতি লাইনে একটি করে অর্জন লিখুন — প্রতিটি লাইন একটি বুলেট হবে।",
+    livePreview: "লাইভ প্রিভিউ — A4 — টাইপ করার সাথে সাথে আপডেট হয়",
+    copyShareLink: "শেয়ার লিংক কপি করুন",
+    copiedShare: "লিংক কপি হয়েছে — যেকোনো জায়গায় পেস্ট করুন!",
+    cloudTitle: "ক্লাউডে সংরক্ষণ ও শর্ট লিংক",
+    shortLinkSlug: "শর্ট লিংক স্লাগ",
+    scanToOpen: "ফোনে খুলতে স্ক্যান করুন",
+    qrHint: "ক্যামেরা কোডের দিকে তাক করুন",
+    dragPhoto: "ছবিটি পুনঃস্থাপন করতে টেনে নিন",
+    applyCrop: "এই ক্রপ ব্যবহার করুন",
+    cancel: "বাতিল",
+  },
 };
 
 export type UiStringKey = keyof UiStrings;
@@ -298,6 +352,7 @@ const CV_LABELS: Record<CvLanguage, Record<string, string>> = {
   pt: { profile: "Perfil", experience: "Experiência", education: "Educação", projects: "Projetos", skills: "Competências", languages: "Idiomas", contact: "Contacto", present: "Atual" },
   es: { profile: "Perfil", experience: "Experiencia", education: "Educación", projects: "Proyectos", skills: "Habilidades", languages: "Idiomas", contact: "Contacto", present: "Actual" },
   fr: { profile: "Profil", experience: "Expérience", education: "Formation", projects: "Projets", skills: "Compétences", languages: "Langues", contact: "Contact", present: "Présent" },
+  bn: { profile: "প্রোফাইল", experience: "অভিজ্ঞতা", education: "শিক্ষা", projects: "প্রকল্প", skills: "দক্ষতা", languages: "ভাষা", contact: "যোগাযোগ", present: "বর্তমান" },
 };
 
 export type CvLabels = {
@@ -563,5 +618,56 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     examplesLink: "Exemples de CV par métier",
     guidesLink: "Guides de CV",
     stats: ["6 modèles", "20 exemples de CV", "PDF gratuit d’1 page", "Sans filigrane"],
+  },
+  bn: {
+    navHow: "কীভাবে কাজ করে",
+    navTemplates: "টেমপ্লেট",
+    navFaq: "সাধারণ প্রশ্ন",
+    createMyCv: "আমার CV তৈরি করুন",
+    badge: "বিনামূল্যে · সাইন-আপ নেই · মিনিটেই প্রস্তুত",
+    heroTitleA: "এমন একটি CV তৈরি করুন যা আপনাকে",
+    heroTitleAccent: "চাকরি পাইয়ে দেবে",
+    heroTitleB: "— একটি লিংক দিয়ে শেয়ার করুন।",
+    heroBody: "আপনার তথ্য পূরণ করুন, একটি পেশাদার CV লাইভ তৈরি হতে দেখুন, তারপর PDF ডাউনলোড করুন বা যেকোনো নিয়োগকর্তাকে QuickCV শেয়ার লিংক পাঠান।",
+    heroCta: "আমার CV তৈরি করুন — এটি বিনামূল্যে",
+    seeTemplates: "টেমপ্লেট দেখুন",
+    bullets: [
+      "ATS-বান্ধব লেআউট যা নিয়োগকর্তার সিস্টেম পড়তে পারে",
+      "ফোন, ট্যাবলেট ও কম্পিউটারে কাজ করে",
+      "টাইপ করার সাথে সাথে ড্রাফট স্বয়ংক্রিয় সংরক্ষিত হয়",
+    ],
+    liveBadge: "লাইভ প্রিভিউ — এটি একটি আসল QuickCV টেমপ্লেট",
+    howTitle: "তিন ধাপে প্রস্তুত",
+    howSub: "বেশিরভাগ মানুষ দশ মিনিটের কম সময়ে QuickCV.cv-তে প্রথম CV শেষ করেন।",
+    steps: [
+      { title: "1. ফর্ম পূরণ করুন", text: "নাম, অভিজ্ঞতা, শিক্ষা, দক্ষতা — বামে টাইপ করুন আর ডানে আপনার CV লাইভ দেখুন। কোনো ডিজাইন দক্ষতা লাগবে না।" },
+      { title: "2. একটি টেমপ্লেট বেছে নিন", text: "ছয়টি টেমপ্লেট — Professional, Modern, Minimal, Executive, Creative ও Compact — দশটি রঙে, ঐচ্ছিক ছবিসহ। প্রতিটি টেমপ্লেট পরিষ্কার ও নিয়োগকর্তাদের কাছে পাঠানোর জন্য প্রস্তুত।" },
+      { title: "3. ডাউনলোড বা শেয়ার করুন", text: "আবেদনের জন্য পরিপাটি একটি PDF ডাউনলোড করুন, অথবা LinkedIn, WhatsApp ও ইমেইলের জন্য একটি শেয়ার লিংক কপি করুন। মিনিটেই শেষ।" },
+    ],
+    templatesTitle: "আপনার স্টাইল বেছে নিন",
+    templatesSub: "ছয়টি পেশাদার টেমপ্লেট, দশটি অ্যাকসেন্ট রঙ ও একটি ঐচ্ছিক ছবি। যেকোনো সময় বদলান; আপনার লেখা একই থাকবে।",
+    useTemplate: "এই টেমপ্লেট ব্যবহার করুন",
+    featuresTitle: "কেন QuickCV.cv?",
+    features: [
+      { title: "বিনামূল্যে PDF ডাউনলোড", text: "আপনার CV দেখতে কোনো ওয়াটারমার্ক বা পেওয়াল নেই। প্রিন্ট-প্রস্তুত একটি A4 PDF ডাউনলোড করুন।" },
+      { title: "এক-লিংক শেয়ারিং", text: "হারিয়ে যাওয়া ফাইলের বদলে নিয়োগকর্তাদের একটি মাত্র QuickCV লিংক পাঠান।" },
+      { title: "সাইন-আপ লাগে না", text: "অতিথি হিসেবে সাথে সাথে শুরু করুন। আপনার ড্রাফট ব্রাউজারে স্বয়ংক্রিয় সংরক্ষিত হয়।" },
+      { title: "আগে বিনামূল্যে", text: "QuickCV.cv চালুতে বিনামূল্যে। পরে ঐচ্ছিক Pro ফিচার আসতে পারে — মৌলিক সুবিধা বিনামূল্যেই থাকবে।" },
+    ],
+    faqTitle: "সাধারণ প্রশ্ন",
+    faqs: [
+      ["QuickCV.cv কি সত্যিই বিনামূল্যে?", "হ্যাঁ — তৈরি করা, PDF ডাউনলোড করা এবং লিংক শেয়ার করা বিনামূল্যে। পরে আমরা ঐচ্ছিক Pro টেমপ্লেট যোগ করতে পারি, কিন্তু মূল বিল্ডার বিনামূল্যেই থাকবে।"],
+      ["আমার কি অ্যাকাউন্ট তৈরি করতে হবে?", "না। বিল্ডার খুলে লেখা শুরু করুন। আপনার ড্রাফট ব্রাউজারে স্বয়ংক্রিয় সংরক্ষিত হয়। ক্লাউডে সংরক্ষণের জন্য বিনামূল্যে অ্যাকাউন্ট পাওয়া যায়।"],
+      ["শেয়ার লিংক কীভাবে কাজ করে?", "বিল্ডারে শেয়ার-এ ক্লিক করলে আমরা একটি লিংক কপি করি। যার কাছে লিংকটি আছে তিনি আপনার CV দেখতে ও PDF ডাউনলোড করতে পারবেন।"],
+      ["আমার CV কি আবেদন ব্যবস্থায় (ATS) কাজ করবে?", "আমাদের টেমপ্লেটে স্ট্যান্ডার্ড শিরোনাম ও আসল, নির্বাচনযোগ্য টেক্সট ব্যবহৃত হয়, তাই ATS সিস্টেম সেগুলো পড়তে পারে। Compact সবচেয়ে ঘন ATS-নিরাপদ পছন্দ; Professional ও Minimal-ও চমৎকার।"],
+    ],
+    ctaTitle: "আপনার পরবর্তী চাকরি শুরু হোক আরও ভালো একটি CV দিয়ে।",
+    ctaBody: "তৈরি করুন, ডাউনলোড করুন, শেয়ার করুন — কফি ঠান্ডা হওয়ার আগেই।",
+    ctaButton: "আমার বিনামূল্যে CV তৈরি করুন",
+    footerTagline: "তৈরি করুন · শেয়ার করুন · ডাউনলোড করুন — চাকরিপ্রার্থীদের জন্য ♥ দিয়ে তৈরি।",
+    startCv: "আমার CV শুরু করুন",
+    examplesLink: "পেশা অনুযায়ী CV উদাহরণ",
+    guidesLink: "CV গাইড",
+    stats: ["6টি টেমপ্লেট", "20টি চাকরির উদাহরণ", "বিনামূল্যে ১-পেজ PDF", "কোনো ওয়াটারমার্ক নেই"],
   },
 };

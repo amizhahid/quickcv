@@ -1,7 +1,7 @@
 export const TEMPLATE_IDS = ["professional", "modern", "minimal", "executive", "creative", "compact"] as const;
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
 
-export const CV_LANGUAGES = ["en", "pt", "es", "fr"] as const;
+export const CV_LANGUAGES = ["en", "pt", "es", "fr", "bn"] as const;
 export type CvLanguage = (typeof CV_LANGUAGES)[number];
 
 export function isTemplateId(value: unknown): value is TemplateId {
@@ -131,6 +131,7 @@ export const COMMON_LANGUAGES = [
   "Mandarin Chinese",
   "Japanese",
   "Hindi",
+  "Bengali (Fluent)",
 ] as const;
 
 export const ACCENTS = [
