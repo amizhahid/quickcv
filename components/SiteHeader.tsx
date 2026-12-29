@@ -49,9 +49,11 @@ export default function SiteHeader({
 
         <div className="ml-auto flex items-center gap-3">
           <div className="hidden sm:block"><AuthNav /></div>
-          <Link href="/builder" className="qc-button-primary hidden sm:inline-flex">
-            {labels.create ?? "Create my CV"} <ArrowRight size={16} />
-          </Link>
+          <span className="hidden sm:inline-flex">
+            <Link href="/builder" className="qc-button-primary whitespace-nowrap">
+              {labels.create ?? "Create my CV"} <ArrowRight size={16} />
+            </Link>
+          </span>
           <button
             type="button"
             className="qc-mobile-menu lg:hidden"
@@ -75,7 +77,7 @@ export default function SiteHeader({
             ))}
             <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 sm:hidden">
               <AuthNav />
-              <Link href="/builder" onClick={() => setOpen(false)} className="qc-button-primary">
+              <Link href="/builder" onClick={() => setOpen(false)} className="qc-button-primary whitespace-nowrap">
                 {labels.create ?? "Create my CV"} <ArrowRight size={16} />
               </Link>
             </div>

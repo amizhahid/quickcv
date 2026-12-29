@@ -445,7 +445,7 @@ export default function Builder() {
                 </button>
               ))}
             </div>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center gap-1.5">
               <span className="text-sm text-slate-600">{t.accent}:</span>
               {ACCENTS.map((a) => (
                 <button
