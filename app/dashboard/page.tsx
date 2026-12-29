@@ -126,21 +126,21 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100">
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+    <div className="qc-page">
+      <header className="qc-site-header">
+        <div className="qc-site-header-inner">
           <Link href="/" aria-label="QuickCV.cv home"><Logo /></Link>
           <div className="flex items-center gap-4">
             <AuthNav />
-            <Link href="/builder" className="flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+            <Link href="/builder" className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7]">
               <Plus size={16} /> New CV
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8">
-        <h1 className="text-2xl font-bold text-slate-900">My CVs</h1>
+      <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
+        <p className="qc-eyebrow">Your workspace</p>\n        <h1 className="qc-heading mt-2 text-3xl sm:text-4xl">My CVs</h1>
         <p className="mt-1 text-sm text-slate-600">
           Cloud-saved CVs with short links you can share anywhere. New saves start in the builder.
         </p>
@@ -155,7 +155,7 @@ export default function DashboardPage() {
         ) : error && rows === null ? (
           <p className="mt-6 rounded-xl bg-rose-50 px-4 py-3 font-medium text-rose-700">{error}</p>
         ) : rows && rows.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+          <div className="mt-6 qc-card p-10 text-center">
             <FileText className="mx-auto text-indigo-300" size={44} />
             <h2 className="mt-3 font-bold text-slate-900">No saved CVs yet</h2>
             <p className="mx-auto mt-1 max-w-sm text-sm text-slate-600">
@@ -170,7 +170,7 @@ export default function DashboardPage() {
             {error && <p className="mt-4 rounded-xl bg-rose-50 px-4 py-3 font-medium text-rose-700">{error}</p>}
             <div className="mt-6 space-y-3">
               {(rows ?? []).map((row) => (
-                <div key={row.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+                <div key={row.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-4 shadow-[0_4px_18px_rgba(25,39,75,.04)] sm:px-5">
                   <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><FileText size={19} /></span>
                   {editingId === row.id ? (
                     <div className="min-w-0 flex-1 space-y-2">
