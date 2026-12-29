@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Copy, ExternalLink, Eye, Files, FileText, Globe, Loader2, Lock, Pencil, Plus, Tag, Trash2 } from "lucide-react";
+import { Check, Copy, ExternalLink, Eye, Files, FileText, Globe, Loader2, Lock, Menu, Pencil, Plus, Tag, Trash2, X } from "lucide-react";
 import AuthNav from "@/components/AuthNav";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -21,6 +21,7 @@ export default function DashboardPage() {
   const [editTitle, setEditTitle] = useState("");
   const [editSlug, setEditSlug] = useState("");
   const [editBusy, setEditBusy] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (isSupabaseConfigured && !loading && !user) router.replace("/login");
@@ -131,21 +132,49 @@ export default function DashboardPage() {
       <header className="qc-site-header">
         <div className="qc-site-header-inner">
           <Link href="/" aria-label="QuickCV.cv home"><Logo /></Link>
-          <div className="flex items-center gap-2 sm:gap-4">
+          {/* Desktop actions */}
+          <div className="hidden items-center gap-2 sm:flex sm:gap-4">
             <ThemeToggle compact />
             <AuthNav />
             <Link href="/builder" className="flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] sm:px-4">
               <Plus size={16} /> <span className="hidden min-[430px]:inline">New CV</span>
             </Link>
           </div>
+          {/* Mobile actions: theme + menu */}
+          <div className="flex items-center gap-2 sm:hidden">
+            <ThemeToggle compact />
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            >
+              {menuOpen ? <X size={19} /> : <Menu size={19} />}
+            </button>
+          </div>
         </div>
+        {menuOpen && (
+          <div className="border-t border-slate-100 bg-white px-5 py-4 dark:border-slate-800 dark:bg-[#171c31] sm:hidden">
+            <Link
+              href="/builder"
+              onClick={() => setMenuOpen(false)}
+              className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#2446b7]"
+            >
+              <Plus size={17} /> Create new CV
+            </Link>
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <AuthNav />
+            </div>
+          </div>
+        )}
       </header>
 
-      <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6">
         <p className="qc-eyebrow">Your workspace</p>
-        <h1 className="qc-heading mt-2 text-3xl sm:text-4xl">My CVs</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Cloud-saved CVs with short links you can share anywhere. New saves start in the builder.
+        <h1 className="qc-heading mt-1.5 text-[26px] leading-tight sm:text-4xl">My CVs</h1>
+        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-slate-600">
+          Cloud-saved CVs with short links you can share anywhere.
         </p>
 
         {!isSupabaseConfigured ? (
@@ -158,14 +187,16 @@ export default function DashboardPage() {
         ) : error && rows === null ? (
           <p className="mt-6 rounded-xl bg-rose-50 px-4 py-3 font-medium text-rose-700">{error}</p>
         ) : rows && rows.length === 0 ? (
-          <div className="mt-6 qc-card p-10 text-center">
-            <FileText className="mx-auto text-indigo-300" size={44} />
-            <h2 className="mt-3 font-bold text-slate-900">No saved CVs yet</h2>
-            <p className="mx-auto mt-1 max-w-sm text-sm text-slate-600">
-              Build your CV, then use <strong>Save to cloud</strong> in the builder to get a short link like <span className="font-mono">quickcv.cv/c/ana-silva</span>.
+          <div className="mt-6 qc-card px-5 py-7 text-center sm:px-8">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-500">
+              <FileText size={24} />
+            </div>
+            <h2 className="mt-3 text-lg font-bold text-slate-900">No saved CVs yet</h2>
+            <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-slate-600">
+              Create your first CV and save it to your cloud workspace.
             </p>
-            <Link href="/builder" className="mt-5 inline-block rounded-full bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500">
-              Create my first CV
+            <Link href="/builder" className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white transition hover:bg-indigo-500 sm:w-auto">
+              Create your first CV
             </Link>
           </div>
         ) : (
@@ -206,10 +237,12 @@ export default function DashboardPage() {
                           {row.is_public ? "Public" : "Private"}
                         </span>
                       </p>
-                      <p className="truncate text-sm text-slate-500">
-                        <span className="font-mono text-indigo-600">quickcv.cv/c/{row.slug}</span>
-                        {" · "}{row.template} · Updated {new Date(row.updated_at).toLocaleDateString()}
-                        {" · "}<Eye size={12} className="inline -mt-0.5" /> {row.views ?? 0} views
+                      <p className="text-sm text-slate-500">
+                        <span className="block truncate font-mono text-indigo-600 sm:inline">quickcv.cv/c/{row.slug}</span>
+                        <span className="mt-0.5 block text-xs sm:mt-0 sm:inline">
+                          {row.template} · Updated {new Date(row.updated_at).toLocaleDateString()}
+                          {" · "}<Eye size={12} className="inline -mt-0.5" /> {row.views ?? 0} views
+                        </span>
                       </p>
                     </div>
                   )}
