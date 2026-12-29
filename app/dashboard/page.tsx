@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Check, Copy, ExternalLink, Eye, Files, FileText, Globe, Loader2, Lock, Pencil, Plus, Tag, Trash2 } from "lucide-react";
 import AuthNav from "@/components/AuthNav";
 import Logo from "@/components/Logo";
+import ThemeToggle from "@/components/ThemeToggle";
 import { useUser } from "@/components/useUser";
 import { deleteCV, getCVBySlug, listUserCVs, saveCVToCloud, setCVVisibility, slugify, updateCVMetadata, type SavedCVRow } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -130,7 +131,8 @@ export default function DashboardPage() {
       <header className="qc-site-header">
         <div className="qc-site-header-inner">
           <Link href="/" aria-label="QuickCV.cv home"><Logo /></Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <ThemeToggle compact />
             <AuthNav />
             <Link href="/builder" className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7]">
               <Plus size={16} /> New CV
