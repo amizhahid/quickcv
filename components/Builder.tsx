@@ -9,6 +9,7 @@ import CVPreview from "@/components/CVPreview";
 import QrCard from "@/components/QrCard";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
+import ThemeToggle from "@/components/ThemeToggle";
 import { useUser } from "@/components/useUser";
 import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -357,6 +358,7 @@ export default function Builder() {
           </div>
 
           <div className="ml-auto flex flex-wrap items-center gap-2">
+            <ThemeToggle compact />
             <AuthNav className="mr-1" />
             <button onClick={() => setData({ ...sampleCV, language: lang })} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
               <Sparkles size={16} /> {t.sample}
