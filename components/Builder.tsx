@@ -334,7 +334,7 @@ export default function Builder() {
   const savedLabel = savedAt ? new Date(savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : null;
 
   return (
-    <div className="qc-page print:min-h-0">
+    <div className="qc-page qc-builder print:min-h-0">
       {/* Dedicated print copy (unscaled — see globals.css print rules) */}
       <div className="hidden print:block">
         <CVPreview data={data} printArea language={lang} />
@@ -381,7 +381,7 @@ export default function Builder() {
         </p>
       </header>
 
-      <main className="mx-auto grid w-full max-w-[1600px] gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(390px,480px)_minmax(0,1fr)] print:hidden">
+      <main className="qc-builder-main mx-auto grid w-full max-w-[1600px] gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(390px,480px)_minmax(0,1fr)] print:hidden">
         {/* ---------- FORM ---------- */}
         <div className="space-y-5">
           {/* Job preset */}
@@ -405,7 +405,7 @@ export default function Builder() {
               <button
                 onClick={loadPreset}
                 disabled={!presetSlug}
-                className="min-h-[40px] rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="min-h-[40px] rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Load example
               </button>
@@ -413,7 +413,7 @@ export default function Builder() {
           </section>
 
           {/* Template + accent */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.templateColour}</h2>
             <div className="mt-3 flex items-center gap-3">
               <label htmlFor="uiLang" className="text-sm font-medium text-slate-600">{t.language}</label>
@@ -494,7 +494,7 @@ export default function Builder() {
               <button
                 onClick={() => void saveCloud()}
                 disabled={cloudBusy}
-                className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
+                className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60"
               >
                 <Save size={15} /> {cloudBusy ? "Saving…" : savedSlug ? "Update cloud copy" : "Save to cloud"}
               </button>
@@ -529,7 +529,7 @@ export default function Builder() {
           </section>
 
           {/* Personal */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.personalDetails}</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
@@ -570,7 +570,7 @@ export default function Builder() {
                     <div className="mt-2 flex flex-wrap gap-2">
                       <button
                         onClick={applyCrop}
-                        className="min-h-[40px] rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+                        className="min-h-[40px] rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7]"
                       >
                         {t.applyCrop}
                       </button>
@@ -663,7 +663,7 @@ export default function Builder() {
           </section>
 
           {/* Experience */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-slate-900">{t.workExperience}</h2>
               <button onClick={() => set({ experience: [...data.experience, emptyExperience(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
@@ -696,7 +696,7 @@ export default function Builder() {
           </section>
 
           {/* Education */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-slate-900">{t.education}</h2>
               <button onClick={() => set({ education: [...data.education, emptyEducation(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
@@ -725,7 +725,7 @@ export default function Builder() {
           </section>
 
           {/* Projects */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-slate-900">{t.projects} <span className="text-sm font-normal text-slate-400">({t.optional})</span></h2>
               <button onClick={() => set({ projects: [...data.projects, emptyProject(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
@@ -749,7 +749,7 @@ export default function Builder() {
           </section>
 
           {/* Skills & languages */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.skillsLanguages}</h2>
             <div className="mt-4 grid gap-3">
               <div>
@@ -786,7 +786,7 @@ export default function Builder() {
           </section>
 
           {/* ATS Match */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">ATS Match</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
               Paste a job description and we’ll score how well your CV matches it — keywords, sections and specific fixes.
