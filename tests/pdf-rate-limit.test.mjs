@@ -42,7 +42,6 @@ async function withEnv(env, fetchImpl, fn) {
 
 /** Mock Upstash REST: increments a per-key counter, like the Lua script. */
 function countingFetch(calls) {
-  const counters = new Map();
   return async (url) => {
     calls.push(String(url));
     return okResponse(1);
