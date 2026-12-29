@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export interface SiteHeaderLabels {
   how?: string; templates?: string; examples?: string; guides?: string;
@@ -47,7 +48,8 @@ export default function SiteHeader({
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <ThemeToggle compact />
           <div className="hidden sm:block"><AuthNav /></div>
           <span className="hidden sm:inline-flex">
             <Link href="/builder" className="qc-button-primary whitespace-nowrap">
