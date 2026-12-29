@@ -61,6 +61,29 @@ body {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
 
+/* Builder responsive workspace */
+.qc-builder input:not([type="checkbox"]), .qc-builder select, .qc-builder textarea {
+  border-radius: 11px;
+  border-color: var(--qc-border);
+}
+.qc-builder input:focus, .qc-builder select:focus, .qc-builder textarea:focus {
+  border-color: var(--qc-primary);
+  box-shadow: 0 0 0 3px rgba(49,87,213,.11);
+}
+.qc-builder-main > div:first-child > section { transition: border-color .18s, box-shadow .18s; }
+.qc-builder-main > div:first-child > section:focus-within { border-color: #d5def5; }
+@media (max-width: 1023px) {
+  .qc-builder-main { display:flex; flex-direction:column; }
+  .qc-builder-main > div:last-child { order:-1; position:relative; top:auto; width:100%; }
+  .qc-builder-main > div:first-child { order:1; width:100%; }
+}
+@media (max-width: 640px) {
+  .qc-builder header > div { align-items:center; }
+  .qc-builder header > div > div:last-child { width:100%; justify-content:flex-start; gap:7px; }
+  .qc-builder header > div > div:last-child > button { flex:1 1 auto; justify-content:center; padding-inline:9px; font-size:12px; }
+  .qc-builder header > div > div:last-child > span { flex:1 1 100%; }
+}
+
 /* Print fallback: only the dedicated unscaled CV sheet prints. */
 @media print {
   @page { size:A4 portrait; margin:0; }
