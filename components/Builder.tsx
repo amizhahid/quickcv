@@ -45,6 +45,8 @@ export default function Builder() {
   const [undoMessage, setUndoMessage] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareUrl, setShareUrl] = useState("");
   const { user } = useUser();
   const { lang, setLang, t } = useLanguage();
   const [slugInput, setSlugInput] = useState("");
@@ -131,7 +133,7 @@ export default function Builder() {
   /* eslint-enable react-hooks/set-state-in-effect */
 
   // Keep the raw comma-separated input while the normalized array drives previews/PDF.
-  useEffect(() => { if (loaded) setSkillsInput(data.skills.join(", ")); }, [loaded]);
+  useEffect(() => { if (loaded) setSkillsInput(data.skills.join(", ")); }, [loaded]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Autosave (with a debounced "saved" timestamp for the indicator)
   useEffect(() => {
@@ -264,14 +266,20 @@ export default function Builder() {
     set({ languages: [...data.languages, langName] });
   }
 
-  async function share() {
+  function share() {
     const url = `${window.location.origin}/s#d=${encodeCV({ ...data, language: lang })}`;
+    setShareUrl(url);
+    setShareOpen(true);
+  }
+
+  async function copyShareLink() {
+    if (!shareUrl) return;
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      window.prompt("Copy your QuickCV share link:", url);
+      window.prompt("Copy your QuickCV share link:", shareUrl);
     }
   }
 
@@ -885,6 +893,28 @@ export default function Builder() {
           </div>
         </div>
       </main>
+      {shareOpen && (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) setShareOpen(false); }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="share-dialog-title" className="w-full max-w-lg rounded-2xl bg-white p-5 text-slate-900 shadow-2xl">
+            <div className="flex items-start justify-between gap-4">
+              <div><h2 id="share-dialog-title" className="text-lg font-bold">Before you share</h2><p className="mt-1 text-sm text-slate-600">Anyone who has this link can view the CV.</p></div>
+              <button type="button" onClick={() => setShareOpen(false)} aria-label="Close share dialog"><X size={20} /></button>
+            </div>
+            <div className="mt-4 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-950">
+              <p><strong>Photo:</strong> Your profile photo is excluded from guest share links.</p>
+              <p className="mt-2"><strong>Expiry:</strong> This link does not expire automatically.</p>
+              <p className="mt-2"><strong>Revocation:</strong> Guest links are self-contained and cannot currently be revoked. Anyone who has copied the URL may continue to view its contents. Do not share sensitive information.</p>
+              <p className="mt-2">The CV data is encoded in the URL fragment, not encrypted, and is not stored as a guest CV on our server.</p>
+            </div>
+            <label htmlFor="guest-share-url" className="mt-4 block text-xs font-bold uppercase tracking-wide text-slate-500">Your share URL</label>
+            <textarea id="guest-share-url" readOnly rows={3} value={shareUrl} className="mt-1 w-full break-all rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs text-slate-800" />
+            <div className="mt-4 flex flex-wrap justify-end gap-2">
+              <button type="button" onClick={() => setShareOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold">Cancel</button>
+              <button type="button" onClick={() => void copyShareLink()} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">{copied ? "Link copied" : "Copy share link"}</button>
+            </div>
+          </section>
+        </div>
+      )}
       {undoData && (
         <div role="status" className="fixed bottom-4 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-3 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-xl">
           <span>{undoMessage}</span>
