@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Clock, Mail, MessageSquare } from "lucide-react";
-import Logo from "@/components/Logo";
-import SiteHeader from "@/components/SiteHeader";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -15,8 +12,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      <SiteHeader />
-      <main className="mx-auto max-w-3xl px-4 py-12">
+<main className="mx-auto max-w-3xl px-4 py-12">
         <h1 className="text-center text-3xl font-bold">We’d love to hear from you</h1>
         <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">
           A question about your CV or account, a bug, or a suggestion? Send us a message and we’ll get back to you.
@@ -47,17 +43,7 @@ export default function ContactPage() {
         </div>
       </main>
 
-      <footer className="border-t border-slate-100 py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-sm text-slate-500">
-          <Logo markSize={28} />
-          <p>Create · Share · Download — made with ♥ for job seekers everywhere.</p>
-          <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <Link href="/privacy" className="hover:text-indigo-600">Privacy</Link>
-            <Link href="/terms" className="hover:text-indigo-600">Terms</Link>
-            <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link>
-          </span>
-        </div>
-      </footer>
+      
     </div>
   );
 }
