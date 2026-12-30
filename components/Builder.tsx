@@ -47,7 +47,6 @@ export default function Builder() {
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
-  const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDetailsElement | null>(null);
   const shareButtonRef = useRef<HTMLButtonElement | null>(null);
   const shareDialogRef = useRef<HTMLElement | null>(null);
@@ -143,6 +142,35 @@ export default function Builder() {
   /* eslint-enable react-hooks/set-state-in-effect */
 
   // Keep the raw comma-separated input while the normalized array drives previews/PDF.
+  useEffect(() => {
+    if (!shareOpen) return;
+    const dialog = shareDialogRef.current;
+    const focusable = () => dialog?.querySelectorAll<HTMLElement>('button, textarea, input, a[href], [tabindex]:not([tabindex="-1"])') ?? [];
+    shareCloseRef.current?.focus();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") { event.preventDefault(); setShareOpen(false); return; }
+      if (event.key !== "Tab") return;
+      const items = Array.from(focusable()).filter((el) => !el.hasAttribute("disabled"));
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      window.setTimeout(() => shareButtonRef.current?.focus(), 0);
+    };
+  }, [shareOpen]);
+
+  useEffect(() => {
+    function onPointerDown(event: PointerEvent) {
+      if (moreRef.current?.open && !moreRef.current.contains(event.target as Node)) moreRef.current.removeAttribute("open");
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, []);
+
   // Autosave (with a debounced "saved" timestamp for the indicator)
   useEffect(() => {
     if (!loaded) return;
@@ -360,9 +388,11 @@ export default function Builder() {
     }
   }
 
+  const bulletLines = data.experience.flatMap((e) => e.description.split("\n").map((line) => line.trim()).filter(Boolean));
+  const quantified = bulletLines.filter((line) => /\d/.test(line)).length;
   const scoreChecks = [
     { label: "Name + job title", ok: Boolean(data.fullName.trim() && data.title.trim()), href: "#fullName" },
-    { label: "Valid email + phone", ok: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(data.email) && data.phone.trim().length > 3, href: "#email" },
+    { label: "Valid email + phone", ok: /^\S+@\S+\.\S+$/.test(data.email) && data.phone.trim().length > 3, href: "#email" },
     { label: "Summary (80+ characters)", ok: data.summary.trim().length >= 80, href: "#summary" },
     { label: "Valid experience entry", ok: data.experience.some((e) => e.role.trim() && e.company.trim() && e.description.trim() && (!e.start.trim() || e.current || !e.end.trim() || Number(e.end) >= Number(e.start))), href: "#experience-section" },
     { label: "Quantified achievement bullets", ok: bulletLines.length > 0 && quantified / bulletLines.length >= 0.4, href: "#experience-section" },
@@ -413,7 +443,7 @@ export default function Builder() {
             <button onClick={() => void saveCloud()} disabled={cloudBusy} className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-60">
               <Save size={16} /> {cloudBusy ? t.saving : t.save}
             </button>
-            <button onClick={share} className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
+            <button ref={shareButtonRef} onClick={share} className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
               {copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? t.linkCopied : t.share}
             </button>
             <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60">
@@ -424,7 +454,7 @@ export default function Builder() {
             <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="rounded-lg bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">
               <Download size={16} className="inline" /> {pdfBusy ? "…" : "Download"}
             </button>
-            <details ref={moreRef} className="relative" onToggle={(e) => setMoreOpen((e.currentTarget as HTMLDetailsElement).open)}>
+            <details ref={moreRef} className="relative">
               <summary className="list-none cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800">More</summary>
               <div className="absolute right-0 top-full z-[70] mt-2 grid min-w-48 gap-2 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-xl">
                 <ThemeToggle compact />
@@ -432,7 +462,7 @@ export default function Builder() {
                 <button onClick={() => { setMoreOpen(false); moreRef.current?.removeAttribute("open"); if (window.confirm("Replace your current CV with the sample? You can undo this change.")) replaceDraft({ ...sampleCV, language: lang }, "Sample CV loaded."); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Sparkles size={15} className="mr-2 inline" />{t.sample}</button>
                 <button onClick={() => { setMoreOpen(false); moreRef.current?.removeAttribute("open"); clearDraft(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Eraser size={15} className="mr-2 inline" />{t.clear}</button>
                 <button onClick={() => { setMoreOpen(false); moreRef.current?.removeAttribute("open"); void saveCloud(); }} disabled={cloudBusy} className="rounded-lg border px-3 py-2 text-left text-sm"><Save size={15} className="mr-2 inline" />{cloudBusy ? t.saving : t.save}</button>
-                <button onClick={() => { setMoreOpen(false); moreRef.current?.removeAttribute("open"); share(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Link2 size={15} className="mr-2 inline" />{t.share}</button>
+                <button onClick={() => { moreRef.current?.removeAttribute("open"); share(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Link2 size={15} className="mr-2 inline" />{t.share}</button>
               </div>
             </details>
           </div>
