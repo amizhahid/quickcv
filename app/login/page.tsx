@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
-import Logo from "@/components/Logo";
-import ThemeToggle from "@/components/ThemeToggle";
 import { useUser } from "@/components/useUser";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
@@ -87,13 +85,6 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[#f3f5fb] px-4 py-10">
       <div className="mx-auto w-full max-w-md">
-        <div className="mb-8 flex items-center justify-between">
-        <Link href="/" className="flex justify-center" aria-label="QuickCV.cv home">
-          <Logo markSize={40} textClassName="text-xl" />
-        </Link>
-        <ThemeToggle compact />
-        </div>
-
         <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-[0_18px_55px_rgba(25,39,75,.09)] sm:p-9">
           {!isSupabaseConfigured ? (
             <>
