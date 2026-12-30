@@ -76,6 +76,18 @@ export interface UiStrings {
   dragPhoto: string;
   applyCrop: string;
   cancel: string;
+  undo: string;
+  dismissUndo: string;
+  closeShare: string;
+  emailError: string;
+  confirmClear: string;
+  clearSuccess: string;
+  confirmExample: string;
+  exampleLoaded: string;
+  confirmSample: string;
+  sampleLoaded: string;
+  validationEmail: string;
+  validationExperience: string;
   shareTitle: string;
   shareAudience: string;
   sharePhoto: string;
@@ -138,6 +150,18 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     dragPhoto: "Drag to reposition your photo",
     applyCrop: "Use this crop",
     cancel: "Cancel",
+    undo: "Undo",
+    dismissUndo: "Dismiss undo message",
+    closeShare: "Close share dialog",
+    emailError: "Enter a valid email address.",
+    confirmClear: "Clear your current CV? You can undo this change.",
+    clearSuccess: "Your CV was cleared.",
+    confirmExample: "Replace your current draft with the {job} example? Your current text will be replaced.",
+    exampleLoaded: "{job} example loaded.",
+    confirmSample: "Replace your current CV with the sample? You can undo this change.",
+    sampleLoaded: "Sample CV loaded.",
+    validationEmail: "Please correct the email address.",
+    validationExperience: "Please complete or remove the incomplete experience entry (and check its dates).",
     shareTitle: "Before you share", shareAudience: "Anyone with this link can view the CV.", sharePhoto: "Photo: Your profile photo is excluded from guest share links.", shareExpiry: "Expiry: This link does not expire automatically.", shareRevocation: "Revocation: Guest links cannot currently be revoked. Anyone with the copied URL can continue viewing the CV. Do not share sensitive information.", shareEncoding: "The CV data is encoded in the URL fragment, not encrypted, and is not stored as a guest CV on our server.", shareUrl: "Your share URL", copyShare: "Copy share link",  },
   pt: {
     signIn: "Entrar",
@@ -190,6 +214,18 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     dragPhoto: "Arraste para reposicionar a fotografia",
     applyCrop: "Usar este corte",
     cancel: "Cancelar",
+    undo: "Desfazer",
+    dismissUndo: "Dispensar mensagem de desfazer",
+    closeShare: "Fechar janela de partilha",
+    emailError: "Introduza um endereço de e-mail válido.",
+    confirmClear: "Limpar o CV atual? Pode desfazer esta alteração.",
+    clearSuccess: "O seu CV foi limpo.",
+    confirmExample: "Substituir o rascunho atual pelo exemplo {job}? O texto atual será substituído.",
+    exampleLoaded: "Exemplo {job} carregado.",
+    confirmSample: "Substituir o CV atual pelo exemplo? Pode desfazer esta alteração.",
+    sampleLoaded: "Exemplo de CV carregado.",
+    validationEmail: "Corrija o endereço de e-mail.",
+    validationExperience: "Complete ou remova a experiência incompleta e verifique as datas.",
     shareTitle: "Antes de partilhar", shareAudience: "Qualquer pessoa com este link pode ver o CV.", sharePhoto: "Foto: A sua foto de perfil não é incluída nos links de convidado.", shareExpiry: "Validade: Este link não expira automaticamente.", shareRevocation: "Revogação: Atualmente, os links de convidado não podem ser revogados. Quem tiver o URL copiado poderá continuar a ver o CV. Não partilhe informações sensíveis.", shareEncoding: "Os dados do CV estão codificados no fragmento do URL, não estão encriptados e não são guardados no servidor como CV de convidado.", shareUrl: "O seu link de partilha", copyShare: "Copiar link",  },
   es: {
     signIn: "Iniciar sesión",
@@ -242,6 +278,18 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     dragPhoto: "Arrastra para reposicionar tu foto",
     applyCrop: "Usar este recorte",
     cancel: "Cancelar",
+    undo: "Deshacer",
+    dismissUndo: "Cerrar mensaje de deshacer",
+    closeShare: "Cerrar ventana para compartir",
+    emailError: "Introduce una dirección de correo válida.",
+    confirmClear: "¿Borrar tu CV actual? Puedes deshacer este cambio.",
+    clearSuccess: "Tu CV se borró.",
+    confirmExample: "¿Reemplazar tu borrador actual por el ejemplo {job}? Se reemplazará el texto actual.",
+    exampleLoaded: "Ejemplo {job} cargado.",
+    confirmSample: "¿Reemplazar tu CV actual por el ejemplo? Puedes deshacer este cambio.",
+    sampleLoaded: "Ejemplo de CV cargado.",
+    validationEmail: "Corrige la dirección de correo electrónico.",
+    validationExperience: "Completa o elimina la experiencia incompleta y revisa las fechas.",
     shareTitle: "Antes de compartir", shareAudience: "Cualquier persona con este enlace puede ver el CV.", sharePhoto: "Foto: La foto de perfil no se incluye en los enlaces de invitado.", shareExpiry: "Caducidad: Este enlace no caduca automáticamente.", shareRevocation: "Revocación: Actualmente, los enlaces de invitado no se pueden revocar. Quien tenga la URL copiada podrá seguir viendo el CV. No compartas información sensible.", shareEncoding: "Los datos del CV están codificados en el fragmento de la URL, no están cifrados y no se guardan en nuestro servidor como CV de invitado.", shareUrl: "Tu enlace para compartir", copyShare: "Copiar enlace",  },
   fr: {
     signIn: "Se connecter",
@@ -294,6 +342,18 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     dragPhoto: "Faites glisser pour repositionner votre photo",
     applyCrop: "Utiliser ce recadrage",
     cancel: "Annuler",
+    undo: "Annuler",
+    dismissUndo: "Fermer le message d’annulation",
+    closeShare: "Fermer la fenêtre de partage",
+    emailError: "Saisissez une adresse e-mail valide.",
+    confirmClear: "Effacer votre CV actuel ? Vous pouvez annuler cette action.",
+    clearSuccess: "Votre CV a été effacé.",
+    confirmExample: "Remplacer votre brouillon actuel par l’exemple {job} ? Votre texte actuel sera remplacé.",
+    exampleLoaded: "Exemple {job} chargé.",
+    confirmSample: "Remplacer votre CV actuel par l’exemple ? Vous pouvez annuler cette action.",
+    sampleLoaded: "Exemple de CV chargé.",
+    validationEmail: "Veuillez corriger l’adresse e-mail.",
+    validationExperience: "Complétez ou supprimez l’expérience incomplète et vérifiez les dates.",
     shareTitle: "Avant de partager", shareAudience: "Toute personne possédant ce lien peut consulter le CV.", sharePhoto: "Photo : votre photo de profil n’est pas incluse dans les liens invités.", shareExpiry: "Expiration : ce lien n’expire pas automatiquement.", shareRevocation: "Révocation : les liens invités ne peuvent actuellement pas être révoqués. Toute personne ayant copié l’URL peut continuer à consulter le CV. Ne partagez pas d’informations sensibles.", shareEncoding: "Les données du CV sont encodées dans le fragment de l’URL, ne sont pas chiffrées et ne sont pas enregistrées sur notre serveur comme CV invité.", shareUrl: "Votre lien de partage", copyShare: "Copier le lien",  },
   bn: {
     signIn: "সাইন ইন",
@@ -346,6 +406,18 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     dragPhoto: "ছবিটি পুনঃস্থাপন করতে টেনে নিন",
     applyCrop: "এই ক্রপ ব্যবহার করুন",
     cancel: "বাতিল",
+    undo: "পূর্বাবস্থায় ফিরুন",
+    dismissUndo: "আনডু বার্তা বন্ধ করুন",
+    closeShare: "শেয়ার উইন্ডো বন্ধ করুন",
+    emailError: "সঠিক ইমেইল ঠিকানা লিখুন।",
+    confirmClear: "আপনার বর্তমান CV মুছে ফেলবেন? এই পরিবর্তনটি ফিরিয়ে আনা যাবে।",
+    clearSuccess: "আপনার CV মুছে ফেলা হয়েছে।",
+    confirmExample: "বর্তমান ড্রাফটের পরিবর্তে {job} উদাহরণটি ব্যবহার করবেন? বর্তমান লেখা প্রতিস্থাপিত হবে।",
+    exampleLoaded: "{job} উদাহরণ লোড হয়েছে।",
+    confirmSample: "বর্তমান CV-এর পরিবর্তে নমুনা CV ব্যবহার করবেন? পরিবর্তনটি ফিরিয়ে আনা যাবে।",
+    sampleLoaded: "নমুনা CV লোড হয়েছে।",
+    validationEmail: "ইমেইল ঠিকানাটি সঠিক করুন।",
+    validationExperience: "অসম্পূর্ণ কাজের অভিজ্ঞতা পূরণ করুন বা মুছে ফেলুন এবং তারিখ যাচাই করুন।",
     shareTitle: "শেয়ার করার আগে", shareAudience: "এই লিংক যার কাছে থাকবে, সে আপনার CV দেখতে পারবে।", sharePhoto: "ছবি: গেস্ট শেয়ার লিংকে আপনার প্রোফাইল ছবি যুক্ত হয় না।", shareExpiry: "মেয়াদ: এই লিংকের স্বয়ংক্রিয় মেয়াদ শেষ হয় না।", shareRevocation: "বাতিল: বর্তমানে গেস্ট লিংক বাতিল করা যায় না। কেউ URL কপি করে রাখলে সে CV দেখতে পারবে। সংবেদনশীল তথ্য শেয়ার করবেন না।", shareEncoding: "CV-এর তথ্য URL fragment-এ এনকোড করা থাকে, এনক্রিপ্ট করা নয় এবং সার্ভারে গেস্ট CV হিসেবে সংরক্ষিত হয় না।", shareUrl: "আপনার শেয়ার লিংক", copyShare: "শেয়ার লিংক কপি করুন",  },
 };
 
