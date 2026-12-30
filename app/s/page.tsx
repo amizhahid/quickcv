@@ -4,7 +4,6 @@ import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Download, PenLine } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
-import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
 import ThemeToggle from "@/components/ThemeToggle";
 import { decodeCV } from "@/lib/cv";
