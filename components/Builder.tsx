@@ -376,16 +376,6 @@ export default function Builder() {
     [data, jdText],
   );
 
-  const bulletLines = data.experience.flatMap((e) => e.description.split("\n").map((l) => l.trim()).filter(Boolean));
-  const quantified = bulletLines.filter((l) => /\d/.test(l)).length;
-  const scoreChecks = [
-    { label: "Name + job title", ok: Boolean(data.fullName.trim() && data.title.trim()) },
-    { label: "Email + phone contact", ok: /\S+@\S+\.\S+/.test(data.email) && data.phone.trim().length > 3 },
-    { label: "Summary (2+ sentences)", ok: data.summary.trim().length >= 80 },
-    { label: "Quantified achievement bullets", ok: bulletLines.length > 0 && quantified / bulletLines.length >= 0.4 },
-    { label: "6+ skills listed", ok: data.skills.length >= 6 },
-    { label: "Education added", ok: data.education.some((e) => e.school.trim()) },
-  ];
   const savedLabel = savedAt ? new Date(savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : null;
 
   return (
