@@ -177,10 +177,13 @@ html.dark .bg-\[\#f3f5fb\] { background-color:#111426 !important; }
 html.dark .bg-\[\#f0f3fa\] { background-color:#171c31 !important; }
 html.dark .bg-\[\#edf2ff\] { background-color:#292747 !important; color:#aaa5ff !important; }
 
-/* Keep the localized mobile chrome inside narrow viewports, including long Bengali labels. */
-.qc-site-header { max-width:100%; overflow-x:clip; }
-.qc-site-header-inner > a:first-child { min-width:0; flex:1 1 auto; }
-.qc-site-header-inner > a:first-child > * { max-width:100%; }
+/* Keep the brand intact: the logo never shrinks; optional controls move into the menu. */
+.qc-site-header { width:100%; max-width:100%; }
+.qc-site-header-inner { gap:8px; }
+.qc-site-header-inner > a:first-child { min-width:max-content; flex:none; white-space:nowrap; }
+.qc-site-header-inner > a:first-child > * { flex:none; white-space:nowrap; }
+.qc-site-header-inner > div:last-child { flex:none; margin-left:auto; gap:8px; }
+.qc-mobile-menu { flex:none; }
 #qc-mobile-navigation, #qc-mobile-navigation nav { min-width:0; max-width:100%; }
 #qc-mobile-navigation nav > a { min-width:0; overflow-wrap:anywhere; }
 #qc-mobile-navigation nav > div { width:100%; }
