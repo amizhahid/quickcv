@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Copy, ExternalLink, Eye, Files, FileText, Globe, Loader2, Lock, Menu, Pencil, Plus, Tag, Trash2, X } from "lucide-react";
+import { Check, Copy, ExternalLink, Eye, Files, FileText, Globe, Loader2, Lock, Pencil, Tag, Trash2 } from "lucide-react";
 import { useUser } from "@/components/useUser";
 import { deleteCV, getCVBySlug, listUserCVs, saveCVToCloud, setCVVisibility, slugify, updateCVMetadata, type SavedCVRow } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -18,7 +18,6 @@ export default function DashboardPage() {
   const [editTitle, setEditTitle] = useState("");
   const [editSlug, setEditSlug] = useState("");
   const [editBusy, setEditBusy] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (isSupabaseConfigured && !loading && !user) router.replace("/login");
