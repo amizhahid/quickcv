@@ -18,7 +18,7 @@ import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
 import { analyzeCVData } from "@/lib/ats";
 import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
-import { UI_LANGUAGES, detectUiLang, type UiLang } from "@/lib/i18n";
+import { UI_LANGUAGES, SITE_CHROME_STRINGS, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
   ACCENTS, COMMON_LANGUAGES, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
   emptyProject, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
@@ -54,6 +54,7 @@ export default function Builder() {
   const [undoCloud, setUndoCloud] = useState<{ savedSlug: string; slugInput: string; isPublic: boolean } | null>(null);
   const { user } = useUser();
   const { lang, setLang, t } = useLanguage();
+  const nav = SITE_CHROME_STRINGS[lang];
   const [slugInput, setSlugInput] = useState("");
   const [savedSlug, setSavedSlug] = useState("");
   const [isPublic, setIsPublic] = useState(false);
@@ -481,6 +482,15 @@ export default function Builder() {
             <details ref={moreRef} className="relative">
               <summary tabIndex={0} className="list-none cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800">{t.more}</summary>
               <div className="absolute right-0 top-full z-[70] mt-2 grid min-w-48 gap-2 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-xl">
+                <nav aria-label="Site navigation" className="grid gap-1 border-b border-slate-200 pb-2 text-sm font-semibold">
+                  <Link href="/#how" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.how}</Link>
+                  <Link href="/templates" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.templates}</Link>
+                  <Link href="/examples" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.examples}</Link>
+                  <Link href="/guides" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.guides}</Link>
+                  <Link href="/ats" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.ats}</Link>
+                  <Link href="/pricing" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.pricing}</Link>
+                  <Link href="/#faq" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.faq}</Link>
+                </nav>
                 <ThemeToggle compact />
                 <AuthNav />
                 <button onClick={() => { moreRef.current?.removeAttribute("open"); if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Sparkles size={15} className="mr-2 inline" />{t.sample}</button>
