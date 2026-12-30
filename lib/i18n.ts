@@ -88,6 +88,20 @@ export interface UiStrings {
   sampleLoaded: string;
   validationEmail: string;
   validationExperience: string;
+  more: string;
+  buildYourCv: string;
+  downloadShort: string;
+  company: string;
+  startYear: string;
+  endYear: string;
+  experienceDetails: string;
+  schoolOrUniversity: string;
+  fieldOfStudy: string;
+  degree: string;
+  educationNotes: string;
+  projectName: string;
+  projectLink: string;
+  projectDescription: string;
   shareTitle: string;
   shareAudience: string;
   sharePhoto: string;
@@ -162,6 +176,20 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     sampleLoaded: "Sample CV loaded.",
     validationEmail: "Please correct the email address.",
     validationExperience: "Please complete or remove the incomplete experience entry (and check its dates).",
+    more: "More",
+    buildYourCv: "Build your CV",
+    downloadShort: "Download",
+    company: "Company",
+    startYear: "Start year",
+    endYear: "End year",
+    experienceDetails: "Experience details",
+    schoolOrUniversity: "School or university",
+    fieldOfStudy: "Field of study",
+    degree: "Degree",
+    educationNotes: "Education notes",
+    projectName: "Project name",
+    projectLink: "Project link",
+    projectDescription: "Project description",
     shareTitle: "Before you share", shareAudience: "Anyone with this link can view the CV.", sharePhoto: "Photo: Your profile photo is excluded from guest share links.", shareExpiry: "Expiry: This link does not expire automatically.", shareRevocation: "Revocation: Guest links cannot currently be revoked. Anyone with the copied URL can continue viewing the CV. Do not share sensitive information.", shareEncoding: "The CV data is encoded in the URL fragment, not encrypted, and is not stored as a guest CV on our server.", shareUrl: "Your share URL", copyShare: "Copy share link",  },
   pt: {
     signIn: "Entrar",
@@ -226,6 +254,20 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     sampleLoaded: "Exemplo de CV carregado.",
     validationEmail: "Corrija o endereço de e-mail.",
     validationExperience: "Complete ou remova a experiência incompleta e verifique as datas.",
+    more: "Mais",
+    buildYourCv: "Crie o seu CV",
+    downloadShort: "Descarregar",
+    company: "Empresa",
+    startYear: "Ano de início",
+    endYear: "Ano de fim",
+    experienceDetails: "Detalhes da experiência",
+    schoolOrUniversity: "Escola ou universidade",
+    fieldOfStudy: "Área de estudo",
+    degree: "Grau académico",
+    educationNotes: "Notas sobre educação",
+    projectName: "Nome do projeto",
+    projectLink: "Ligação do projeto",
+    projectDescription: "Descrição do projeto",
     shareTitle: "Antes de partilhar", shareAudience: "Qualquer pessoa com este link pode ver o CV.", sharePhoto: "Foto: A sua foto de perfil não é incluída nos links de convidado.", shareExpiry: "Validade: Este link não expira automaticamente.", shareRevocation: "Revogação: Atualmente, os links de convidado não podem ser revogados. Quem tiver o URL copiado poderá continuar a ver o CV. Não partilhe informações sensíveis.", shareEncoding: "Os dados do CV estão codificados no fragmento do URL, não estão encriptados e não são guardados no servidor como CV de convidado.", shareUrl: "O seu link de partilha", copyShare: "Copiar link",  },
   es: {
     signIn: "Iniciar sesión",
@@ -290,6 +332,20 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     sampleLoaded: "Ejemplo de CV cargado.",
     validationEmail: "Corrige la dirección de correo electrónico.",
     validationExperience: "Completa o elimina la experiencia incompleta y revisa las fechas.",
+    more: "Más",
+    buildYourCv: "Crea tu CV",
+    downloadShort: "Descargar",
+    company: "Empresa",
+    startYear: "Año de inicio",
+    endYear: "Año de fin",
+    experienceDetails: "Detalles de la experiencia",
+    schoolOrUniversity: "Escuela o universidad",
+    fieldOfStudy: "Campo de estudio",
+    degree: "Título",
+    educationNotes: "Notas de educación",
+    projectName: "Nombre del proyecto",
+    projectLink: "Enlace del proyecto",
+    projectDescription: "Descripción del proyecto",
     shareTitle: "Antes de compartir", shareAudience: "Cualquier persona con este enlace puede ver el CV.", sharePhoto: "Foto: La foto de perfil no se incluye en los enlaces de invitado.", shareExpiry: "Caducidad: Este enlace no caduca automáticamente.", shareRevocation: "Revocación: Actualmente, los enlaces de invitado no se pueden revocar. Quien tenga la URL copiada podrá seguir viendo el CV. No compartas información sensible.", shareEncoding: "Los datos del CV están codificados en el fragmento de la URL, no están cifrados y no se guardan en nuestro servidor como CV de invitado.", shareUrl: "Tu enlace para compartir", copyShare: "Copiar enlace",  },
   fr: {
     signIn: "Se connecter",
@@ -354,6 +410,20 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     sampleLoaded: "Exemple de CV chargé.",
     validationEmail: "Veuillez corriger l’adresse e-mail.",
     validationExperience: "Complétez ou supprimez l’expérience incomplète et vérifiez les dates.",
+    more: "Plus",
+    buildYourCv: "Créez votre CV",
+    downloadShort: "Télécharger",
+    company: "Entreprise",
+    startYear: "Année de début",
+    endYear: "Année de fin",
+    experienceDetails: "Détails de l’expérience",
+    schoolOrUniversity: "École ou université",
+    fieldOfStudy: "Domaine d’études",
+    degree: "Diplôme",
+    educationNotes: "Notes sur la formation",
+    projectName: "Nom du projet",
+    projectLink: "Lien du projet",
+    projectDescription: "Description du projet",
     shareTitle: "Avant de partager", shareAudience: "Toute personne possédant ce lien peut consulter le CV.", sharePhoto: "Photo : votre photo de profil n’est pas incluse dans les liens invités.", shareExpiry: "Expiration : ce lien n’expire pas automatiquement.", shareRevocation: "Révocation : les liens invités ne peuvent actuellement pas être révoqués. Toute personne ayant copié l’URL peut continuer à consulter le CV. Ne partagez pas d’informations sensibles.", shareEncoding: "Les données du CV sont encodées dans le fragment de l’URL, ne sont pas chiffrées et ne sont pas enregistrées sur notre serveur comme CV invité.", shareUrl: "Votre lien de partage", copyShare: "Copier le lien",  },
   bn: {
     signIn: "সাইন ইন",
@@ -418,6 +488,20 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     sampleLoaded: "নমুনা CV লোড হয়েছে।",
     validationEmail: "ইমেইল ঠিকানাটি সঠিক করুন।",
     validationExperience: "অসম্পূর্ণ কাজের অভিজ্ঞতা পূরণ করুন বা মুছে ফেলুন এবং তারিখ যাচাই করুন।",
+    more: "আরও",
+    buildYourCv: "আপনার CV তৈরি করুন",
+    downloadShort: "ডাউনলোড",
+    company: "কোম্পানি",
+    startYear: "শুরুর বছর",
+    endYear: "শেষের বছর",
+    experienceDetails: "অভিজ্ঞতার বিবরণ",
+    schoolOrUniversity: "স্কুল বা বিশ্ববিদ্যালয়",
+    fieldOfStudy: "অধ্যয়নের ক্ষেত্র",
+    degree: "ডিগ্রি",
+    educationNotes: "শিক্ষা সংক্রান্ত নোট",
+    projectName: "প্রকল্পের নাম",
+    projectLink: "প্রকল্পের লিংক",
+    projectDescription: "প্রকল্পের বিবরণ",
     shareTitle: "শেয়ার করার আগে", shareAudience: "এই লিংক যার কাছে থাকবে, সে আপনার CV দেখতে পারবে।", sharePhoto: "ছবি: গেস্ট শেয়ার লিংকে আপনার প্রোফাইল ছবি যুক্ত হয় না।", shareExpiry: "মেয়াদ: এই লিংকের স্বয়ংক্রিয় মেয়াদ শেষ হয় না।", shareRevocation: "বাতিল: বর্তমানে গেস্ট লিংক বাতিল করা যায় না। কেউ URL কপি করে রাখলে সে CV দেখতে পারবে। সংবেদনশীল তথ্য শেয়ার করবেন না।", shareEncoding: "CV-এর তথ্য URL fragment-এ এনকোড করা থাকে, এনক্রিপ্ট করা নয় এবং সার্ভারে গেস্ট CV হিসেবে সংরক্ষিত হয় না।", shareUrl: "আপনার শেয়ার লিংক", copyShare: "শেয়ার লিংক কপি করুন",  },
 };
 
