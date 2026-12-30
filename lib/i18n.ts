@@ -951,6 +951,10 @@ export const SITE_CHROME_STRINGS = {
     "signIn": "সাইন ইন",
     "home": "QuickCV.cv হোম",
     "openMenu": "মেনু খুলুন",
-    "closeMenu": "মেনু বন্ধ করুন"
+    "closeMenu": "মেনু বন্ধ করুন",
+    "themeLight": "লাইট মোড চালু করুন",
+    "themeDark": "ডার্ক মোড চালু করুন",
+    "mobileNavigation": "মোবাইল নেভিগেশন",
+    "siteNavigation": "সাইট নেভিগেশন"
   }
 } as const;
