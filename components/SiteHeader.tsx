@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
@@ -12,8 +11,6 @@ import { SITE_CHROME_STRINGS } from "@/lib/i18n";
 
 export default function SiteHeader({ active }: { active?: string }) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  useEffect(() => { setOpen(false); }, [pathname]);
   const { lang } = useLanguage();
   const t = SITE_CHROME_STRINGS[lang];
   const links = [
