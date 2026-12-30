@@ -6,86 +6,41 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
 import ThemeToggle from "@/components/ThemeToggle";
+import { useLanguage } from "@/components/LanguageProvider";
+import { SITE_CHROME_STRINGS } from "@/lib/i18n";
 
-export interface SiteHeaderLabels {
-  how?: string; templates?: string; examples?: string; guides?: string;
-  ats?: string; pricing?: string; faq?: string; create?: string;
-}
-
-/** Responsive shared navigation for every public QuickCV page. */
-export default function SiteHeader({
-  active, labels = {}, showAnchors = false,
-}: {
-  active?: "templates" | "examples" | "guides" | "ats" | "pricing" | "home";
-  labels?: SiteHeaderLabels;
-  showAnchors?: boolean;
-}) {
+export default function SiteHeader({ active }: { active?: string }) {
   const [open, setOpen] = useState(false);
+  const { lang } = useLanguage();
+  const t = SITE_CHROME_STRINGS[lang];
   const links = [
-    ...(showAnchors ? [{ href: "#how", key: "how", label: labels.how ?? "How it works" }] : []),
-    { href: "/templates", key: "templates", label: labels.templates ?? "Templates" },
-    { href: "/examples", key: "examples", label: labels.examples ?? "Examples" },
-    { href: "/guides", key: "guides", label: labels.guides ?? "Guides" },
-    { href: "/ats", key: "ats", label: labels.ats ?? "ATS Checker" },
-    { href: "/pricing", key: "pricing", label: labels.pricing ?? "Pricing" },
-    ...(showAnchors ? [{ href: "#faq", key: "faq", label: labels.faq ?? "FAQ" }] : []),
+    { href: "/#how", key: "how", label: t.how },
+    { href: "/templates", key: "templates", label: t.templates },
+    { href: "/examples", key: "examples", label: t.examples },
+    { href: "/guides", key: "guides", label: t.guides },
+    { href: "/ats", key: "ats", label: t.ats },
+    { href: "/pricing", key: "pricing", label: t.pricing },
+    { href: "/#faq", key: "faq", label: t.faq },
   ];
-  const linkClass = (key: string) =>
-    `rounded-lg px-3 py-2 text-sm font-semibold transition-colors hover:bg-slate-50 hover:text-[#3157d5] ${active === key ? "bg-[#edf2ff] text-[#3157d5]" : "text-slate-600"}`;
-
+  const linkClass = (key: string) => `rounded-lg px-3 py-2 text-sm font-semibold transition-colors hover:bg-slate-50 hover:text-[#3157d5] ${active === key ? "bg-[#edf2ff] text-[#3157d5]" : "text-slate-600"}`;
   return (
     <header className="qc-site-header">
       <div className="qc-site-header-inner">
-        <Link href="/" aria-label="QuickCV.cv home" onClick={() => setOpen(false)}>
-          <Logo markSize={34} />
-        </Link>
-
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
-          {links.map((item) => item.href.startsWith("#") ? (
-            <a key={item.key} href={item.href} className={linkClass(item.key)}>{item.label}</a>
-          ) : (
-            <Link key={item.key} href={item.href} className={linkClass(item.key)}>{item.label}</Link>
-          ))}
+        <Link href="/" aria-label={t.home} onClick={() => setOpen(false)}><Logo markSize={34} /></Link>
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
+          {links.map((item) => <Link key={item.key} href={item.href} aria-current={active === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
         </nav>
-
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <ThemeToggle compact />
           <div className="hidden sm:block"><AuthNav /></div>
-          <span className="hidden sm:inline-flex">
-            <Link href="/builder" className="qc-button-primary whitespace-nowrap">
-              {labels.create ?? "Create my CV"} <ArrowRight size={16} />
-            </Link>
-          </span>
-          <button
-            type="button"
-            className="qc-mobile-menu lg:hidden"
-            aria-label={open ? "Close navigation" : "Open navigation"}
-            aria-expanded={open}
-            aria-controls="qc-mobile-navigation"
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <Link href="/builder" className="qc-button-primary hidden whitespace-nowrap sm:inline-flex">{t.create} <ArrowRight size={16} /></Link>
+          <button type="button" className="qc-mobile-menu xl:hidden" aria-label={open ? t.closeMenu : t.openMenu} aria-expanded={open} aria-controls="qc-mobile-navigation" onClick={() => setOpen(v => !v)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </div>
-
-      {open && (
-        <div id="qc-mobile-navigation" className="border-t border-slate-100 bg-white px-4 pb-4 pt-3 shadow-lg lg:hidden">
-          <nav aria-label="Mobile navigation" className="mx-auto grid max-w-6xl gap-1">
-            {links.map((item) => item.href.startsWith("#") ? (
-              <a key={item.key} href={item.href} onClick={() => setOpen(false)} className={linkClass(item.key)}>{item.label}</a>
-            ) : (
-              <Link key={item.key} href={item.href} onClick={() => setOpen(false)} className={linkClass(item.key)}>{item.label}</Link>
-            ))}
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 sm:hidden">
-              <AuthNav />
-              <Link href="/builder" onClick={() => setOpen(false)} className="qc-button-primary whitespace-nowrap">
-                {labels.create ?? "Create my CV"} <ArrowRight size={16} />
-              </Link>
-            </div>
-          </nav>
-        </div>
-      )}
+      {open && <div id="qc-mobile-navigation" className="border-t border-slate-100 bg-white px-4 pb-4 pt-3 shadow-lg xl:hidden"><nav aria-label="Mobile navigation" className="mx-auto grid max-w-6xl gap-1">
+        {links.map(item => <Link key={item.key} href={item.href} onClick={() => setOpen(false)} aria-current={active === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 sm:hidden"><AuthNav /><Link href="/builder" onClick={() => setOpen(false)} className="qc-button-primary whitespace-nowrap">{t.create} <ArrowRight size={16} /></Link></div>
+      </nav></div>}
     </header>
   );
 }
