@@ -76,6 +76,14 @@ export interface UiStrings {
   dragPhoto: string;
   applyCrop: string;
   cancel: string;
+  shareTitle: string;
+  shareAudience: string;
+  sharePhoto: string;
+  shareExpiry: string;
+  shareRevocation: string;
+  shareEncoding: string;
+  shareUrl: string;
+  copyShare: string;
 }
 
 export const UI_STRINGS: Record<UiLang, UiStrings> = {
@@ -130,7 +138,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     dragPhoto: "Drag to reposition your photo",
     applyCrop: "Use this crop",
     cancel: "Cancel",
-  },
+    shareTitle: "Before you share", shareAudience: "Anyone with this link can view the CV.", sharePhoto: "Photo: Your profile photo is excluded from guest share links.", shareExpiry: "Expiry: This link does not expire automatically.", shareRevocation: "Revocation: Guest links cannot currently be revoked. Anyone with the copied URL can continue viewing the CV. Do not share sensitive information.", shareEncoding: "The CV data is encoded in the URL fragment, not encrypted, and is not stored as a guest CV on our server.", shareUrl: "Your share URL", copyShare: "Copy share link",  },
   pt: {
     signIn: "Entrar",
     dashboard: "Painel",
@@ -182,7 +190,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     dragPhoto: "Arraste para reposicionar a fotografia",
     applyCrop: "Usar este corte",
     cancel: "Cancelar",
-  },
+    shareTitle: "Antes de partilhar", shareAudience: "Qualquer pessoa com este link pode ver o CV.", sharePhoto: "Foto: A sua foto de perfil não é incluída nos links de convidado.", shareExpiry: "Validade: Este link não expira automaticamente.", shareRevocation: "Revogação: Atualmente, os links de convidado não podem ser revogados. Quem tiver o URL copiado poderá continuar a ver o CV. Não partilhe informações sensíveis.", shareEncoding: "Os dados do CV estão codificados no fragmento do URL, não estão encriptados e não são guardados no servidor como CV de convidado.", shareUrl: "O seu link de partilha", copyShare: "Copiar link",  },
   es: {
     signIn: "Iniciar sesión",
     dashboard: "Panel",
@@ -234,7 +242,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     dragPhoto: "Arrastra para reposicionar tu foto",
     applyCrop: "Usar este recorte",
     cancel: "Cancelar",
-  },
+    shareTitle: "Antes de compartir", shareAudience: "Cualquier persona con este enlace puede ver el CV.", sharePhoto: "Foto: La foto de perfil no se incluye en los enlaces de invitado.", shareExpiry: "Caducidad: Este enlace no caduca automáticamente.", shareRevocation: "Revocación: Actualmente, los enlaces de invitado no se pueden revocar. Quien tenga la URL copiada podrá seguir viendo el CV. No compartas información sensible.", shareEncoding: "Los datos del CV están codificados en el fragmento de la URL, no están cifrados y no se guardan en nuestro servidor como CV de invitado.", shareUrl: "Tu enlace para compartir", copyShare: "Copiar enlace",  },
   fr: {
     signIn: "Se connecter",
     dashboard: "Tableau de bord",
@@ -286,7 +294,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     dragPhoto: "Faites glisser pour repositionner votre photo",
     applyCrop: "Utiliser ce recadrage",
     cancel: "Annuler",
-  },
+    shareTitle: "Avant de partager", shareAudience: "Toute personne possédant ce lien peut consulter le CV.", sharePhoto: "Photo : votre photo de profil n’est pas incluse dans les liens invités.", shareExpiry: "Expiration : ce lien n’expire pas automatiquement.", shareRevocation: "Révocation : les liens invités ne peuvent actuellement pas être révoqués. Toute personne ayant copié l’URL peut continuer à consulter le CV. Ne partagez pas d’informations sensibles.", shareEncoding: "Les données du CV sont encodées dans le fragment de l’URL, ne sont pas chiffrées et ne sont pas enregistrées sur notre serveur comme CV invité.", shareUrl: "Votre lien de partage", copyShare: "Copier le lien",  },
   bn: {
     signIn: "সাইন ইন",
     dashboard: "ড্যাশবোর্ড",
@@ -338,7 +346,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     dragPhoto: "ছবিটি পুনঃস্থাপন করতে টেনে নিন",
     applyCrop: "এই ক্রপ ব্যবহার করুন",
     cancel: "বাতিল",
-  },
+    shareTitle: "শেয়ার করার আগে", shareAudience: "এই লিংক যার কাছে থাকবে, সে আপনার CV দেখতে পারবে।", sharePhoto: "ছবি: গেস্ট শেয়ার লিংকে আপনার প্রোফাইল ছবি যুক্ত হয় না।", shareExpiry: "মেয়াদ: এই লিংকের স্বয়ংক্রিয় মেয়াদ শেষ হয় না।", shareRevocation: "বাতিল: বর্তমানে গেস্ট লিংক বাতিল করা যায় না। কেউ URL কপি করে রাখলে সে CV দেখতে পারবে। সংবেদনশীল তথ্য শেয়ার করবেন না।", shareEncoding: "CV-এর তথ্য URL fragment-এ এনকোড করা থাকে, এনক্রিপ্ট করা নয় এবং সার্ভারে গেস্ট CV হিসেবে সংরক্ষিত হয় না।", shareUrl: "আপনার শেয়ার লিংক", copyShare: "শেয়ার লিংক কপি করুন",  },
 };
 
 export type UiStringKey = keyof UiStrings;
