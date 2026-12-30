@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
-import Logo from "@/components/Logo";
-import SiteHeader from "@/components/SiteHeader";
 import ScaledPreview from "@/components/ScaledPreview";
 import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
 
@@ -70,9 +68,7 @@ export default async function JobExamplePage({ params }: { params: Promise<{ job
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <SiteHeader active="examples" />
-
-      <main className="mx-auto max-w-6xl px-4 py-10">
+<main className="mx-auto max-w-6xl px-4 py-10">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-slate-500">
           <Link href="/" className="hover:text-slate-900">Home</Link>
           <ChevronRight size={14} />
@@ -167,13 +163,7 @@ export default async function JobExamplePage({ params }: { params: Promise<{ job
         </div>
       </main>
 
-      <footer className="border-t border-slate-100 py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-sm text-slate-500">
-          <Logo markSize={28} />
-          <p>Create · Share · Download — made with ♥ for job seekers everywhere.</p>
-          <span className="flex flex-wrap items-center gap-x-4 gap-y-1"><Link href="/privacy" className="hover:text-indigo-600">Privacy</Link><Link href="/terms" className="hover:text-indigo-600">Terms</Link><Link href="/contact" className="hover:text-indigo-600">Contact</Link><Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link></span>
-        </div>
-      </footer>
+      
     </div>
   );
 }
