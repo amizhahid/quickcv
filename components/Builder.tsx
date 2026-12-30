@@ -20,7 +20,7 @@ import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
 import { UI_LANGUAGES, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
-  ACCENTS, COMMON_LANGUAGES, TEMPLATES, completeness, emptyCV, emptyEducation, emptyExperience,
+  ACCENTS, COMMON_LANGUAGES, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
   emptyProject, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
   type CVData, type TemplateId,
 } from "@/lib/cv";
