@@ -47,6 +47,12 @@ export default function Builder() {
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDetailsElement | null>(null);
+  const shareButtonRef = useRef<HTMLButtonElement | null>(null);
+  const shareDialogRef = useRef<HTMLElement | null>(null);
+  const shareCloseRef = useRef<HTMLButtonElement | null>(null);
+  const [undoCloud, setUndoCloud] = useState<{ savedSlug: string; slugInput: string; isPublic: boolean } | null>(null);
   const { user } = useUser();
   const { lang, setLang, t } = useLanguage();
   const [slugInput, setSlugInput] = useState("");
@@ -94,7 +100,9 @@ export default function Builder() {
       getCVBySlug(loadSlug)
         .then((row) => {
           if (row) {
-            setData(withLang({ ...sanitizeCVData(row.data), ...accentPatch }));
+            const loadedData = withLang({ ...sanitizeCVData(row.data), ...accentPatch });
+            setData(loadedData);
+            setSkillsInput(loadedData.skills.join(", "));
             setSlugInput(row.slug);
             setSavedSlug(row.slug);
             setIsPublic(row.is_public === true);
@@ -119,7 +127,9 @@ export default function Builder() {
       const raw = localStorage.getItem(GUEST_STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
       if (raw) {
         const saved = sanitizeCVData(JSON.parse(raw));
-        setData(withLang({ ...saved, ...accentPatch, ...(validTpl ? { template: validTpl } : {}) }));
+        const savedData = withLang({ ...saved, ...accentPatch, ...(validTpl ? { template: validTpl } : {}) });
+        setData(savedData);
+        setSkillsInput(savedData.skills.join(", "));
         setLoaded(true);
         return;
       }
@@ -133,8 +143,6 @@ export default function Builder() {
   /* eslint-enable react-hooks/set-state-in-effect */
 
   // Keep the raw comma-separated input while the normalized array drives previews/PDF.
-  useEffect(() => { if (loaded) setSkillsInput(data.skills.join(", ")); }, [loaded]); // eslint-disable-line react-hooks/exhaustive-deps
-
   // Autosave (with a debounced "saved" timestamp for the indicator)
   useEffect(() => {
     if (!loaded) return;
@@ -154,7 +162,11 @@ export default function Builder() {
 
   function replaceDraft(next: CVData, message: string) {
     setUndoData(data);
+    setUndoCloud({ savedSlug, slugInput, isPublic });
     setUndoMessage(message);
+    setSavedSlug("");
+    setSlugInput("");
+    setIsPublic(false);
     setData(next);
     setSkillsInput(next.skills.join(", "));
   }
@@ -162,8 +174,10 @@ export default function Builder() {
   function undoReplace() {
     if (!undoData) return;
     setData(undoData);
+    if (undoCloud) { setSavedSlug(undoCloud.savedSlug); setSlugInput(undoCloud.slugInput); setIsPublic(undoCloud.isPublic); }
     setSkillsInput(undoData.skills.join(", "));
     setUndoData(null);
+    setUndoCloud(null);
     setUndoMessage("");
   }
 
@@ -251,12 +265,9 @@ export default function Builder() {
   function loadPreset() {
     const ex = getJobExample(presetSlug);
     if (!ex) return;
-    const hasContent = Boolean(data.fullName.trim() || data.experience.some((e) => e.role.trim() || e.company.trim()));
+    const hasContent = Boolean(data.fullName.trim() || data.title.trim() || data.email.trim() || data.phone.trim() || data.location.trim() || data.website.trim() || data.summary.trim() || data.skills.length || data.languages.length || data.experience.some((e) => Object.values(e).some((v) => typeof v === "string" && v.trim())) || data.education.some((e) => Object.values(e).some((v) => typeof v === "string" && v.trim())) || data.projects.some((p) => Object.values(p).some((v) => typeof v === "string" && v.trim())) || data.photo);
     if (hasContent && !window.confirm(`Replace your current draft with the ${ex.jobLabel} example? Your current text will be replaced.`)) return;
     replaceDraft({ ...ex.data, language: lang }, `${ex.jobLabel} example loaded.`);
-    setSavedSlug("");
-    setSlugInput("");
-    setIsPublic(false);
     setPhotoMsg("");
   }
 
@@ -349,7 +360,16 @@ export default function Builder() {
     }
   }
 
-  const score = completeness(data);
+  const scoreChecks = [
+    { label: "Name + job title", ok: Boolean(data.fullName.trim() && data.title.trim()), href: "#fullName" },
+    { label: "Valid email + phone", ok: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(data.email) && data.phone.trim().length > 3, href: "#email" },
+    { label: "Summary (80+ characters)", ok: data.summary.trim().length >= 80, href: "#summary" },
+    { label: "Valid experience entry", ok: data.experience.some((e) => e.role.trim() && e.company.trim() && e.description.trim() && (!e.start.trim() || e.current || !e.end.trim() || Number(e.end) >= Number(e.start))), href: "#experience-section" },
+    { label: "Quantified achievement bullets", ok: bulletLines.length > 0 && quantified / bulletLines.length >= 0.4, href: "#experience-section" },
+    { label: "6+ skills listed", ok: data.skills.length >= 6, href: "#skills" },
+    { label: "Education added", ok: data.education.some((e) => e.school.trim()), href: "#education-section" },
+  ];
+  const score = Math.round(scoreChecks.filter((item) => item.ok).length / scoreChecks.length * 100);
 
   const atsAnalysis = useMemo(
     () => (jdText.trim().length > 30 ? analyzeCVData(data, jdText) : null),
@@ -414,15 +434,15 @@ export default function Builder() {
             <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="rounded-lg bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">
               <Download size={16} className="inline" /> {pdfBusy ? "…" : "Download"}
             </button>
-            <details className="relative">
+            <details ref={moreRef} className="relative" onToggle={(e) => setMoreOpen((e.currentTarget as HTMLDetailsElement).open)}>
               <summary className="list-none cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800">More</summary>
               <div className="absolute right-0 top-full z-[70] mt-2 grid min-w-48 gap-2 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-xl">
                 <ThemeToggle compact />
                 <AuthNav />
-                <button onClick={() => { if (window.confirm("Replace your current CV with the sample? You can undo this change.")) replaceDraft({ ...sampleCV, language: lang }, "Sample CV loaded."); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Sparkles size={15} className="mr-2 inline" />{t.sample}</button>
-                <button onClick={clearDraft} className="rounded-lg border px-3 py-2 text-left text-sm"><Eraser size={15} className="mr-2 inline" />{t.clear}</button>
-                <button onClick={() => void saveCloud()} disabled={cloudBusy} className="rounded-lg border px-3 py-2 text-left text-sm"><Save size={15} className="mr-2 inline" />{cloudBusy ? t.saving : t.save}</button>
-                <button onClick={share} className="rounded-lg border px-3 py-2 text-left text-sm"><Link2 size={15} className="mr-2 inline" />{t.share}</button>
+                <button onClick={() => { setMoreOpen(false); moreRef.current?.removeAttribute("open"); if (window.confirm("Replace your current CV with the sample? You can undo this change.")) replaceDraft({ ...sampleCV, language: lang }, "Sample CV loaded."); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Sparkles size={15} className="mr-2 inline" />{t.sample}</button>
+                <button onClick={() => { setMoreOpen(false); moreRef.current?.removeAttribute("open"); clearDraft(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Eraser size={15} className="mr-2 inline" />{t.clear}</button>
+                <button onClick={() => { setMoreOpen(false); moreRef.current?.removeAttribute("open"); void saveCloud(); }} disabled={cloudBusy} className="rounded-lg border px-3 py-2 text-left text-sm"><Save size={15} className="mr-2 inline" />{cloudBusy ? t.saving : t.save}</button>
+                <button onClick={() => { setMoreOpen(false); moreRef.current?.removeAttribute("open"); share(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Link2 size={15} className="mr-2 inline" />{t.share}</button>
               </div>
             </details>
           </div>
@@ -716,7 +736,7 @@ export default function Builder() {
           </section>
 
           {/* Experience */}
-          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+          <section id="experience-section" className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-slate-900">{t.workExperience}</h2>
               <button onClick={() => set({ experience: [...data.experience, emptyExperience(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
@@ -749,7 +769,7 @@ export default function Builder() {
           </section>
 
           {/* Education */}
-          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+          <section id="education-section" className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-slate-900">{t.education}</h2>
               <button onClick={() => set({ education: [...data.education, emptyEducation(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
@@ -806,7 +826,7 @@ export default function Builder() {
             <h2 className="font-bold text-slate-900">{t.skillsLanguages}</h2>
             <div className="mt-4 grid gap-3">
               <div>
-                <label className={labelCls} htmlFor="skills">{t.skills} (separated by commas)</label>
+                <label id="skills-label" className={labelCls} htmlFor="skills">{t.skills} (separated by commas)</label>
                 <textarea id="skills" rows={2} className={inputCls} value={skillsInput} onChange={(e) => { setSkillsInput(e.target.value); set({ skills: parseList(e.target.value) }); }} placeholder="Excel, Customer service, Photoshop…" />
               </div>
               <div>
@@ -899,9 +919,9 @@ export default function Builder() {
             </div>
             <ul className="mt-3 space-y-1.5">
               {scoreChecks.map((c) => (
-                <li key={c.label} className={`flex items-center gap-2 text-sm ${c.ok ? "text-slate-700" : "text-slate-400"}`}>
+                <li key={c.label} className={`flex items-center gap-2 text-sm ${c.ok ? "text-slate-700" : "text-slate-500"}`}>
                   {c.ok ? <Check size={15} className="shrink-0 text-emerald-500" /> : <X size={15} className="shrink-0 text-rose-400" />}
-                  {c.label}
+                  <a href={c.href} className="underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">{c.label}</a>
                 </li>
               ))}
             </ul>
@@ -911,22 +931,22 @@ export default function Builder() {
       </main>
       {shareOpen && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) setShareOpen(false); }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="share-dialog-title" className="w-full max-w-lg rounded-2xl bg-white p-5 text-slate-900 shadow-2xl">
+          <section ref={shareDialogRef} role="dialog" aria-modal="true" aria-labelledby="share-dialog-title" className="w-full max-w-lg rounded-2xl bg-white p-5 text-slate-900 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
-              <div><h2 id="share-dialog-title" className="text-lg font-bold">Before you share</h2><p className="mt-1 text-sm text-slate-600">Anyone who has this link can view the CV.</p></div>
-              <button type="button" onClick={() => setShareOpen(false)} aria-label="Close share dialog"><X size={20} /></button>
+              <div><h2 id="share-dialog-title" className="text-lg font-bold">{t.shareTitle}</h2><p className="mt-1 text-sm text-slate-600">{t.shareAudience}</p></div>
+              <button ref={shareCloseRef} type="button" onClick={() => setShareOpen(false)} aria-label="Close share dialog"><X size={20} /></button>
             </div>
             <div className="mt-4 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-950">
-              <p><strong>Photo:</strong> Your profile photo is excluded from guest share links.</p>
-              <p className="mt-2"><strong>Expiry:</strong> This link does not expire automatically.</p>
-              <p className="mt-2"><strong>Revocation:</strong> Guest links are self-contained and cannot currently be revoked. Anyone who has copied the URL may continue to view its contents. Do not share sensitive information.</p>
-              <p className="mt-2">The CV data is encoded in the URL fragment, not encrypted, and is not stored as a guest CV on our server.</p>
+              <p>{t.sharePhoto}</p>
+              <p className="mt-2">{t.shareExpiry}</p>
+              <p className="mt-2">{t.shareRevocation}</p>
+              <p className="mt-2">{t.shareEncoding}</p>
             </div>
-            <label htmlFor="guest-share-url" className="mt-4 block text-xs font-bold uppercase tracking-wide text-slate-500">Your share URL</label>
+            <label htmlFor="guest-share-url" className="mt-4 block text-xs font-bold uppercase tracking-wide text-slate-500">{t.shareUrl}</label>
             <textarea id="guest-share-url" readOnly rows={3} value={shareUrl} className="mt-1 w-full break-all rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs text-slate-800" />
             <div className="mt-4 flex flex-wrap justify-end gap-2">
               <button type="button" onClick={() => setShareOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold">Cancel</button>
-              <button type="button" onClick={() => void copyShareLink()} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">{copied ? "Link copied" : "Copy share link"}</button>
+              <button type="button" onClick={() => void copyShareLink()} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">{copied ? t.linkCopied : t.copyShare}</button>
             </div>
           </section>
         </div>
