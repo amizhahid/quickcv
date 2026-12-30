@@ -4,9 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Copy, ExternalLink, Eye, Files, FileText, Globe, Loader2, Lock, Menu, Pencil, Plus, Tag, Trash2, X } from "lucide-react";
-import AuthNav from "@/components/AuthNav";
-import Logo from "@/components/Logo";
-import ThemeToggle from "@/components/ThemeToggle";
 import { useUser } from "@/components/useUser";
 import { deleteCV, getCVBySlug, listUserCVs, saveCVToCloud, setCVVisibility, slugify, updateCVMetadata, type SavedCVRow } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -129,46 +126,7 @@ export default function DashboardPage() {
 
   return (
     <div className="qc-page">
-      <header className="qc-site-header">
-        <div className="qc-site-header-inner">
-          <Link href="/" aria-label="QuickCV.cv home"><Logo /></Link>
-          {/* Desktop actions */}
-          <div className="hidden items-center gap-2 sm:flex sm:gap-4">
-            <ThemeToggle compact />
-            <AuthNav />
-            <Link href="/builder" className="flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] sm:px-4">
-              <Plus size={16} /> <span className="hidden min-[430px]:inline">New CV</span>
-            </Link>
-          </div>
-          {/* Mobile actions: theme + menu */}
-          <div className="flex items-center gap-2 sm:hidden">
-            <ThemeToggle compact />
-            <button
-              type="button"
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-            >
-              {menuOpen ? <X size={19} /> : <Menu size={19} />}
-            </button>
-          </div>
-        </div>
-        {menuOpen && (
-          <div className="border-t border-slate-100 bg-white px-5 py-4 dark:border-slate-800 dark:bg-[#171c31] sm:hidden">
-            <Link
-              href="/builder"
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#2446b7]"
-            >
-              <Plus size={17} /> Create new CV
-            </Link>
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <AuthNav />
-            </div>
-          </div>
-        )}
-      </header>
+      
 
       <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6">
         <p className="qc-eyebrow">Your workspace</p>
