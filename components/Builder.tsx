@@ -314,7 +314,7 @@ export default function Builder() {
       return touched && (!e.role.trim() || !e.company.trim() || !e.description.trim() || (!e.current && e.start.trim() && e.end.trim() && Number(e.end) < Number(e.start)));
     });
     if (invalidEmail || incompleteExperience) {
-      window.alert([invalidEmail ? "{t.validationEmail}" : "", incompleteExperience ? "{t.validationExperience}" : ""].filter(Boolean).join("\n"));
+      window.alert([invalidEmail ? t.validationEmail : "", incompleteExperience ? t.validationExperience : ""].filter(Boolean).join("\n"));
       document.getElementById(invalidEmail ? "email" : "experience-section")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return false;
     }
