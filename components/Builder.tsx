@@ -40,6 +40,9 @@ function parseList(text: string): string[] {
 
 export default function Builder() {
   const [data, setData] = useState<CVData>(emptyCV);
+  const [skillsInput, setSkillsInput] = useState("");
+  const [undoData, setUndoData] = useState<CVData | null>(null);
+  const [undoMessage, setUndoMessage] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
   const { user } = useUser();
@@ -94,10 +97,10 @@ export default function Builder() {
             setSavedSlug(row.slug);
             setIsPublic(row.is_public === true);
           } else {
-            setData(withLang(validTpl ? { ...sampleCV, template: validTpl, ...accentPatch } : { ...sampleCV, ...accentPatch }));
+            setData(withLang(validTpl ? { ...emptyCV(), template: validTpl, ...accentPatch } : { ...emptyCV(), ...accentPatch }));
           }
         })
-        .catch(() => setData(withLang({ ...sampleCV, ...accentPatch })))
+        .catch(() => setData(withLang({ ...emptyCV(), ...accentPatch })))
         .finally(() => setLoaded(true));
       return;
     }
@@ -121,11 +124,14 @@ export default function Builder() {
     } catch {
       /* corrupted draft -> start fresh */
     }
-    // First visit: show a filled example they can edit (in the requested template)
-    setData(withLang(validTpl ? { ...sampleCV, template: validTpl, ...accentPatch } : { ...sampleCV, ...accentPatch }));
+    // First visit starts with a genuinely blank CV; examples are opt-in.
+    setData(withLang(validTpl ? { ...emptyCV(), template: validTpl, ...accentPatch } : { ...emptyCV(), ...accentPatch }));
     setLoaded(true);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
+
+  // Keep the raw comma-separated input while the normalized array drives previews/PDF.
+  useEffect(() => { if (loaded) setSkillsInput(data.skills.join(", ")); }, [loaded]);
 
   // Autosave (with a debounced "saved" timestamp for the indicator)
   useEffect(() => {
@@ -143,6 +149,26 @@ export default function Builder() {
   }, [data, loaded, savedSlug]);
 
   const set = (patch: Partial<CVData>) => setData((d) => ({ ...d, ...patch }));
+
+  function replaceDraft(next: CVData, message: string) {
+    setUndoData(data);
+    setUndoMessage(message);
+    setData(next);
+    setSkillsInput(next.skills.join(", "));
+  }
+
+  function undoReplace() {
+    if (!undoData) return;
+    setData(undoData);
+    setSkillsInput(undoData.skills.join(", "));
+    setUndoData(null);
+    setUndoMessage("");
+  }
+
+  function clearDraft() {
+    if (!window.confirm("Clear your current CV? You can undo this change.")) return;
+    replaceDraft({ ...emptyCV(), language: lang }, "Your CV was cleared.");
+  }
 
   function updateItem<K extends "experience" | "education" | "projects">(key: K, id: string, patch: Partial<CVData[K][number]>) {
     setData((d) => ({ ...d, [key]: d[key].map((item) => (item.id === id ? { ...item, ...patch } : item)) }));
@@ -225,7 +251,7 @@ export default function Builder() {
     if (!ex) return;
     const hasContent = Boolean(data.fullName.trim() || data.experience.some((e) => e.role.trim() || e.company.trim()));
     if (hasContent && !window.confirm(`Replace your current draft with the ${ex.jobLabel} example? Your current text will be replaced.`)) return;
-    setData({ ...ex.data, language: lang });
+    replaceDraft({ ...ex.data, language: lang }, `${ex.jobLabel} example loaded.`);
     setSavedSlug("");
     setSlugInput("");
     setIsPublic(false);
@@ -360,10 +386,10 @@ export default function Builder() {
           <div className="ml-auto flex flex-wrap items-center gap-2">
             <ThemeToggle compact />
             <AuthNav className="mr-1" />
-            <button onClick={() => setData({ ...sampleCV, language: lang })} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+            <button onClick={() => { if (window.confirm("Replace your current CV with the sample? You can undo this change.")) replaceDraft({ ...sampleCV, language: lang }, "Sample CV loaded."); }} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
               <Sparkles size={16} /> {t.sample}
             </button>
-            <button onClick={() => setData({ ...emptyCV(), language: lang })} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+            <button onClick={clearDraft} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
               <Eraser size={16} /> {t.clear}
             </button>
             <button onClick={() => void saveCloud()} disabled={cloudBusy} className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-60">
@@ -384,6 +410,7 @@ export default function Builder() {
       </header>
 
       <main className="qc-builder-main mx-auto grid w-full max-w-[1600px] gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(390px,480px)_minmax(0,1fr)] print:hidden">
+        <h1 className="sr-only">Build your CV</h1>
         {/* ---------- FORM ---------- */}
         <div className="space-y-5">
           {/* Job preset */}
@@ -756,7 +783,7 @@ export default function Builder() {
             <div className="mt-4 grid gap-3">
               <div>
                 <label className={labelCls} htmlFor="skills">{t.skills} (separated by commas)</label>
-                <textarea id="skills" rows={2} className={inputCls} value={data.skills.join(", ")} onChange={(e) => set({ skills: parseList(e.target.value) })} placeholder="Excel, Customer service, Photoshop…" />
+                <textarea id="skills" rows={2} className={inputCls} value={skillsInput} onChange={(e) => { setSkillsInput(e.target.value); set({ skills: parseList(e.target.value) }); }} placeholder="Excel, Customer service, Photoshop…" />
               </div>
               <div>
                 <label className={labelCls} htmlFor="languages">{t.languages}</label>
@@ -784,7 +811,7 @@ export default function Builder() {
             <p className="mt-3 text-xs text-slate-500">
               Your draft auto-saves in this browser. Use <strong>Sample</strong> to refill the example, <strong>Clear</strong> to start blank.
             </p>
-            <p className="mt-1 text-xs text-slate-400">Tip: download your PDF before closing a private/incognito window — drafts are saved in this browser only (cloud accounts arrive in Phase 3).</p>
+            <p className="mt-1 text-xs text-slate-400">Tip: download your PDF before closing a private/incognito window — drafts are saved in this browser only (cloud saving is available when you sign in).</p>
           </section>
 
           {/* ATS Match */}
@@ -829,9 +856,6 @@ export default function Builder() {
             <button onClick={share} className="flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
               <Link2 size={16} /> {copied ? t.copiedShare : t.copyShareLink}
             </button>
-            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60">
-              <Download size={16} /> {pdfBusy ? t.preparingPdf : t.downloadPdf}
-            </button>
           </div>
           <p className="print:hidden mx-auto mt-3 max-w-md text-center text-xs text-slate-400">
             {pdfMsg || "Your PDF is generated as a clean A4 file — one page for a typical CV, with a second page only if the content doesn't fit."}
@@ -861,6 +885,13 @@ export default function Builder() {
           </div>
         </div>
       </main>
+      {undoData && (
+        <div role="status" className="fixed bottom-4 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-3 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-xl">
+          <span>{undoMessage}</span>
+          <button type="button" onClick={undoReplace} className="font-bold underline underline-offset-2">Undo</button>
+          <button type="button" onClick={() => { setUndoData(null); setUndoMessage(""); }} aria-label="Dismiss undo message"><X size={16} /></button>
+        </div>
+      )}
     </div>
   );
 }
