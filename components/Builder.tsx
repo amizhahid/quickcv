@@ -308,13 +308,13 @@ export default function Builder() {
 
   function validateBeforeExport() {
     setValidationAttempted(true);
-    const invalidEmail = Boolean(data.email.trim() && !/^\\S+@\\S+\\.\\S+$/.test(data.email));
+    const invalidEmail = Boolean(data.email.trim() && !/^\S+@\S+\.\S+$/.test(data.email));
     const incompleteExperience = data.experience.some((e) => {
       const touched = Boolean(e.role.trim() || e.company.trim() || e.start.trim() || e.end.trim() || e.description.trim());
       return touched && (!e.role.trim() || !e.company.trim() || !e.description.trim() || (!e.current && e.start.trim() && e.end.trim() && Number(e.end) < Number(e.start)));
     });
     if (invalidEmail || incompleteExperience) {
-      window.alert([invalidEmail ? "Please correct the email address." : "", incompleteExperience ? "Please complete or remove the incomplete experience entry (and check its dates)." : ""].filter(Boolean).join("\\n"));
+      window.alert([invalidEmail ? "Please correct the email address." : "", incompleteExperience ? "Please complete or remove the incomplete experience entry (and check its dates)." : ""].filter(Boolean).join("\n"));
       document.getElementById(invalidEmail ? "email" : "experience-section")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return false;
     }
@@ -786,7 +786,7 @@ export default function Builder() {
               {data.experience.map((e) => (
                 <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <input className={inputCls} value={e.role} onChange={(ev) => updateItem("experience", e.id, { role: ev.target.value })} placeholder="Job title" />
+                    <label className="sr-only" htmlFor={`exp-role-${e.id}`}>Job title</label><input id={`exp-role-${e.id}`} className={inputCls} value={e.role} onChange={(ev) => updateItem("experience", e.id, { role: ev.target.value })} placeholder="Job title" />
                     <label className="sr-only" htmlFor={`exp-company-${e.id}`}>Company</label><input id={`exp-company-${e.id}`} className={inputCls} value={e.company} onChange={(ev) => updateItem("experience", e.id, { company: ev.target.value })} placeholder="Company" />
                     <label className="sr-only" htmlFor={`exp-start-${e.id}`}>Start year</label><input id={`exp-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("experience", e.id, { start: ev.target.value })} placeholder="Start (e.g. 2022)" />
                     {!e.current && (
@@ -818,7 +818,7 @@ export default function Builder() {
               {data.education.map((e) => (
                 <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <input className={inputCls} value={e.school} onChange={(ev) => updateItem("education", e.id, { school: ev.target.value })} placeholder="School / University" />
+                    <label className="sr-only" htmlFor={`edu-school-${e.id}`}>School or university</label><input id={`edu-school-${e.id}`} className={inputCls} value={e.school} onChange={(ev) => updateItem("education", e.id, { school: ev.target.value })} placeholder="School / University" />
                     <label className="sr-only" htmlFor={`edu-field-${e.id}`}>Field of study</label><input id={`edu-field-${e.id}`} className={inputCls} value={e.field} onChange={(ev) => updateItem("education", e.id, { field: ev.target.value })} placeholder="Field of study" />
                     <label className="sr-only" htmlFor={`edu-degree-${e.id}`}>Degree</label><input id={`edu-degree-${e.id}`} className={inputCls} value={e.degree} onChange={(ev) => updateItem("education", e.id, { degree: ev.target.value })} placeholder="Degree (Bachelor, Master…)" />
                     <div className="grid grid-cols-2 gap-2">
@@ -847,7 +847,7 @@ export default function Builder() {
               {data.projects.map((p) => (
                 <div key={p.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <input className={inputCls} value={p.name} onChange={(ev) => updateItem("projects", p.id, { name: ev.target.value })} placeholder="Project name" />
+                    <label className="sr-only" htmlFor={`project-name-${p.id}`}>Project name</label><input id={`project-name-${p.id}`} className={inputCls} value={p.name} onChange={(ev) => updateItem("projects", p.id, { name: ev.target.value })} placeholder="Project name" />
                     <label className="sr-only" htmlFor={`project-link-${p.id}`}>Project link</label><input id={`project-link-${p.id}`} className={inputCls} value={p.link} onChange={(ev) => updateItem("projects", p.id, { link: ev.target.value })} placeholder="Link (optional)" />
                   </div>
                   <label className="sr-only" htmlFor={`project-description-${p.id}`}>Project description</label><textarea id={`project-description-${p.id}`} rows={2} className={`${inputCls} mt-2`} value={p.description} onChange={(ev) => updateItem("projects", p.id, { description: ev.target.value })} placeholder="What was it? What was the result?" />
