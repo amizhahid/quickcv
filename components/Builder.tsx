@@ -20,7 +20,7 @@ import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
 import { UI_LANGUAGES, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
-  ACCENTS, COMMON_LANGUAGES, TEMPLATES, completeness, emptyCV, emptyEducation, emptyExperience,
+  ACCENTS, COMMON_LANGUAGES, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
   emptyProject, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
   type CVData, type TemplateId,
 } from "@/lib/cv";
@@ -40,8 +40,18 @@ function parseList(text: string): string[] {
 
 export default function Builder() {
   const [data, setData] = useState<CVData>(emptyCV);
+  const [skillsInput, setSkillsInput] = useState("");
+  const [undoData, setUndoData] = useState<CVData | null>(null);
+  const [undoMessage, setUndoMessage] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareUrl, setShareUrl] = useState("");
+  const moreRef = useRef<HTMLDetailsElement | null>(null);
+  const shareButtonRef = useRef<HTMLButtonElement | null>(null);
+  const shareDialogRef = useRef<HTMLElement | null>(null);
+  const shareCloseRef = useRef<HTMLButtonElement | null>(null);
+  const [undoCloud, setUndoCloud] = useState<{ savedSlug: string; slugInput: string; isPublic: boolean } | null>(null);
   const { user } = useUser();
   const { lang, setLang, t } = useLanguage();
   const [slugInput, setSlugInput] = useState("");
@@ -53,6 +63,7 @@ export default function Builder() {
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfMsg, setPdfMsg] = useState("");
   const [photoMsg, setPhotoMsg] = useState("");
+  const [validationAttempted, setValidationAttempted] = useState(false);
   const [jdText, setJdText] = useState("");
   const [presetSlug, setPresetSlug] = useState("");
   const [savedAt, setSavedAt] = useState<number | null>(null);
@@ -89,15 +100,17 @@ export default function Builder() {
       getCVBySlug(loadSlug)
         .then((row) => {
           if (row) {
-            setData(withLang({ ...sanitizeCVData(row.data), ...accentPatch }));
+            const loadedData = withLang({ ...sanitizeCVData(row.data), ...accentPatch });
+            setData(loadedData);
+            setSkillsInput(loadedData.skills.join(", "));
             setSlugInput(row.slug);
             setSavedSlug(row.slug);
             setIsPublic(row.is_public === true);
           } else {
-            setData(withLang(validTpl ? { ...sampleCV, template: validTpl, ...accentPatch } : { ...sampleCV, ...accentPatch }));
+            setData(withLang(validTpl ? { ...emptyCV(), template: validTpl, ...accentPatch } : { ...emptyCV(), ...accentPatch }));
           }
         })
-        .catch(() => setData(withLang({ ...sampleCV, ...accentPatch })))
+        .catch(() => setData(withLang({ ...emptyCV(), ...accentPatch })))
         .finally(() => setLoaded(true));
       return;
     }
@@ -114,18 +127,57 @@ export default function Builder() {
       const raw = localStorage.getItem(GUEST_STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
       if (raw) {
         const saved = sanitizeCVData(JSON.parse(raw));
-        setData(withLang({ ...saved, ...accentPatch, ...(validTpl ? { template: validTpl } : {}) }));
+        const savedData = withLang({ ...saved, ...accentPatch, ...(validTpl ? { template: validTpl } : {}) });
+        setData(savedData);
+        setSkillsInput(savedData.skills.join(", "));
         setLoaded(true);
         return;
       }
     } catch {
       /* corrupted draft -> start fresh */
     }
-    // First visit: show a filled example they can edit (in the requested template)
-    setData(withLang(validTpl ? { ...sampleCV, template: validTpl, ...accentPatch } : { ...sampleCV, ...accentPatch }));
+    // First visit starts with a genuinely blank CV; examples are opt-in.
+    setData(withLang(validTpl ? { ...emptyCV(), template: validTpl, ...accentPatch } : { ...emptyCV(), ...accentPatch }));
     setLoaded(true);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
+
+  // Keep the raw comma-separated input while the normalized array drives previews/PDF.
+  useEffect(() => {
+    if (!shareOpen) return;
+    const returnFocusTo = shareButtonRef.current;
+    const moreSummary = moreRef.current?.querySelector("summary");
+    const dialog = shareDialogRef.current;
+    const focusable = () => dialog?.querySelectorAll<HTMLElement>('button, textarea, input, a[href], [tabindex]:not([tabindex="-1"])') ?? [];
+    shareCloseRef.current?.focus();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") { event.preventDefault(); setShareOpen(false); return; }
+      if (event.key !== "Tab") return;
+      const items = Array.from(focusable()).filter((el) => !el.hasAttribute("disabled"));
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      window.setTimeout(() => {
+        const hostDetails = returnFocusTo?.closest("details");
+        const btnVisible = returnFocusTo && returnFocusTo.getClientRects().length > 0 && (!hostDetails || hostDetails.open);
+        if (btnVisible) returnFocusTo.focus();
+        else (moreSummary as HTMLElement | null)?.focus();
+      }, 0);
+    };
+  }, [shareOpen]);
+
+  useEffect(() => {
+    function onPointerDown(event: PointerEvent) {
+      if (moreRef.current?.open && !moreRef.current.contains(event.target as Node)) moreRef.current.removeAttribute("open");
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, []);
 
   // Autosave (with a debounced "saved" timestamp for the indicator)
   useEffect(() => {
@@ -143,6 +195,32 @@ export default function Builder() {
   }, [data, loaded, savedSlug]);
 
   const set = (patch: Partial<CVData>) => setData((d) => ({ ...d, ...patch }));
+
+  function replaceDraft(next: CVData, message: string) {
+    setUndoData(data);
+    setUndoCloud({ savedSlug, slugInput, isPublic });
+    setUndoMessage(message);
+    setSavedSlug("");
+    setSlugInput("");
+    setIsPublic(false);
+    setData(next);
+    setSkillsInput(next.skills.join(", "));
+  }
+
+  function undoReplace() {
+    if (!undoData) return;
+    setData(undoData);
+    if (undoCloud) { setSavedSlug(undoCloud.savedSlug); setSlugInput(undoCloud.slugInput); setIsPublic(undoCloud.isPublic); }
+    setSkillsInput(undoData.skills.join(", "));
+    setUndoData(null);
+    setUndoCloud(null);
+    setUndoMessage("");
+  }
+
+  function clearDraft() {
+    if (!window.confirm(t.confirmClear)) return;
+    replaceDraft({ ...emptyCV(), language: lang }, t.clearSuccess);
+  }
 
   function updateItem<K extends "experience" | "education" | "projects">(key: K, id: string, patch: Partial<CVData[K][number]>) {
     setData((d) => ({ ...d, [key]: d[key].map((item) => (item.id === id ? { ...item, ...patch } : item)) }));
@@ -223,12 +301,9 @@ export default function Builder() {
   function loadPreset() {
     const ex = getJobExample(presetSlug);
     if (!ex) return;
-    const hasContent = Boolean(data.fullName.trim() || data.experience.some((e) => e.role.trim() || e.company.trim()));
-    if (hasContent && !window.confirm(`Replace your current draft with the ${ex.jobLabel} example? Your current text will be replaced.`)) return;
-    setData({ ...ex.data, language: lang });
-    setSavedSlug("");
-    setSlugInput("");
-    setIsPublic(false);
+    const hasContent = Boolean(data.fullName.trim() || data.title.trim() || data.email.trim() || data.phone.trim() || data.location.trim() || data.website.trim() || data.summary.trim() || data.skills.length || data.languages.length || data.experience.some((e) => Object.values(e).some((v) => typeof v === "string" && v.trim())) || data.education.some((e) => Object.values(e).some((v) => typeof v === "string" && v.trim())) || data.projects.some((p) => Object.values(p).some((v) => typeof v === "string" && v.trim())) || data.photo);
+    if (hasContent && !window.confirm(t.confirmExample.replace("{job}", ex.jobLabel))) return;
+    replaceDraft({ ...ex.data, language: lang }, t.exampleLoaded.replace("{job}", ex.jobLabel));
     setPhotoMsg("");
   }
 
@@ -238,14 +313,36 @@ export default function Builder() {
     set({ languages: [...data.languages, langName] });
   }
 
-  async function share() {
+  function validateBeforeExport() {
+    setValidationAttempted(true);
+    const invalidEmail = Boolean(data.email.trim() && !/^\S+@\S+\.\S+$/.test(data.email));
+    const incompleteExperience = data.experience.some((e) => {
+      const touched = Boolean(e.role.trim() || e.company.trim() || e.start.trim() || e.end.trim() || e.description.trim());
+      return touched && (!e.role.trim() || !e.company.trim() || !e.description.trim() || (!e.current && e.start.trim() && e.end.trim() && Number(e.end) < Number(e.start)));
+    });
+    if (invalidEmail || incompleteExperience) {
+      window.alert([invalidEmail ? t.validationEmail : "", incompleteExperience ? t.validationExperience : ""].filter(Boolean).join("\n"));
+      document.getElementById(invalidEmail ? "email" : "experience-section")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return false;
+    }
+    return true;
+  }
+
+  function share() {
+    if (!validateBeforeExport()) return;
     const url = `${window.location.origin}/s#d=${encodeCV({ ...data, language: lang })}`;
+    setShareUrl(url);
+    setShareOpen(true);
+  }
+
+  async function copyShareLink() {
+    if (!shareUrl) return;
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      window.prompt("Copy your QuickCV share link:", url);
+      window.prompt("Copy your QuickCV share link:", shareUrl);
     }
   }
 
@@ -299,7 +396,7 @@ export default function Builder() {
   }
 
   async function downloadPdf() {
-    if (pdfBusy) return;
+    if (pdfBusy || !validateBeforeExport()) return;
     setPdfBusy(true);
     setPdfMsg("");
     const payload: CVData = { ...data, language: lang };
@@ -315,23 +412,24 @@ export default function Builder() {
     }
   }
 
-  const score = completeness(data);
+  const bulletLines = data.experience.flatMap((e) => e.description.split("\n").map((line) => line.trim()).filter(Boolean));
+  const quantified = bulletLines.filter((line) => /\d/.test(line)).length;
+  const scoreChecks = [
+    { label: "Name + job title", ok: Boolean(data.fullName.trim() && data.title.trim()), href: "#fullName" },
+    { label: "Valid email + phone", ok: /^\S+@\S+\.\S+$/.test(data.email) && data.phone.trim().length > 3, href: "#email" },
+    { label: "Summary (80+ characters)", ok: data.summary.trim().length >= 80, href: "#summary" },
+    { label: "Valid experience entry", ok: data.experience.some((e) => e.role.trim() && e.company.trim() && e.description.trim() && (!e.start.trim() || e.current || !e.end.trim() || Number(e.end) >= Number(e.start))), href: "#experience-section" },
+    { label: "Quantified achievement bullets", ok: bulletLines.length > 0 && quantified / bulletLines.length >= 0.4, href: "#experience-section" },
+    { label: "6+ skills listed", ok: data.skills.length >= 6, href: "#skills" },
+    { label: "Education added", ok: data.education.some((e) => e.school.trim()), href: "#education-section" },
+  ];
+  const score = Math.round(scoreChecks.filter((item) => item.ok).length / scoreChecks.length * 100);
 
   const atsAnalysis = useMemo(
     () => (jdText.trim().length > 30 ? analyzeCVData(data, jdText) : null),
     [data, jdText],
   );
 
-  const bulletLines = data.experience.flatMap((e) => e.description.split("\n").map((l) => l.trim()).filter(Boolean));
-  const quantified = bulletLines.filter((l) => /\d/.test(l)).length;
-  const scoreChecks = [
-    { label: "Name + job title", ok: Boolean(data.fullName.trim() && data.title.trim()) },
-    { label: "Email + phone contact", ok: /\S+@\S+\.\S+/.test(data.email) && data.phone.trim().length > 3 },
-    { label: "Summary (2+ sentences)", ok: data.summary.trim().length >= 80 },
-    { label: "Quantified achievement bullets", ok: bulletLines.length > 0 && quantified / bulletLines.length >= 0.4 },
-    { label: "6+ skills listed", ok: data.skills.length >= 6 },
-    { label: "Education added", ok: data.education.some((e) => e.school.trim()) },
-  ];
   const savedLabel = savedAt ? new Date(savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : null;
 
   return (
@@ -342,7 +440,7 @@ export default function Builder() {
       </div>
       {/* Builder top bar */}
       <header className="qc-site-header print:hidden">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-[1600px] flex-nowrap items-center gap-2 px-3 py-2 sm:flex-wrap sm:gap-3 sm:px-4 sm:py-3">
           <Link href="/" aria-label="QuickCV.cv home">
             <Logo />
           </Link>
@@ -357,24 +455,40 @@ export default function Builder() {
             </span>
           </div>
 
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div className="ml-auto hidden flex-wrap items-center gap-2 sm:flex">
             <ThemeToggle compact />
             <AuthNav className="mr-1" />
-            <button onClick={() => setData({ ...sampleCV, language: lang })} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+            <button onClick={() => { if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
               <Sparkles size={16} /> {t.sample}
             </button>
-            <button onClick={() => setData({ ...emptyCV(), language: lang })} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+            <button onClick={clearDraft} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
               <Eraser size={16} /> {t.clear}
             </button>
             <button onClick={() => void saveCloud()} disabled={cloudBusy} className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-60">
               <Save size={16} /> {cloudBusy ? t.saving : t.save}
             </button>
-            <button onClick={share} className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
+            <button onClick={(e) => { shareButtonRef.current = e.currentTarget; share(); }} className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
               {copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? t.linkCopied : t.share}
             </button>
             <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60">
               <Download size={16} /> {pdfBusy ? t.preparingPdf : t.downloadPdf}
             </button>
+          </div>
+          <div className="ml-auto flex items-center gap-2 sm:hidden">
+            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="rounded-lg bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">
+              <Download size={16} className="inline" /> {pdfBusy ? "…" : t.downloadShort}
+            </button>
+            <details ref={moreRef} className="relative">
+              <summary tabIndex={0} className="list-none cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800">{t.more}</summary>
+              <div className="absolute right-0 top-full z-[70] mt-2 grid min-w-48 gap-2 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-xl">
+                <ThemeToggle compact />
+                <AuthNav />
+                <button onClick={() => { moreRef.current?.removeAttribute("open"); if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Sparkles size={15} className="mr-2 inline" />{t.sample}</button>
+                <button onClick={() => { moreRef.current?.removeAttribute("open"); clearDraft(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Eraser size={15} className="mr-2 inline" />{t.clear}</button>
+                <button onClick={() => { moreRef.current?.removeAttribute("open"); void saveCloud(); }} disabled={cloudBusy} className="rounded-lg border px-3 py-2 text-left text-sm"><Save size={15} className="mr-2 inline" />{cloudBusy ? t.saving : t.save}</button>
+                <button onClick={(e) => { moreRef.current?.removeAttribute("open"); shareButtonRef.current = e.currentTarget; share(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Link2 size={15} className="mr-2 inline" />{t.share}</button>
+              </div>
+            </details>
           </div>
         </div>
         <p className="border-t border-slate-100 px-4 py-1.5 text-center text-xs text-slate-500 md:hidden">
@@ -384,6 +498,7 @@ export default function Builder() {
       </header>
 
       <main className="qc-builder-main mx-auto grid w-full max-w-[1600px] gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(390px,480px)_minmax(0,1fr)] print:hidden">
+        <h1 className="sr-only">{t.buildYourCv}</h1>
         {/* ---------- FORM ---------- */}
         <div className="space-y-5">
           {/* Job preset */}
@@ -461,7 +576,7 @@ export default function Builder() {
             </div>
           </section>
 
-          {/* Cloud save (Phase 3) */}
+          {/* Cloud save */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.cloudTitle}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
@@ -643,7 +758,8 @@ export default function Builder() {
               </div>
               <div>
                 <label className={labelCls} htmlFor="email">{t.email}</label>
-                <input id="email" type="email" className={inputCls} value={data.email} onChange={(e) => set({ email: e.target.value })} placeholder="you@email.com" />
+                <input id="email" type="email" className={inputCls} value={data.email} onChange={(e) => set({ email: e.target.value })} placeholder="you@email.com" aria-invalid={Boolean(validationAttempted && data.email.trim() && !/^\S+@\S+\.\S+$/.test(data.email))} aria-describedby="email-error" />
+                {validationAttempted && data.email.trim() && !/^\S+@\S+\.\S+$/.test(data.email) && <p id="email-error" className="mt-1 text-sm text-rose-700">{t.emailError}</p>}
               </div>
               <div>
                 <label className={labelCls} htmlFor="phone">{t.phone}</label>
@@ -665,7 +781,7 @@ export default function Builder() {
           </section>
 
           {/* Experience */}
-          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+          <section id="experience-section" className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-slate-900">{t.workExperience}</h2>
               <button onClick={() => set({ experience: [...data.experience, emptyExperience(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
@@ -677,18 +793,18 @@ export default function Builder() {
               {data.experience.map((e) => (
                 <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <input className={inputCls} value={e.role} onChange={(ev) => updateItem("experience", e.id, { role: ev.target.value })} placeholder="Job title" />
-                    <input className={inputCls} value={e.company} onChange={(ev) => updateItem("experience", e.id, { company: ev.target.value })} placeholder="Company" />
-                    <input className={inputCls} value={e.start} onChange={(ev) => updateItem("experience", e.id, { start: ev.target.value })} placeholder="Start (e.g. 2022)" />
+                    <div><label className={labelCls} htmlFor={`exp-role-${e.id}`}>{t.jobTitle}</label><input id={`exp-role-${e.id}`} className={inputCls} value={e.role} onChange={(ev) => updateItem("experience", e.id, { role: ev.target.value })} placeholder={t.jobTitle} /></div>
+                    <div><label className={labelCls} htmlFor={`exp-company-${e.id}`}>{t.company}</label><input id={`exp-company-${e.id}`} className={inputCls} value={e.company} onChange={(ev) => updateItem("experience", e.id, { company: ev.target.value })} placeholder={t.company} /></div>
+                    <div><label className={labelCls} htmlFor={`exp-start-${e.id}`}>{t.startYear}</label><input id={`exp-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("experience", e.id, { start: ev.target.value })} placeholder="Start (e.g. 2022)" /></div>
                     {!e.current && (
-                      <input className={inputCls} value={e.end} onChange={(ev) => updateItem("experience", e.id, { end: ev.target.value })} placeholder="End (e.g. 2024)" />
+                      <div><label className={labelCls} htmlFor={`exp-end-${e.id}`}>{t.endYear}</label><input id={`exp-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("experience", e.id, { end: ev.target.value })} placeholder="End (e.g. 2024)" /></div>
                     )}
                   </div>
                   <label className="mt-2 flex items-center gap-2 text-sm text-slate-600">
                     <input type="checkbox" checked={e.current} onChange={(ev) => updateItem("experience", e.id, { current: ev.target.checked })} className="h-4 w-4 accent-indigo-600" />
                     {t.currentJob}
                   </label>
-                  <textarea rows={3} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("experience", e.id, { description: ev.target.value })} placeholder={"Key achievements, one per line…\nGrew sales by 30%"} />
+                  <label className={`${labelCls} mt-2`} htmlFor={`exp-description-${e.id}`}>{t.experienceDetails}</label><textarea id={`exp-description-${e.id}`} rows={3} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("experience", e.id, { description: ev.target.value })} placeholder={"Key achievements, one per line…\nGrew sales by 30%"} />
                   <button onClick={() => removeItem("experience", e.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
                     <Trash2 size={14} /> {t.remove}
                   </button>
@@ -698,7 +814,7 @@ export default function Builder() {
           </section>
 
           {/* Education */}
-          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+          <section id="education-section" className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-slate-900">{t.education}</h2>
               <button onClick={() => set({ education: [...data.education, emptyEducation(uid())] })} className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
@@ -709,15 +825,15 @@ export default function Builder() {
               {data.education.map((e) => (
                 <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <input className={inputCls} value={e.school} onChange={(ev) => updateItem("education", e.id, { school: ev.target.value })} placeholder="School / University" />
-                    <input className={inputCls} value={e.field} onChange={(ev) => updateItem("education", e.id, { field: ev.target.value })} placeholder="Field of study" />
-                    <input className={inputCls} value={e.degree} onChange={(ev) => updateItem("education", e.id, { degree: ev.target.value })} placeholder="Degree (Bachelor, Master…)" />
+                    <div><label className={labelCls} htmlFor={`edu-school-${e.id}`}>{t.schoolOrUniversity}</label><input id={`edu-school-${e.id}`} className={inputCls} value={e.school} onChange={(ev) => updateItem("education", e.id, { school: ev.target.value })} placeholder={t.schoolOrUniversity} /></div>
+                    <div><label className={labelCls} htmlFor={`edu-field-${e.id}`}>{t.fieldOfStudy}</label><input id={`edu-field-${e.id}`} className={inputCls} value={e.field} onChange={(ev) => updateItem("education", e.id, { field: ev.target.value })} placeholder={t.fieldOfStudy} /></div>
+                    <div><label className={labelCls} htmlFor={`edu-degree-${e.id}`}>{t.degree}</label><input id={`edu-degree-${e.id}`} className={inputCls} value={e.degree} onChange={(ev) => updateItem("education", e.id, { degree: ev.target.value })} placeholder={t.degree} /></div>
                     <div className="grid grid-cols-2 gap-2">
-                      <input className={inputCls} value={e.start} onChange={(ev) => updateItem("education", e.id, { start: ev.target.value })} placeholder="Start" />
-                      <input className={inputCls} value={e.end} onChange={(ev) => updateItem("education", e.id, { end: ev.target.value })} placeholder="End" />
+                      <div><label className={labelCls} htmlFor={`edu-start-${e.id}`}>{t.startYear}</label><input id={`edu-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("education", e.id, { start: ev.target.value })} placeholder="Start" /></div>
+                      <div><label className={labelCls} htmlFor={`edu-end-${e.id}`}>{t.endYear}</label><input id={`edu-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("education", e.id, { end: ev.target.value })} placeholder="End" /></div>
                     </div>
                   </div>
-                  <textarea rows={2} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("education", e.id, { description: ev.target.value })} placeholder="Optional notes (thesis, honours…)" />
+                  <label className={`${labelCls} mt-2`} htmlFor={`edu-description-${e.id}`}>{t.educationNotes}</label><textarea id={`edu-description-${e.id}`} rows={2} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("education", e.id, { description: ev.target.value })} placeholder="Optional notes (thesis, honours…)" />
                   <button onClick={() => removeItem("education", e.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
                     <Trash2 size={14} /> {t.remove}
                   </button>
@@ -738,10 +854,10 @@ export default function Builder() {
               {data.projects.map((p) => (
                 <div key={p.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <input className={inputCls} value={p.name} onChange={(ev) => updateItem("projects", p.id, { name: ev.target.value })} placeholder="Project name" />
-                    <input className={inputCls} value={p.link} onChange={(ev) => updateItem("projects", p.id, { link: ev.target.value })} placeholder="Link (optional)" />
+                    <div><label className={labelCls} htmlFor={`project-name-${p.id}`}>{t.projectName}</label><input id={`project-name-${p.id}`} className={inputCls} value={p.name} onChange={(ev) => updateItem("projects", p.id, { name: ev.target.value })} placeholder={t.projectName} /></div>
+                    <div><label className={labelCls} htmlFor={`project-link-${p.id}`}>{t.projectLink}</label><input id={`project-link-${p.id}`} className={inputCls} value={p.link} onChange={(ev) => updateItem("projects", p.id, { link: ev.target.value })} placeholder="Link (optional)" /></div>
                   </div>
-                  <textarea rows={2} className={`${inputCls} mt-2`} value={p.description} onChange={(ev) => updateItem("projects", p.id, { description: ev.target.value })} placeholder="What was it? What was the result?" />
+                  <label className={`${labelCls} mt-2`} htmlFor={`project-description-${p.id}`}>{t.projectDescription}</label><textarea id={`project-description-${p.id}`} rows={2} className={`${inputCls} mt-2`} value={p.description} onChange={(ev) => updateItem("projects", p.id, { description: ev.target.value })} placeholder="What was it? What was the result?" />
                   <button onClick={() => removeItem("projects", p.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
                     <Trash2 size={14} /> {t.remove}
                   </button>
@@ -755,8 +871,8 @@ export default function Builder() {
             <h2 className="font-bold text-slate-900">{t.skillsLanguages}</h2>
             <div className="mt-4 grid gap-3">
               <div>
-                <label className={labelCls} htmlFor="skills">{t.skills} (separated by commas)</label>
-                <textarea id="skills" rows={2} className={inputCls} value={data.skills.join(", ")} onChange={(e) => set({ skills: parseList(e.target.value) })} placeholder="Excel, Customer service, Photoshop…" />
+                <label id="skills-label" className={labelCls} htmlFor="skills">{t.skills} (separated by commas)</label>
+                <textarea id="skills" rows={2} className={inputCls} value={skillsInput} onChange={(e) => { setSkillsInput(e.target.value); set({ skills: parseList(e.target.value) }); }} placeholder="Excel, Customer service, Photoshop…" />
               </div>
               <div>
                 <label className={labelCls} htmlFor="languages">{t.languages}</label>
@@ -784,7 +900,7 @@ export default function Builder() {
             <p className="mt-3 text-xs text-slate-500">
               Your draft auto-saves in this browser. Use <strong>Sample</strong> to refill the example, <strong>Clear</strong> to start blank.
             </p>
-            <p className="mt-1 text-xs text-slate-400">Tip: download your PDF before closing a private/incognito window — drafts are saved in this browser only (cloud accounts arrive in Phase 3).</p>
+            <p className="mt-1 text-xs text-slate-400">Your draft auto-saves in this browser. Sign in to save a copy to your cloud dashboard.</p>
           </section>
 
           {/* ATS Match */}
@@ -829,9 +945,6 @@ export default function Builder() {
             <button onClick={share} className="flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
               <Link2 size={16} /> {copied ? t.copiedShare : t.copyShareLink}
             </button>
-            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60">
-              <Download size={16} /> {pdfBusy ? t.preparingPdf : t.downloadPdf}
-            </button>
           </div>
           <p className="print:hidden mx-auto mt-3 max-w-md text-center text-xs text-slate-400">
             {pdfMsg || "Your PDF is generated as a clean A4 file — one page for a typical CV, with a second page only if the content doesn't fit."}
@@ -851,9 +964,9 @@ export default function Builder() {
             </div>
             <ul className="mt-3 space-y-1.5">
               {scoreChecks.map((c) => (
-                <li key={c.label} className={`flex items-center gap-2 text-sm ${c.ok ? "text-slate-700" : "text-slate-400"}`}>
+                <li key={c.label} className={`flex items-center gap-2 text-sm ${c.ok ? "text-slate-700" : "text-slate-500"}`}>
                   {c.ok ? <Check size={15} className="shrink-0 text-emerald-500" /> : <X size={15} className="shrink-0 text-rose-400" />}
-                  {c.label}
+                  <a href={c.href} className="underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">{c.label}</a>
                 </li>
               ))}
             </ul>
@@ -861,6 +974,35 @@ export default function Builder() {
           </div>
         </div>
       </main>
+      {shareOpen && (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) setShareOpen(false); }}>
+          <section ref={shareDialogRef} role="dialog" aria-modal="true" aria-labelledby="share-dialog-title" className="w-full max-w-lg rounded-2xl bg-white p-5 text-slate-900 shadow-2xl">
+            <div className="flex items-start justify-between gap-4">
+              <div><h2 id="share-dialog-title" className="text-lg font-bold">{t.shareTitle}</h2><p className="mt-1 text-sm text-slate-600">{t.shareAudience}</p></div>
+              <button ref={shareCloseRef} type="button" onClick={() => setShareOpen(false)} aria-label={t.closeShare}><X size={20} /></button>
+            </div>
+            <div className="mt-4 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-950">
+              <p>{t.sharePhoto}</p>
+              <p className="mt-2">{t.shareExpiry}</p>
+              <p className="mt-2">{t.shareRevocation}</p>
+              <p className="mt-2">{t.shareEncoding}</p>
+            </div>
+            <label htmlFor="guest-share-url" className="mt-4 block text-xs font-bold uppercase tracking-wide text-slate-500">{t.shareUrl}</label>
+            <textarea id="guest-share-url" readOnly rows={3} value={shareUrl} className="mt-1 w-full break-all rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs text-slate-800" />
+            <div className="mt-4 flex flex-wrap justify-end gap-2">
+              <button type="button" onClick={() => setShareOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold">{t.cancel}</button>
+              <button type="button" onClick={() => void copyShareLink()} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">{copied ? t.linkCopied : t.copyShare}</button>
+            </div>
+          </section>
+        </div>
+      )}
+      {undoData && (
+        <div role="status" className="fixed bottom-4 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-3 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-xl">
+          <span>{undoMessage}</span>
+          <button type="button" onClick={undoReplace} className="font-bold underline underline-offset-2">{t.undo}</button>
+          <button type="button" onClick={() => { setUndoData(null); setUndoMessage(""); }} aria-label={t.dismissUndo}><X size={16} /></button>
+        </div>
+      )}
     </div>
   );
 }
