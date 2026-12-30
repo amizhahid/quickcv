@@ -211,8 +211,8 @@ export default function Builder() {
   }
 
   function clearDraft() {
-    if (!window.confirm("Clear your current CV? You can undo this change.")) return;
-    replaceDraft({ ...emptyCV(), language: lang }, "Your CV was cleared.");
+    if (!window.confirm(t.confirmClear)) return;
+    replaceDraft({ ...emptyCV(), language: lang }, t.clearSuccess);
   }
 
   function updateItem<K extends "experience" | "education" | "projects">(key: K, id: string, patch: Partial<CVData[K][number]>) {
@@ -295,8 +295,8 @@ export default function Builder() {
     const ex = getJobExample(presetSlug);
     if (!ex) return;
     const hasContent = Boolean(data.fullName.trim() || data.title.trim() || data.email.trim() || data.phone.trim() || data.location.trim() || data.website.trim() || data.summary.trim() || data.skills.length || data.languages.length || data.experience.some((e) => Object.values(e).some((v) => typeof v === "string" && v.trim())) || data.education.some((e) => Object.values(e).some((v) => typeof v === "string" && v.trim())) || data.projects.some((p) => Object.values(p).some((v) => typeof v === "string" && v.trim())) || data.photo);
-    if (hasContent && !window.confirm(`Replace your current draft with the ${ex.jobLabel} example? Your current text will be replaced.`)) return;
-    replaceDraft({ ...ex.data, language: lang }, `${ex.jobLabel} example loaded.`);
+    if (hasContent && !window.confirm(t.confirmExample.replace("{job}", ex.jobLabel))) return;
+    replaceDraft({ ...ex.data, language: lang }, t.exampleLoaded.replace("{job}", ex.jobLabel));
     setPhotoMsg("");
   }
 
@@ -314,7 +314,7 @@ export default function Builder() {
       return touched && (!e.role.trim() || !e.company.trim() || !e.description.trim() || (!e.current && e.start.trim() && e.end.trim() && Number(e.end) < Number(e.start)));
     });
     if (invalidEmail || incompleteExperience) {
-      window.alert([invalidEmail ? "Please correct the email address." : "", incompleteExperience ? "Please complete or remove the incomplete experience entry (and check its dates)." : ""].filter(Boolean).join("\n"));
+      window.alert([invalidEmail ? "{t.validationEmail}" : "", incompleteExperience ? "{t.validationExperience}" : ""].filter(Boolean).join("\n"));
       document.getElementById(invalidEmail ? "email" : "experience-section")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return false;
     }
@@ -451,7 +451,7 @@ export default function Builder() {
           <div className="ml-auto hidden flex-wrap items-center gap-2 sm:flex">
             <ThemeToggle compact />
             <AuthNav className="mr-1" />
-            <button onClick={() => { if (window.confirm("Replace your current CV with the sample? You can undo this change.")) replaceDraft({ ...sampleCV, language: lang }, "Sample CV loaded."); }} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+            <button onClick={() => { if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
               <Sparkles size={16} /> {t.sample}
             </button>
             <button onClick={clearDraft} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
@@ -752,7 +752,7 @@ export default function Builder() {
               <div>
                 <label className={labelCls} htmlFor="email">{t.email}</label>
                 <input id="email" type="email" className={inputCls} value={data.email} onChange={(e) => set({ email: e.target.value })} placeholder="you@email.com" aria-invalid={Boolean(validationAttempted && data.email.trim() && !/^\\S+@\\S+\\.\\S+$/.test(data.email))} aria-describedby="email-error" />
-                {validationAttempted && data.email.trim() && !/^\\S+@\\S+\\.\\S+$/.test(data.email) && <p id="email-error" className="mt-1 text-sm text-rose-700">Enter a valid email address.</p>}
+                {validationAttempted && data.email.trim() && !/^\\S+@\\S+\\.\\S+$/.test(data.email) && <p id="email-error" className="mt-1 text-sm text-rose-700">{t.emailError}</p>}
               </div>
               <div>
                 <label className={labelCls} htmlFor="phone">{t.phone}</label>
@@ -786,18 +786,18 @@ export default function Builder() {
               {data.experience.map((e) => (
                 <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <label className="sr-only" htmlFor={`exp-role-${e.id}`}>Job title</label><input id={`exp-role-${e.id}`} className={inputCls} value={e.role} onChange={(ev) => updateItem("experience", e.id, { role: ev.target.value })} placeholder="Job title" />
-                    <label className="sr-only" htmlFor={`exp-company-${e.id}`}>Company</label><input id={`exp-company-${e.id}`} className={inputCls} value={e.company} onChange={(ev) => updateItem("experience", e.id, { company: ev.target.value })} placeholder="Company" />
-                    <label className="sr-only" htmlFor={`exp-start-${e.id}`}>Start year</label><input id={`exp-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("experience", e.id, { start: ev.target.value })} placeholder="Start (e.g. 2022)" />
+                    <label className={labelCls} htmlFor={`exp-role-${e.id}`}>Job title</label><input id={`exp-role-${e.id}`} className={inputCls} value={e.role} onChange={(ev) => updateItem("experience", e.id, { role: ev.target.value })} placeholder="Job title" />
+                    <label className={labelCls} htmlFor={`exp-company-${e.id}`}>Company</label><input id={`exp-company-${e.id}`} className={inputCls} value={e.company} onChange={(ev) => updateItem("experience", e.id, { company: ev.target.value })} placeholder="Company" />
+                    <label className={labelCls} htmlFor={`exp-start-${e.id}`}>Start year</label><input id={`exp-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("experience", e.id, { start: ev.target.value })} placeholder="Start (e.g. 2022)" />
                     {!e.current && (
-                      <label className="sr-only" htmlFor={`exp-end-${e.id}`}>End year</label><input id={`exp-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("experience", e.id, { end: ev.target.value })} placeholder="End (e.g. 2024)" />
+                      <label className={labelCls} htmlFor={`exp-end-${e.id}`}>End year</label><input id={`exp-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("experience", e.id, { end: ev.target.value })} placeholder="End (e.g. 2024)" />
                     )}
                   </div>
                   <label className="mt-2 flex items-center gap-2 text-sm text-slate-600">
                     <input type="checkbox" checked={e.current} onChange={(ev) => updateItem("experience", e.id, { current: ev.target.checked })} className="h-4 w-4 accent-indigo-600" />
                     {t.currentJob}
                   </label>
-                  <label className="sr-only" htmlFor={`exp-description-${e.id}`}>Experience details</label><textarea id={`exp-description-${e.id}`} rows={3} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("experience", e.id, { description: ev.target.value })} placeholder={"Key achievements, one per line…\nGrew sales by 30%"} />
+                  <label className={`${labelCls} mt-2`} htmlFor={`exp-description-${e.id}`}>Experience details</label><textarea id={`exp-description-${e.id}`} rows={3} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("experience", e.id, { description: ev.target.value })} placeholder={"Key achievements, one per line…\nGrew sales by 30%"} />
                   <button onClick={() => removeItem("experience", e.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
                     <Trash2 size={14} /> {t.remove}
                   </button>
@@ -818,15 +818,15 @@ export default function Builder() {
               {data.education.map((e) => (
                 <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <label className="sr-only" htmlFor={`edu-school-${e.id}`}>School or university</label><input id={`edu-school-${e.id}`} className={inputCls} value={e.school} onChange={(ev) => updateItem("education", e.id, { school: ev.target.value })} placeholder="School / University" />
-                    <label className="sr-only" htmlFor={`edu-field-${e.id}`}>Field of study</label><input id={`edu-field-${e.id}`} className={inputCls} value={e.field} onChange={(ev) => updateItem("education", e.id, { field: ev.target.value })} placeholder="Field of study" />
-                    <label className="sr-only" htmlFor={`edu-degree-${e.id}`}>Degree</label><input id={`edu-degree-${e.id}`} className={inputCls} value={e.degree} onChange={(ev) => updateItem("education", e.id, { degree: ev.target.value })} placeholder="Degree (Bachelor, Master…)" />
+                    <label className={labelCls} htmlFor={`edu-school-${e.id}`}>School or university</label><input id={`edu-school-${e.id}`} className={inputCls} value={e.school} onChange={(ev) => updateItem("education", e.id, { school: ev.target.value })} placeholder="School / University" />
+                    <label className={labelCls} htmlFor={`edu-field-${e.id}`}>Field of study</label><input id={`edu-field-${e.id}`} className={inputCls} value={e.field} onChange={(ev) => updateItem("education", e.id, { field: ev.target.value })} placeholder="Field of study" />
+                    <label className={labelCls} htmlFor={`edu-degree-${e.id}`}>Degree</label><input id={`edu-degree-${e.id}`} className={inputCls} value={e.degree} onChange={(ev) => updateItem("education", e.id, { degree: ev.target.value })} placeholder="Degree (Bachelor, Master…)" />
                     <div className="grid grid-cols-2 gap-2">
-                      <label className="sr-only" htmlFor={`edu-start-${e.id}`}>Start year</label><input id={`edu-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("education", e.id, { start: ev.target.value })} placeholder="Start" />
-                      <label className="sr-only" htmlFor={`edu-end-${e.id}`}>End year</label><input id={`edu-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("education", e.id, { end: ev.target.value })} placeholder="End" />
+                      <label className={labelCls} htmlFor={`edu-start-${e.id}`}>Start year</label><input id={`edu-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("education", e.id, { start: ev.target.value })} placeholder="Start" />
+                      <label className={labelCls} htmlFor={`edu-end-${e.id}`}>End year</label><input id={`edu-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("education", e.id, { end: ev.target.value })} placeholder="End" />
                     </div>
                   </div>
-                  <label className="sr-only" htmlFor={`edu-description-${e.id}`}>Education notes</label><textarea id={`edu-description-${e.id}`} rows={2} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("education", e.id, { description: ev.target.value })} placeholder="Optional notes (thesis, honours…)" />
+                  <label className={`${labelCls} mt-2`} htmlFor={`edu-description-${e.id}`}>Education notes</label><textarea id={`edu-description-${e.id}`} rows={2} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("education", e.id, { description: ev.target.value })} placeholder="Optional notes (thesis, honours…)" />
                   <button onClick={() => removeItem("education", e.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
                     <Trash2 size={14} /> {t.remove}
                   </button>
@@ -847,10 +847,10 @@ export default function Builder() {
               {data.projects.map((p) => (
                 <div key={p.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <label className="sr-only" htmlFor={`project-name-${p.id}`}>Project name</label><input id={`project-name-${p.id}`} className={inputCls} value={p.name} onChange={(ev) => updateItem("projects", p.id, { name: ev.target.value })} placeholder="Project name" />
-                    <label className="sr-only" htmlFor={`project-link-${p.id}`}>Project link</label><input id={`project-link-${p.id}`} className={inputCls} value={p.link} onChange={(ev) => updateItem("projects", p.id, { link: ev.target.value })} placeholder="Link (optional)" />
+                    <label className={labelCls} htmlFor={`project-name-${p.id}`}>Project name</label><input id={`project-name-${p.id}`} className={inputCls} value={p.name} onChange={(ev) => updateItem("projects", p.id, { name: ev.target.value })} placeholder="Project name" />
+                    <label className={labelCls} htmlFor={`project-link-${p.id}`}>Project link</label><input id={`project-link-${p.id}`} className={inputCls} value={p.link} onChange={(ev) => updateItem("projects", p.id, { link: ev.target.value })} placeholder="Link (optional)" />
                   </div>
-                  <label className="sr-only" htmlFor={`project-description-${p.id}`}>Project description</label><textarea id={`project-description-${p.id}`} rows={2} className={`${inputCls} mt-2`} value={p.description} onChange={(ev) => updateItem("projects", p.id, { description: ev.target.value })} placeholder="What was it? What was the result?" />
+                  <label className={`${labelCls} mt-2`} htmlFor={`project-description-${p.id}`}>Project description</label><textarea id={`project-description-${p.id}`} rows={2} className={`${inputCls} mt-2`} value={p.description} onChange={(ev) => updateItem("projects", p.id, { description: ev.target.value })} placeholder="What was it? What was the result?" />
                   <button onClick={() => removeItem("projects", p.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
                     <Trash2 size={14} /> {t.remove}
                   </button>
@@ -972,7 +972,7 @@ export default function Builder() {
           <section ref={shareDialogRef} role="dialog" aria-modal="true" aria-labelledby="share-dialog-title" className="w-full max-w-lg rounded-2xl bg-white p-5 text-slate-900 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div><h2 id="share-dialog-title" className="text-lg font-bold">{t.shareTitle}</h2><p className="mt-1 text-sm text-slate-600">{t.shareAudience}</p></div>
-              <button ref={shareCloseRef} type="button" onClick={() => setShareOpen(false)} aria-label="Close share dialog"><X size={20} /></button>
+              <button ref={shareCloseRef} type="button" onClick={() => setShareOpen(false)} aria-label={t.closeShare}><X size={20} /></button>
             </div>
             <div className="mt-4 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-950">
               <p>{t.sharePhoto}</p>
@@ -983,7 +983,7 @@ export default function Builder() {
             <label htmlFor="guest-share-url" className="mt-4 block text-xs font-bold uppercase tracking-wide text-slate-500">{t.shareUrl}</label>
             <textarea id="guest-share-url" readOnly rows={3} value={shareUrl} className="mt-1 w-full break-all rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs text-slate-800" />
             <div className="mt-4 flex flex-wrap justify-end gap-2">
-              <button type="button" onClick={() => setShareOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold">Cancel</button>
+              <button type="button" onClick={() => setShareOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold">{t.cancel}</button>
               <button type="button" onClick={() => void copyShareLink()} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">{copied ? t.linkCopied : t.copyShare}</button>
             </div>
           </section>
@@ -992,8 +992,8 @@ export default function Builder() {
       {undoData && (
         <div role="status" className="fixed bottom-4 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-3 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-xl">
           <span>{undoMessage}</span>
-          <button type="button" onClick={undoReplace} className="font-bold underline underline-offset-2">Undo</button>
-          <button type="button" onClick={() => { setUndoData(null); setUndoMessage(""); }} aria-label="Dismiss undo message"><X size={16} /></button>
+          <button type="button" onClick={undoReplace} className="font-bold underline underline-offset-2">{t.undo}</button>
+          <button type="button" onClick={() => { setUndoData(null); setUndoMessage(""); }} aria-label={t.dismissUndo}><X size={16} /></button>
         </div>
       )}
     </div>
