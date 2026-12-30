@@ -26,15 +26,15 @@ export default function SiteHeader({ active }: { active?: string }) {
   return (
     <header className="qc-site-header">
       <div className="qc-site-header-inner">
-        <Link href="/" aria-label={t.home} onClick={() => setOpen(false)} className="min-w-0 shrink"><Logo markSize={34} /></Link>
+        <Link href="/" aria-label={t.home} onClick={() => setOpen(false)} className="flex-none whitespace-nowrap"><Logo markSize={34} /></Link>
         <nav aria-label={t.siteNavigation} className="hidden items-center gap-1 xl:flex">
           {links.map((item) => <Link key={item.key} href={item.href} aria-current={active === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           <ThemeToggle compact />
-          <div className="hidden sm:block"><AuthNav /></div>
+          <div className="hidden xl:block"><AuthNav /></div>
           <Link href="/builder" className="qc-button-primary hidden whitespace-nowrap xl:inline-flex">{t.create} <ArrowRight size={16} /></Link>
-          <button type="button" className="qc-mobile-menu xl:hidden" aria-label={open ? t.closeMenu : t.openMenu} aria-expanded={open} aria-controls="qc-mobile-navigation" onClick={() => setOpen(v => !v)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+          <button type="button" className="qc-mobile-menu shrink-0 xl:hidden" aria-label={open ? t.closeMenu : t.openMenu} aria-expanded={open} aria-controls="qc-mobile-navigation" onClick={() => setOpen(v => !v)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </div>
       {open && <div id="qc-mobile-navigation" className="border-t border-slate-100 bg-white px-4 pb-4 pt-3 shadow-lg xl:hidden"><nav aria-label={t.mobileNavigation} className="mx-auto grid max-w-6xl gap-1">
