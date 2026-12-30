@@ -376,7 +376,7 @@ export default function Builder() {
       </div>
       {/* Builder top bar */}
       <header className="qc-site-header print:hidden">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-[1600px] flex-nowrap items-center gap-2 px-3 py-2 sm:flex-wrap sm:gap-3 sm:px-4 sm:py-3">
           <Link href="/" aria-label="QuickCV.cv home">
             <Logo />
           </Link>
@@ -391,7 +391,7 @@ export default function Builder() {
             </span>
           </div>
 
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div className="ml-auto hidden flex-wrap items-center gap-2 sm:flex">
             <ThemeToggle compact />
             <AuthNav className="mr-1" />
             <button onClick={() => { if (window.confirm("Replace your current CV with the sample? You can undo this change.")) replaceDraft({ ...sampleCV, language: lang }, "Sample CV loaded."); }} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
@@ -409,6 +409,22 @@ export default function Builder() {
             <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60">
               <Download size={16} /> {pdfBusy ? t.preparingPdf : t.downloadPdf}
             </button>
+          </div>
+          <div className="ml-auto flex items-center gap-2 sm:hidden">
+            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="rounded-lg bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">
+              <Download size={16} className="inline" /> {pdfBusy ? "…" : "Download"}
+            </button>
+            <details className="relative">
+              <summary className="list-none cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800">More</summary>
+              <div className="absolute right-0 top-full z-[70] mt-2 grid min-w-48 gap-2 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-xl">
+                <ThemeToggle compact />
+                <AuthNav />
+                <button onClick={() => { if (window.confirm("Replace your current CV with the sample? You can undo this change.")) replaceDraft({ ...sampleCV, language: lang }, "Sample CV loaded."); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Sparkles size={15} className="mr-2 inline" />{t.sample}</button>
+                <button onClick={clearDraft} className="rounded-lg border px-3 py-2 text-left text-sm"><Eraser size={15} className="mr-2 inline" />{t.clear}</button>
+                <button onClick={() => void saveCloud()} disabled={cloudBusy} className="rounded-lg border px-3 py-2 text-left text-sm"><Save size={15} className="mr-2 inline" />{cloudBusy ? t.saving : t.save}</button>
+                <button onClick={share} className="rounded-lg border px-3 py-2 text-left text-sm"><Link2 size={15} className="mr-2 inline" />{t.share}</button>
+              </div>
+            </details>
           </div>
         </div>
         <p className="border-t border-slate-100 px-4 py-1.5 text-center text-xs text-slate-500 md:hidden">
@@ -496,7 +512,7 @@ export default function Builder() {
             </div>
           </section>
 
-          {/* Cloud save (Phase 3) */}
+          {/* Cloud save */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.cloudTitle}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
@@ -819,7 +835,7 @@ export default function Builder() {
             <p className="mt-3 text-xs text-slate-500">
               Your draft auto-saves in this browser. Use <strong>Sample</strong> to refill the example, <strong>Clear</strong> to start blank.
             </p>
-            <p className="mt-1 text-xs text-slate-400">Tip: download your PDF before closing a private/incognito window — drafts are saved in this browser only (cloud saving is available when you sign in).</p>
+            <p className="mt-1 text-xs text-slate-400">Your draft auto-saves in this browser. Sign in to save a copy to your cloud dashboard.</p>
           </section>
 
           {/* ATS Match */}
