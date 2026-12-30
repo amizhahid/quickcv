@@ -855,7 +855,11 @@ export const SITE_CHROME_STRINGS = {
     "signIn": "Sign in",
     "home": "QuickCV.cv home",
     "openMenu": "Open navigation",
-    "closeMenu": "Close navigation"
+    "closeMenu": "Close navigation",
+    "themeLight": "Switch to light mode",
+    "themeDark": "Switch to dark mode",
+    "mobileNavigation": "Mobile navigation",
+    "siteNavigation": "Site navigation"
   },
   "pt": {
     "how": "Como funciona",
@@ -875,7 +879,11 @@ export const SITE_CHROME_STRINGS = {
     "signIn": "Entrar",
     "home": "Página inicial do QuickCV.cv",
     "openMenu": "Abrir navegação",
-    "closeMenu": "Fechar navegação"
+    "closeMenu": "Fechar navegação",
+    "themeLight": "Mudar para o modo claro",
+    "themeDark": "Mudar para o modo escuro",
+    "mobileNavigation": "Navegação móvel",
+    "siteNavigation": "Navegação do site"
   },
   "es": {
     "how": "Cómo funciona",
@@ -895,7 +903,11 @@ export const SITE_CHROME_STRINGS = {
     "signIn": "Iniciar sesión",
     "home": "Inicio de QuickCV.cv",
     "openMenu": "Abrir navegación",
-    "closeMenu": "Cerrar navegación"
+    "closeMenu": "Cerrar navegación",
+    "themeLight": "Cambiar al modo claro",
+    "themeDark": "Cambiar al modo oscuro",
+    "mobileNavigation": "Navegación móvil",
+    "siteNavigation": "Navegación del sitio"
   },
   "fr": {
     "how": "Comment ça marche",
@@ -915,7 +927,11 @@ export const SITE_CHROME_STRINGS = {
     "signIn": "Se connecter",
     "home": "Accueil QuickCV.cv",
     "openMenu": "Ouvrir la navigation",
-    "closeMenu": "Fermer la navigation"
+    "closeMenu": "Fermer la navigation",
+    "themeLight": "Passer en mode clair",
+    "themeDark": "Passer en mode sombre",
+    "mobileNavigation": "Navigation mobile",
+    "siteNavigation": "Navigation du site"
   },
   "bn": {
     "how": "যেভাবে কাজ করে",
