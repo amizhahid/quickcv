@@ -459,9 +459,9 @@ export default function Builder() {
               <div className="absolute right-0 top-full z-[70] mt-2 grid min-w-48 gap-2 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-xl">
                 <ThemeToggle compact />
                 <AuthNav />
-                <button onClick={() => { setMoreOpen(false); moreRef.current?.removeAttribute("open"); if (window.confirm("Replace your current CV with the sample? You can undo this change.")) replaceDraft({ ...sampleCV, language: lang }, "Sample CV loaded."); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Sparkles size={15} className="mr-2 inline" />{t.sample}</button>
-                <button onClick={() => { setMoreOpen(false); moreRef.current?.removeAttribute("open"); clearDraft(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Eraser size={15} className="mr-2 inline" />{t.clear}</button>
-                <button onClick={() => { setMoreOpen(false); moreRef.current?.removeAttribute("open"); void saveCloud(); }} disabled={cloudBusy} className="rounded-lg border px-3 py-2 text-left text-sm"><Save size={15} className="mr-2 inline" />{cloudBusy ? t.saving : t.save}</button>
+                <button onClick={() => { moreRef.current?.removeAttribute("open"); if (window.confirm("Replace your current CV with the sample? You can undo this change.")) replaceDraft({ ...sampleCV, language: lang }, "Sample CV loaded."); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Sparkles size={15} className="mr-2 inline" />{t.sample}</button>
+                <button onClick={() => { moreRef.current?.removeAttribute("open"); clearDraft(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Eraser size={15} className="mr-2 inline" />{t.clear}</button>
+                <button onClick={() => { moreRef.current?.removeAttribute("open"); void saveCloud(); }} disabled={cloudBusy} className="rounded-lg border px-3 py-2 text-left text-sm"><Save size={15} className="mr-2 inline" />{cloudBusy ? t.saving : t.save}</button>
                 <button onClick={() => { moreRef.current?.removeAttribute("open"); share(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Link2 size={15} className="mr-2 inline" />{t.share}</button>
               </div>
             </details>
