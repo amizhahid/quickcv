@@ -751,8 +751,8 @@ export default function Builder() {
               </div>
               <div>
                 <label className={labelCls} htmlFor="email">{t.email}</label>
-                <input id="email" type="email" className={inputCls} value={data.email} onChange={(e) => set({ email: e.target.value })} placeholder="you@email.com" aria-invalid={Boolean(validationAttempted && data.email.trim() && !/^\\S+@\\S+\\.\\S+$/.test(data.email))} aria-describedby="email-error" />
-                {validationAttempted && data.email.trim() && !/^\\S+@\\S+\\.\\S+$/.test(data.email) && <p id="email-error" className="mt-1 text-sm text-rose-700">{t.emailError}</p>}
+                <input id="email" type="email" className={inputCls} value={data.email} onChange={(e) => set({ email: e.target.value })} placeholder="you@email.com" aria-invalid={Boolean(validationAttempted && data.email.trim() && !/^\S+@\S+\.\S+$/.test(data.email))} aria-describedby="email-error" />
+                {validationAttempted && data.email.trim() && !/^\S+@\S+\.\S+$/.test(data.email) && <p id="email-error" className="mt-1 text-sm text-rose-700">{t.emailError}</p>}
               </div>
               <div>
                 <label className={labelCls} htmlFor="phone">{t.phone}</label>
@@ -786,11 +786,11 @@ export default function Builder() {
               {data.experience.map((e) => (
                 <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <label className={labelCls} htmlFor={`exp-role-${e.id}`}>Job title</label><input id={`exp-role-${e.id}`} className={inputCls} value={e.role} onChange={(ev) => updateItem("experience", e.id, { role: ev.target.value })} placeholder="Job title" />
-                    <label className={labelCls} htmlFor={`exp-company-${e.id}`}>Company</label><input id={`exp-company-${e.id}`} className={inputCls} value={e.company} onChange={(ev) => updateItem("experience", e.id, { company: ev.target.value })} placeholder="Company" />
-                    <label className={labelCls} htmlFor={`exp-start-${e.id}`}>Start year</label><input id={`exp-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("experience", e.id, { start: ev.target.value })} placeholder="Start (e.g. 2022)" />
+                    <div><label className={labelCls} htmlFor={`exp-role-${e.id}`}>Job title</label><input id={`exp-role-${e.id}`} className={inputCls} value={e.role} onChange={(ev) => updateItem("experience", e.id, { role: ev.target.value })} placeholder="Job title" /></div>
+                    <div><label className={labelCls} htmlFor={`exp-company-${e.id}`}>Company</label><input id={`exp-company-${e.id}`} className={inputCls} value={e.company} onChange={(ev) => updateItem("experience", e.id, { company: ev.target.value })} placeholder="Company" /></div>
+                    <div><label className={labelCls} htmlFor={`exp-start-${e.id}`}>Start year</label><input id={`exp-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("experience", e.id, { start: ev.target.value })} placeholder="Start (e.g. 2022)" /></div>
                     {!e.current && (
-                      <label className={labelCls} htmlFor={`exp-end-${e.id}`}>End year</label><input id={`exp-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("experience", e.id, { end: ev.target.value })} placeholder="End (e.g. 2024)" />
+                      <div><label className={labelCls} htmlFor={`exp-end-${e.id}`}>End year</label><input id={`exp-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("experience", e.id, { end: ev.target.value })} placeholder="End (e.g. 2024)" /></div>
                     )}
                   </div>
                   <label className="mt-2 flex items-center gap-2 text-sm text-slate-600">
@@ -818,12 +818,12 @@ export default function Builder() {
               {data.education.map((e) => (
                 <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <label className={labelCls} htmlFor={`edu-school-${e.id}`}>School or university</label><input id={`edu-school-${e.id}`} className={inputCls} value={e.school} onChange={(ev) => updateItem("education", e.id, { school: ev.target.value })} placeholder="School / University" />
-                    <label className={labelCls} htmlFor={`edu-field-${e.id}`}>Field of study</label><input id={`edu-field-${e.id}`} className={inputCls} value={e.field} onChange={(ev) => updateItem("education", e.id, { field: ev.target.value })} placeholder="Field of study" />
-                    <label className={labelCls} htmlFor={`edu-degree-${e.id}`}>Degree</label><input id={`edu-degree-${e.id}`} className={inputCls} value={e.degree} onChange={(ev) => updateItem("education", e.id, { degree: ev.target.value })} placeholder="Degree (Bachelor, Master…)" />
+                    <div><label className={labelCls} htmlFor={`edu-school-${e.id}`}>School or university</label><input id={`edu-school-${e.id}`} className={inputCls} value={e.school} onChange={(ev) => updateItem("education", e.id, { school: ev.target.value })} placeholder="School / University" /></div>
+                    <div><label className={labelCls} htmlFor={`edu-field-${e.id}`}>Field of study</label><input id={`edu-field-${e.id}`} className={inputCls} value={e.field} onChange={(ev) => updateItem("education", e.id, { field: ev.target.value })} placeholder="Field of study" /></div>
+                    <div><label className={labelCls} htmlFor={`edu-degree-${e.id}`}>Degree</label><input id={`edu-degree-${e.id}`} className={inputCls} value={e.degree} onChange={(ev) => updateItem("education", e.id, { degree: ev.target.value })} placeholder="Degree (Bachelor, Master…)" /></div>
                     <div className="grid grid-cols-2 gap-2">
-                      <label className={labelCls} htmlFor={`edu-start-${e.id}`}>Start year</label><input id={`edu-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("education", e.id, { start: ev.target.value })} placeholder="Start" />
-                      <label className={labelCls} htmlFor={`edu-end-${e.id}`}>End year</label><input id={`edu-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("education", e.id, { end: ev.target.value })} placeholder="End" />
+                      <div><label className={labelCls} htmlFor={`edu-start-${e.id}`}>Start year</label><input id={`edu-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("education", e.id, { start: ev.target.value })} placeholder="Start" /></div>
+                      <div><label className={labelCls} htmlFor={`edu-end-${e.id}`}>End year</label><input id={`edu-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("education", e.id, { end: ev.target.value })} placeholder="End" /></div>
                     </div>
                   </div>
                   <label className={`${labelCls} mt-2`} htmlFor={`edu-description-${e.id}`}>Education notes</label><textarea id={`edu-description-${e.id}`} rows={2} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("education", e.id, { description: ev.target.value })} placeholder="Optional notes (thesis, honours…)" />
@@ -847,8 +847,8 @@ export default function Builder() {
               {data.projects.map((p) => (
                 <div key={p.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <label className={labelCls} htmlFor={`project-name-${p.id}`}>Project name</label><input id={`project-name-${p.id}`} className={inputCls} value={p.name} onChange={(ev) => updateItem("projects", p.id, { name: ev.target.value })} placeholder="Project name" />
-                    <label className={labelCls} htmlFor={`project-link-${p.id}`}>Project link</label><input id={`project-link-${p.id}`} className={inputCls} value={p.link} onChange={(ev) => updateItem("projects", p.id, { link: ev.target.value })} placeholder="Link (optional)" />
+                    <div><label className={labelCls} htmlFor={`project-name-${p.id}`}>Project name</label><input id={`project-name-${p.id}`} className={inputCls} value={p.name} onChange={(ev) => updateItem("projects", p.id, { name: ev.target.value })} placeholder="Project name" /></div>
+                    <div><label className={labelCls} htmlFor={`project-link-${p.id}`}>Project link</label><input id={`project-link-${p.id}`} className={inputCls} value={p.link} onChange={(ev) => updateItem("projects", p.id, { link: ev.target.value })} placeholder="Link (optional)" /></div>
                   </div>
                   <label className={`${labelCls} mt-2`} htmlFor={`project-description-${p.id}`}>Project description</label><textarea id={`project-description-${p.id}`} rows={2} className={`${inputCls} mt-2`} value={p.description} onChange={(ev) => updateItem("projects", p.id, { description: ev.target.value })} placeholder="What was it? What was the result?" />
                   <button onClick={() => removeItem("projects", p.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
