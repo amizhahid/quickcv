@@ -3,13 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Camera, Check, Download, Eraser, Link2, Menu, Plus, Save, Sparkles, Trash2, X,
+  Camera, Check, Download, Eraser, Link2, Plus, Save, Sparkles, Trash2, X,
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
+import SiteHeader from "@/components/SiteHeader";
 import QrCard from "@/components/QrCard";
-import Logo from "@/components/Logo";
-import AuthNav from "@/components/AuthNav";
-import ThemeToggle from "@/components/ThemeToggle";
 import { useUser } from "@/components/useUser";
 import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -18,7 +16,7 @@ import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
 import { analyzeCVData } from "@/lib/ats";
 import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
-import { UI_LANGUAGES, SITE_CHROME_STRINGS, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, detectUiLang, type UiLang } from "@/lib/i18n";
+import { UI_LANGUAGES, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
   ACCENTS, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
   emptyProject, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
@@ -49,17 +47,12 @@ export default function Builder() {
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const mobileMenuRef = useRef<HTMLDivElement | null>(null);
-  const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const wasMobileMenuOpen = useRef(false);
   const shareButtonRef = useRef<HTMLButtonElement | null>(null);
   const shareDialogRef = useRef<HTMLElement | null>(null);
   const shareCloseRef = useRef<HTMLButtonElement | null>(null);
   const [undoCloud, setUndoCloud] = useState<{ savedSlug: string; slugInput: string; isPublic: boolean } | null>(null);
   const { user } = useUser();
   const { lang, setLang, t } = useLanguage();
-  const nav = SITE_CHROME_STRINGS[lang];
   const b = BUILDER_STRINGS[lang];
   useEffect(() => { document.title = `${b.builderTitle} — QuickCV.cv`; }, [b.builderTitle]);
   const templateStrings = TEMPLATE_PAGE_STRINGS[lang].templates;
@@ -156,7 +149,6 @@ export default function Builder() {
   useEffect(() => {
     if (!shareOpen) return;
     const returnFocusTo = shareButtonRef.current;
-    const mobileMenuTrigger = mobileMenuTriggerRef.current;
     const dialog = shareDialogRef.current;
     const focusable = () => dialog?.querySelectorAll<HTMLElement>('button, textarea, input, a[href], [tabindex]:not([tabindex="-1"])') ?? [];
     shareCloseRef.current?.focus();
@@ -175,35 +167,10 @@ export default function Builder() {
       window.setTimeout(() => {
         const btnVisible = returnFocusTo && returnFocusTo.getClientRects().length > 0 && returnFocusTo.checkVisibility();
         if (btnVisible) returnFocusTo.focus();
-        else mobileMenuTrigger?.focus();
+        else returnFocusTo?.focus();
       }, 0);
     };
   }, [shareOpen]);
-
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setMobileMenuOpen(false);
-        mobileMenuTriggerRef.current?.focus();
-      }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [mobileMenuOpen]);
-
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      wasMobileMenuOpen.current = true;
-      const first = mobileMenuRef.current?.querySelector<HTMLElement>("a[href],button:not([disabled]),select,input,[tabindex]:not([tabindex='-1'])");
-      first?.focus();
-    } else if (wasMobileMenuOpen.current) {
-      wasMobileMenuOpen.current = false;
-      // Navigation unmounts/remounts the page, so focusing is harmless if the old trigger is gone.
-      mobileMenuTriggerRef.current?.focus({ preventScroll: true });
-    }
-  }, [mobileMenuOpen]);
 
   // Autosave (with a debounced "saved" timestamp for the indicator)
   useEffect(() => {
@@ -464,138 +431,34 @@ export default function Builder() {
       <div className="hidden print:block">
         <CVPreview data={data} printArea language={lang} />
       </div>
-      {/* Builder top bar */}
-      <header className="qc-site-header print:hidden">
-        <div className="mx-auto flex max-w-[1600px] flex-nowrap items-center gap-2 px-3 py-2 sm:flex-wrap sm:gap-3 sm:px-4 sm:py-3">
-          <Link href="/" aria-label={nav.home}>
-            <Logo />
-          </Link>
-
-          <div className="mx-auto hidden items-center gap-2 md:flex" title={b.completeness}>
-            <div className="h-2 w-40 overflow-hidden rounded-full bg-slate-200">
-              <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${score}%` }} />
-            </div>
-            <span className="text-sm font-medium text-slate-600">
-              {score}% {t.complete}
-              {savedLabel && <span className="font-normal text-slate-600 dark:text-slate-300"> · {b.saved} {savedLabel}</span>}
-            </span>
-          </div>
-
-          <div className="ml-auto hidden flex-wrap items-center gap-2 sm:flex">
-            <ThemeToggle compact />
-            <AuthNav className="mr-1" />
-            <button onClick={() => { if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
-              <Sparkles size={16} /> {t.sample}
-            </button>
-            <button onClick={clearDraft} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
-              <Eraser size={16} /> {t.clear}
-            </button>
-            <button onClick={() => void saveCloud()} disabled={cloudBusy} className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-60">
-              <Save size={16} /> {cloudBusy ? t.saving : t.save}
-            </button>
-            <button onClick={(e) => { shareButtonRef.current = e.currentTarget; share(); }} className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
-              {copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? t.linkCopied : t.share}
-            </button>
-            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60">
-              <Download size={16} /> {pdfBusy ? t.preparingPdf : t.downloadPdf}
-            </button>
-          </div>
-          <div className="ml-auto flex items-center gap-2 sm:hidden">
-            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="rounded-lg bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">
-              <Download size={16} className="inline" /> {pdfBusy ? "…" : t.downloadShort}
-            </button>
-            <button
-              ref={mobileMenuTriggerRef}
-              type="button"
-              aria-label={mobileMenuOpen ? b.closeBuilderMenu : b.builderMenu}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="qc-builder-mobile-menu"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
-            >
-              <Menu size={18} aria-hidden /> {b.menuLabel}
-            </button>
-          </div>
+      {/* Shared site header — identical to every other page (owner requirement). */}
+      <SiteHeader />
+      <div className="qc-builder-toolbar print:hidden">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-nowrap items-center gap-2 px-3 py-2 sm:px-4">
+          <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 truncate rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60">
+            <Download size={16} className="shrink-0" /> <span className="truncate">{pdfBusy ? t.preparingPdf : t.downloadPdf}</span>
+          </button>
+          <button onClick={(e) => { shareButtonRef.current = e.currentTarget; share(); }} aria-label={copied ? t.copiedShare : t.copyShareLink} className={`inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 truncate rounded-xl px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900"}`}>
+            {copied ? <Check size={16} className="shrink-0" /> : <Link2 size={16} className="shrink-0" />} <span className="truncate">{copied ? t.linkCopied : t.share}</span>
+          </button>
+          <button onClick={() => void saveCloud()} disabled={cloudBusy} aria-label={cloudBusy ? b.savingCloud : savedSlug ? b.updateCloud : b.saveCloud} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 disabled:opacity-60 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200">
+            <Save size={16} className="shrink-0" /> <span className="hidden min-[420px]:inline">{cloudBusy ? t.saving : t.save}</span>
+          </button>
         </div>
-        {mobileMenuOpen && (
-          <div className="fixed inset-0 z-[90] sm:hidden" role="presentation">
-            <button
-              type="button"
-              aria-label={b.closeBuilderMenu}
-              onClick={() => setMobileMenuOpen(false)}
-              className="absolute inset-0 cursor-default bg-slate-950/55"
-            />
-            <div
-              id="qc-builder-mobile-menu"
-              ref={mobileMenuRef}
-              role="dialog"
-              aria-modal="false"
-              aria-label={b.builderMenu}
-              className="qc-builder-mobile-menu absolute inset-x-3 top-[4.75rem] block max-h-[calc(100dvh-6rem)] space-y-4 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="font-bold leading-tight">{b.builderMenu}</p>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-300">{b.builderMenuHint}</p>
-                </div>
-                <button
-                  type="button"
-                  aria-label={b.closeBuilderMenu}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-700 dark:border-slate-600 dark:text-slate-100"
-                >
-                  <X size={18} aria-hidden />
-                </button>
-              </div>
-
-              <section aria-labelledby="qc-builder-menu-nav-heading">
-                <h2 id="qc-builder-menu-nav-heading" className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">{b.menuNavigation}</h2>
-                <nav aria-label={nav.siteNavigation} className="grid gap-1 text-[15px] font-medium">
-                  {[
-                    { href: "/#how", label: nav.how },
-                    { href: "/templates", label: nav.templates },
-                    { href: "/examples", label: nav.examples },
-                    { href: "/guides", label: nav.guides },
-                    { href: "/ats", label: nav.ats },
-                    { href: "/pricing", label: nav.pricing },
-                    { href: "/#faq", label: nav.faq },
-                  ].map((item) => (
-                    <Link key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 items-center rounded-lg px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800">{item.label}</Link>
-                  ))}
-                </nav>
-              </section>
-
-              <section aria-labelledby="qc-builder-menu-document-heading" className="border-t border-slate-200 pt-3 dark:border-slate-700">
-                <h2 id="qc-builder-menu-document-heading" className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">{b.menuDocument}</h2>
-                <div className="grid gap-2">
-                  <button onClick={() => { setMobileMenuOpen(false); if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-left text-[15px] font-medium dark:border-slate-600 dark:bg-slate-800"><Sparkles size={16} className="shrink-0" />{t.sample}</button>
-                  <button onClick={() => { setMobileMenuOpen(false); void saveCloud(); }} disabled={cloudBusy} className="flex min-h-11 items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-left text-[15px] font-medium text-indigo-700 disabled:opacity-60 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200"><Save size={16} className="shrink-0" />{cloudBusy ? t.saving : t.save}</button>
-                  <button onClick={(e) => { setMobileMenuOpen(false); shareButtonRef.current = e.currentTarget; share(); }} className="flex min-h-11 items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-left text-[15px] font-medium text-white dark:bg-slate-100 dark:text-slate-900"><Link2 size={16} className="shrink-0" />{copied ? t.linkCopied : t.share}</button>
-                  <button onClick={() => { setMobileMenuOpen(false); clearDraft(); }} className="flex min-h-11 items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-left text-[15px] font-semibold text-rose-700 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-200"><Eraser size={16} className="shrink-0" />{t.clear}</button>
-                  <p className="px-1 text-xs text-slate-500 dark:text-slate-300">{b.dangerZone}</p>
-                </div>
-              </section>
-
-              <section aria-labelledby="qc-builder-menu-settings-heading" className="border-t border-slate-200 pt-3 dark:border-slate-700">
-                <h2 id="qc-builder-menu-settings-heading" className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">{b.menuSettings}</h2>
-                <div className="grid gap-3">
-                  <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-600 dark:bg-slate-800">
-                    <span className="text-sm text-slate-600 dark:text-slate-200">{b.themeSettings}</span>
-                    <ThemeToggle />
-                  </div>
-                  <div className="rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-600 dark:bg-slate-800 [&_label]:w-full [&_span]:justify-between">
-                    <AuthNav />
-                  </div>
-                </div>
-              </section>
-            </div>
-          </div>
-        )}
+        <div className="mx-auto flex w-full max-w-[1600px] flex-nowrap items-center gap-2 px-3 pb-2 sm:px-4">
+          <button onClick={() => { if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+            <Sparkles size={15} className="shrink-0" /> <span className="truncate">{t.sample}</span>
+          </button>
+          <span aria-hidden="true" className="h-6 w-px shrink-0 bg-slate-200 dark:bg-slate-700" />
+          <button onClick={clearDraft} aria-label={`${b.clearAction}. ${t.confirmClear}`} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-200">
+            <Eraser size={15} className="shrink-0" /> <span className="truncate">{t.clear}</span>
+          </button>
+        </div>
         <p className="qc-builder-status border-t border-slate-100 px-4 py-1.5 text-center text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-200 md:hidden">
           {score}% {t.complete}
           {savedLabel ? ` · ${b.savedAtLabel} ${savedLabel}` : ""} · {b.savedPdf}
         </p>
-      </header>
+      </div>
 
       <main className="qc-builder-main mx-auto grid w-full max-w-[1600px] gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(390px,480px)_minmax(0,1fr)] print:hidden">
         <h1 className="sr-only">{t.buildYourCv}</h1>

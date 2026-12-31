@@ -81,10 +81,7 @@ body {
   .qc-builder-main > div:first-child { order:1; width:100%; }
 }
 @media (max-width: 640px) {
-  .qc-builder header > div { align-items:center; }
-  .qc-builder header > div > div:last-child { width:100%; justify-content:flex-start; gap:7px; }
-  .qc-builder header > div > div:last-child > button:not(.qc-theme-toggle) { flex:1 1 auto; justify-content:center; padding-inline:9px; font-size:12px; }
-  .qc-builder header > div > div:last-child > span { flex:1 1 100%; }
+  /* Builder uses the shared SiteHeader verbatim; no builder-specific header overrides. */
 }
 
 /* Print fallback: only the dedicated unscaled CV sheet prints. */
@@ -163,12 +160,13 @@ html.dark .qc-builder .qc-repeatable-card input:not([type="checkbox"]) { backgro
 html.dark .qc-builder .qc-repeatable-card input:not([type="checkbox"])::placeholder { color:#9aa3bf !important; }
 html.dark .qc-builder .qc-repeatable-card input[type="checkbox"] { accent-color:#818cf8; }
 html.dark .qc-builder-status { color:#d7dbee !important; }
+
+.qc-builder-toolbar { --qc-builder-header-h:72px; position:sticky; top:var(--qc-builder-header-h); z-index:40; border-bottom:1px solid rgba(230,233,240,.9); background:rgba(255,255,255,.94); backdrop-filter:blur(14px); }
+@media (max-width:640px) { .qc-builder-toolbar { --qc-builder-header-h:64px; } }
+html.dark .qc-builder-toolbar { background:rgba(24,29,49,.96); border-bottom-color:#30364f; }
 .qc-builder .languages-combobox { padding-right:2.75rem; }
-.qc-builder-mobile-menu { overscroll-behavior:contain; scrollbar-gutter:stable; }
-@media (prefers-reduced-motion: no-preference) {
-  .qc-builder-mobile-menu { animation:qc-builder-menu-in .16s ease-out; }
-}
-@keyframes qc-builder-menu-in { from { opacity:.96; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+
+.qc-builder .languages-combobox { padding-right:2.75rem; }
 
 html.dark .qc-builder .border-slate-200 { border-color:#30364f !important; }
 html.dark .qc-builder .qc-button-primary { color:#fff; }
