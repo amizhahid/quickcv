@@ -5,11 +5,12 @@ import { ArrowRight } from "lucide-react";
 import ScaledPreview from "@/components/ScaledPreview";
 import { JOB_EXAMPLES } from "@/lib/examples";
 import { useLanguage } from "@/components/LanguageProvider";
-import { EXAMPLES_INDEX_STRINGS } from "@/lib/i18n";
+import { EXAMPLES_INDEX_STRINGS, EXAMPLE_CARD_STRINGS } from "@/lib/i18n";
 
 export default function ExamplesPage() {
   const { lang } = useLanguage();
   const t = EXAMPLES_INDEX_STRINGS[lang];
+  const cards = EXAMPLE_CARD_STRINGS[lang];
   return (
     <div className="qc-page">
       <main className="mx-auto max-w-6xl px-4 py-12">
@@ -21,8 +22,8 @@ export default function ExamplesPage() {
             <article key={ex.slug} className="flex flex-col overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(25,39,75,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-xl">
               <ScaledPreview data={ex.data} heightClass="h-[240px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
               <div className="flex flex-1 flex-col p-5">
-                <h2 className="text-lg font-bold">{ex.heading}</h2>
-                <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-slate-600">{ex.description}</p>
+                <h2 className="text-lg font-bold">{cards[ex.slug as keyof typeof cards].title}</h2>
+                <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-slate-600">{cards[ex.slug as keyof typeof cards].description}</p>
                 <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
                   <Link href={`/builder?example=${ex.slug}`} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">{t.edit} <ArrowRight size={15} /></Link>
                   <Link href={`/examples/${ex.slug}`} className="font-semibold text-indigo-600 hover:text-indigo-500">{t.view}</Link>
