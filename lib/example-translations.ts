@@ -98,6 +98,337 @@ hairdresser:{job:"হেয়ারড্রেসার / নাপিত",summar
 }
 };
 
+const ROLE_TITLES: Record<Exclude<UiLang,"en">, Record<string,string[]>> = {
+  "pt": {
+    "marketing": [
+      "Especialista de Marketing",
+      "Assistente de Marketing"
+    ],
+    "teacher": [
+      "Professor do Ensino Básico",
+      "Assistente de Professor"
+    ],
+    "developer": [
+      "Programador Frontend",
+      "Programador Web (Freelance)"
+    ],
+    "administrator": [
+      "Assistente Administrativo",
+      "Rececionista"
+    ],
+    "designer": [
+      "Designer Gráfico",
+      "Designer Júnior"
+    ],
+    "sales": [
+      "Representante Comercial",
+      "Assistente de Vendas"
+    ],
+    "nurse": [
+      "Enfermeiro — Medicina/Cirurgia",
+      "Enfermeiro — Urgência"
+    ],
+    "accountant": [
+      "Contabilista",
+      "Assistente de Contabilidade"
+    ],
+    "engineer": [
+      "Engenheiro Civil — Diretor de Obra",
+      "Engenheiro de Projeto"
+    ],
+    "customer-service": [
+      "Assistente de Apoio ao Cliente",
+      "Agente de Suporte"
+    ],
+    "student": [
+      "Voluntário — Equipa de Eventos",
+      "Líder de Projeto de Grupo — Marketing"
+    ],
+    "receptionist": [
+      "Rececionista",
+      "Rececionista de Clínica"
+    ],
+    "manager": [
+      "Gestor de Operações",
+      "Supervisor de Equipa"
+    ],
+    "driver": [
+      "Motorista / Estafeta",
+      "Motorista de Miniautocarro"
+    ],
+    "chef": [
+      "Chefe de Partida",
+      "Cozinheiro"
+    ],
+    "electrician": [
+      "Eletricista",
+      "Ajudante de Eletricista"
+    ],
+    "cashier": [
+      "Operador de Caixa",
+      "Assistente de Loja"
+    ],
+    "security-guard": [
+      "Vigilante",
+      "Segurança de Eventos"
+    ],
+    "hairdresser": [
+      "Cabeleireiro",
+      "Cabeleireiro Júnior"
+    ],
+    "project-manager": [
+      "Gestor Sénior de Projetos",
+      "Coordenador de Projetos"
+    ]
+  },
+  "es": {
+    "marketing": [
+      "Especialista en Marketing",
+      "Asistente de Marketing"
+    ],
+    "teacher": [
+      "Maestro de Primaria",
+      "Auxiliar Docente"
+    ],
+    "developer": [
+      "Desarrollador Frontend",
+      "Desarrollador Web (Autónomo)"
+    ],
+    "administrator": [
+      "Asistente Administrativo",
+      "Recepcionista"
+    ],
+    "designer": [
+      "Diseñador Gráfico",
+      "Diseñador Junior"
+    ],
+    "sales": [
+      "Representante de Ventas",
+      "Asistente de Ventas"
+    ],
+    "nurse": [
+      "Enfermero — Médico/Quirúrgico",
+      "Enfermero — Urgencias"
+    ],
+    "accountant": [
+      "Contable",
+      "Auxiliar Contable"
+    ],
+    "engineer": [
+      "Ingeniero Civil — Jefe de Obra",
+      "Ingeniero de Diseño"
+    ],
+    "customer-service": [
+      "Representante de Atención al Cliente",
+      "Agente de Soporte"
+    ],
+    "student": [
+      "Voluntario — Equipo de Eventos",
+      "Responsable de Proyecto — Marketing"
+    ],
+    "receptionist": [
+      "Recepcionista",
+      "Recepcionista de Clínica"
+    ],
+    "manager": [
+      "Gerente de Operaciones",
+      "Supervisor de Equipo"
+    ],
+    "driver": [
+      "Conductor / Repartidor",
+      "Conductor de Minibús"
+    ],
+    "chef": [
+      "Jefe de Partida",
+      "Cocinero"
+    ],
+    "electrician": [
+      "Electricista",
+      "Ayudante de Electricista"
+    ],
+    "cashier": [
+      "Cajero",
+      "Dependiente de Tienda"
+    ],
+    "security-guard": [
+      "Guardia de Seguridad",
+      "Seguridad de Eventos"
+    ],
+    "hairdresser": [
+      "Peluquero",
+      "Peluquero Junior"
+    ],
+    "project-manager": [
+      "Director Sénior de Proyectos",
+      "Coordinador de Proyectos"
+    ]
+  },
+  "fr": {
+    "marketing": [
+      "Spécialiste marketing",
+      "Assistant marketing"
+    ],
+    "teacher": [
+      "Professeur des écoles",
+      "Assistant d’enseignement"
+    ],
+    "developer": [
+      "Développeur frontend",
+      "Développeur web (indépendant)"
+    ],
+    "administrator": [
+      "Assistant administratif",
+      "Réceptionniste"
+    ],
+    "designer": [
+      "Graphiste",
+      "Graphiste junior"
+    ],
+    "sales": [
+      "Commercial",
+      "Assistant commercial"
+    ],
+    "nurse": [
+      "Infirmier — médecine/chirurgie",
+      "Infirmier — urgences"
+    ],
+    "accountant": [
+      "Comptable",
+      "Assistant comptable"
+    ],
+    "engineer": [
+      "Ingénieur civil — conducteur de travaux",
+      "Ingénieur d’études"
+    ],
+    "customer-service": [
+      "Conseiller clientèle",
+      "Agent d’assistance"
+    ],
+    "student": [
+      "Bénévole — équipe événementielle",
+      "Chef de projet étudiant — marketing"
+    ],
+    "receptionist": [
+      "Réceptionniste",
+      "Réceptionniste de clinique"
+    ],
+    "manager": [
+      "Responsable des opérations",
+      "Chef d’équipe"
+    ],
+    "driver": [
+      "Chauffeur / livreur",
+      "Chauffeur de minibus"
+    ],
+    "chef": [
+      "Chef de partie",
+      "Cuisinier"
+    ],
+    "electrician": [
+      "Électricien",
+      "Aide-électricien"
+    ],
+    "cashier": [
+      "Caissier",
+      "Employé de magasin"
+    ],
+    "security-guard": [
+      "Agent de sécurité",
+      "Agent de sécurité événementielle"
+    ],
+    "hairdresser": [
+      "Coiffeur",
+      "Coiffeur junior"
+    ],
+    "project-manager": [
+      "Chef de projet senior",
+      "Coordinateur de projet"
+    ]
+  },
+  "bn": {
+    "marketing": [
+      "মার্কেটিং বিশেষজ্ঞ",
+      "মার্কেটিং সহকারী"
+    ],
+    "teacher": [
+      "প্রাথমিক শিক্ষক",
+      "শিক্ষক সহকারী"
+    ],
+    "developer": [
+      "ফ্রন্টএন্ড ডেভেলপার",
+      "ওয়েব ডেভেলপার (ফ্রিল্যান্স)"
+    ],
+    "administrator": [
+      "প্রশাসনিক সহকারী",
+      "রিসেপশনিস্ট"
+    ],
+    "designer": [
+      "গ্রাফিক ডিজাইনার",
+      "জুনিয়র ডিজাইনার"
+    ],
+    "sales": [
+      "বিক্রয় প্রতিনিধি",
+      "বিক্রয় সহকারী"
+    ],
+    "nurse": [
+      "নিবন্ধিত নার্স—মেডিকেল/সার্জিক্যাল",
+      "নার্স—জরুরি বিভাগ"
+    ],
+    "accountant": [
+      "হিসাবরক্ষক",
+      "হিসাব সহকারী"
+    ],
+    "engineer": [
+      "সিভিল ইঞ্জিনিয়ার—সাইট ম্যানেজার",
+      "ডিজাইন ইঞ্জিনিয়ার"
+    ],
+    "customer-service": [
+      "গ্রাহকসেবা প্রতিনিধি",
+      "সাপোর্ট এজেন্ট"
+    ],
+    "student": [
+      "স্বেচ্ছাসেবক—ইভেন্ট টিম",
+      "দলীয় প্রকল্প নেতা—মার্কেটিং"
+    ],
+    "receptionist": [
+      "রিসেপশনিস্ট",
+      "ক্লিনিক রিসেপশনিস্ট"
+    ],
+    "manager": [
+      "অপারেশন ম্যানেজার",
+      "টিম সুপারভাইজার"
+    ],
+    "driver": [
+      "চালক / কুরিয়ার",
+      "মিনিবাস চালক"
+    ],
+    "chef": [
+      "শেফ দ্য পার্টি",
+      "রাঁধুনি"
+    ],
+    "electrician": [
+      "ইলেকট্রিশিয়ান",
+      "ইলেকট্রিশিয়ান সহকারী"
+    ],
+    "cashier": [
+      "ক্যাশিয়ার",
+      "দোকান সহকারী"
+    ],
+    "security-guard": [
+      "নিরাপত্তাকর্মী",
+      "ইভেন্ট নিরাপত্তাকর্মী"
+    ],
+    "hairdresser": [
+      "হেয়ারড্রেসার",
+      "জুনিয়র হেয়ারড্রেসার"
+    ],
+    "project-manager": [
+      "সিনিয়র প্রকল্প ব্যবস্থাপক",
+      "প্রকল্প সমন্বয়কারী"
+    ]
+  }
+};
+
 export function localizedExampleData(slug: string, lang: UiLang, base: CVData): CVData {
   if (lang === "en") return base;
   const t = DATA[lang]?.[slug];
