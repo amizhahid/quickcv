@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     description:
       "Make a professional CV online for free. Edit your details, choose from six templates, and download a PDF with no signup or watermark.",
     url: "https://quickcv.cv/",
-    images: ["/og-image.png"],
+    images: ["/opengraph-image"],
     siteName: "QuickCV.cv",
     type: "website",
   },
