@@ -72,7 +72,7 @@ export default function TemplatesPage() {
 
         <div className="mt-14 rounded-[28px] bg-gradient-to-br from-[#203d9b] via-[#3157d5] to-[#5578e8] px-6 py-12 text-center text-white shadow-xl shadow-blue-200/50">
           <h2 className="text-2xl font-bold sm:text-3xl">{t.unsureTitle}</h2>
-          <p className="mx-auto mt-2 max-w-md text-indigo-100">{t.unsureBody}</p>
+          <p className="mx-auto mt-2 max-w-md text-indigo-100">{t.unsureBody.replace("Professional", t.templates.professional.name)}</p>
           <Link href="/builder" className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-[#2446b7] shadow-md transition hover:-translate-y-0.5 hover:bg-blue-50">
             {t.buildCta} <ArrowRight size={18} />
           </Link>
