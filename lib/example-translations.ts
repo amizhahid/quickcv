@@ -433,10 +433,17 @@ export function localizedExampleData(slug: string, lang: UiLang, base: CVData): 
   if (lang === "en") return base;
   const t = EXAMPLE_TRANSLATIONS[lang]?.[slug];
   if (!t) return base;
-  const experience = base.experience.map((item, i) => ({ ...item, role: ROLE_TITLES[lang]?.[slug]?.[i] ?? item.role, description: t.roles[i] ?? item.description }));
+  const selfEmployedLabels: Record<Exclude<UiLang,"en">, string> = { pt: "Trabalhador independente", es: "Por cuenta propia", fr: "Indépendant", bn: "স্বনিয়োজিত" };
+  const experience = base.experience.map((item, i) => ({
+    ...item,
+    role: ROLE_TITLES[lang]?.[slug]?.[i] ?? item.role,
+    company: slug === "developer" && i === 1 ? selfEmployedLabels[lang] : item.company,
+    description: t.roles[i] ?? item.description,
+  }));
   const education = base.education.map((item) => ({ ...item, degree: t.degree || item.degree, field: t.field || item.field, description: t.education || item.description }));
   const projects = base.projects.map((item, i) => ({ ...item, name: t.projectNames?.[i] ?? item.name, description: t.projects?.[i] ?? item.description }));
-  return { ...base, title: t.job, summary: t.summary, skills: t.skills, languages: t.languages, experience, education, projects };
+  // CVPreview reads its section headings and current-date label from this field.
+  return { ...base, language: lang, title: t.job, summary: t.summary, skills: t.skills, languages: t.languages, experience, education, projects };
 }
 
 export function localizedExampleLabel(slug: string, lang: UiLang): string {
