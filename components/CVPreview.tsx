@@ -1,5 +1,6 @@
 import type { CVData, CvLanguage } from "@/lib/cv";
 import { cvLabels } from "@/lib/i18n";
+import { containsBengali } from "@/lib/bengali";
 
 function dateRange(start: string, end: string, current?: boolean, present = "Present"): string {
   if (!start && !end && !current) return "";
@@ -27,7 +28,7 @@ function Bullets({ text, light }: { text: string; light?: boolean }) {
 function SectionTitle({ children, accent, light, center }: { children: string; accent: string; light?: boolean; center?: boolean }) {
   return (
     <h3
-      className={`text-[11px] font-bold uppercase tracking-[0.18em] ${center ? "text-center" : ""} ${light ? "text-white" : ""}`}
+      className={`text-[11px] font-bold ${containsBengali(children) ? "" : "uppercase tracking-[0.18em]"} ${center ? "text-center" : ""} ${light ? "text-white" : ""}`}
       style={light ? undefined : { color: accent }}
     >
       {children}
@@ -58,6 +59,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   const hasExp = data.experience.some((e) => e.role || e.company);
   const hasEdu = data.education.some((e) => e.school);
   const name = data.fullName || "Your Name";
+  const trackCls = (text: string, tracking: string) => (containsBengali(text) ? "" : `uppercase ${tracking}`);
 
   const experienceBlock = (light?: boolean) =>
     hasExp && (
@@ -166,7 +168,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
         <aside className="p-7 text-white" style={{ backgroundColor: accent }}>
           <Photo src={photo} className="mb-4 h-24 w-24 rounded-full border-2 border-white/50" />
           <p className="text-[22px] font-bold leading-tight">{name}</p>
-          {data.title && <p className="mt-1 text-[12px] font-medium uppercase tracking-wider text-white/80">{data.title}</p>}
+          {data.title && <p className={`mt-1 text-[12px] font-medium text-white/80 ${trackCls(data.title, "tracking-wider")}`}>{data.title}</p>}
           {contact && (
             <div className="mt-6">
               <SectionTitle accent="#fff" light>{labels.contact}</SectionTitle>
@@ -198,8 +200,8 @@ export default function CVPreview({ data, printArea = false, language }: { data:
       <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
         <div className="flex items-start justify-between gap-6">
           <div>
-            <p className="font-serif text-[26px] font-semibold text-slate-900">{name}</p>
-            {data.title && <p className="mt-1 text-[12px] uppercase tracking-[0.25em]" style={{ color: accent }}>{data.title}</p>}
+            <p className={`${containsBengali(name) ? "qc-bengali-serif" : "font-serif"} text-[26px] font-semibold text-slate-900`}>{name}</p>
+            {data.title && <p className={`mt-1 text-[12px] ${trackCls(data.title, "tracking-[0.25em]")}`} style={{ color: accent }}>{data.title}</p>}
             {contact && <p className="mt-3 text-[11.5px] text-slate-500">{contact}</p>}
           </div>
           <Photo src={photo} className="h-20 w-20 rounded-full" />
@@ -224,9 +226,9 @@ export default function CVPreview({ data, printArea = false, language }: { data:
       <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
         <header className="flex items-start justify-between gap-6 border-b-2 pb-5" style={{ borderColor: accent }}>
           <div>
-            <p className="font-serif text-[28px] font-bold leading-tight text-slate-900">{name}</p>
-            {data.title && <p className="mt-1.5 text-[12px] font-semibold uppercase tracking-[0.28em]" style={{ color: accent }}>{data.title}</p>}
-            {contact && <p className="mt-3 text-[11.5px] tracking-wide text-slate-500">{contact}</p>}
+            <p className={`${containsBengali(name) ? "qc-bengali-serif" : "font-serif"} text-[28px] font-bold leading-tight text-slate-900`}>{name}</p>
+            {data.title && <p className={`mt-1.5 text-[12px] font-semibold ${trackCls(data.title, "tracking-[0.28em]")}`} style={{ color: accent }}>{data.title}</p>}
+            {contact && <p className={`mt-3 text-[11.5px] text-slate-500 ${containsBengali(contact) ? "" : "tracking-wide"}`}>{contact}</p>}
           </div>
           <Photo src={photo} className="h-24 w-24 rounded-full border-2" />
         </header>
@@ -253,7 +255,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           <Photo src={photo} className="h-24 w-24 rounded-full border-4 border-white/60" />
           <div>
             <p className="text-[26px] font-bold leading-tight">{name}</p>
-            {data.title && <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.22em] text-white/85">{data.title}</p>}
+            {data.title && <p className={`mt-1 text-[12px] font-semibold text-white/85 ${trackCls(data.title, "tracking-[0.22em]")}`}>{data.title}</p>}
             {contact && <p className="mt-2.5 text-[11.5px] leading-relaxed text-white/85">{contact}</p>}
           </div>
         </header>
@@ -278,7 +280,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
         <header className="flex items-start justify-between gap-4 border-b border-slate-300 pb-3">
           <div>
             <p className="text-[22px] font-bold leading-tight text-slate-900">{name}</p>
-            {data.title && <p className="mt-0.5 text-[12px] font-semibold uppercase tracking-wider text-slate-700">{data.title}</p>}
+            {data.title && <p className={`mt-0.5 text-[12px] font-semibold text-slate-700 ${trackCls(data.title, "tracking-wider")}`}>{data.title}</p>}
             {contact && <p className="mt-1.5 text-[11px] text-slate-500">{contact}</p>}
           </div>
           <Photo src={photo} className="h-16 w-16 rounded-lg grayscale" />
@@ -309,7 +311,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
       <header className="border-b-2 pb-4 text-center" style={{ borderColor: accent }}>
         <Photo src={photo} className="mx-auto mb-3 h-20 w-20 rounded-full" />
         <p className="text-[26px] font-bold leading-tight text-slate-900">{name}</p>
-        {data.title && <p className="mt-1 text-[13px] font-semibold uppercase tracking-widest" style={{ color: accent }}>{data.title}</p>}
+        {data.title && <p className={`mt-1 text-[13px] font-semibold ${trackCls(data.title, "tracking-widest")}`} style={{ color: accent }}>{data.title}</p>}
         {contact && <p className="mt-2 text-[11.5px] text-slate-500">{contact}</p>}
       </header>
       <div className="mt-6 space-y-6">

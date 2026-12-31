@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Sans_Bengali, Noto_Serif_Bengali } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
@@ -23,6 +23,13 @@ const bengali = Noto_Sans_Bengali({
   variable: "--font-bengali",
   subsets: ["bengali"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const bengaliSerif = Noto_Serif_Bengali({
+  variable: "--font-bengali-serif",
+  subsets: ["bengali"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -53,7 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${bengali.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${bengali.variable} ${bengaliSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Script id="qc-theme-init" strategy="beforeInteractive">
