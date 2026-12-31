@@ -836,6 +836,129 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
   },
 };
 
+export interface TemplatePageStrings {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  useTemplate: string;
+  viewDetails: string;
+  popularStyles: string;
+  popularStylesIntro: string;
+  unsureTitle: string;
+  unsureBody: string;
+  buildCta: string;
+  presets: string[];
+  templates: Record<string, { name: string; description: string; bestFor: string[] }>;
+}
+
+export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
+  en: {
+    eyebrow: "Free CV templates",
+    title: "CV templates for every job — download free as PDF",
+    intro: "Six templates, ten accent colours and an optional photo. Every template generates a clean one-page A4 PDF — no signup, no watermark. Switch anytime; your words stay the same.",
+    useTemplate: "Use this template",
+    viewDetails: "View details",
+    popularStyles: "Popular styles",
+    popularStylesIntro: "Every template × colour combination is one click away in the builder. Start with a preset, change anything later.",
+    unsureTitle: "Not sure which template fits?",
+    unsureBody: "Start with Professional — it’s safe everywhere. You can switch templates anytime without retyping a word.",
+    buildCta: "Build my CV — it’s free",
+    presets: ["Professional · Navy", "Modern · Royal Blue", "Creative · Burgundy", "Executive · Bronze", "Minimal · Slate", "Compact · Teal"],
+    templates: {
+      professional: { name: "Professional", description: "Classic, centered header. Safe for any industry and ATS-friendly.", bestFor: ["Corporate roles", "Finance & administration", "First CVs"] },
+      modern: { name: "Modern", description: "Coloured sidebar layout. Bold, contemporary, great for tech & marketing.", bestFor: ["Tech & startups", "Marketing", "Designers"] },
+      minimal: { name: "Minimal", description: "Lots of whitespace, clean typography. Understated and elegant.", bestFor: ["Experienced professionals", "Academia", "Consultants"] },
+      executive: { name: "Executive", description: "Serif elegance with fine rules and generous spacing. Boardroom-ready.", bestFor: ["Managers & senior roles", "Finance & law", "Senior leadership"] },
+      creative: { name: "Creative", description: "Bold coloured header band. Great for design, marketing and portfolios.", bestFor: ["Design & portfolios", "Marketing & social media", "Media & content"] },
+      compact: { name: "Compact", description: "Dense single-column layout that fits more on one page. Fully ATS-safe text.", bestFor: ["ATS applications", "Long work histories", "One-page constraints"] },
+    },
+  },
+  pt: {
+    eyebrow: "Modelos de CV gratuitos",
+    title: "Modelos de CV para todas as profissões — descarregue grátis em PDF",
+    intro: "Seis modelos, dez cores de destaque e uma fotografia opcional. Cada modelo cria um PDF A4 de uma página, sem registo nem marca de água. Mude quando quiser; o texto mantém-se.",
+    useTemplate: "Usar este modelo",
+    viewDetails: "Ver detalhes",
+    popularStyles: "Estilos populares",
+    popularStylesIntro: "Cada combinação de modelo e cor está a um clique no criador. Comece com uma opção predefinida e altere o que quiser mais tarde.",
+    unsureTitle: "Não sabe qual modelo escolher?",
+    unsureBody: "Comece pelo Professional — é adequado a qualquer setor. Pode mudar de modelo quando quiser, sem voltar a escrever nada.",
+    buildCta: "Criar o meu CV — é grátis",
+    presets: ["Professional · Azul-marinho", "Modern · Azul-real", "Creative · Bordô", "Executive · Bronze", "Minimal · Ardósia", "Compact · Verde-azulado"],
+    templates: {
+      professional: { name: "Professional", description: "Cabeçalho clássico e centralizado. Adequado a qualquer setor e compatível com ATS.", bestFor: ["Funções empresariais", "Finanças e administração", "Primeiros CV"] },
+      modern: { name: "Modern", description: "Estrutura com barra lateral colorida. Arrojado e atual, ideal para tecnologia e marketing.", bestFor: ["Tecnologia e startups", "Marketing", "Designers"] },
+      minimal: { name: "Minimal", description: "Muito espaço em branco e tipografia limpa. Discreto e elegante.", bestFor: ["Profissionais experientes", "Meio académico", "Consultores"] },
+      executive: { name: "Executive", description: "Elegância serifada, linhas finas e espaçamento generoso. Pronto para cargos de direção.", bestFor: ["Gestores e cargos sénior", "Finanças e direito", "Liderança sénior"] },
+      creative: { name: "Creative", description: "Faixa de cabeçalho com cor forte. Ideal para design, marketing e portefólios.", bestFor: ["Design e portefólios", "Marketing e redes sociais", "Media e conteúdos"] },
+      compact: { name: "Compact", description: "Estrutura densa de coluna única que permite incluir mais informação numa página. Texto totalmente compatível com ATS.", bestFor: ["Candidaturas com ATS", "Percursos profissionais longos", "Limite de uma página"] },
+    },
+  },
+  es: {
+    eyebrow: "Plantillas de CV gratis",
+    title: "Plantillas de CV para cualquier empleo — descarga gratis en PDF",
+    intro: "Seis plantillas, diez colores de acento y una foto opcional. Cada plantilla genera un PDF A4 limpio de una página, sin registro ni marca de agua. Cambia cuando quieras; tu texto se mantiene.",
+    useTemplate: "Usar esta plantilla",
+    viewDetails: "Ver detalles",
+    popularStyles: "Estilos populares",
+    popularStylesIntro: "Cada combinación de plantilla y color está a un clic en el creador. Empieza con un estilo predeterminado y cambia lo que quieras después.",
+    unsureTitle: "¿No sabes qué plantilla elegir?",
+    unsureBody: "Empieza con Professional: es adecuada para cualquier sector. Puedes cambiar de plantilla cuando quieras sin volver a escribir nada.",
+    buildCta: "Crear mi CV — es gratis",
+    presets: ["Professional · Azul marino", "Modern · Azul real", "Creative · Borgoña", "Executive · Bronce", "Minimal · Pizarra", "Compact · Verde azulado"],
+    templates: {
+      professional: { name: "Professional", description: "Encabezado clásico y centrado. Adecuada para cualquier sector y compatible con ATS.", bestFor: ["Puestos corporativos", "Finanzas y administración", "Primeros CV"] },
+      modern: { name: "Modern", description: "Diseño con barra lateral de color. Atrevido y actual, ideal para tecnología y marketing.", bestFor: ["Tecnología y startups", "Marketing", "Diseñadores"] },
+      minimal: { name: "Minimal", description: "Mucho espacio en blanco y tipografía limpia. Discreta y elegante.", bestFor: ["Profesionales con experiencia", "Ámbito académico", "Consultores"] },
+      executive: { name: "Executive", description: "Elegancia serif, líneas finas y espacios amplios. Lista para puestos directivos.", bestFor: ["Gerentes y puestos sénior", "Finanzas y derecho", "Alta dirección"] },
+      creative: { name: "Creative", description: "Franja superior de color intenso. Ideal para diseño, marketing y portafolios.", bestFor: ["Diseño y portafolios", "Marketing y redes sociales", "Medios y contenido"] },
+      compact: { name: "Compact", description: "Diseño denso de una columna que permite incluir más en una página. Texto totalmente compatible con ATS.", bestFor: ["Solicitudes con ATS", "Trayectorias laborales largas", "Límite de una página"] },
+    },
+  },
+  fr: {
+    eyebrow: "Modèles de CV gratuits",
+    title: "Des modèles de CV pour chaque métier — téléchargez gratuitement en PDF",
+    intro: "Six modèles, dix couleurs d’accent et une photo facultative. Chaque modèle produit un PDF A4 d’une page, sans inscription ni filigrane. Changez à tout moment ; votre texte reste identique.",
+    useTemplate: "Utiliser ce modèle",
+    viewDetails: "Voir les détails",
+    popularStyles: "Styles populaires",
+    popularStylesIntro: "Chaque combinaison de modèle et de couleur est accessible en un clic dans le créateur. Commencez par un préréglage et modifiez-le ensuite.",
+    unsureTitle: "Vous ne savez pas quel modèle choisir ?",
+    unsureBody: "Commencez par Professional — il convient à tous les secteurs. Vous pouvez changer de modèle à tout moment sans rien retaper.",
+    buildCta: "Créer mon CV — c’est gratuit",
+    presets: ["Professional · Bleu marine", "Modern · Bleu roi", "Creative · Bordeaux", "Executive · Bronze", "Minimal · Ardoise", "Compact · Sarcelle"],
+    templates: {
+      professional: { name: "Professional", description: "En-tête classique centré. Convient à tous les secteurs et compatible ATS.", bestFor: ["Fonctions en entreprise", "Finance et administration", "Premiers CV"] },
+      modern: { name: "Modern", description: "Mise en page avec une barre latérale colorée. Audacieuse et actuelle, idéale pour la tech et le marketing.", bestFor: ["Tech et startups", "Marketing", "Designers"] },
+      minimal: { name: "Minimal", description: "Beaucoup d’espace blanc et une typographie épurée. Sobre et élégant.", bestFor: ["Professionnels expérimentés", "Milieu universitaire", "Consultants"] },
+      executive: { name: "Executive", description: "Élégance des caractères serif, lignes fines et espacement généreux. Adapté aux postes de direction.", bestFor: ["Managers et postes seniors", "Finance et droit", "Direction générale"] },
+      creative: { name: "Creative", description: "Bandeau supérieur fortement coloré. Idéal pour le design, le marketing et les portfolios.", bestFor: ["Design et portfolios", "Marketing et réseaux sociaux", "Médias et contenu"] },
+      compact: { name: "Compact", description: "Mise en page dense sur une colonne pour intégrer davantage de contenu sur une page. Texte entièrement compatible ATS.", bestFor: ["Candidatures avec ATS", "Parcours professionnels longs", "Contrainte d’une page"] },
+    },
+  },
+  bn: {
+    eyebrow: "বিনামূল্যের CV টেমপ্লেট",
+    title: "সব ধরনের চাকরির জন্য CV টেমপ্লেট — বিনামূল্যে PDF ডাউনলোড করুন",
+    intro: "ছয়টি টেমপ্লেট, দশটি অ্যাকসেন্ট রং এবং ঐচ্ছিক ছবি। প্রতিটি টেমপ্লেট থেকে পরিষ্কার এক-পৃষ্ঠার A4 PDF তৈরি হয়—সাইন-আপ বা ওয়াটারমার্ক নেই। যেকোনো সময় বদলান; আপনার লেখা একই থাকবে।",
+    useTemplate: "এই টেমপ্লেট ব্যবহার করুন",
+    viewDetails: "বিস্তারিত দেখুন",
+    popularStyles: "জনপ্রিয় স্টাইল",
+    popularStylesIntro: "বিল্ডারে এক ক্লিকেই প্রতিটি টেমপ্লেট ও রঙের সমন্বয় পাবেন। একটি প্রিসেট দিয়ে শুরু করে পরে যেকোনো কিছু বদলাতে পারবেন।",
+    unsureTitle: "কোন টেমপ্লেটটি বেছে নেবেন বুঝতে পারছেন না?",
+    unsureBody: "Professional দিয়ে শুরু করুন—এটি সব ধরনের শিল্পক্ষেত্রের জন্য উপযোগী। কিছু পুনরায় না লিখেই যেকোনো সময় টেমপ্লেট বদলাতে পারবেন।",
+    buildCta: "আমার CV তৈরি করুন — বিনামূল্যে",
+    presets: ["Professional · নেভি", "Modern · রয়্যাল ব্লু", "Creative · বারগান্ডি", "Executive · ব্রোঞ্জ", "Minimal · স্লেট", "Compact · টিল"],
+    templates: {
+      professional: { name: "Professional", description: "ক্লাসিক, মাঝখানে সাজানো হেডার। যেকোনো শিল্পক্ষেত্রের জন্য উপযোগী এবং ATS-বান্ধব।", bestFor: ["করপোরেট পদ", "অর্থ ও প্রশাসন", "প্রথম CV"] },
+      modern: { name: "Modern", description: "রঙিন সাইডবার লেআউট। আধুনিক ও নজরকাড়া—প্রযুক্তি ও মার্কেটিংয়ের জন্য ভালো।", bestFor: ["প্রযুক্তি ও স্টার্টআপ", "মার্কেটিং", "ডিজাইনার"] },
+      minimal: { name: "Minimal", description: "প্রচুর ফাঁকা জায়গা ও পরিষ্কার টাইপোগ্রাফি। সংযত ও মার্জিত।", bestFor: ["অভিজ্ঞ পেশাজীবী", "শিক্ষাক্ষেত্র", "পরামর্শক"] },
+      executive: { name: "Executive", description: "সেরিফ ফন্টের আভিজাত্য, সূক্ষ্ম রেখা ও পর্যাপ্ত ফাঁকা জায়গা। উচ্চপদস্থ পদের জন্য উপযোগী।", bestFor: ["ব্যবস্থাপক ও সিনিয়র পদ", "অর্থ ও আইন", "জ্যেষ্ঠ নেতৃত্ব"] },
+      creative: { name: "Creative", description: "গাঢ় রঙের হেডার ব্যান্ড। ডিজাইন, মার্কেটিং ও পোর্টফোলিওর জন্য দারুণ।", bestFor: ["ডিজাইন ও পোর্টফোলিও", "মার্কেটিং ও সামাজিক মাধ্যম", "মিডিয়া ও কনটেন্ট"] },
+      compact: { name: "Compact", description: "ঘন এক-কলামের লেআউট, যাতে এক পৃষ্ঠায় বেশি তথ্য রাখা যায়। সম্পূর্ণ ATS-বান্ধব টেক্সট।", bestFor: ["ATS আবেদন", "দীর্ঘ কর্ম-অভিজ্ঞতা", "এক পৃষ্ঠার সীমা"] },
+    },
+  },
+};
+
 export const SITE_CHROME_STRINGS = {
   "en": {
     "how": "How it works",
