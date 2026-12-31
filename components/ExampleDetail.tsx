@@ -19,7 +19,7 @@ export default function ExampleDetail({ slug }: { slug: string }) {
   const ex = getJobExample(slug, lang);
   const t = UI[lang];
   if (!ex) return null;
-  const others = JOB_EXAMPLES.filter((e) => e.slug !== ex.slug);
+  const others = JOB_EXAMPLES.filter((e) => e.slug !== ex.slug).slice(0, 3);
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-slate-500">
