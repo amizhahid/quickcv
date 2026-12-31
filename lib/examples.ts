@@ -731,5 +731,10 @@ export function getJobExample(slug: string, lang: UiLang = "en"): JobExample | u
     fr: { suffix: " — Exemple de CV", description: "Exemple de CV pour {job}, présentant clairement l’expérience, les compétences et les résultats. Adaptez les détails à votre parcours.", highlights: ["Expérience et résultats mesurables mis en avant", "Compétences professionnelles adaptées au poste", "Structure claire et compatible avec les systèmes ATS"] },
     bn: { suffix: " — CV-এর উদাহরণ", description: "{job} পদের জন্য CV-এর নমুনা; এখানে অভিজ্ঞতা, দক্ষতা ও অর্জন স্পষ্টভাবে তুলে ধরা হয়েছে। নিজের কর্মজীবনের তথ্য অনুযায়ী পরিবর্তন করুন।", highlights: ["পরিমাপযোগ্য অভিজ্ঞতা ও অর্জন স্পষ্টভাবে তুলে ধরা", "পদের সঙ্গে সামঞ্জস্যপূর্ণ পেশাগত দক্ষতা", "পরিষ্কার ও ATS-উপযোগী কাঠামো"] },
   }[lang];
-  return { ...example, heading: card.title, jobLabel: job, description: card.description, highlights: copy.highlights, data };
+  const highlights = [
+    `${copy.highlights[0]}: ${data.experience[0]?.description.split("\\n")[0] ?? ""}`,
+    `${copy.highlights[1]}: ${data.skills.slice(0, 3).join(" · ")}`,
+    copy.highlights[2],
+  ];
+  return { ...example, heading: card.title, jobLabel: job, description: card.description, highlights, data };
 }
