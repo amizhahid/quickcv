@@ -1,4 +1,6 @@
 import { sampleCV, type CVData } from "@/lib/cv";
+import { localizedExampleData, localizedExampleLabel } from "@/lib/example-translations";
+import type { UiLang } from "@/lib/i18n";
 
 export interface JobExample {
   slug: string;
@@ -717,6 +719,16 @@ export const JOB_EXAMPLES: JobExample[] = [
   },
 ];
 
-export function getJobExample(slug: string): JobExample | undefined {
-  return JOB_EXAMPLES.find((e) => e.slug === slug);
+export function getJobExample(slug: string, lang: UiLang = "en"): JobExample | undefined {
+  const example = JOB_EXAMPLES.find((e) => e.slug === slug);
+  if (!example || lang === "en") return example;
+  const job = localizedExampleLabel(slug, lang);
+  const data = localizedExampleData(slug, lang, example.data);
+  const copy = {
+    pt: { suffix: " — Exemplo de CV", description: "Exemplo de CV para {job}, com experiência, competências e resultados apresentados de forma clara. Adapte os detalhes à sua trajetória.", highlights: ["Experiência e resultados mensuráveis em destaque", "Competências profissionais alinhadas com a função", "Estrutura clara e adequada à leitura ATS"] },
+    es: { suffix: " — Ejemplo de CV", description: "Ejemplo de CV para {job}, con experiencia, habilidades y resultados presentados con claridad. Adapta los detalles a tu trayectoria.", highlights: ["Experiencia y resultados medibles destacados", "Habilidades profesionales alineadas con el puesto", "Estructura clara y compatible con sistemas ATS"] },
+    fr: { suffix: " — Exemple de CV", description: "Exemple de CV pour {job}, présentant clairement l’expérience, les compétences et les résultats. Adaptez les détails à votre parcours.", highlights: ["Expérience et résultats mesurables mis en avant", "Compétences professionnelles adaptées au poste", "Structure claire et compatible avec les systèmes ATS"] },
+    bn: { suffix: " — CV-এর উদাহরণ", description: "{job} পদের জন্য CV-এর নমুনা; এখানে অভিজ্ঞতা, দক্ষতা ও অর্জন স্পষ্টভাবে তুলে ধরা হয়েছে। নিজের কর্মজীবনের তথ্য অনুযায়ী পরিবর্তন করুন।", highlights: ["পরিমাপযোগ্য অভিজ্ঞতা ও অর্জন স্পষ্টভাবে তুলে ধরা", "পদের সঙ্গে সামঞ্জস্যপূর্ণ পেশাগত দক্ষতা", "পরিষ্কার ও ATS-উপযোগী কাঠামো"] },
+  }[lang];
+  return { ...example, heading: job + copy.suffix, jobLabel: job, description: copy.description.replace("{job}", job), highlights: copy.highlights, data };
 }
