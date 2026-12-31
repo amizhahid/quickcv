@@ -382,7 +382,7 @@ export default function Builder() {
       setSlugInput(slug);
       setSavedSlug(slug);
     } catch (e) {
-      setCloudMsg(e instanceof Error ? e.message : b.saveError);
+      setCloudMsg(b.saveError);
     } finally {
       setCloudBusy(false);
     }
