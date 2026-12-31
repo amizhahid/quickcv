@@ -27,6 +27,7 @@
   --font-mono: var(--font-geist-mono);
 }
 html { scroll-behavior: smooth; }
+.qc-bengali-serif { font-family: var(--font-bengali-serif), var(--font-bengali), Georgia, serif; }
 body {
   min-height: 100%;
   background: var(--qc-canvas);

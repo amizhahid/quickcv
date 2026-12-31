@@ -1,6 +1,7 @@
 import { Document, Image as PdfImage, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import type { CVData } from "@/lib/cv";
 import { cvLabels } from "@/lib/i18n";
+import { BENGALI_SANS_FAMILY, BENGALI_SERIF_FAMILY, containsBengali, cvNeedsBengaliFont, splitScriptRuns } from "@/lib/pdf/fonts";
 
 const INK = "#0f172a";
 const BODY = "#475569";
@@ -8,6 +9,63 @@ const MUTED = "#64748b";
 const FAINT = "#94a3b8";
 const CHIP_BG = "#f1f5f9";
 const CHIP_TX = "#334155";
+
+type FontRoles = {
+  sans: string;
+  serif: string;
+  bengali: boolean;
+};
+
+export function makeFontRoles(needsBengali: boolean): FontRoles {
+  return {
+    sans: needsBengali ? BENGALI_SANS_FAMILY : "Helvetica",
+    serif: needsBengali ? BENGALI_SERIF_FAMILY : "Times-Bold",
+    bengali: needsBengali,
+  };
+}
+
+/**
+ * Bengali runs use the embedded Noto font (with letter-spacing / case
+ * transforms suppressed — tracking breaks the matra line). Latin runs keep
+ * the template's designed font, so PT/ES/FR accented text is unchanged.
+ */
+function bengaliStyle(st: Record<string, unknown>, roles: FontRoles): Record<string, unknown> {
+  const ff = String(st.fontFamily ?? "");
+  const bold = /Bold/i.test(ff) || st.fontWeight === "bold" || Number(st.fontWeight) >= 600;
+  const serif = /^Times/i.test(ff);
+  const rest: Record<string, unknown> = { ...st };
+  delete rest.letterSpacing;
+  delete rest.textTransform;
+  return {
+    ...rest,
+    fontFamily: serif ? roles.serif : roles.sans,
+    fontWeight: bold ? 700 : 400,
+    letterSpacing: 0,
+    textTransform: "none",
+  };
+}
+
+function T({ roles, st, children }: { roles: FontRoles; st: Record<string, unknown>; children: string }) {
+  const text = String(children ?? "");
+  if (!roles.bengali || !containsBengali(text)) {
+    return <Text style={st as never}>{text}</Text>;
+  }
+  const runs = splitScriptRuns(text);
+  if (runs.length === 1) {
+    return <Text style={bengaliStyle(st, roles) as never}>{text}</Text>;
+  }
+  return (
+    <Text style={st as never}>
+      {runs.map((run, i) =>
+        run.kind === "bengali" ? (
+          <Text key={i} style={bengaliStyle(st, roles) as never}>{run.text}</Text>
+        ) : (
+          <Text key={i} style={st as never}>{run.text}</Text>
+        ),
+      )}
+    </Text>
+  );
+}
 
 function dateRange(start: string, end: string, current?: boolean, present = "Present"): string {
   if (!start && !end && !current) return "";
@@ -226,25 +284,25 @@ function makeStyles(accent: string) {
 
 type Styles = ReturnType<typeof makeStyles>;
 
-function SectionTitle({ s, children, light = false, center = false }: { s: Styles; children: string; light?: boolean; center?: boolean }) {
+function SectionTitle({ s, roles, children, light = false, center = false }: { s: Styles; roles: FontRoles; children: string; light?: boolean; center?: boolean }) {
   const titleStyle = light ? s.sidebarTitleText : s.sectionTitle;
   if (center) {
     return (
       <View style={s.centerTitleWrap}>
-        <Text style={titleStyle}>{children}</Text>
+        <T roles={roles} st={titleStyle}>{children}</T>
         <View style={[s.sectionRule, { alignSelf: "center" }]} />
       </View>
     );
   }
   return (
     <View>
-      <Text style={titleStyle}>{children}</Text>
+      <T roles={roles} st={titleStyle}>{children}</T>
       <View style={light ? s.sidebarRule : s.sectionRule} />
     </View>
   );
 }
 
-function Bullets({ s, text, light = false }: { s: Styles; text: string; light?: boolean }) {
+function Bullets({ s, roles, text, light = false }: { s: Styles; roles: FontRoles; text: string; light?: boolean }) {
   const lines = bulletLines(text);
   if (lines.length === 0) return null;
   return (
@@ -252,76 +310,76 @@ function Bullets({ s, text, light = false }: { s: Styles; text: string; light?: 
       {lines.map((line, i) => (
         <View key={i} style={s.bulletRow}>
           <Text style={light ? s.bulletDotLight : s.bulletDot}>•</Text>
-          <Text style={light ? s.bulletTextLight : s.bulletText}>{line}</Text>
+          <T roles={roles} st={light ? s.bulletTextLight : s.bulletText}>{line}</T>
         </View>
       ))}
     </View>
   );
 }
 
-function ExperienceBlock({ s, data }: { s: Styles; data: CVData }) {
+function ExperienceBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data: CVData }) {
   const items = data.experience.filter((e) => e.role || e.company);
   if (items.length === 0) return null;
   return (
     <View style={s.section}>
-      <SectionTitle s={s}>{cvLabels(data.language).experience}</SectionTitle>
+      <SectionTitle s={s} roles={roles}>{cvLabels(data.language).experience}</SectionTitle>
       {items.map((e) => (
         <View key={e.id} style={s.entry} wrap={false}>
           <View style={s.entryHead}>
-            <Text style={s.entryTitle}>{e.role || "Role"}</Text>
-            <Text style={s.entryDate}>{dateRange(e.start, e.end, e.current, cvLabels(data.language).present)}</Text>
+            <T roles={roles} st={s.entryTitle}>{e.role || "Role"}</T>
+            <T roles={roles} st={s.entryDate}>{dateRange(e.start, e.end, e.current, cvLabels(data.language).present)}</T>
           </View>
-          {e.company ? <Text style={s.entryOrg}>{e.company}</Text> : null}
-          <Bullets s={s} text={e.description} />
+          {e.company ? <T roles={roles} st={s.entryOrg}>{e.company}</T> : null}
+          <Bullets s={s} roles={roles} text={e.description} />
         </View>
       ))}
     </View>
   );
 }
 
-function EducationBlock({ s, data }: { s: Styles; data: CVData }) {
+function EducationBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data: CVData }) {
   const items = data.education.filter((e) => e.school);
   if (items.length === 0) return null;
   return (
     <View style={s.section}>
-      <SectionTitle s={s}>{cvLabels(data.language).education}</SectionTitle>
+      <SectionTitle s={s} roles={roles}>{cvLabels(data.language).education}</SectionTitle>
       {items.map((e) => (
         <View key={e.id} style={s.entry} wrap={false}>
           <View style={s.entryHead}>
-            <Text style={s.entryTitle}>{e.school}</Text>
-            <Text style={s.entryDate}>{dateRange(e.start, e.end)}</Text>
+            <T roles={roles} st={s.entryTitle}>{e.school}</T>
+            <T roles={roles} st={s.entryDate}>{dateRange(e.start, e.end)}</T>
           </View>
           {[e.degree, e.field].filter(Boolean).length > 0 ? (
-            <Text style={s.entryMeta}>{[e.degree, e.field].filter(Boolean).join(", ")}</Text>
+            <T roles={roles} st={s.entryMeta}>{[e.degree, e.field].filter(Boolean).join(", ")}</T>
           ) : null}
-          <Bullets s={s} text={e.description} />
+          <Bullets s={s} roles={roles} text={e.description} />
         </View>
       ))}
     </View>
   );
 }
 
-function ProjectsBlock({ s, data }: { s: Styles; data: CVData }) {
+function ProjectsBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data: CVData }) {
   const items = data.projects.filter((p) => p.name);
   if (items.length === 0) return null;
   return (
     <View style={s.section}>
-      <SectionTitle s={s}>{cvLabels(data.language).projects}</SectionTitle>
+      <SectionTitle s={s} roles={roles}>{cvLabels(data.language).projects}</SectionTitle>
       {items.map((p) => {
         const href = p.link ? safeHttpsUrl(p.link) : undefined;
         return (
           <View key={p.id} style={s.entry} wrap={false}>
             <View style={s.entryHead}>
-              <Text style={s.entryTitle}>{p.name}</Text>
+              <T roles={roles} st={s.entryTitle}>{p.name}</T>
               {p.link ? (
                 href ? (
-                  <Link src={href} style={s.projectLink}>{p.link}</Link>
+                  <Link src={href} style={s.projectLink}><T roles={roles} st={s.projectLink}>{p.link}</T></Link>
                 ) : (
-                  <Text style={s.projectLink}>{p.link}</Text>
+                  <T roles={roles} st={s.projectLink}>{p.link}</T>
                 )
               ) : null}
             </View>
-            <Bullets s={s} text={p.description} />
+            <Bullets s={s} roles={roles} text={p.description} />
           </View>
         );
       })}
@@ -329,15 +387,15 @@ function ProjectsBlock({ s, data }: { s: Styles; data: CVData }) {
   );
 }
 
-function SkillsBlock({ s, data, light = false }: { s: Styles; data: CVData; light?: boolean }) {
+function SkillsBlock({ s, roles, data, light = false }: { s: Styles; roles: FontRoles; data: CVData; light?: boolean }) {
   if (data.skills.length === 0) return null;
   return (
     <View>
-      <SectionTitle s={s} light={light}>{cvLabels(data.language).skills}</SectionTitle>
+      <SectionTitle s={s} roles={roles} light={light}>{cvLabels(data.language).skills}</SectionTitle>
       <View style={s.chipRow}>
         {data.skills.map((skill, i) => (
           <View key={i} style={light ? s.chipLight : s.chip}>
-            <Text style={light ? s.chipTextLight : s.chipText}>{skill}</Text>
+            <T roles={roles} st={light ? s.chipTextLight : s.chipText}>{skill}</T>
           </View>
         ))}
       </View>
@@ -345,16 +403,16 @@ function SkillsBlock({ s, data, light = false }: { s: Styles; data: CVData; ligh
   );
 }
 
-function LanguagesBlock({ s, data, light = false }: { s: Styles; data: CVData; light?: boolean }) {
+function LanguagesBlock({ s, roles, data, light = false }: { s: Styles; roles: FontRoles; data: CVData; light?: boolean }) {
   if (data.languages.length === 0) return null;
   return (
     <View>
-      <SectionTitle s={s} light={light}>{cvLabels(data.language).languages}</SectionTitle>
+      <SectionTitle s={s} roles={roles} light={light}>{cvLabels(data.language).languages}</SectionTitle>
       <View style={{ marginTop: 5 }}>
         {data.languages.map((lang, i) => (
           <View key={i} style={s.langItem}>
             <Text style={light ? s.bulletDotLight : s.bulletDot}>•</Text>
-            <Text style={light ? s.langTextLight : s.langText}>{lang}</Text>
+            <T roles={roles} st={light ? s.langTextLight : s.langText}>{lang}</T>
           </View>
         ))}
       </View>
@@ -362,7 +420,7 @@ function LanguagesBlock({ s, data, light = false }: { s: Styles; data: CVData; l
   );
 }
 
-function ContactLine({ s, data }: { s: Styles; data: CVData }) {
+function ContactLine({ s, roles, data }: { s: Styles; roles: FontRoles; data: CVData }) {
   const items = contactItems(data);
   if (items.length === 0) return null;
   return (
@@ -371,9 +429,9 @@ function ContactLine({ s, data }: { s: Styles; data: CVData }) {
         <View key={item.kind} style={{ flexDirection: "row", alignItems: "center" }}>
           {i > 0 ? <Text style={s.contactSep}>·</Text> : null}
           {item.href ? (
-            <Link src={item.href} style={s.contactLink}>{item.label}</Link>
+            <Link src={item.href} style={s.contactLink}><T roles={roles} st={s.contactLink}>{item.label}</T></Link>
           ) : (
-            <Text style={s.contactText}>{item.label}</Text>
+            <T roles={roles} st={s.contactText}>{item.label}</T>
           )}
         </View>
       ))}
@@ -383,6 +441,7 @@ function ContactLine({ s, data }: { s: Styles; data: CVData }) {
 
 export default function CVDocument({ data }: { data: CVData }) {
   const accent = data.accent;
+  const roles = makeFontRoles(cvNeedsBengaliFont(data));
   const s = makeStyles(accent);
   const name = data.fullName.trim() || "Your Name";
   const docTitle = `${name}${data.title.trim() ? ` — ${data.title.trim()}` : ""} — CV`;
@@ -396,41 +455,41 @@ export default function CVDocument({ data }: { data: CVData }) {
         <Page size="A4" style={s.modernPage}>
           <View style={s.sidebar} fixed>
             {photo ? <PdfImage src={photo} style={s.photoSidebar} cache /> : null}
-            <Text style={s.sidebarName}>{name}</Text>
-            {data.title.trim() ? <Text style={s.sidebarTitle}>{data.title}</Text> : null}
+            <T roles={roles} st={s.sidebarName}>{name}</T>
+            {data.title.trim() ? <T roles={roles} st={s.sidebarTitle}>{data.title}</T> : null}
             {contacts.length > 0 ? (
               <View style={s.sidebarSection}>
-                <SectionTitle s={s} light>{labels.contact}</SectionTitle>
+                <SectionTitle s={s} roles={roles} light>{labels.contact}</SectionTitle>
                 <View style={{ marginTop: 3 }}>
                   {contacts.map((item) =>
                     item.href ? (
-                      <Link key={item.kind} src={item.href} style={s.sidebarLink}>{item.label}</Link>
+                      <Link key={item.kind} src={item.href} style={s.sidebarLink}><T roles={roles} st={s.sidebarLink}>{item.label}</T></Link>
                     ) : (
-                      <Text key={item.kind} style={s.sidebarContactItem}>{item.label}</Text>
+                      <T key={item.kind} roles={roles} st={s.sidebarContactItem}>{item.label}</T>
                     ),
                   )}
                 </View>
               </View>
             ) : null}
             <View style={s.sidebarSection}>
-              <SkillsBlock s={s} data={data} light />
+              <SkillsBlock s={s} roles={roles} data={data} light />
             </View>
             {data.languages.length > 0 ? (
               <View style={s.sidebarSection}>
-                <LanguagesBlock s={s} data={data} light />
+                <LanguagesBlock s={s} roles={roles} data={data} light />
               </View>
             ) : null}
           </View>
           <View style={s.mainCol}>
             {data.summary.trim() ? (
               <View>
-                <SectionTitle s={s}>{labels.profile}</SectionTitle>
-                <Text style={s.summary}>{data.summary}</Text>
+                <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
+                <T roles={roles} st={s.summary}>{data.summary}</T>
               </View>
             ) : null}
-            <ExperienceBlock s={s} data={data} />
-            <EducationBlock s={s} data={data} />
-            <ProjectsBlock s={s} data={data} />
+            <ExperienceBlock s={s} roles={roles} data={data} />
+            <EducationBlock s={s} roles={roles} data={data} />
+            <ProjectsBlock s={s} roles={roles} data={data} />
           </View>
         </Page>
       </Document>
@@ -444,27 +503,27 @@ export default function CVDocument({ data }: { data: CVData }) {
         <Page size="A4" style={s.minPage}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
             <View style={{ flex: 1, paddingRight: 16 }}>
-              <Text style={s.minName}>{name}</Text>
-              {data.title.trim() ? <Text style={s.minTitle}>{data.title}</Text> : null}
-              {contacts ? <Text style={s.minContact}>{contacts}</Text> : null}
+              <T roles={roles} st={s.minName}>{name}</T>
+              {data.title.trim() ? <T roles={roles} st={s.minTitle}>{data.title}</T> : null}
+              {contacts ? <T roles={roles} st={s.minContact}>{contacts}</T> : null}
             </View>
             {photo ? <PdfImage src={photo} style={s.photoCircle} cache /> : null}
           </View>
           {data.summary.trim() ? (
             <View style={s.section}>
-              <SectionTitle s={s}>{labels.profile}</SectionTitle>
-              <Text style={s.minSummary}>{data.summary}</Text>
+              <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
+              <T roles={roles} st={s.minSummary}>{data.summary}</T>
             </View>
           ) : null}
-          <ExperienceBlock s={s} data={data} />
-          <EducationBlock s={s} data={data} />
-          <ProjectsBlock s={s} data={data} />
+          <ExperienceBlock s={s} roles={roles} data={data} />
+          <EducationBlock s={s} roles={roles} data={data} />
+          <ProjectsBlock s={s} roles={roles} data={data} />
           <View style={s.twoCol}>
             <View style={s.twoColLeft}>
-              <SkillsBlock s={s} data={data} />
+              <SkillsBlock s={s} roles={roles} data={data} />
             </View>
             <View style={s.twoColRight}>
-              <LanguagesBlock s={s} data={data} />
+              <LanguagesBlock s={s} roles={roles} data={data} />
             </View>
           </View>
         </Page>
@@ -488,28 +547,28 @@ export default function CVDocument({ data }: { data: CVData }) {
             }}
           >
             <View style={{ flex: 1, paddingRight: 16 }}>
-              <Text style={s.execName}>{name}</Text>
-              {data.title.trim() ? <Text style={s.execTitle}>{data.title}</Text> : null}
-              {contacts ? <Text style={s.minContact}>{contacts}</Text> : null}
+              <T roles={roles} st={s.execName}>{name}</T>
+              {data.title.trim() ? <T roles={roles} st={s.execTitle}>{data.title}</T> : null}
+              {contacts ? <T roles={roles} st={s.minContact}>{contacts}</T> : null}
             </View>
             {photo ? <PdfImage src={photo} style={[s.photoCircle, { borderWidth: 1.5, borderColor: accent }]} cache /> : null}
           </View>
           <View style={{ borderBottomWidth: 0.5, borderBottomColor: "#cbd5e1", marginTop: 3 }} />
           {data.summary.trim() ? (
             <View style={s.section}>
-              <SectionTitle s={s}>{labels.profile}</SectionTitle>
-              <Text style={s.minSummary}>{data.summary}</Text>
+              <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
+              <T roles={roles} st={s.minSummary}>{data.summary}</T>
             </View>
           ) : null}
-          <ExperienceBlock s={s} data={data} />
-          <EducationBlock s={s} data={data} />
-          <ProjectsBlock s={s} data={data} />
+          <ExperienceBlock s={s} roles={roles} data={data} />
+          <EducationBlock s={s} roles={roles} data={data} />
+          <ProjectsBlock s={s} roles={roles} data={data} />
           <View style={s.twoCol}>
             <View style={s.twoColLeft}>
-              <SkillsBlock s={s} data={data} />
+              <SkillsBlock s={s} roles={roles} data={data} />
             </View>
             <View style={s.twoColRight}>
-              <LanguagesBlock s={s} data={data} />
+              <LanguagesBlock s={s} roles={roles} data={data} />
             </View>
           </View>
         </Page>
@@ -527,27 +586,27 @@ export default function CVDocument({ data }: { data: CVData }) {
               <PdfImage src={photo} style={[s.photoCircle, { marginRight: 16, borderWidth: 2, borderColor: "#ffffff99" }]} cache />
             ) : null}
             <View style={{ flex: 1 }}>
-              <Text style={s.creativeName}>{name}</Text>
-              {data.title.trim() ? <Text style={s.creativeTitle}>{data.title}</Text> : null}
-              {contacts ? <Text style={s.creativeContact}>{contacts}</Text> : null}
+              <T roles={roles} st={s.creativeName}>{name}</T>
+              {data.title.trim() ? <T roles={roles} st={s.creativeTitle}>{data.title}</T> : null}
+              {contacts ? <T roles={roles} st={s.creativeContact}>{contacts}</T> : null}
             </View>
           </View>
           <View style={s.creativeBody}>
             {data.summary.trim() ? (
               <View>
-                <SectionTitle s={s}>{labels.profile}</SectionTitle>
-                <Text style={s.summary}>{data.summary}</Text>
+                <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
+                <T roles={roles} st={s.summary}>{data.summary}</T>
               </View>
             ) : null}
-            <ExperienceBlock s={s} data={data} />
-            <EducationBlock s={s} data={data} />
-            <ProjectsBlock s={s} data={data} />
+            <ExperienceBlock s={s} roles={roles} data={data} />
+            <EducationBlock s={s} roles={roles} data={data} />
+            <ProjectsBlock s={s} roles={roles} data={data} />
             <View style={s.twoCol}>
               <View style={s.twoColLeft}>
-                <SkillsBlock s={s} data={data} />
+                <SkillsBlock s={s} roles={roles} data={data} />
               </View>
               <View style={s.twoColRight}>
-                <LanguagesBlock s={s} data={data} />
+                <LanguagesBlock s={s} roles={roles} data={data} />
               </View>
             </View>
           </View>
@@ -572,31 +631,31 @@ export default function CVDocument({ data }: { data: CVData }) {
             }}
           >
             <View style={{ flex: 1, paddingRight: 12 }}>
-              <Text style={s.compactName}>{name}</Text>
-              {data.title.trim() ? <Text style={s.compactTitle}>{data.title}</Text> : null}
-              {contacts ? <Text style={s.compactContact}>{contacts}</Text> : null}
+              <T roles={roles} st={s.compactName}>{name}</T>
+              {data.title.trim() ? <T roles={roles} st={s.compactTitle}>{data.title}</T> : null}
+              {contacts ? <T roles={roles} st={s.compactContact}>{contacts}</T> : null}
             </View>
             {photo ? <PdfImage src={photo} style={s.photoSquare} cache /> : null}
           </View>
           {data.summary.trim() ? (
             <View style={{ marginTop: 11 }}>
-              <SectionTitle s={s}>{labels.profile}</SectionTitle>
-              <Text style={s.summary}>{data.summary}</Text>
+              <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
+              <T roles={roles} st={s.summary}>{data.summary}</T>
             </View>
           ) : null}
-          <ExperienceBlock s={s} data={data} />
-          <EducationBlock s={s} data={data} />
-          <ProjectsBlock s={s} data={data} />
+          <ExperienceBlock s={s} roles={roles} data={data} />
+          <EducationBlock s={s} roles={roles} data={data} />
+          <ProjectsBlock s={s} roles={roles} data={data} />
           {data.skills.length > 0 ? (
             <Text style={s.compactInline}>
-              <Text style={s.compactInlineStrong}>{`${labels.skills}: `}</Text>
-              {data.skills.join(" · ")}
+              <T roles={roles} st={s.compactInlineStrong}>{`${labels.skills}: `}</T>
+              <T roles={roles} st={s.compactInline}>{data.skills.join(" · ")}</T>
             </Text>
           ) : null}
           {data.languages.length > 0 ? (
             <Text style={s.compactInline}>
-              <Text style={s.compactInlineStrong}>{`${labels.languages}: `}</Text>
-              {data.languages.join(" · ")}
+              <T roles={roles} st={s.compactInlineStrong}>{`${labels.languages}: `}</T>
+              <T roles={roles} st={s.compactInline}>{data.languages.join(" · ")}</T>
             </Text>
           ) : null}
         </Page>
@@ -609,25 +668,25 @@ export default function CVDocument({ data }: { data: CVData }) {
       <Page size="A4" style={s.proPage}>
         <View style={s.proHeader}>
           {photo ? <PdfImage src={photo} style={[s.photoCircle, { marginBottom: 8 }]} cache /> : null}
-          <Text style={s.proName}>{name}</Text>
-          {data.title.trim() ? <Text style={s.proTitle}>{data.title}</Text> : null}
-          <ContactLine s={s} data={data} />
+          <T roles={roles} st={s.proName}>{name}</T>
+          {data.title.trim() ? <T roles={roles} st={s.proTitle}>{data.title}</T> : null}
+          <ContactLine s={s} roles={roles} data={data} />
         </View>
         {data.summary.trim() ? (
           <View style={s.section}>
-            <SectionTitle s={s} center>{labels.profile}</SectionTitle>
-            <Text style={s.proSummary}>{data.summary}</Text>
+            <SectionTitle s={s} roles={roles} center>{labels.profile}</SectionTitle>
+            <T roles={roles} st={s.proSummary}>{data.summary}</T>
           </View>
         ) : null}
-        <ExperienceBlock s={s} data={data} />
-        <EducationBlock s={s} data={data} />
-        <ProjectsBlock s={s} data={data} />
+        <ExperienceBlock s={s} roles={roles} data={data} />
+        <EducationBlock s={s} roles={roles} data={data} />
+        <ProjectsBlock s={s} roles={roles} data={data} />
         <View style={s.twoCol}>
           <View style={s.twoColLeft}>
-            <SkillsBlock s={s} data={data} />
+            <SkillsBlock s={s} roles={roles} data={data} />
           </View>
           <View style={s.twoColRight}>
-            <LanguagesBlock s={s} data={data} />
+            <LanguagesBlock s={s} roles={roles} data={data} />
           </View>
         </View>
       </Page>

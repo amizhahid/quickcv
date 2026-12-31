@@ -3,6 +3,8 @@ import CVDocument from "@/lib/pdf/CVDocument";
 import { pdfFilename } from "@/lib/download-pdf";
 import { isPdfRateLimited } from "@/lib/pdf-rate-limit";
 import { sanitizeCVData, type CVData } from "@/lib/cv";
+import { cvNeedsBengaliFont, registerPdfFonts } from "@/lib/pdf/fonts";
+import { renderWithLogicalText } from "@/lib/pdf/actual-text";
 
 const MAX_BODY_BYTES = 1_000_000;
 const MAX_CONCURRENT_RENDERS = 3;
@@ -79,7 +81,13 @@ export async function POST(request: Request) {
 
   activeRenders += 1;
   try {
-    const buffer = await renderToBuffer(CVDocument({ data }));
+    let buffer: Buffer;
+    if (cvNeedsBengaliFont(data)) {
+      await registerPdfFonts();
+      buffer = await renderWithLogicalText(() => renderToBuffer(CVDocument({ data })));
+    } else {
+      buffer = await renderToBuffer(CVDocument({ data }));
+    }
     const filename = pdfFilename(data);
     return new Response(new Uint8Array(buffer), {
       headers: {
