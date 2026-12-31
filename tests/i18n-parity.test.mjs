@@ -106,6 +106,8 @@ test("translated guide bodies are complete and preserve section counts", () => {
 test("all 20 example CVs have complete localized content in all five languages", () => {
   const expectedSlugs = ["marketing","teacher","developer","administrator","designer","sales","nurse","accountant","engineer","customer-service","student","receptionist","manager","driver","chef","electrician","cashier","security-guard","hairdresser","project-manager"];
   const expectedProjectCounts = { marketing:1, developer:2, designer:1, student:1, "project-manager":1 };
+  const expectedSkillCounts = { marketing:8, teacher:6, developer:9, administrator:7, designer:7, sales:6, nurse:7, accountant:7, engineer:7, "customer-service":6, student:7, receptionist:6, manager:6, driver:6, chef:7, electrician:7, cashier:6, "security-guard":6, hairdresser:6, "project-manager":6 };
+  const expectedLanguageCounts = { marketing:3, teacher:4, developer:2, administrator:2, designer:3, sales:3, nurse:3, accountant:2, engineer:3, "customer-service":4, student:2, receptionist:4, manager:2, driver:2, chef:3, electrician:2, cashier:2, "security-guard":3, hairdresser:3, "project-manager":3 };
   for (const lang of ["pt","es","fr","bn"]) {
     const translations = EXAMPLE_TRANSLATIONS[lang];
     assert.deepEqual(Object.keys(translations).sort(), [...expectedSlugs].sort(), `example coverage differs in ${lang}`);
@@ -114,6 +116,8 @@ test("all 20 example CVs have complete localized content in all five languages",
       assert.ok(item.job.trim() && item.summary.trim(), `${slug} has empty title/summary in ${lang}`);
       assert.ok(item.skills.length > 0 && item.skills.every((x) => x.trim()), `${slug} has empty skills in ${lang}`);
       assert.ok(item.languages.length > 0 && item.languages.every((x) => x.trim()), `${slug} has empty language labels in ${lang}`);
+      assert.equal(item.skills.length, expectedSkillCounts[slug], `${slug} skill count differs in ${lang}`);
+      assert.equal(item.languages.length, expectedLanguageCounts[slug], `${slug} language count differs in ${lang}`);
       assert.equal(item.roles.length, 2, `${slug} experience count differs in ${lang}`);
       assert.ok(item.roles.every((x) => x.trim()), `${slug} has empty experience content in ${lang}`);
       assert.ok(item.degree.trim() && item.field.trim() && item.education.trim(), `${slug} has empty education content in ${lang}`);
