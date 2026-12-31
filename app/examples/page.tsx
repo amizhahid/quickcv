@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ScaledPreview from "@/components/ScaledPreview";
-import { JOB_EXAMPLES } from "@/lib/examples";
+import { getJobExample, JOB_EXAMPLES } from "@/lib/examples";
 import { useLanguage } from "@/components/LanguageProvider";
 import { EXAMPLES_INDEX_STRINGS, EXAMPLE_CARD_STRINGS } from "@/lib/i18n";
 
@@ -20,7 +20,7 @@ export default function ExamplesPage() {
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {JOB_EXAMPLES.map((ex) => (
             <article key={ex.slug} className="flex flex-col overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(25,39,75,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-xl">
-              <ScaledPreview data={ex.data} heightClass="h-[240px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
+              <ScaledPreview data={getJobExample(ex.slug, lang)?.data ?? ex.data} heightClass="h-[240px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
               <div className="flex flex-1 flex-col p-5">
                 <h2 className="text-lg font-bold">{cards[ex.slug as keyof typeof cards].title}</h2>
                 <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-slate-600">{cards[ex.slug as keyof typeof cards].description}</p>
