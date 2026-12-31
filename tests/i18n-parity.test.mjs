@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { UI_LANGUAGES, UI_STRINGS, SITE_CHROME_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLES_INDEX_STRINGS, GUIDES_INDEX_STRINGS, PRICING_STRINGS, ATS_PAGE_STRINGS, ATS_TOOL_STRINGS, CONTACT_PAGE_STRINGS, LOGIN_STRINGS, WAITLIST_STRINGS, DASHBOARD_STRINGS, LEGAL_STRINGS } from "../lib/i18n.ts";
+import { UI_LANGUAGES, UI_STRINGS, SITE_CHROME_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLES_INDEX_STRINGS, GUIDES_INDEX_STRINGS, EXAMPLE_CARD_STRINGS, GUIDE_CARD_STRINGS, PRICING_STRINGS, ATS_PAGE_STRINGS, ATS_TOOL_STRINGS, CONTACT_PAGE_STRINGS, LOGIN_STRINGS, WAITLIST_STRINGS, DASHBOARD_STRINGS, LEGAL_STRINGS } from "../lib/i18n.ts";
 
 const languages = UI_LANGUAGES.map(({ id }) => id);
 
@@ -53,3 +53,12 @@ for (const [name, dictionary] of Object.entries({
     assertDictionaryParity(name, dictionary);
   });
 }
+
+test("example card translations cover all 20 slugs in all supported languages", () => {
+  assertDictionaryParity("EXAMPLE_CARD_STRINGS", EXAMPLE_CARD_STRINGS);
+  for (const lang of languages) assert.equal(Object.keys(EXAMPLE_CARD_STRINGS[lang]).length, 20);
+});
+test("guide card translations cover every guide and include localized read-time labels", () => {
+  assertDictionaryParity("GUIDE_CARD_STRINGS", GUIDE_CARD_STRINGS);
+  for (const lang of languages) assert.equal(Object.keys(GUIDE_CARD_STRINGS[lang]).length, 7);
+});
