@@ -4,32 +4,36 @@ import { JOB_EXAMPLES } from "@/lib/examples";
 import { GUIDES } from "@/lib/guides";
 
 const BASE = "https://quickcv.cv";
+const LAST_MODIFIED = new Date("2026-12-31T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: `${BASE}/`, changeFrequency: "weekly", priority: 1 },
-    { url: `${BASE}/templates`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 1 },
+    { url: `${BASE}/templates`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.9 },
     ...TEMPLATE_IDS.map((id) => ({
       url: `${BASE}/templates/${id}`,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    { url: `${BASE}/examples`, changeFrequency: "weekly" as const, priority: 0.85 },
+    { url: `${BASE}/examples`, lastModified: LAST_MODIFIED, changeFrequency: "weekly" as const, priority: 0.85 },
     ...JOB_EXAMPLES.map((e) => ({
       url: `${BASE}/examples/${e.slug}`,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),
-    { url: `${BASE}/guides`, changeFrequency: "weekly" as const, priority: 0.85 },
+    { url: `${BASE}/guides`, lastModified: LAST_MODIFIED, changeFrequency: "weekly" as const, priority: 0.85 },
     ...GUIDES.map((g) => ({
       url: `${BASE}/guides/${g.slug}`,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    { url: `${BASE}/ats`, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/pricing`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/privacy`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/terms`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/contact`, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${BASE}/ats`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/pricing`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/privacy`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/terms`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/contact`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.4 },
   ];
 }
