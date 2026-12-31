@@ -433,7 +433,7 @@ export function localizedExampleData(slug: string, lang: UiLang, base: CVData): 
   if (lang === "en") return base;
   const t = DATA[lang]?.[slug];
   if (!t) return base;
-  const experience = base.experience.map((item, i) => ({ ...item, role: t.roles[i]?.split("\n")[0] ? item.role : item.role, description: t.roles[i] ?? item.description }));
+  const experience = base.experience.map((item, i) => ({ ...item, role: ROLE_TITLES[lang]?.[slug]?.[i] ?? item.role, description: t.roles[i] ?? item.description }));
   const education = base.education.map((item) => ({ ...item, degree: t.degree || item.degree, field: t.field || item.field, description: t.education || item.description }));
   const projects = base.projects.map((item, i) => ({ ...item, description: t.projects?.[i] ?? item.description }));
   return { ...base, title: t.job, summary: t.summary, skills: t.skills, languages: t.languages, experience, education, projects };
