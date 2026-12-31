@@ -21,7 +21,7 @@ export async function generateMetadata({
   return {
     title,
     description: tpl.seoDescription,
-    alternates: { canonical: `/templates/${tpl.id}` },
+    alternates: { canonical: `https://quickcv.cv/templates/${tpl.id}` },
     openGraph: {
       title,
       description: tpl.seoDescription,
