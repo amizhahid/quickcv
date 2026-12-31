@@ -959,6 +959,23 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
   },
 };
 
+
+export const EXAMPLES_INDEX_STRINGS = {
+  en: { eyebrow:"CV examples by job", title:"CV examples you can edit as your own", intro:"Pick the example closest to your job, open it in the builder, and replace the words with yours. Download a clean one-page PDF when you’re done — free, no signup.", edit:"Edit this CV", view:"View example", ctaTitle:"Your job not listed?", ctaBody:"Start from a template instead — Professional is safe for every industry, and you can switch styles anytime.", ctaButton:"Browse CV templates" },
+  pt: { eyebrow:"Exemplos de CV por profissão", title:"Exemplos de CV para adaptar", intro:"Escolha o exemplo mais próximo da sua profissão, abra-o no editor e substitua o texto pelo seu. No final, descarregue um PDF de uma página — grátis e sem registo.", edit:"Editar este CV", view:"Ver exemplo", ctaTitle:"A sua profissão não está na lista?", ctaBody:"Comece por um modelo — o Profissional adapta-se a qualquer setor e pode mudar de estilo quando quiser.", ctaButton:"Ver modelos de CV" },
+  es: { eyebrow:"Ejemplos de CV por empleo", title:"Ejemplos de CV que puedes adaptar", intro:"Elige el ejemplo más parecido a tu trabajo, ábrelo en el editor y sustituye el texto por el tuyo. Descarga un PDF limpio de una página — gratis y sin registro.", edit:"Editar este CV", view:"Ver ejemplo", ctaTitle:"¿Tu empleo no aparece?", ctaBody:"Empieza con una plantilla: Profesional sirve para cualquier sector y puedes cambiar de estilo cuando quieras.", ctaButton:"Ver plantillas de CV" },
+  fr: { eyebrow:"Exemples de CV par métier", title:"Des exemples de CV à personnaliser", intro:"Choisissez l’exemple le plus proche de votre métier, ouvrez-le dans l’éditeur et remplacez le texte par le vôtre. Téléchargez ensuite un PDF d’une page, gratuitement et sans inscription.", edit:"Modifier ce CV", view:"Voir l’exemple", ctaTitle:"Votre métier n’est pas listé ?", ctaBody:"Commencez par un modèle : Professionnel convient à tous les secteurs et vous pouvez changer de style à tout moment.", ctaButton:"Voir les modèles de CV" },
+  bn: { eyebrow:"পেশাভিত্তিক CV উদাহরণ", title:"নিজের মতো করে সম্পাদনা করার CV উদাহরণ", intro:"আপনার কাজের সঙ্গে সবচেয়ে মেলে এমন উদাহরণ বেছে বিল্ডারে খুলুন, তারপর নিজের তথ্য দিয়ে লেখা বদলান। শেষে বিনামূল্যে এক পৃষ্ঠার PDF ডাউনলোড করুন—সাইন-আপ লাগবে না।", edit:"এই CV সম্পাদনা করুন", view:"উদাহরণ দেখুন", ctaTitle:"আপনার পেশা তালিকায় নেই?", ctaBody:"একটি টেমপ্লেট দিয়ে শুরু করুন—পেশাদার টেমপ্লেট সব ক্ষেত্রের জন্য উপযোগী, চাইলে যেকোনো সময় স্টাইল বদলাতে পারবেন।", ctaButton:"CV টেমপ্লেট দেখুন" },
+} as const;
+
+export const GUIDES_INDEX_STRINGS = {
+  en: { eyebrow:"CV guides", title:"Write a CV that gets interviews", intro:"Short, practical guides with copy-paste formulas and real examples. Read one, then open the builder.", read:"Read the guide", ctaTitle:"Ready to write yours?", ctaBody:"Start from a template or a job example — download the PDF free.", build:"Build my CV", examples:"See examples" },
+  pt: { eyebrow:"Guias de CV", title:"Crie um CV que consiga entrevistas", intro:"Guias curtos e práticos, com fórmulas prontas a usar e exemplos reais. Leia um e abra o editor.", read:"Ler o guia", ctaTitle:"Pronto para criar o seu?", ctaBody:"Comece por um modelo ou exemplo profissional — descarregue o PDF grátis.", build:"Criar o meu CV", examples:"Ver exemplos" },
+  es: { eyebrow:"Guías de CV", title:"Escribe un CV que consiga entrevistas", intro:"Guías breves y prácticas con fórmulas listas para copiar y ejemplos reales. Lee una y abre el editor.", read:"Leer la guía", ctaTitle:"¿Listo para crear el tuyo?", ctaBody:"Empieza con una plantilla o un ejemplo de empleo y descarga el PDF gratis.", build:"Crear mi CV", examples:"Ver ejemplos" },
+  fr: { eyebrow:"Guides CV", title:"Rédigez un CV qui décroche des entretiens", intro:"Des guides courts et pratiques, avec des formules à copier et de vrais exemples. Lisez-en un, puis ouvrez l’éditeur.", read:"Lire le guide", ctaTitle:"Prêt à créer le vôtre ?", ctaBody:"Commencez par un modèle ou un exemple de métier — PDF gratuit à télécharger.", build:"Créer mon CV", examples:"Voir les exemples" },
+  bn: { eyebrow:"CV গাইড", title:"এমন CV লিখুন যা ইন্টারভিউ এনে দেয়", intro:"কপি করার মতো ফর্মুলা ও বাস্তব উদাহরণসহ ছোট, ব্যবহারিক গাইড। একটি পড়ুন, তারপর বিল্ডার খুলুন।", read:"গাইড পড়ুন", ctaTitle:"নিজের CV লিখতে প্রস্তুত?", ctaBody:"টেমপ্লেট বা পেশার উদাহরণ দিয়ে শুরু করুন—PDF বিনামূল্যে ডাউনলোড করুন।", build:"আমার CV তৈরি করুন", examples:"উদাহরণ দেখুন" },
+} as const;
+
 export const SITE_CHROME_STRINGS = {
   "en": {
     "how": "How it works",
