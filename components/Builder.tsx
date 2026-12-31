@@ -516,9 +516,9 @@ export default function Builder() {
         <div className="space-y-5">
           {/* Job preset */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
-            <h2 className="font-bold text-slate-900">Start from a job</h2>
+            <h2 className="font-bold text-slate-900">{BUILDER_STRINGS[lang].startJob}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
-              Load a tailored example for your role, then make it yours — title, summary, skills and bullets included.
+              {BUILDER_STRINGS[lang].startJobHint}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <select
@@ -527,7 +527,7 @@ export default function Builder() {
                 onChange={(e) => setPresetSlug(e.target.value)}
                 className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-base text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
               >
-                <option value="">Choose a job…</option>
+                <option value="">{BUILDER_STRINGS[lang].chooseJob}</option>
                 {JOB_EXAMPLES.map((ex) => (
                   <option key={ex.slug} value={ex.slug}>{exampleCards[ex.slug as keyof typeof exampleCards].title}</option>
                 ))}
@@ -561,7 +561,7 @@ export default function Builder() {
                   <option key={l.id} value={l.id}>{l.label}</option>
                 ))}
               </select>
-              <span className="text-xs text-slate-400">Interface + CV headings</span>
+              <span className="text-xs text-slate-400">{BUILDER_STRINGS[lang].interfaceCv}</span>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {TEMPLATES.map((tpl) => (
@@ -593,9 +593,9 @@ export default function Builder() {
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.cloudTitle}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
-              With a free account, save this CV online and share a clean link like{" "}
+              {BUILDER_STRINGS[lang].withFree}{" "}
               <span className="font-mono font-semibold text-indigo-600">quickcv.cv/c/{effectiveSlug}</span>.
-              Guests can still use Share/Download below without an account.
+              {BUILDER_STRINGS[lang].guestShare}
             </p>
             <label className={labelCls} htmlFor="cloudSlug">{t.shortLinkSlug}</label>
             <div className="flex items-center gap-2">
@@ -616,8 +616,7 @@ export default function Builder() {
                 className="mt-0.5 h-4 w-4 shrink-0 accent-indigo-600"
               />
               <span>
-                <strong className="font-semibold text-slate-800">Public link</strong> — anyone with the short link can view
-                this CV. Untick to keep it private (only you, signed in, can open it).
+                <strong className="font-semibold text-slate-800">{BUILDER_STRINGS[lang].publicLink}</strong> — {BUILDER_STRINGS[lang].publicHint}
               </span>
             </label>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -642,19 +641,19 @@ export default function Builder() {
             )}
             {isSupabaseConfigured && !user && (
               <p className="mt-3 text-sm text-slate-600">
-                <Link href="/login" className="font-semibold text-indigo-600 hover:text-indigo-500">Sign in / create a free account</Link>{" "}
-                to enable cloud saving.
+                <Link href="/login" className="font-semibold text-indigo-600 hover:text-indigo-500">{BUILDER_STRINGS[lang].signInCreate}</Link>{" "}
+                {BUILDER_STRINGS[lang].enableCloud}
               </p>
             )}
             {user && (
               <p className="mt-3 text-sm text-slate-600">
-                Signed in as <span className="font-medium text-slate-800">{user.email}</span> —{" "}
-                <Link href="/dashboard" className="font-semibold text-indigo-600 hover:text-indigo-500">open your Dashboard</Link>{" "}
-                to manage all saved CVs.
+                {BUILDER_STRINGS[lang].signedInAs} <span className="font-medium text-slate-800">{user.email}</span> —{" "}
+                <Link href="/dashboard" className="font-semibold text-indigo-600 hover:text-indigo-500">{BUILDER_STRINGS[lang].openDashboard}</Link>{" "}
+                {BUILDER_STRINGS[lang].manageSaved}
               </p>
             )}
             {!isSupabaseConfigured && (
-              <p className="mt-3 text-sm text-slate-500">Cloud accounts are being connected — the builder works fully as a guest meanwhile.</p>
+              <p className="mt-3 text-sm text-slate-500">{BUILDER_STRINGS[lang].cloudUnavailable}</p>
             )}
           </section>
 
@@ -846,7 +845,7 @@ export default function Builder() {
                       <div><label className={labelCls} htmlFor={`edu-end-${e.id}`}>{t.endYear}</label><input id={`edu-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("education", e.id, { end: ev.target.value })} placeholder={t.endYear} /></div>
                     </div>
                   </div>
-                  <label className={`${labelCls} mt-2`} htmlFor={`edu-description-${e.id}`}>{t.educationNotes}</label><textarea id={`edu-description-${e.id}`} rows={2} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("education", e.id, { description: ev.target.value })} placeholder="Optional notes (thesis, honours…)" />
+                  <label className={`${labelCls} mt-2`} htmlFor={`edu-description-${e.id}`}>{t.educationNotes}</label><textarea id={`edu-description-${e.id}`} rows={2} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("education", e.id, { description: ev.target.value })} placeholder={lang === "bn" ? "ঐচ্ছিক নোট (থিসিস, সম্মাননা…)" : lang === "pt" ? "Notas opcionais (tese, distinções…)" : lang === "es" ? "Notas opcionales (tesis, honores…)" : lang === "fr" ? "Notes facultatives (mémoire, distinctions…)" : "Optional notes (thesis, honours…)"} />
                   <button onClick={() => removeItem("education", e.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
                     <Trash2 size={14} /> {t.remove}
                   </button>
@@ -911,16 +910,15 @@ export default function Builder() {
               </div>
             </div>
             <p className="mt-3 text-xs text-slate-500">
-              Your draft auto-saves in this browser. Use <strong>Sample</strong> to refill the example, <strong>Clear</strong> to start blank.
+              {BUILDER_STRINGS[lang].autoSaveNote}
             </p>
           </section>
 
           {/* ATS Match */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
-            <h2 className="font-bold text-slate-900">ATS Match</h2>
+            <h2 className="font-bold text-slate-900">{BUILDER_STRINGS[lang].atsTitle}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
-              Paste a job description and we’ll score how well your CV matches it — keywords, sections and specific fixes.
-              Nothing leaves your browser.
+              {BUILDER_STRINGS[lang].atsIntro}
             </p>
             <textarea
               id="jdText"
@@ -936,7 +934,7 @@ export default function Builder() {
               </div>
             ) : (
               <p className="mt-3 text-xs text-slate-400">
-                Add a few sentences of the job advert to see your match score. Longer adverts give a more accurate result.
+                {BUILDER_STRINGS[lang].atsEmpty}
               </p>
             )}
           </section>
@@ -963,7 +961,7 @@ export default function Builder() {
           </p>
           <div className="print:hidden mx-auto mt-5 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm">
             <div className="flex items-baseline justify-between">
-              <h3 className="font-bold text-slate-900">Resume Score</h3>
+              <h3 className="font-bold text-slate-900">{BUILDER_STRINGS[lang].resumeScore}</h3>
               <span className={`text-xl font-bold ${score >= 80 ? "text-emerald-600" : score >= 50 ? "text-amber-600" : "text-rose-600"}`}>
                 {score}%
               </span>
@@ -982,7 +980,7 @@ export default function Builder() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-slate-400">Tip: paste a job advert into “ATS Match” (left column) for keyword-level fixes.</p>
+            <p className="mt-3 text-xs text-slate-400">{BUILDER_STRINGS[lang].scoreTip}</p>
           </div>
         </div>
       </main>
