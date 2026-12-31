@@ -121,7 +121,7 @@ export default function Builder() {
     }
 
     // Job example deep link: /builder?example=marketing (from /examples pages)
-    const example = params.get("example") ? getJobExample(params.get("example")!) : undefined;
+    const example = params.get("example") ? getJobExample(params.get("example")!, storedLang ?? lang) : undefined;
     if (example) {
       setData(withLang(validTpl ? { ...example.data, template: validTpl, ...accentPatch } : { ...example.data, ...accentPatch }));
       setLoaded(true);
@@ -304,7 +304,7 @@ export default function Builder() {
   }
 
   function loadPreset() {
-    const ex = getJobExample(presetSlug);
+    const ex = getJobExample(presetSlug, lang);
     if (!ex) return;
     const hasContent = Boolean(data.fullName.trim() || data.title.trim() || data.email.trim() || data.phone.trim() || data.location.trim() || data.website.trim() || data.summary.trim() || data.skills.length || data.languages.length || data.experience.some((e) => Object.values(e).some((v) => typeof v === "string" && v.trim())) || data.education.some((e) => Object.values(e).some((v) => typeof v === "string" && v.trim())) || data.projects.some((p) => Object.values(p).some((v) => typeof v === "string" && v.trim())) || data.photo);
     if (hasContent && !window.confirm(t.confirmExample.replace("{job}", exampleCards[ex.slug as keyof typeof exampleCards].title))) return;
