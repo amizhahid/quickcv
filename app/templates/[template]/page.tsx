@@ -21,13 +21,14 @@ export async function generateMetadata({
   return {
     title,
     description: tpl.seoDescription,
-    alternates: { canonical: `/templates/${tpl.id}` },
+    alternates: { canonical: `https://quickcv.cv/templates/${tpl.id}` },
     openGraph: {
       title,
       description: tpl.seoDescription,
       url: `/templates/${tpl.id}`,
       type: "website",
     },
+    twitter: { card: "summary_large_image", title, description: tpl.seoDescription, images: ["/opengraph-image"] },
   };
 }
 

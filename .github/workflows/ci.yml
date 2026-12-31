@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, i18n/example-content]
   push:
-    branches: [main]
+    branches: [main, seo/technical-pack]
 
 permissions:
   contents: read

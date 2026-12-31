@@ -28,20 +28,22 @@ const bengali = Noto_Sans_Bengali({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://quickcv.cv"),
-  title: "QuickCV.cv — Create, Share & Download Your CV",
+  title: "Free CV Maker Online — No Signup, PDF Download | QuickCV.cv",
   description:
-    "Build a professional CV online in minutes: live preview, free PDF download and a shareable link. No signup needed. Templates for every job.",
+    "Create a professional CV for free with no signup. Choose a template, edit your resume, and download a clean PDF with no watermark in minutes.",
   keywords: ["cv builder", "create cv online", "cv templates", "download cv pdf", "curriculum vitae", "quickcv"],
   openGraph: {
     title: "QuickCV.cv — Create, Share & Download Your CV",
     description:
-      "Build a professional CV in minutes. Free PDF download, shareable links, no signup. Your next job starts here.",
-    url: "https://quickcv.cv",
+      "Make a professional CV online for free. Edit your details, choose from six templates, and download a PDF with no signup or watermark.",
+    url: "https://quickcv.cv/",
+    images: ["/opengraph-image"],
     siteName: "QuickCV.cv",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/og-image.png"],
     title: "QuickCV.cv — Create, Share & Download Your CV",
     description: "Build a professional CV in minutes. Free PDF download and shareable links.",
   },

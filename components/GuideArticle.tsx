@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, Clock } from "lucide-react";
 import { GUIDES, getGuide } from "@/lib/guides";
 import { useLanguage } from "@/components/LanguageProvider";
-import { GUIDE_CARD_STRINGS } from "@/lib/i18n";
+import { EXAMPLE_CARD_STRINGS, GUIDE_CARD_STRINGS } from "@/lib/i18n";
 
 const UI = {
   en: { home:"Home", guides:"CV Guides", author:"QuickCV.cv guides", faq:"Frequently asked questions", practice:"Put this into practice — free", practiceBody:"Open the builder, apply the guide, download your PDF.", build:"Build my CV", examples:"See examples", more:"More guides" },
@@ -22,6 +22,19 @@ export default function GuideArticle({ slug }: { slug: string }) {
   const body = lang === "en" ? guide : (guide.bodyTranslations?.[lang] ?? guide);
   const card = GUIDE_CARD_STRINGS[lang][slug as keyof typeof GUIDE_CARD_STRINGS.en];
   const others = GUIDES.filter((g) => g.slug !== guide.slug);
+  const relatedByGuide: Record<string, string[]> = {
+    "cv-summary": ["marketing", "teacher", "developer"],
+    "ats-keywords": ["developer", "marketing", "accountant"],
+    "one-page-cv": ["manager", "student", "driver"],
+    "cover-letter": ["student", "marketing", "sales"],
+    "cv-mistakes": ["teacher", "accountant", "administrator"],
+    "career-change-cv": ["manager", "electrician", "nurse"],
+    "no-experience-cv": ["student", "receptionist", "cashier"],
+  };
+  const relatedExamples = (relatedByGuide[slug] ?? ["student", "developer"]).map((exampleSlug) => ({
+    slug: exampleSlug,
+    title: EXAMPLE_CARD_STRINGS[lang][exampleSlug as keyof typeof EXAMPLE_CARD_STRINGS.en].title,
+  }));
   const title = card.title;
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
@@ -55,7 +68,7 @@ export default function GuideArticle({ slug }: { slug: string }) {
         <p className="mx-auto mt-2 max-w-md text-indigo-100">{t.practiceBody}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href="/builder" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">{t.build} <ArrowRight size={18} /></Link>
-          <Link href="/examples" className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">{t.examples}</Link>
+          <Link href="/examples" className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">{t.examples}</Link><Link href="/templates" className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Free CV templates</Link>
         </div>
       </div>
       <section className="mt-14">
