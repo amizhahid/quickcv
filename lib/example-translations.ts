@@ -7,7 +7,7 @@ type LocaleExample = {
   projects?: string[]; projectNames?: string[];
 };
 
-const DATA: Record<Exclude<UiLang,"en">, Record<string,LocaleExample>> = {
+export const EXAMPLE_TRANSLATIONS: Record<Exclude<UiLang,"en">, Record<string,LocaleExample>> = {
 pt:{
 marketing:{job:"Especialista de Marketing",summary:"Especialista de marketing com mais de 4 anos a desenvolver marcas locais através das redes sociais, conteúdos e email. Transformo orçamentos reduzidos em envolvimento e vendas mensuráveis, com criatividade e dentro dos prazos.",skills:["Redes sociais","Marketing de conteúdo","SEO","Google Analytics","Canva","Redação publicitária","Anúncios Meta","Marketing por email"],languages:["Português (nativo)","Inglês (fluente)","Francês (básico)"],roles:["Aumentei o envolvimento no Instagram em 80% em 6 meses\nGeri campanhas pagas com ROAS médio de 3×\nConteúdo semanal no blogue aumentou o tráfego orgânico em 45%","Apoiei promoções sazonais e eventos na loja\nAumentei a lista de emails para mais de 2.000 subscritores"],degree:"",field:"",education:""},
 teacher:{job:"Professor",summary:"Professor do ensino básico com 6 anos de experiência a desenvolver competências de leitura, escrita e matemática. Reconhecido por aulas pacientes e estruturadas e por uma comunicação próxima com as famílias.",skills:["Planificação de aulas","Gestão de sala de aula","Literacia inicial","Avaliação","Comunicação com famílias","Educação inclusiva"],languages:["Português (nativo)","Crioulo cabo-verdiano (nativo)","Inglês (fluente)","Francês (básico)"],roles:["Aumentei a taxa de aprovação em leitura no 3.º ano de 62% para 81%\nCriei grupos diários de fonética; os alunos com mais dificuldades recuperaram num período\nEnviei atualizações semanais aos pais por caderno e reuniões","Apoiei aulas de turmas com 28 alunos\nConduzi atividades de recuperação de matemática em pequenos grupos"],degree:"Licenciatura",field:"Educação Básica",education:"Tese final: fluência de leitura inicial em salas de aula multilingues."},
@@ -431,7 +431,7 @@ const ROLE_TITLES: Record<Exclude<UiLang,"en">, Record<string,string[]>> = {
 
 export function localizedExampleData(slug: string, lang: UiLang, base: CVData): CVData {
   if (lang === "en") return base;
-  const t = DATA[lang]?.[slug];
+  const t = EXAMPLE_TRANSLATIONS[lang]?.[slug];
   if (!t) return base;
   const experience = base.experience.map((item, i) => ({ ...item, role: ROLE_TITLES[lang]?.[slug]?.[i] ?? item.role, description: t.roles[i] ?? item.description }));
   const education = base.education.map((item) => ({ ...item, degree: t.degree || item.degree, field: t.field || item.field, description: t.education || item.description }));
