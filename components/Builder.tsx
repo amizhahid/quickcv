@@ -595,7 +595,7 @@ export default function Builder() {
             <h2 className="font-bold text-slate-900">{t.cloudTitle}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
               {BUILDER_STRINGS[lang].withFree}
-              <span className="font-mono font-semibold text-indigo-600">quickcv.cv/c/{effectiveSlug}</span>.
+              <span className="font-mono font-semibold text-indigo-600">quickcv.cv/c/{effectiveSlug}</span>.{" "}
               {BUILDER_STRINGS[lang].guestShare}
             </p>
             <label className={labelCls} htmlFor="cloudSlug">{t.shortLinkSlug}</label>
