@@ -836,6 +836,853 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
   },
 };
 
+export interface TemplatePageStrings {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  useTemplate: string;
+  viewDetails: string;
+  popularStyles: string;
+  popularStylesIntro: string;
+  unsureTitle: string;
+  unsureBody: string;
+  buildCta: string;
+  presets: string[];
+  templates: Record<string, { name: string; description: string; bestFor: string[] }>;
+}
+
+export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
+  en: {
+    eyebrow: "Free CV templates",
+    title: "CV templates for every job — download free as PDF",
+    intro: "Six templates, ten accent colours and an optional photo. Every template generates a clean one-page A4 PDF — no signup, no watermark. Switch anytime; your words stay the same.",
+    useTemplate: "Use this template",
+    viewDetails: "View details",
+    popularStyles: "Popular styles",
+    popularStylesIntro: "Every template × colour combination is one click away in the builder. Start with a preset, change anything later.",
+    unsureTitle: "Not sure which template fits?",
+    unsureBody: "Start with Professional — it’s safe everywhere. You can switch templates anytime without retyping a word.",
+    buildCta: "Build my CV — it’s free",
+    presets: ["Professional · Navy", "Modern · Royal Blue", "Creative · Burgundy", "Executive · Bronze", "Minimal · Slate", "Compact · Teal"],
+    templates: {
+      professional: { name: "Professional", description: "Classic, centered header. Safe for any industry and ATS-friendly.", bestFor: ["Corporate roles", "Finance & administration", "First CVs"] },
+      modern: { name: "Modern", description: "Coloured sidebar layout. Bold, contemporary, great for tech & marketing.", bestFor: ["Tech & startups", "Marketing", "Designers"] },
+      minimal: { name: "Minimal", description: "Lots of whitespace, clean typography. Understated and elegant.", bestFor: ["Experienced professionals", "Academia", "Consultants"] },
+      executive: { name: "Executive", description: "Serif elegance with fine rules and generous spacing. Boardroom-ready.", bestFor: ["Managers & senior roles", "Finance & law", "Senior leadership"] },
+      creative: { name: "Creative", description: "Bold coloured header band. Great for design, marketing and portfolios.", bestFor: ["Design & portfolios", "Marketing & social media", "Media & content"] },
+      compact: { name: "Compact", description: "Dense single-column layout that fits more on one page. Fully ATS-safe text.", bestFor: ["ATS applications", "Long work histories", "One-page constraints"] },
+    },
+  },
+  pt: {
+    eyebrow: "Modelos de CV gratuitos",
+    title: "Modelos de CV para todas as profissões — descarregue grátis em PDF",
+    intro: "Seis modelos, dez cores de destaque e uma fotografia opcional. Cada modelo cria um PDF A4 de uma página, sem registo nem marca de água. Mude quando quiser; o texto mantém-se.",
+    useTemplate: "Usar este modelo",
+    viewDetails: "Ver detalhes",
+    popularStyles: "Estilos populares",
+    popularStylesIntro: "Cada combinação de modelo e cor está a um clique no criador. Comece com uma opção predefinida e altere o que quiser mais tarde.",
+    unsureTitle: "Não sabe qual modelo escolher?",
+    unsureBody: "Comece pelo Profissional — é adequado a qualquer setor. Pode mudar de modelo quando quiser, sem voltar a escrever nada.",
+    buildCta: "Criar o meu CV — é grátis",
+    presets: ["Profissional · Azul-marinho", "Moderno · Azul-real", "Criativo · Bordô", "Executivo · Bronze", "Minimalista · Ardósia", "Compacto · Verde-azulado"],
+    templates: {
+      professional: { name: "Profissional", description: "Cabeçalho clássico e centralizado. Adequado a qualquer setor e compatível com ATS.", bestFor: ["Funções empresariais", "Finanças e administração", "Primeiros CV"] },
+      modern: { name: "Moderno", description: "Estrutura com barra lateral colorida. Arrojado e atual, ideal para tecnologia e marketing.", bestFor: ["Tecnologia e startups", "Marketing", "Designers"] },
+      minimal: { name: "Minimalista", description: "Muito espaço em branco e tipografia limpa. Discreto e elegante.", bestFor: ["Profissionais experientes", "Meio académico", "Consultores"] },
+      executive: { name: "Executivo", description: "Elegância serifada, linhas finas e espaçamento generoso. Pronto para cargos de direção.", bestFor: ["Gestores e cargos sénior", "Finanças e direito", "Liderança sénior"] },
+      creative: { name: "Criativo", description: "Faixa de cabeçalho com cor forte. Ideal para design, marketing e portefólios.", bestFor: ["Design e portefólios", "Marketing e redes sociais", "Media e conteúdos"] },
+      compact: { name: "Compacto", description: "Estrutura densa de coluna única que permite incluir mais informação numa página. Texto totalmente compatível com ATS.", bestFor: ["Candidaturas com ATS", "Percursos profissionais longos", "Limite de uma página"] },
+    },
+  },
+  es: {
+    eyebrow: "Plantillas de CV gratis",
+    title: "Plantillas de CV para cualquier empleo — descarga gratis en PDF",
+    intro: "Seis plantillas, diez colores de acento y una foto opcional. Cada plantilla genera un PDF A4 limpio de una página, sin registro ni marca de agua. Cambia cuando quieras; tu texto se mantiene.",
+    useTemplate: "Usar esta plantilla",
+    viewDetails: "Ver detalles",
+    popularStyles: "Estilos populares",
+    popularStylesIntro: "Cada combinación de plantilla y color está a un clic en el creador. Empieza con un estilo predeterminado y cambia lo que quieras después.",
+    unsureTitle: "¿No sabes qué plantilla elegir?",
+    unsureBody: "Empieza con Profesional: es adecuada para cualquier sector. Puedes cambiar de plantilla cuando quieras sin volver a escribir nada.",
+    buildCta: "Crear mi CV — es gratis",
+    presets: ["Profesional · Azul marino", "Moderno · Azul real", "Creativo · Borgoña", "Ejecutivo · Bronce", "Minimalista · Pizarra", "Compacto · Verde azulado"],
+    templates: {
+      professional: { name: "Profesional", description: "Encabezado clásico y centrado. Adecuada para cualquier sector y compatible con ATS.", bestFor: ["Puestos corporativos", "Finanzas y administración", "Primeros CV"] },
+      modern: { name: "Moderno", description: "Diseño con barra lateral de color. Atrevido y actual, ideal para tecnología y marketing.", bestFor: ["Tecnología y startups", "Marketing", "Diseñadores"] },
+      minimal: { name: "Minimalista", description: "Mucho espacio en blanco y tipografía limpia. Discreta y elegante.", bestFor: ["Profesionales con experiencia", "Ámbito académico", "Consultores"] },
+      executive: { name: "Ejecutivo", description: "Elegancia serif, líneas finas y espacios amplios. Lista para puestos directivos.", bestFor: ["Gerentes y puestos sénior", "Finanzas y derecho", "Alta dirección"] },
+      creative: { name: "Creativo", description: "Franja superior de color intenso. Ideal para diseño, marketing y portafolios.", bestFor: ["Diseño y portafolios", "Marketing y redes sociales", "Medios y contenido"] },
+      compact: { name: "Compacto", description: "Diseño denso de una columna que permite incluir más en una página. Texto totalmente compatible con ATS.", bestFor: ["Solicitudes con ATS", "Trayectorias laborales largas", "Límite de una página"] },
+    },
+  },
+  fr: {
+    eyebrow: "Modèles de CV gratuits",
+    title: "Des modèles de CV pour chaque métier — téléchargez gratuitement en PDF",
+    intro: "Six modèles, dix couleurs d’accent et une photo facultative. Chaque modèle produit un PDF A4 d’une page, sans inscription ni filigrane. Changez à tout moment ; votre texte reste identique.",
+    useTemplate: "Utiliser ce modèle",
+    viewDetails: "Voir les détails",
+    popularStyles: "Styles populaires",
+    popularStylesIntro: "Chaque combinaison de modèle et de couleur est accessible en un clic dans le créateur. Commencez par un préréglage et modifiez-le ensuite.",
+    unsureTitle: "Vous ne savez pas quel modèle choisir ?",
+    unsureBody: "Commencez par Professionnel — il convient à tous les secteurs. Vous pouvez changer de modèle à tout moment sans rien retaper.",
+    buildCta: "Créer mon CV — c’est gratuit",
+    presets: ["Professionnel · Bleu marine", "Moderne · Bleu roi", "Créatif · Bordeaux", "Exécutif · Bronze", "Minimaliste · Ardoise", "Compact · Sarcelle"],
+    templates: {
+      professional: { name: "Professionnel", description: "En-tête classique centré. Convient à tous les secteurs et compatible ATS.", bestFor: ["Fonctions en entreprise", "Finance et administration", "Premiers CV"] },
+      modern: { name: "Moderne", description: "Mise en page avec une barre latérale colorée. Audacieuse et actuelle, idéale pour la tech et le marketing.", bestFor: ["Tech et startups", "Marketing", "Designers"] },
+      minimal: { name: "Minimaliste", description: "Beaucoup d’espace blanc et une typographie épurée. Sobre et élégant.", bestFor: ["Professionnels expérimentés", "Milieu universitaire", "Consultants"] },
+      executive: { name: "Exécutif", description: "Élégance des caractères serif, lignes fines et espacement généreux. Adapté aux postes de direction.", bestFor: ["Managers et postes seniors", "Finance et droit", "Direction générale"] },
+      creative: { name: "Créatif", description: "Bandeau supérieur fortement coloré. Idéal pour le design, le marketing et les portfolios.", bestFor: ["Design et portfolios", "Marketing et réseaux sociaux", "Médias et contenu"] },
+      compact: { name: "Compact", description: "Mise en page dense sur une colonne pour intégrer davantage de contenu sur une page. Texte entièrement compatible ATS.", bestFor: ["Candidatures avec ATS", "Parcours professionnels longs", "Contrainte d’une page"] },
+    },
+  },
+  bn: {
+    eyebrow: "বিনামূল্যের CV টেমপ্লেট",
+    title: "সব ধরনের চাকরির জন্য CV টেমপ্লেট — বিনামূল্যে PDF ডাউনলোড করুন",
+    intro: "ছয়টি টেমপ্লেট, দশটি অ্যাকসেন্ট রং এবং ঐচ্ছিক ছবি। প্রতিটি টেমপ্লেট থেকে পরিষ্কার এক-পৃষ্ঠার A4 PDF তৈরি হয়—সাইন-আপ বা ওয়াটারমার্ক নেই। যেকোনো সময় বদলান; আপনার লেখা একই থাকবে।",
+    useTemplate: "এই টেমপ্লেট ব্যবহার করুন",
+    viewDetails: "বিস্তারিত দেখুন",
+    popularStyles: "জনপ্রিয় স্টাইল",
+    popularStylesIntro: "বিল্ডারে এক ক্লিকেই প্রতিটি টেমপ্লেট ও রঙের সমন্বয় পাবেন। একটি প্রিসেট দিয়ে শুরু করে পরে যেকোনো কিছু বদলাতে পারবেন।",
+    unsureTitle: "কোন টেমপ্লেটটি বেছে নেবেন বুঝতে পারছেন না?",
+    unsureBody: "Professional দিয়ে শুরু করুন—এটি সব ধরনের শিল্পক্ষেত্রের জন্য উপযোগী। কিছু পুনরায় না লিখেই যেকোনো সময় টেমপ্লেট বদলাতে পারবেন।",
+    buildCta: "আমার CV তৈরি করুন — বিনামূল্যে",
+    presets: ["পেশাদার · নেভি", "আধুনিক · রয়্যাল ব্লু", "সৃজনশীল · বারগান্ডি", "নির্বাহী · ব্রোঞ্জ", "মিনিমাল · স্লেট", "কমপ্যাক্ট · টিল"],
+    templates: {
+      professional: { name: "পেশাদার", description: "ক্লাসিক, মাঝখানে সাজানো হেডার। যেকোনো শিল্পক্ষেত্রের জন্য উপযোগী এবং ATS-বান্ধব।", bestFor: ["করপোরেট পদ", "অর্থ ও প্রশাসন", "প্রথম CV"] },
+      modern: { name: "আধুনিক", description: "রঙিন সাইডবার লেআউট। আধুনিক ও নজরকাড়া—প্রযুক্তি ও মার্কেটিংয়ের জন্য ভালো।", bestFor: ["প্রযুক্তি ও স্টার্টআপ", "মার্কেটিং", "ডিজাইনার"] },
+      minimal: { name: "মিনিমাল", description: "প্রচুর ফাঁকা জায়গা ও পরিষ্কার টাইপোগ্রাফি। সংযত ও মার্জিত।", bestFor: ["অভিজ্ঞ পেশাজীবী", "শিক্ষাক্ষেত্র", "পরামর্শক"] },
+      executive: { name: "নির্বাহী", description: "সেরিফ ফন্টের আভিজাত্য, সূক্ষ্ম রেখা ও পর্যাপ্ত ফাঁকা জায়গা। উচ্চপদস্থ পদের জন্য উপযোগী।", bestFor: ["ব্যবস্থাপক ও সিনিয়র পদ", "অর্থ ও আইন", "জ্যেষ্ঠ নেতৃত্ব"] },
+      creative: { name: "সৃজনশীল", description: "গাঢ় রঙের হেডার ব্যান্ড। ডিজাইন, মার্কেটিং ও পোর্টফোলিওর জন্য দারুণ।", bestFor: ["ডিজাইন ও পোর্টফোলিও", "মার্কেটিং ও সামাজিক মাধ্যম", "মিডিয়া ও কনটেন্ট"] },
+      compact: { name: "কমপ্যাক্ট", description: "ঘন এক-কলামের লেআউট, যাতে এক পৃষ্ঠায় বেশি তথ্য রাখা যায়। সম্পূর্ণ ATS-বান্ধব টেক্সট।", bestFor: ["ATS আবেদন", "দীর্ঘ কর্ম-অভিজ্ঞতা", "এক পৃষ্ঠার সীমা"] },
+    },
+  },
+};
+
+
+
+export const EXAMPLE_CARD_STRINGS = {
+  "en": {
+    "marketing": {
+      "title": "Marketing CV Example",
+      "description": "A results-led marketing CV featuring social growth, paid campaigns and traffic-driving content. Replace the figures with your own achievements."
+    },
+    "teacher": {
+      "title": "Teacher CV Example",
+      "description": "For primary and secondary teachers, showcasing classroom outcomes, curriculum expertise and parent communication."
+    },
+    "developer": {
+      "title": "Developer CV Example",
+      "description": "For frontend and full-stack roles, with skills first, linked projects and a modern layout tech recruiters expect."
+    },
+    "administrator": {
+      "title": "Administrator CV Example",
+      "description": "Highlights organisation, accuracy and office software in a compact, ATS-friendly one-page layout."
+    },
+    "designer": {
+      "title": "Designer CV Example",
+      "description": "A creative CV with portfolio links and Figma and Adobe skills, presented for design hiring managers."
+    },
+    "sales": {
+      "title": "Sales CV Example",
+      "description": "Numbers-led sales experience: targets, revenue and new clients in an executive B2B-ready layout."
+    },
+    "nurse": {
+      "title": "Nurse CV Example",
+      "description": "For hospital and clinic roles, putting clinical skills, certifications and patient outcomes first."
+    },
+    "accountant": {
+      "title": "Accountant CV Example",
+      "description": "Showcases reconciliations, VAT, payroll and audit support in a compact ATS-friendly layout."
+    },
+    "engineer": {
+      "title": "Engineer CV Example",
+      "description": "For construction and infrastructure roles, quantifying projects, site work and certifications."
+    },
+    "customer-service": {
+      "title": "Customer Service CV Example",
+      "description": "Highlights satisfaction, first-contact resolution and languages in a friendly professional layout."
+    },
+    "student": {
+      "title": "Student CV Example (First Job)",
+      "description": "For first-time applicants, presenting education, projects, volunteering and skills without work history."
+    },
+    "receptionist": {
+      "title": "Receptionist CV Example",
+      "description": "Highlights first impressions, switchboard, booking systems and languages in a clean minimal layout."
+    },
+    "manager": {
+      "title": "Manager CV Example",
+      "description": "For operations managers and team leads, showcasing budgets, team growth and process improvements."
+    },
+    "driver": {
+      "title": "Driver CV Example",
+      "description": "Shows licence categories, a clean record and route experience in a compact ATS-friendly format."
+    },
+    "chef": {
+      "title": "Chef CV Example",
+      "description": "For hotel and restaurant kitchens, featuring covers served, cuisine strengths and hygiene certifications."
+    },
+    "electrician": {
+      "title": "Electrician CV Example",
+      "description": "Highlights certifications, voltage experience and safety record in a compact layout."
+    },
+    "cashier": {
+      "title": "Cashier CV Example",
+      "description": "Focuses on till reconciliation, queue speed and loss prevention in a clear retail-ready layout."
+    },
+    "security-guard": {
+      "title": "Security Guard CV Example",
+      "description": "Presents licence, incident record and post experience in a concise professional layout."
+    },
+    "hairdresser": {
+      "title": "Hairdresser CV Example",
+      "description": "Showcases daily clients, services and salon experience in a creative, readable layout."
+    },
+    "project-manager": {
+      "title": "Project Manager CV Example",
+      "description": "Highlights budgets, deadlines and team sizes delivered in an executive project-leadership layout."
+    }
+  },
+  "pt": {
+    "marketing": {
+      "title": "Exemplo de CV de Marketing",
+      "description": "CV orientado para resultados, com crescimento nas redes sociais, campanhas pagas e conteúdos que geram tráfego. Adapte os números à sua experiência."
+    },
+    "teacher": {
+      "title": "Exemplo de CV de Professor",
+      "description": "Para docentes do ensino básico e secundário, destacando resultados em sala de aula, currículo e comunicação com encarregados de educação."
+    },
+    "developer": {
+      "title": "Exemplo de CV de Programador",
+      "description": "Para funções frontend e full-stack, com competências em destaque, projetos ligados e um visual moderno para recrutadores de tecnologia."
+    },
+    "administrator": {
+      "title": "Exemplo de CV de Administrativo",
+      "description": "Destaca organização, rigor e competências informáticas num modelo compacto, compatível com ATS e de uma página."
+    },
+    "designer": {
+      "title": "Exemplo de CV de Designer",
+      "description": "CV criativo com portefólio e competências em Figma e Adobe, apresentado para recrutadores de design."
+    },
+    "sales": {
+      "title": "Exemplo de CV de Vendas",
+      "description": "Experiência de vendas com resultados: metas, receita e novos clientes num modelo executivo adequado a funções B2B."
+    },
+    "nurse": {
+      "title": "Exemplo de CV de Enfermeiro",
+      "description": "Para hospitais e clínicas, destacando competências clínicas, certificações e resultados no cuidado dos doentes."
+    },
+    "accountant": {
+      "title": "Exemplo de CV de Contabilista",
+      "description": "Apresenta reconciliações, IVA, salários e apoio à auditoria num modelo compacto compatível com ATS."
+    },
+    "engineer": {
+      "title": "Exemplo de CV de Engenheiro",
+      "description": "Para construção e infraestruturas, quantificando projetos, trabalho em obra e certificações."
+    },
+    "customer-service": {
+      "title": "Exemplo de CV de Apoio ao Cliente",
+      "description": "Destaca satisfação, resolução no primeiro contacto e idiomas num modelo profissional acessível."
+    },
+    "student": {
+      "title": "Exemplo de CV de Estudante (Primeiro emprego)",
+      "description": "Para quem procura o primeiro emprego, valorizando formação, projetos, voluntariado e competências."
+    },
+    "receptionist": {
+      "title": "Exemplo de CV de Rececionista",
+      "description": "Destaca atendimento inicial, central telefónica, reservas e idiomas num modelo minimalista."
+    },
+    "manager": {
+      "title": "Exemplo de CV de Gestor",
+      "description": "Para gestão operacional e liderança de equipas, mostrando orçamentos, crescimento das equipas e melhorias."
+    },
+    "driver": {
+      "title": "Exemplo de CV de Motorista",
+      "description": "Apresenta categorias de carta, registo sem acidentes e experiência de rotas num formato compacto compatível com ATS."
+    },
+    "chef": {
+      "title": "Exemplo de CV de Cozinheiro",
+      "description": "Para cozinhas de hotéis e restaurantes, com número de refeições, especialidades e certificações de higiene."
+    },
+    "electrician": {
+      "title": "Exemplo de CV de Eletricista",
+      "description": "Destaca certificações, experiência com tensão elétrica e segurança num modelo compacto."
+    },
+    "cashier": {
+      "title": "Exemplo de CV de Operador de Caixa",
+      "description": "Foca reconciliação de caixa, rapidez no atendimento e prevenção de perdas num formato claro para o retalho."
+    },
+    "security-guard": {
+      "title": "Exemplo de CV de Segurança",
+      "description": "Apresenta licença, registo de incidentes e experiência em postos num formato profissional conciso."
+    },
+    "hairdresser": {
+      "title": "Exemplo de CV de Cabeleireiro",
+      "description": "Mostra clientes por dia, serviços e experiência em salão num modelo criativo e legível."
+    },
+    "project-manager": {
+      "title": "Exemplo de CV de Gestor de Projetos",
+      "description": "Destaca orçamentos, prazos e dimensão das equipas num modelo executivo."
+    }
+  },
+  "es": {
+    "marketing": {
+      "title": "Ejemplo de CV de Marketing",
+      "description": "CV orientado a resultados, con crecimiento en redes, campañas pagadas y contenido que atrae tráfico. Adapta las cifras a tu experiencia."
+    },
+    "teacher": {
+      "title": "Ejemplo de CV de Profesor",
+      "description": "Para docentes de primaria y secundaria: resultados en el aula, competencias curriculares y comunicación con las familias."
+    },
+    "developer": {
+      "title": "Ejemplo de CV de Desarrollador",
+      "description": "Para puestos frontend y full-stack, con habilidades destacadas, proyectos enlazados y diseño moderno para selección tecnológica."
+    },
+    "administrator": {
+      "title": "Ejemplo de CV de Administración",
+      "description": "Destaca organización, precisión y herramientas de oficina en un formato compacto, compatible con ATS y de una página."
+    },
+    "designer": {
+      "title": "Ejemplo de CV de Diseñador",
+      "description": "CV creativo con enlaces al portafolio y habilidades de Figma y Adobe, pensado para responsables de diseño."
+    },
+    "sales": {
+      "title": "Ejemplo de CV de Ventas",
+      "description": "Experiencia comercial basada en cifras: objetivos, ingresos y nuevos clientes en un diseño ejecutivo para B2B."
+    },
+    "nurse": {
+      "title": "Ejemplo de CV de Enfermero",
+      "description": "Para hospitales y clínicas, con competencias clínicas, certificaciones y resultados de atención al paciente."
+    },
+    "accountant": {
+      "title": "Ejemplo de CV de Contable",
+      "description": "Presenta conciliaciones, IVA, nóminas y apoyo a auditorías en un formato compacto compatible con ATS."
+    },
+    "engineer": {
+      "title": "Ejemplo de CV de Ingeniero",
+      "description": "Para construcción e infraestructuras, cuantificando proyectos, trabajo en obra y certificaciones."
+    },
+    "customer-service": {
+      "title": "Ejemplo de CV de Atención al Cliente",
+      "description": "Destaca satisfacción, resolución en el primer contacto e idiomas en un diseño profesional y cercano."
+    },
+    "student": {
+      "title": "Ejemplo de CV de Estudiante (Primer empleo)",
+      "description": "Para quienes buscan su primer empleo: formación, proyectos, voluntariado y habilidades sin experiencia laboral."
+    },
+    "receptionist": {
+      "title": "Ejemplo de CV de Recepcionista",
+      "description": "Destaca la atención inicial, centralita, reservas e idiomas en un diseño minimalista."
+    },
+    "manager": {
+      "title": "Ejemplo de CV de Gerente",
+      "description": "Para operaciones y liderazgo de equipos, mostrando presupuestos, crecimiento de equipos y mejoras de procesos."
+    },
+    "driver": {
+      "title": "Ejemplo de CV de Conductor",
+      "description": "Incluye categorías de permiso, historial limpio y experiencia de rutas en un formato compacto compatible con ATS."
+    },
+    "chef": {
+      "title": "Ejemplo de CV de Cocinero",
+      "description": "Para cocinas de hoteles y restaurantes, con servicios atendidos, especialidades y certificados de higiene."
+    },
+    "electrician": {
+      "title": "Ejemplo de CV de Electricista",
+      "description": "Destaca certificaciones, experiencia eléctrica y seguridad en un diseño compacto."
+    },
+    "cashier": {
+      "title": "Ejemplo de CV de Cajero",
+      "description": "Se centra en arqueo de caja, rapidez en colas y prevención de pérdidas, ideal para comercios."
+    },
+    "security-guard": {
+      "title": "Ejemplo de CV de Vigilante de Seguridad",
+      "description": "Presenta licencia, historial de incidentes y experiencia en puestos en un formato profesional conciso."
+    },
+    "hairdresser": {
+      "title": "Ejemplo de CV de Peluquero",
+      "description": "Muestra clientes diarios, servicios y experiencia en salón con un diseño creativo y legible."
+    },
+    "project-manager": {
+      "title": "Ejemplo de CV de Jefe de Proyecto",
+      "description": "Destaca presupuestos, plazos y tamaño de los equipos en un diseño ejecutivo."
+    }
+  },
+  "fr": {
+    "marketing": {
+      "title": "Exemple de CV Marketing",
+      "description": "Un CV axé sur les résultats : croissance sociale, campagnes payantes et contenus générant du trafic. Adaptez les chiffres à votre parcours."
+    },
+    "teacher": {
+      "title": "Exemple de CV Enseignant",
+      "description": "Pour le primaire et le secondaire, avec résultats en classe, compétences pédagogiques et communication avec les familles."
+    },
+    "developer": {
+      "title": "Exemple de CV Développeur",
+      "description": "Pour les postes frontend et full-stack : compétences en tête, projets liés et mise en page moderne appréciée dans la tech."
+    },
+    "administrator": {
+      "title": "Exemple de CV Administratif",
+      "description": "Met en avant organisation, précision et logiciels de bureau dans un format compact, compatible ATS et sur une page."
+    },
+    "designer": {
+      "title": "Exemple de CV Designer",
+      "description": "CV créatif avec portfolio et compétences Figma et Adobe, présenté pour les recruteurs du design."
+    },
+    "sales": {
+      "title": "Exemple de CV Commercial",
+      "description": "Un parcours commercial chiffré : objectifs atteints, chiffre d’affaires et nouveaux clients dans un format exécutif B2B."
+    },
+    "nurse": {
+      "title": "Exemple de CV Infirmier",
+      "description": "Pour hôpitaux et cliniques, avec compétences cliniques, certifications et résultats auprès des patients."
+    },
+    "accountant": {
+      "title": "Exemple de CV Comptable",
+      "description": "Présente rapprochements, TVA, paie et soutien aux audits dans un format compact compatible ATS."
+    },
+    "engineer": {
+      "title": "Exemple de CV Ingénieur",
+      "description": "Pour le BTP et les infrastructures, avec projets, chantiers et certifications quantifiés."
+    },
+    "customer-service": {
+      "title": "Exemple de CV Service client",
+      "description": "Met en avant satisfaction, résolution au premier contact et langues dans une présentation professionnelle et accueillante."
+    },
+    "student": {
+      "title": "Exemple de CV Étudiant (Premier emploi)",
+      "description": "Pour un premier poste, valorisant études, projets, bénévolat et compétences sans expérience professionnelle."
+    },
+    "receptionist": {
+      "title": "Exemple de CV Réceptionniste",
+      "description": "Met en avant accueil, standard, réservations et langues dans une mise en page minimaliste."
+    },
+    "manager": {
+      "title": "Exemple de CV Manager",
+      "description": "Pour les opérations et l’encadrement : budgets, développement des équipes et amélioration des processus."
+    },
+    "driver": {
+      "title": "Exemple de CV Chauffeur",
+      "description": "Présente catégories de permis, dossier sans incident et expérience des itinéraires dans un format compact compatible ATS."
+    },
+    "chef": {
+      "title": "Exemple de CV Cuisinier",
+      "description": "Pour les cuisines d’hôtels et restaurants, avec couverts servis, spécialités et certifications d’hygiène."
+    },
+    "electrician": {
+      "title": "Exemple de CV Électricien",
+      "description": "Met en avant certifications, expérience électrique et sécurité dans une mise en page compacte."
+    },
+    "cashier": {
+      "title": "Exemple de CV Caissier",
+      "description": "Met l’accent sur les clôtures de caisse, la rapidité en file et la prévention des pertes."
+    },
+    "security-guard": {
+      "title": "Exemple de CV Agent de sécurité",
+      "description": "Présente licence, incidents et expérience de poste dans un format professionnel concis."
+    },
+    "hairdresser": {
+      "title": "Exemple de CV Coiffeur",
+      "description": "Présente clients par jour, prestations et expérience en salon dans une mise en page créative et lisible."
+    },
+    "project-manager": {
+      "title": "Exemple de CV Chef de projet",
+      "description": "Met en avant budgets, délais et taille des équipes dans une présentation exécutive."
+    }
+  },
+  "bn": {
+    "marketing": {
+      "title": "মার্কেটিং CV-এর উদাহরণ",
+      "description": "সোশ্যাল মিডিয়ার বৃদ্ধি, পেইড ক্যাম্পেইন ও ট্রাফিক আনা কনটেন্টের পরিমাপযোগ্য ফলাফলসহ মার্কেটিং CV। নিজের অভিজ্ঞতা অনুযায়ী সংখ্যা বদলান।"
+    },
+    "teacher": {
+      "title": "শিক্ষক CV-এর উদাহরণ",
+      "description": "প্রাথমিক ও মাধ্যমিক শিক্ষকদের জন্য—শ্রেণিকক্ষের ফলাফল, পাঠ্যক্রম দক্ষতা ও অভিভাবকদের সঙ্গে যোগাযোগ তুলে ধরে।"
+    },
+    "developer": {
+      "title": "ডেভেলপার CV-এর উদাহরণ",
+      "description": "ফ্রন্টএন্ড ও ফুল-স্ট্যাক পদের জন্য—দক্ষতা আগে, লিংকসহ প্রকল্প এবং প্রযুক্তি নিয়োগকারীদের উপযোগী আধুনিক বিন্যাস।"
+    },
+    "administrator": {
+      "title": "প্রশাসনিক CV-এর উদাহরণ",
+      "description": "সংগঠিত কাজ, নির্ভুলতা ও অফিস সফটওয়্যার দক্ষতা তুলে ধরে; কমপ্যাক্ট, ATS-বান্ধব এক পৃষ্ঠার বিন্যাস।"
+    },
+    "designer": {
+      "title": "ডিজাইনার CV-এর উদাহরণ",
+      "description": "পোর্টফোলিও লিংক এবং Figma ও Adobe দক্ষতাসহ সৃজনশীল CV, ডিজাইন নিয়োগকারীদের উপযোগীভাবে সাজানো।"
+    },
+    "sales": {
+      "title": "সেলস CV-এর উদাহরণ",
+      "description": "লক্ষ্যমাত্রা অর্জন, আয় বৃদ্ধি ও নতুন গ্রাহকের সংখ্যাসহ ফলাফলভিত্তিক সেলস CV; B2B পদের উপযোগী।"
+    },
+    "nurse": {
+      "title": "নার্স CV-এর উদাহরণ",
+      "description": "হাসপাতাল ও ক্লিনিকের পদের জন্য—ক্লিনিক্যাল দক্ষতা, সনদ ও রোগীসেবার ফলাফল সামনে রাখে।"
+    },
+    "accountant": {
+      "title": "অ্যাকাউন্ট্যান্ট CV-এর উদাহরণ",
+      "description": "হিসাব মিল, VAT, বেতন ব্যবস্থাপনা ও অডিট সহায়তার অভিজ্ঞতা কমপ্যাক্ট ATS-বান্ধব বিন্যাসে তুলে ধরে।"
+    },
+    "engineer": {
+      "title": "ইঞ্জিনিয়ার CV-এর উদাহরণ",
+      "description": "নির্মাণ ও অবকাঠামো খাতের জন্য—প্রকল্প, সাইটের কাজ ও সনদের পরিমাপযোগ্য বিবরণসহ।"
+    },
+    "customer-service": {
+      "title": "কাস্টমার সার্ভিস CV-এর উদাহরণ",
+      "description": "গ্রাহক সন্তুষ্টি, প্রথম যোগাযোগেই সমাধান ও ভাষাজ্ঞান তুলে ধরে সহজবোধ্য পেশাদার বিন্যাসে।"
+    },
+    "student": {
+      "title": "শিক্ষার্থী CV-এর উদাহরণ (প্রথম চাকরি)",
+      "description": "প্রথম চাকরিপ্রার্থীদের জন্য—কাজের অভিজ্ঞতা না থাকলেও শিক্ষা, প্রকল্প, স্বেচ্ছাসেবা ও দক্ষতা তুলে ধরে।"
+    },
+    "receptionist": {
+      "title": "রিসেপশনিস্ট CV-এর উদাহরণ",
+      "description": "প্রথম অভ্যর্থনা, ফোন পরিচালনা, বুকিং সিস্টেম ও ভাষাজ্ঞান তুলে ধরে পরিচ্ছন্ন মিনিমাল বিন্যাসে।"
+    },
+    "manager": {
+      "title": "ম্যানেজার CV-এর উদাহরণ",
+      "description": "অপারেশন ও দল পরিচালনার জন্য—বাজেট, দলের উন্নয়ন এবং কাজের প্রক্রিয়া উন্নতির ফলাফল দেখায়।"
+    },
+    "driver": {
+      "title": "ড্রাইভার CV-এর উদাহরণ",
+      "description": "ড্রাইভিং লাইসেন্সের শ্রেণি, পরিচ্ছন্ন রেকর্ড ও রুটের অভিজ্ঞতা কমপ্যাক্ট ATS-বান্ধব বিন্যাসে তুলে ধরে।"
+    },
+    "chef": {
+      "title": "শেফ CV-এর উদাহরণ",
+      "description": "হোটেল ও রেস্তোরাঁর রান্নাঘরের জন্য—পরিবেশিত খাবারের সংখ্যা, বিশেষ রান্না ও স্বাস্থ্যবিধির সনদসহ।"
+    },
+    "electrician": {
+      "title": "ইলেকট্রিশিয়ান CV-এর উদাহরণ",
+      "description": "সনদ, বৈদ্যুতিক কাজের অভিজ্ঞতা ও নিরাপত্তার রেকর্ড কমপ্যাক্ট বিন্যাসে তুলে ধরে।"
+    },
+    "cashier": {
+      "title": "ক্যাশিয়ার CV-এর উদাহরণ",
+      "description": "ক্যাশ মিল, দ্রুত গ্রাহকসেবা ও ক্ষতি প্রতিরোধের দক্ষতাকে পরিষ্কার বিন্যাসে তুলে ধরে।"
+    },
+    "security-guard": {
+      "title": "নিরাপত্তাকর্মী CV-এর উদাহরণ",
+      "description": "লাইসেন্স, ঘটনার রেকর্ড ও দায়িত্ব পালনের অভিজ্ঞতা সংক্ষিপ্ত পেশাদার বিন্যাসে তুলে ধরে।"
+    },
+    "hairdresser": {
+      "title": "হেয়ারড্রেসার CV-এর উদাহরণ",
+      "description": "প্রতিদিনের গ্রাহক, সেবা ও সেলুনের অভিজ্ঞতা সৃজনশীল কিন্তু সহজপাঠ্য বিন্যাসে দেখায়।"
+    },
+    "project-manager": {
+      "title": "প্রজেক্ট ম্যানেজার CV-এর উদাহরণ",
+      "description": "বাজেট, সময়সীমা ও দলের আকারসহ সম্পন্ন প্রকল্পের ফলাফল নির্বাহী বিন্যাসে তুলে ধরে।"
+    }
+  }
+} as const;
+
+export const GUIDE_CARD_STRINGS = {
+  "en": {
+    "cv-summary": {
+      "title": "How to Write a CV Summary (With Examples)",
+      "description": "A CV summary is 2–4 lines that tell recruiters who you are, what you have achieved and why you fit the role. Learn a quick structure with ready-to-use examples.",
+      "minutes": "4",
+      "readTimeLabel": "min read"
+    },
+    "ats-keywords": {
+      "title": "ATS Keywords: Words That Get You Interviews",
+      "description": "Learn to find the important terms in a job advert and add them naturally to your CV so your relevant skills are easier to spot.",
+      "minutes": "5",
+      "readTimeLabel": "min read"
+    },
+    "one-page-cv": {
+      "title": "One-Page CV: What to Cut (and What to Keep)",
+      "description": "A one-page CV needs smart priorities. See what to keep, what to remove first and how to fit experience without tiny text.",
+      "minutes": "4",
+      "readTimeLabel": "min read"
+    },
+    "cover-letter": {
+      "title": "How to Write a Cover Letter (With a Working Template)",
+      "description": "Build a concise cover letter that explains why this company, why you and the proof you can do the job—with useful opening lines.",
+      "minutes": "5",
+      "readTimeLabel": "min read"
+    },
+    "cv-mistakes": {
+      "title": "7 CV Mistakes That Cost You Interviews",
+      "description": "Vague bullets, missing numbers and generic summaries can weaken an application. Learn seven common mistakes and quick fixes.",
+      "minutes": "4",
+      "readTimeLabel": "min read"
+    },
+    "career-change-cv": {
+      "title": "Career Change CV: Reframe Your Experience",
+      "description": "Show how skills from your previous career transfer to a new field, and shape a CV that makes your move credible.",
+      "minutes": "5",
+      "readTimeLabel": "min read"
+    },
+    "no-experience-cv": {
+      "title": "CV With No Experience: Your First Job Guide",
+      "description": "Turn education, projects, volunteering and skills into a strong first CV, even before you have formal work history.",
+      "minutes": "5",
+      "readTimeLabel": "min read"
+    }
+  },
+  "pt": {
+    "cv-summary": {
+      "title": "Como escrever um resumo de CV (com exemplos)",
+      "description": "O resumo do CV apresenta, em 2–4 linhas, quem é, o que alcançou e porque se adequa à função. Aprenda uma estrutura rápida com exemplos.",
+      "minutes": "4",
+      "readTimeLabel": "min de leitura"
+    },
+    "ats-keywords": {
+      "title": "Palavras-chave ATS: termos que ajudam a conseguir entrevistas",
+      "description": "Saiba identificar os termos importantes numa oferta e integrá-los naturalmente no CV para destacar as suas competências.",
+      "minutes": "5",
+      "readTimeLabel": "min de leitura"
+    },
+    "one-page-cv": {
+      "title": "CV de uma página: o que cortar e o que manter",
+      "description": "Um CV de uma página exige prioridades claras. Veja o que manter, o que retirar primeiro e como incluir experiência sem letra minúscula.",
+      "minutes": "4",
+      "readTimeLabel": "min de leitura"
+    },
+    "cover-letter": {
+      "title": "Como escrever uma carta de apresentação (com modelo)",
+      "description": "Crie uma carta concisa que explique porquê esta empresa, porquê você e que provas tem de conseguir fazer o trabalho.",
+      "minutes": "5",
+      "readTimeLabel": "min de leitura"
+    },
+    "cv-mistakes": {
+      "title": "7 erros no CV que podem custar entrevistas",
+      "description": "Pontos vagos, falta de números e resumos genéricos enfraquecem candidaturas. Conheça sete erros comuns e soluções rápidas.",
+      "minutes": "4",
+      "readTimeLabel": "min de leitura"
+    },
+    "career-change-cv": {
+      "title": "CV para mudar de carreira: valorize a sua experiência",
+      "description": "Mostre como as competências da carreira anterior se transferem para outra área e construa um CV convincente.",
+      "minutes": "5",
+      "readTimeLabel": "min de leitura"
+    },
+    "no-experience-cv": {
+      "title": "CV sem experiência: guia para o primeiro emprego",
+      "description": "Transforme formação, projetos, voluntariado e competências num bom primeiro CV, mesmo sem experiência profissional formal.",
+      "minutes": "5",
+      "readTimeLabel": "min de leitura"
+    }
+  },
+  "es": {
+    "cv-summary": {
+      "title": "Cómo escribir un resumen de CV (con ejemplos)",
+      "description": "El resumen explica en 2–4 líneas quién eres, qué has logrado y por qué encajas. Aprende una estructura rápida con ejemplos prácticos.",
+      "minutes": "4",
+      "readTimeLabel": "min de lectura"
+    },
+    "ats-keywords": {
+      "title": "Palabras clave ATS: términos que te acercan a una entrevista",
+      "description": "Aprende a detectar los términos importantes de una oferta e incorporarlos con naturalidad para destacar tus habilidades relevantes.",
+      "minutes": "5",
+      "readTimeLabel": "min de lectura"
+    },
+    "one-page-cv": {
+      "title": "CV de una página: qué quitar y qué conservar",
+      "description": "Un CV de una página exige prioridades. Descubre qué mantener, qué eliminar primero y cómo incluir experiencia sin reducir demasiado la letra.",
+      "minutes": "4",
+      "readTimeLabel": "min de lectura"
+    },
+    "cover-letter": {
+      "title": "Cómo escribir una carta de presentación (con plantilla)",
+      "description": "Redacta una carta breve que explique por qué la empresa, por qué tú y qué demuestra que puedes hacer el trabajo.",
+      "minutes": "5",
+      "readTimeLabel": "min de lectura"
+    },
+    "cv-mistakes": {
+      "title": "7 errores de CV que pueden costarte entrevistas",
+      "description": "Viñetas vagas, falta de cifras y resúmenes genéricos debilitan candidaturas. Conoce siete errores frecuentes y cómo corregirlos.",
+      "minutes": "4",
+      "readTimeLabel": "min de lectura"
+    },
+    "career-change-cv": {
+      "title": "CV para cambiar de carrera: replantea tu experiencia",
+      "description": "Muestra cómo tus habilidades anteriores se trasladan a otro sector y crea un CV que dé credibilidad al cambio.",
+      "minutes": "5",
+      "readTimeLabel": "min de lectura"
+    },
+    "no-experience-cv": {
+      "title": "CV sin experiencia: guía para tu primer empleo",
+      "description": "Convierte estudios, proyectos, voluntariado y habilidades en un buen primer CV, aunque aún no tengas experiencia formal.",
+      "minutes": "5",
+      "readTimeLabel": "min de lectura"
+    }
+  },
+  "fr": {
+    "cv-summary": {
+      "title": "Comment rédiger un résumé de CV (avec exemples)",
+      "description": "En 2 à 4 lignes, le résumé présente votre profil, vos résultats et votre adéquation au poste. Découvrez une méthode rapide et des exemples.",
+      "minutes": "4",
+      "readTimeLabel": "min de lecture"
+    },
+    "ats-keywords": {
+      "title": "Mots-clés ATS : les termes qui mènent aux entretiens",
+      "description": "Apprenez à repérer les termes importants d’une offre et à les intégrer naturellement pour mettre en valeur vos compétences.",
+      "minutes": "5",
+      "readTimeLabel": "min de lecture"
+    },
+    "one-page-cv": {
+      "title": "CV d’une page : quoi supprimer et quoi garder",
+      "description": "Un CV d’une page demande des choix. Découvrez les éléments à conserver, ceux à couper et comment gagner de la place sans réduire la police.",
+      "minutes": "4",
+      "readTimeLabel": "min de lecture"
+    },
+    "cover-letter": {
+      "title": "Comment rédiger une lettre de motivation (avec modèle)",
+      "description": "Rédigez une lettre concise : pourquoi cette entreprise, pourquoi vous et quelles preuves montrent que vous pouvez réussir le poste.",
+      "minutes": "5",
+      "readTimeLabel": "min de lecture"
+    },
+    "cv-mistakes": {
+      "title": "7 erreurs de CV qui peuvent vous coûter un entretien",
+      "description": "Des puces vagues, peu de chiffres et un résumé générique affaiblissent une candidature. Découvrez sept erreurs et leurs solutions.",
+      "minutes": "4",
+      "readTimeLabel": "min de lecture"
+    },
+    "career-change-cv": {
+      "title": "CV pour une reconversion : reformulez votre expérience",
+      "description": "Montrez comment vos compétences précédentes s’appliquent à un nouveau secteur et construisez un CV qui crédibilise votre transition.",
+      "minutes": "5",
+      "readTimeLabel": "min de lecture"
+    },
+    "no-experience-cv": {
+      "title": "CV sans expérience : guide pour un premier emploi",
+      "description": "Transformez études, projets, bénévolat et compétences en un premier CV solide, même sans expérience professionnelle formelle.",
+      "minutes": "5",
+      "readTimeLabel": "min de lecture"
+    }
+  },
+  "bn": {
+    "cv-summary": {
+      "title": "CV-এর সারসংক্ষেপ কীভাবে লিখবেন (উদাহরণসহ)",
+      "description": "২–৪ লাইনে নিজের পরিচয়, অর্জন ও পদের উপযোগিতা তুলে ধরুন। দ্রুত লেখার কাঠামো ও ব্যবহারযোগ্য উদাহরণ জানুন।",
+      "minutes": "4",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "ats-keywords": {
+      "title": "ATS কীওয়ার্ড: যে শব্দগুলো ইন্টারভিউ পেতে সাহায্য করে",
+      "description": "চাকরির বিজ্ঞপ্তির গুরুত্বপূর্ণ শব্দ খুঁজে নিজের CV-তে স্বাভাবিকভাবে যুক্ত করে প্রাসঙ্গিক দক্ষতা তুলে ধরতে শিখুন।",
+      "minutes": "5",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "one-page-cv": {
+      "title": "এক পৃষ্ঠার CV: কী বাদ দেবেন, কী রাখবেন",
+      "description": "এক পৃষ্ঠার CV-তে অগ্রাধিকার জরুরি। কোন তথ্য রাখবেন, আগে কী বাদ দেবেন এবং ছোট ফন্ট ছাড়া কীভাবে জায়গা করবেন জানুন।",
+      "minutes": "4",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "cover-letter": {
+      "title": "কভার লেটার কীভাবে লিখবেন (কার্যকর নমুনাসহ)",
+      "description": "কেন এই প্রতিষ্ঠান, কেন আপনি এবং কাজটি পারবেন তার প্রমাণ—এই বিষয়গুলো নিয়ে সংক্ষিপ্ত কভার লেটার লিখুন।",
+      "minutes": "5",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "cv-mistakes": {
+      "title": "CV-এর ৭টি ভুল যা ইন্টারভিউয়ের সুযোগ কমায়",
+      "description": "অস্পষ্ট বুলেট, সংখ্যা না থাকা ও সাধারণ সারসংক্ষেপ আবেদন দুর্বল করে। সাতটি সাধারণ ভুল ও দ্রুত সমাধান জানুন।",
+      "minutes": "4",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "career-change-cv": {
+      "title": "ক্যারিয়ার বদলের CV: আগের অভিজ্ঞতাকে নতুনভাবে তুলে ধরুন",
+      "description": "আগের পেশার দক্ষতা নতুন ক্ষেত্রে কীভাবে কাজে লাগবে তা দেখিয়ে বিশ্বাসযোগ্য CV তৈরি করুন।",
+      "minutes": "5",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "no-experience-cv": {
+      "title": "অভিজ্ঞতা ছাড়া CV: প্রথম চাকরির গাইড",
+      "description": "আনুষ্ঠানিক কাজের অভিজ্ঞতা না থাকলেও শিক্ষা, প্রকল্প, স্বেচ্ছাসেবা ও দক্ষতা দিয়ে শক্তিশালী প্রথম CV তৈরি করুন।",
+      "minutes": "5",
+      "readTimeLabel": "মিনিট পড়তে"
+    }
+  }
+} as const;
+
+export const EXAMPLES_INDEX_STRINGS = {
+  en: { eyebrow:"CV examples by job", title:"CV examples you can edit as your own", intro:"Pick the example closest to your job, open it in the builder, and replace the words with yours. Download a clean one-page PDF when you’re done — free, no signup.", edit:"Edit this CV", view:"View example", ctaTitle:"Your job not listed?", ctaBody:"Start from a template instead — Professional is safe for every industry, and you can switch styles anytime.", ctaButton:"Browse CV templates" },
+  pt: { eyebrow:"Exemplos de CV por profissão", title:"Exemplos de CV para adaptar", intro:"Escolha o exemplo mais próximo da sua profissão, abra-o no editor e substitua o texto pelo seu. No final, descarregue um PDF de uma página — grátis e sem registo.", edit:"Editar este CV", view:"Ver exemplo", ctaTitle:"A sua profissão não está na lista?", ctaBody:"Comece por um modelo — o Profissional adapta-se a qualquer setor e pode mudar de estilo quando quiser.", ctaButton:"Ver modelos de CV" },
+  es: { eyebrow:"Ejemplos de CV por empleo", title:"Ejemplos de CV que puedes adaptar", intro:"Elige el ejemplo más parecido a tu trabajo, ábrelo en el editor y sustituye el texto por el tuyo. Descarga un PDF limpio de una página — gratis y sin registro.", edit:"Editar este CV", view:"Ver ejemplo", ctaTitle:"¿Tu empleo no aparece?", ctaBody:"Empieza con una plantilla: Profesional sirve para cualquier sector y puedes cambiar de estilo cuando quieras.", ctaButton:"Ver plantillas de CV" },
+  fr: { eyebrow:"Exemples de CV par métier", title:"Des exemples de CV à personnaliser", intro:"Choisissez l’exemple le plus proche de votre métier, ouvrez-le dans l’éditeur et remplacez le texte par le vôtre. Téléchargez ensuite un PDF d’une page, gratuitement et sans inscription.", edit:"Modifier ce CV", view:"Voir l’exemple", ctaTitle:"Votre métier n’est pas listé ?", ctaBody:"Commencez par un modèle : Professionnel convient à tous les secteurs et vous pouvez changer de style à tout moment.", ctaButton:"Voir les modèles de CV" },
+  bn: { eyebrow:"পেশাভিত্তিক CV উদাহরণ", title:"নিজের মতো করে সম্পাদনা করার CV উদাহরণ", intro:"আপনার কাজের সঙ্গে সবচেয়ে মেলে এমন উদাহরণ বেছে বিল্ডারে খুলুন, তারপর নিজের তথ্য দিয়ে লেখা বদলান। শেষে বিনামূল্যে এক পৃষ্ঠার PDF ডাউনলোড করুন—সাইন-আপ লাগবে না।", edit:"এই CV সম্পাদনা করুন", view:"উদাহরণ দেখুন", ctaTitle:"আপনার পেশা তালিকায় নেই?", ctaBody:"একটি টেমপ্লেট দিয়ে শুরু করুন—পেশাদার টেমপ্লেট সব ক্ষেত্রের জন্য উপযোগী, চাইলে যেকোনো সময় স্টাইল বদলাতে পারবেন।", ctaButton:"CV টেমপ্লেট দেখুন" },
+} as const;
+
+export const GUIDES_INDEX_STRINGS = {
+  en: { eyebrow:"CV guides", title:"Write a CV that gets interviews", intro:"Short, practical guides with copy-paste formulas and real examples. Read one, then open the builder.", read:"Read the guide", ctaTitle:"Ready to write yours?", ctaBody:"Start from a template or a job example — download the PDF free.", build:"Build my CV", examples:"See examples" },
+  pt: { eyebrow:"Guias de CV", title:"Crie um CV que consiga entrevistas", intro:"Guias curtos e práticos, com fórmulas prontas a usar e exemplos reais. Leia um e abra o editor.", read:"Ler o guia", ctaTitle:"Pronto para criar o seu?", ctaBody:"Comece por um modelo ou exemplo profissional — descarregue o PDF grátis.", build:"Criar o meu CV", examples:"Ver exemplos" },
+  es: { eyebrow:"Guías de CV", title:"Escribe un CV que consiga entrevistas", intro:"Guías breves y prácticas con fórmulas listas para copiar y ejemplos reales. Lee una y abre el editor.", read:"Leer la guía", ctaTitle:"¿Listo para crear el tuyo?", ctaBody:"Empieza con una plantilla o un ejemplo de empleo y descarga el PDF gratis.", build:"Crear mi CV", examples:"Ver ejemplos" },
+  fr: { eyebrow:"Guides CV", title:"Rédigez un CV qui décroche des entretiens", intro:"Des guides courts et pratiques, avec des formules à copier et de vrais exemples. Lisez-en un, puis ouvrez l’éditeur.", read:"Lire le guide", ctaTitle:"Prêt à créer le vôtre ?", ctaBody:"Commencez par un modèle ou un exemple de métier — PDF gratuit à télécharger.", build:"Créer mon CV", examples:"Voir les exemples" },
+  bn: { eyebrow:"CV গাইড", title:"এমন CV লিখুন যা ইন্টারভিউ এনে দেয়", intro:"কপি করার মতো ফর্মুলা ও বাস্তব উদাহরণসহ ছোট, ব্যবহারিক গাইড। একটি পড়ুন, তারপর বিল্ডার খুলুন।", read:"গাইড পড়ুন", ctaTitle:"নিজের CV লিখতে প্রস্তুত?", ctaBody:"টেমপ্লেট বা পেশার উদাহরণ দিয়ে শুরু করুন—PDF বিনামূল্যে ডাউনলোড করুন।", build:"আমার CV তৈরি করুন", examples:"উদাহরণ দেখুন" },
+} as const;
+
+
+export const PRICING_STRINGS = {
+en:{eyebrow:"Pricing",title:"Free forever. Pro when you need superpowers.",intro:"Everything you need to build and send a professional CV is free — no credit card, no watermark, no limits. Pro will add AI help for people applying to many jobs.",free:"Free",forever:"forever",noCard:"No credit card. Start instantly as a guest.",freeItems:["Unlimited CVs (guest + cloud)","All 6 templates × 10 colours","Photo upload with drag-to-crop","Unlimited one-page PDF downloads — no watermark","Share links + QR codes","Cloud saving, dashboard & view counts","ATS Match checker in the Builder","20 job examples + CV guides"],start:"Start building free",pro:"Pro",soon:"COMING SOON",from:"From €6",month:"/month planned",founders:"Founding members lock launch pricing. Cancel anytime.",proItems:["AI summary & bullet-point writer","AI job tailoring (match any advert in minutes)","Unlimited ATS deep-checks vs job descriptions","Premium templates (exclusive layouts & fonts)","Custom short-link slug of your choice","Priority support"],waitLabel:"Join the waitlist for launch updates:",faq:"Pricing FAQ",questions:["Is QuickCV really free?","When does Pro launch?","Will my CVs stay safe if I don’t upgrade?","Why charge at all?"],answers:["Yes — building, downloading PDFs, sharing links and ATS checks are free with no watermark and no account required. Cloud saving needs a free account.","We’re building the AI features now (summary/bullet writing and job tailoring). Join the waitlist above and we’ll email you at launch — founding members get the launch price locked.","Always. Free CVs are never deleted for billing reasons, and your data stays yours — private by default unless you share a public link.","Hosting, PDF generation and AI APIs cost money. Pro funds those while keeping the core builder free forever."]},
+pt:{eyebrow:"Preços",title:"Grátis para sempre. Pro quando precisar de mais.",intro:"Tudo o que precisa para criar e enviar um CV profissional é grátis — sem cartão, marca de água ou limites. O Pro acrescentará ajuda de IA para candidaturas a vários empregos.",free:"Grátis",forever:"para sempre",noCard:"Sem cartão. Comece já como convidado.",freeItems:["CVs ilimitados (convidado e nuvem)","6 modelos × 10 cores","Carregar e recortar foto","PDFs de uma página ilimitados, sem marca de água","Links de partilha e códigos QR","Nuvem, painel e contagem de visualizações","Verificador ATS no editor","20 exemplos de emprego e guias de CV"],start:"Criar CV grátis",pro:"Pro",soon:"EM BREVE",from:"Desde €6",month:"/mês previsto",founders:"Membros fundadores garantem o preço de lançamento. Cancele quando quiser.",proItems:["Resumo e tópicos com IA","Adaptação do CV a ofertas com IA","Verificações ATS ilimitadas e detalhadas","Modelos premium exclusivos","Slug personalizado para link curto","Suporte prioritário"],waitLabel:"Receba novidades do lançamento:",faq:"Perguntas sobre preços",questions:["O QuickCV é mesmo grátis?","Quando será lançado o Pro?","Os meus CVs ficam seguros sem atualizar?","Porque cobrar?"],answers:["Sim. Criar, descarregar PDFs, partilhar links e verificar ATS é grátis, sem marca de água ou conta. Guardar na nuvem exige uma conta gratuita.","Estamos a desenvolver as funções de IA. Entre na lista e enviaremos um e-mail no lançamento; os membros fundadores mantêm o preço inicial.","Sim. Os CVs gratuitos nunca são apagados por motivos de faturação e os seus dados continuam a ser seus — privados por predefinição.","Alojamento, PDFs e APIs de IA têm custos. O Pro financia-os e mantém o editor principal grátis."]},
+es:{eyebrow:"Precios",title:"Gratis para siempre. Pro cuando necesites más.",intro:"Todo lo necesario para crear y enviar un CV profesional es gratis: sin tarjeta, marca de agua ni límites. Pro añadirá ayuda de IA para solicitar muchos empleos.",free:"Gratis",forever:"para siempre",noCard:"Sin tarjeta. Empieza como invitado.",freeItems:["CV ilimitados (invitado y nube)","6 plantillas × 10 colores","Subida y recorte de foto","PDF de una página ilimitados, sin marca de agua","Enlaces y códigos QR","Nube, panel y visitas","Comprobador ATS en el editor","20 ejemplos de empleo y guías"],start:"Crear CV gratis",pro:"Pro",soon:"PRÓXIMAMENTE",from:"Desde 6 €",month:"/mes previsto",founders:"Los miembros fundadores fijan el precio de lanzamiento. Cancela cuando quieras.",proItems:["Resumen y viñetas con IA","Adaptación del CV a ofertas con IA","Revisiones ATS detalladas ilimitadas","Plantillas premium exclusivas","Slug personalizado para enlaces cortos","Soporte prioritario"],waitLabel:"Recibe novedades del lanzamiento:",faq:"Preguntas sobre precios",questions:["¿QuickCV es realmente gratis?","¿Cuándo sale Pro?","¿Mis CV estarán seguros si no actualizo?","¿Por qué cobrar?"],answers:["Sí. Crear, descargar PDF, compartir enlaces y revisar ATS es gratis, sin marca de agua ni cuenta. Guardar en la nube requiere una cuenta gratuita.","Estamos creando las funciones de IA. Apúntate y te avisaremos por correo; los miembros fundadores conservan el precio inicial.","Siempre. Nunca se borran CV gratis por motivos de pago y tus datos siguen siendo tuyos, privados salvo que compartas un enlace público.","El alojamiento, los PDF y las API de IA cuestan dinero. Pro los financia y mantiene gratis el editor principal."]},
+fr:{eyebrow:"Tarifs",title:"Gratuit pour toujours. Pro quand vous en avez besoin.",intro:"Tout le nécessaire pour créer et envoyer un CV professionnel est gratuit : sans carte, filigrane ni limite. Pro ajoutera une aide IA pour les candidatures multiples.",free:"Gratuit",forever:"pour toujours",noCard:"Sans carte bancaire. Commencez comme invité.",freeItems:["CV illimités (invité et cloud)","6 modèles × 10 couleurs","Ajout et recadrage de photo","PDF d’une page illimités, sans filigrane","Liens de partage et QR codes","Cloud, tableau de bord et vues","Vérificateur ATS dans l’éditeur","20 exemples de métiers et guides"],start:"Créer un CV gratuit",pro:"Pro",soon:"BIENTÔT",from:"Dès 6 €",month:"/mois prévu",founders:"Les membres fondateurs conservent le tarif de lancement. Résiliation libre.",proItems:["Résumé et puces rédigés par IA","Adaptation du CV aux offres par IA","Analyses ATS approfondies illimitées","Modèles premium exclusifs","Slug personnalisé pour lien court","Assistance prioritaire"],waitLabel:"Recevez les nouvelles du lancement :",faq:"Questions sur les tarifs",questions:["QuickCV est-il vraiment gratuit ?","Quand Pro sera-t-il lancé ?","Mes CV restent-ils en sécurité sans mise à niveau ?","Pourquoi faire payer ?"],answers:["Oui. Création, PDF, partage et vérification ATS sont gratuits, sans filigrane ni compte. La sauvegarde cloud demande un compte gratuit.","Nous développons les fonctions IA. Inscrivez-vous et nous vous écrirons au lancement ; les membres fondateurs gardent le tarif initial.","Toujours. Les CV gratuits ne sont jamais supprimés pour facturation et vos données restent les vôtres, privées sauf partage public.","L’hébergement, les PDF et les API IA coûtent de l’argent. Pro les finance tout en gardant l’éditeur principal gratuit."]},
+bn:{eyebrow:"মূল্য",title:"আজীবন বিনামূল্যে। বাড়তি সুবিধার জন্য Pro।",intro:"পেশাদার CV তৈরি ও পাঠানোর প্রয়োজনীয় সবকিছু বিনামূল্যে—কার্ড, ওয়াটারমার্ক বা সীমা নেই। অনেক চাকরিতে আবেদনের জন্য Pro-তে AI সহায়তা যোগ হবে।",free:"বিনামূল্যে",forever:"আজীবন",noCard:"কার্ড লাগবে না। অতিথি হিসেবে শুরু করুন।",freeItems:["সীমাহীন CV (অতিথি ও ক্লাউড)","৬টি টেমপ্লেট × ১০টি রং","ছবি আপলোড ও কাটছাঁট","ওয়াটারমার্ক ছাড়া সীমাহীন এক-পৃষ্ঠার PDF","শেয়ার লিংক ও QR কোড","ক্লাউড সেভ, ড্যাশবোর্ড ও ভিউ সংখ্যা","বিল্ডারে ATS মিল যাচাই","২০টি চাকরির উদাহরণ ও CV গাইড"],start:"বিনামূল্যে তৈরি করুন",pro:"Pro",soon:"শিগগিরই আসছে",from:"€৬ থেকে",month:"/মাস (পরিকল্পিত)",founders:"প্রথম সদস্যরা লঞ্চের মূল্য ধরে রাখতে পারবেন। যেকোনো সময় বাতিল করুন।",proItems:["AI সারসংক্ষেপ ও বুলেট লেখক","AI দিয়ে চাকরির বিজ্ঞপ্তি অনুযায়ী CV সাজানো","সীমাহীন বিস্তারিত ATS যাচাই","এক্সক্লুসিভ প্রিমিয়াম টেমপ্লেট","নিজস্ব শর্ট-লিংক নাম","অগ্রাধিকার সহায়তা"],waitLabel:"লঞ্চের খবর পেতে তালিকায় যোগ দিন:",faq:"মূল্য সম্পর্কে প্রশ্ন",questions:["QuickCV কি সত্যিই বিনামূল্যে?","Pro কবে আসবে?","আপগ্রেড না করলেও CV নিরাপদ থাকবে?","টাকা নেওয়া হবে কেন?"],answers:["হ্যাঁ। তৈরি, PDF ডাউনলোড, লিংক শেয়ার ও ATS যাচাই বিনামূল্যে; ওয়াটারমার্ক বা অ্যাকাউন্ট লাগে না। ক্লাউডে রাখতে বিনামূল্যের অ্যাকাউন্ট লাগবে।","AI সুবিধাগুলো তৈরি হচ্ছে। তালিকায় যোগ দিন; চালুর সময় ইমেইল পাবেন এবং প্রথম সদস্যরা শুরুর মূল্য পাবেন।","অবশ্যই। বিলের কারণে বিনামূল্যের CV মুছে ফেলা হয় না। পাবলিক লিংক না দিলে আপনার তথ্য ব্যক্তিগতই থাকে।","হোস্টিং, PDF তৈরি ও AI API-তে খরচ হয়। Pro সেই খরচ মেটাবে, মূল বিল্ডার বিনামূল্যে রেখেই।"]}
+} as const;
+
+export const ATS_PAGE_STRINGS = {
+en:{eyebrow:"Free ATS checker",title:"How closely does your CV match this job?",intro:"Compare your CV with a job description, identify relevant missing terms and find practical ways to improve your application. This is a text-based estimate, not a prediction of any employer’s screening decision.",how:"How it works",steps:[["Paste your CV + the job advert","Copy your CV text and the full job description. The more detail you paste, the more accurate the score."],["Get your score + gaps","Keyword match %, section scores (contact, experience evidence, skills), and exactly which terms are missing."],["Fix, then re-check","Weave in the missing keywords where they’re true, quantify your bullets, and re-run the scan in seconds."]],what:"What you get",benefits:["Keyword gap analysis — the exact terms in the advert that your CV is missing","Section-by-section breakdown (contact, experience evidence, skills, summary, education)","Specific fixes tied to the job you pasted — not generic tips","Private by design — analysis runs in your browser, nothing is uploaded or stored"],disclaimer:"The score is a text-based estimate, not a measure of an employer’s ATS and not a guarantee of passing screening. Never add skills or experience you do not have.",ctaTitle:"Build an ATS-ready CV from scratch",ctaBody:"Standard headings, selectable text, one-page PDF — QuickCV templates are built to be parsed.",cta:"Build my CV — free"},
+pt:{eyebrow:"Verificador ATS grátis",title:"Até que ponto o seu CV corresponde a esta vaga?",intro:"Compare o seu CV com uma descrição de emprego, encontre termos relevantes em falta e descubra melhorias práticas. É uma estimativa baseada em texto, não uma previsão da decisão de seleção de qualquer empregador.",how:"Como funciona",steps:[["Cole o CV e a oferta","Copie o texto do CV e a descrição completa da vaga. Mais detalhes tornam a pontuação mais precisa."],["Veja a pontuação e lacunas","Correspondência de palavras-chave, pontuações por secção e os termos em falta."],["Corrija e volte a verificar","Inclua palavras-chave verdadeiras, quantifique os resultados e repita a análise em segundos."]],what:"O que recebe",benefits:["Análise das palavras-chave em falta na oferta","Análise por secção: contacto, experiência, competências, resumo e formação","Sugestões específicas para a vaga, não dicas genéricas","Privado: a análise decorre no navegador; nada é enviado ou guardado"],disclaimer:"A pontuação é uma estimativa textual, não mede o ATS do empregador nem garante aprovação. Nunca acrescente competências ou experiência que não possui.",ctaTitle:"Crie um CV compatível com ATS",ctaBody:"Títulos padrão, texto selecionável e PDF de uma página — modelos preparados para leitura automática.",cta:"Criar CV grátis"},
+es:{eyebrow:"Comprobador ATS gratis",title:"¿Cuánto coincide tu CV con este empleo?",intro:"Compara tu CV con una descripción del puesto, detecta términos relevantes que faltan y encuentra mejoras prácticas. Es una estimación basada en texto, no una predicción de la decisión de selección de ninguna empresa.",how:"Cómo funciona",steps:[["Pega tu CV y la oferta","Copia el texto de tu CV y la descripción completa. Cuantos más detalles, más precisa será la puntuación."],["Consulta tu puntuación y carencias","Coincidencia de palabras clave, puntuaciones por sección y términos que faltan."],["Corrige y vuelve a revisar","Incluye palabras clave que sean ciertas, cuantifica tus logros y repite el análisis en segundos."]],what:"Qué obtienes",benefits:["Análisis de las palabras clave del anuncio que faltan en tu CV","Desglose por sección: contacto, experiencia, habilidades, resumen y formación","Mejoras concretas para la oferta, no consejos genéricos","Privado: el análisis se ejecuta en tu navegador; no se sube ni guarda nada"],disclaimer:"La puntuación es una estimación textual, no mide el ATS de la empresa ni garantiza superar el filtro. Nunca añadas habilidades o experiencia que no tengas.",ctaTitle:"Crea un CV preparado para ATS",ctaBody:"Títulos estándar, texto seleccionable y PDF de una página: plantillas diseñadas para ser interpretadas.",cta:"Crear mi CV gratis"},
+fr:{eyebrow:"Vérificateur ATS gratuit",title:"Dans quelle mesure votre CV correspond-il à ce poste ?",intro:"Comparez votre CV à une description de poste, repérez les termes pertinents manquants et trouvez des améliorations concrètes. Il s’agit d’une estimation textuelle, pas d’une prédiction de la décision d’un employeur.",how:"Fonctionnement",steps:[["Collez votre CV et l’offre","Copiez le texte du CV et la description complète. Plus vous donnez de détails, plus le score est précis."],["Consultez le score et les écarts","Correspondance des mots-clés, scores par rubrique et termes manquants."],["Corrigez puis relancez","Ajoutez les mots-clés exacts s’ils vous correspondent, chiffrez vos résultats et relancez l’analyse." ]],what:"Résultats",benefits:["Analyse des mots-clés de l’offre absents de votre CV","Détail par rubrique : contact, expérience, compétences, résumé et formation","Corrections liées à l’offre, pas des conseils génériques","Confidentiel : analyse dans le navigateur, aucun envoi ni stockage"],disclaimer:"Le score est une estimation textuelle ; il ne mesure pas l’ATS d’un employeur et ne garantit pas la sélection. N’ajoutez jamais de compétences ou d’expérience que vous n’avez pas.",ctaTitle:"Créez un CV compatible ATS",ctaBody:"Titres standard, texte sélectionnable, PDF d’une page : les modèles QuickCV sont conçus pour être analysés.",cta:"Créer mon CV gratuitement"},
+bn:{eyebrow:"বিনামূল্যের ATS যাচাই",title:"এই চাকরির সঙ্গে আপনার CV কতটা মেলে?",intro:"চাকরির বিবরণের সঙ্গে CV তুলনা করুন, প্রাসঙ্গিক অনুপস্থিত শব্দ খুঁজুন এবং আবেদন উন্নত করার বাস্তব উপায় জানুন। এটি টেক্সটভিত্তিক অনুমান, কোনো নিয়োগকর্তার বাছাইয়ের ফলের পূর্বাভাস নয়।",how:"যেভাবে কাজ করে",steps:[["CV ও চাকরির বিজ্ঞপ্তি পেস্ট করুন","CV-এর লেখা ও সম্পূর্ণ চাকরির বিবরণ কপি করুন। বিস্তারিত বেশি হলে স্কোর আরও নির্ভুল হবে।"],["স্কোর ও ঘাটতি দেখুন","কীওয়ার্ডের মিল, বিভাগভিত্তিক স্কোর এবং কোন শব্দ নেই তা দেখুন।"],["সংশোধন করে আবার যাচাই করুন","সত্য হলে অনুপস্থিত কীওয়ার্ড যোগ করুন, অর্জন পরিমাপ করুন এবং কয়েক সেকেন্ডে আবার স্ক্যান করুন।"]],what:"যা পাবেন",benefits:["বিজ্ঞপ্তির যে কীওয়ার্ড CV-তে নেই তার বিশ্লেষণ","যোগাযোগ, অভিজ্ঞতা, দক্ষতা, সারসংক্ষেপ ও শিক্ষার বিভাগভিত্তিক বিশ্লেষণ","আপনার দেওয়া চাকরির জন্য নির্দিষ্ট পরামর্শ","গোপনীয়: বিশ্লেষণ ব্রাউজারেই হয়; কিছু আপলোড বা সংরক্ষণ হয় না"],disclaimer:"স্কোরটি টেক্সটভিত্তিক অনুমান; এটি নিয়োগকর্তার ATS-এর পরিমাপ নয় বা নির্বাচিত হওয়ার নিশ্চয়তা নয়। নিজের নেই এমন দক্ষতা বা অভিজ্ঞতা যোগ করবেন না।",ctaTitle:"শুরু থেকেই ATS-বান্ধব CV তৈরি করুন",ctaBody:"প্রচলিত শিরোনাম, নির্বাচনযোগ্য লেখা ও এক-পৃষ্ঠার PDF—QuickCV টেমপ্লেট স্বয়ংক্রিয় পাঠের উপযোগী।",cta:"বিনামূল্যে CV তৈরি করুন"}
+} as const;
+
+
+export const CONTACT_PAGE_STRINGS = {
+en:{title:"We’d love to hear from you",intro:"A question about your CV or account, a bug, or a suggestion? Send us a message and we’ll get back to you.",help:"How we can help",helpText:"CV/account questions, bugs, feedback, partnerships",response:"Response time",responseText:"Typically 24–48 hours, Monday to Friday",direct:"Direct email",name:"Name",namePlaceholder:"Your name",email:"Email",message:"Message",messagePlaceholder:"How can we help?",send:"Send message",emailHint:"Opens your email app addressed to hello@quickcv.cv. We typically reply within 24–48 hours, Monday to Friday."},
+pt:{title:"Gostaríamos de ouvir a sua opinião",intro:"Tem uma dúvida sobre o CV ou a conta, encontrou um erro ou tem uma sugestão? Envie-nos uma mensagem.",help:"Como podemos ajudar",helpText:"Dúvidas sobre CV/conta, erros, opiniões e parcerias",response:"Tempo de resposta",responseText:"Normalmente 24–48 horas, de segunda a sexta",direct:"E-mail direto",name:"Nome",namePlaceholder:"O seu nome",email:"E-mail",message:"Mensagem",messagePlaceholder:"Como podemos ajudar?",send:"Enviar mensagem",emailHint:"Abre a sua aplicação de e-mail para hello@quickcv.cv. Respondemos normalmente em 24–48 horas, de segunda a sexta."},
+es:{title:"Nos encantará saber de ti",intro:"¿Tienes una pregunta sobre tu CV o cuenta, un error que informar o una sugerencia? Envíanos un mensaje.",help:"Cómo podemos ayudar",helpText:"Dudas sobre CV/cuenta, errores, comentarios y colaboraciones",response:"Tiempo de respuesta",responseText:"Normalmente 24–48 horas, de lunes a viernes",direct:"Correo directo",name:"Nombre",namePlaceholder:"Tu nombre",email:"Correo electrónico",message:"Mensaje",messagePlaceholder:"¿Cómo podemos ayudarte?",send:"Enviar mensaje",emailHint:"Abre tu aplicación de correo dirigida a hello@quickcv.cv. Respondemos normalmente en 24–48 horas, de lunes a viernes."},
+fr:{title:"Nous serions ravis de vous lire",intro:"Une question sur votre CV ou votre compte, un problème ou une suggestion ? Envoyez-nous un message.",help:"Comment vous aider",helpText:"Questions CV/compte, problèmes, retours et partenariats",response:"Délai de réponse",responseText:"En général sous 24 à 48 h, du lundi au vendredi",direct:"E-mail direct",name:"Nom",namePlaceholder:"Votre nom",email:"E-mail",message:"Message",messagePlaceholder:"Comment pouvons-nous vous aider ?",send:"Envoyer",emailHint:"Ouvre votre messagerie à destination de hello@quickcv.cv. Nous répondons généralement sous 24 à 48 h, du lundi au vendredi."},
+bn:{title:"আপনার কথা শুনতে চাই",intro:"CV বা অ্যাকাউন্ট নিয়ে প্রশ্ন, কোনো সমস্যা বা পরামর্শ আছে? আমাদের বার্তা পাঠান, আমরা উত্তর দেব।",help:"যেভাবে সাহায্য করতে পারি",helpText:"CV/অ্যাকাউন্টের প্রশ্ন, সমস্যা, মতামত ও অংশীদারত্ব",response:"উত্তরের সময়",responseText:"সাধারণত ২৪–৪৮ ঘণ্টা, সোমবার থেকে শুক্রবার",direct:"সরাসরি ইমেইল",name:"নাম",namePlaceholder:"আপনার নাম",email:"ইমেইল",message:"বার্তা",messagePlaceholder:"কীভাবে সাহায্য করতে পারি?",send:"বার্তা পাঠান",emailHint:"hello@quickcv.cv ঠিকানায় আপনার ইমেইল অ্যাপ খুলবে। সাধারণত সোমবার থেকে শুক্রবার ২৪–৪৮ ঘণ্টার মধ্যে উত্তর দিই।"}
+} as const;
+
+export const LOGIN_STRINGS = {
+en:{loading:"Loading…",notReady:"Accounts are being set up",notReadyText:"Cloud accounts (save CVs online, short share links) are coming in Phase 3 — the project database is being created now. You can still build, download and share CVs for free without an account.",guest:"Create a CV (guest mode)",welcome:"Welcome back",createTitle:"Create your account",optional:"Optional — guests can always create, download and share without signing in.",google:"Continue with Google",orEmail:"or with email",email:"Email",password:"Password",signIn:"Sign in",create:"Create account",newUser:"New to QuickCV?",already:"Already have an account?",createLink:"Create an account",signInLink:"Sign in",notice:"Account created — check your email to confirm your address, then sign in.",genericError:"Something went wrong. Please try again.",googleDisabled:"Google sign-in is not enabled yet in Supabase (Authentication → Providers → Google). Email sign-in works now."},
+pt:{loading:"A carregar…",notReady:"As contas estão a ser configuradas",notReadyText:"As contas cloud (guardar CVs online e links curtos) chegam na Fase 3 — a base de dados está a ser criada. Ainda pode criar, descarregar e partilhar CVs grátis sem conta.",guest:"Criar CV (modo convidado)",welcome:"Bem-vindo de volta",createTitle:"Criar a sua conta",optional:"Opcional — os convidados podem criar, descarregar e partilhar sem iniciar sessão.",google:"Continuar com Google",orEmail:"ou por e-mail",email:"E-mail",password:"Palavra-passe",signIn:"Entrar",create:"Criar conta",newUser:"Ainda não usa o QuickCV?",already:"Já tem uma conta?",createLink:"Criar conta",signInLink:"Entrar",notice:"Conta criada — confirme o endereço no e-mail e depois entre.",genericError:"Algo correu mal. Tente novamente.",googleDisabled:"O acesso Google ainda não está ativado no Supabase (Authentication → Providers → Google). O acesso por e-mail já funciona."},
+es:{loading:"Cargando…",notReady:"Estamos configurando las cuentas",notReadyText:"Las cuentas en la nube (guardar CV y enlaces cortos) llegarán en la Fase 3; estamos creando la base de datos. Mientras tanto, puedes crear, descargar y compartir CV gratis sin cuenta.",guest:"Crear CV (modo invitado)",welcome:"Te damos la bienvenida",createTitle:"Crea tu cuenta",optional:"Opcional: puedes crear, descargar y compartir como invitado sin iniciar sesión.",google:"Continuar con Google",orEmail:"o con correo",email:"Correo electrónico",password:"Contraseña",signIn:"Iniciar sesión",create:"Crear cuenta",newUser:"¿Nuevo en QuickCV?",already:"¿Ya tienes una cuenta?",createLink:"Crear una cuenta",signInLink:"Iniciar sesión",notice:"Cuenta creada: revisa tu correo para confirmar la dirección y luego inicia sesión.",genericError:"Algo salió mal. Inténtalo de nuevo.",googleDisabled:"El acceso con Google aún no está activado en Supabase (Authentication → Providers → Google). El acceso por correo ya funciona."},
+fr:{loading:"Chargement…",notReady:"Configuration des comptes en cours",notReadyText:"Les comptes cloud (sauvegarde des CV et liens courts) arrivent en phase 3 ; la base de données est en cours de création. Vous pouvez déjà créer, télécharger et partager gratuitement sans compte.",guest:"Créer un CV (mode invité)",welcome:"Ravi de vous revoir",createTitle:"Créer votre compte",optional:"Facultatif — les invités peuvent créer, télécharger et partager sans se connecter.",google:"Continuer avec Google",orEmail:"ou par e-mail",email:"E-mail",password:"Mot de passe",signIn:"Se connecter",create:"Créer un compte",newUser:"Nouveau sur QuickCV ?",already:"Vous avez déjà un compte ?",createLink:"Créer un compte",signInLink:"Se connecter",notice:"Compte créé — vérifiez votre e-mail pour confirmer votre adresse, puis connectez-vous.",genericError:"Une erreur s’est produite. Réessayez.",googleDisabled:"La connexion Google n’est pas encore activée dans Supabase (Authentication → Providers → Google). La connexion par e-mail fonctionne."},
+bn:{loading:"লোড হচ্ছে…",notReady:"অ্যাকাউন্ট ব্যবস্থা তৈরি হচ্ছে",notReadyText:"ক্লাউড অ্যাকাউন্ট (অনলাইনে CV রাখা ও শর্ট লিংক) ফেজ ৩-এ আসবে—ডেটাবেস তৈরি হচ্ছে। আপাতত অ্যাকাউন্ট ছাড়াই বিনামূল্যে CV তৈরি, ডাউনলোড ও শেয়ার করতে পারবেন।",guest:"CV তৈরি করুন (অতিথি মোড)",welcome:"আবার স্বাগতম",createTitle:"অ্যাকাউন্ট তৈরি করুন",optional:"ঐচ্ছিক—অতিথি হিসেবেও সাইন ইন ছাড়া তৈরি, ডাউনলোড ও শেয়ার করতে পারবেন।",google:"Google দিয়ে চালিয়ে যান",orEmail:"অথবা ইমেইল দিয়ে",email:"ইমেইল",password:"পাসওয়ার্ড",signIn:"সাইন ইন",create:"অ্যাকাউন্ট তৈরি",newUser:"QuickCV-তে নতুন?",already:"আগে থেকেই অ্যাকাউন্ট আছে?",createLink:"অ্যাকাউন্ট তৈরি করুন",signInLink:"সাইন ইন",notice:"অ্যাকাউন্ট তৈরি হয়েছে—ইমেইল দেখে ঠিকানা নিশ্চিত করে সাইন ইন করুন।",genericError:"কিছু সমস্যা হয়েছে। আবার চেষ্টা করুন।",googleDisabled:"Supabase-এ Google সাইন-ইন এখনো চালু নেই (Authentication → Providers → Google)। ইমেইল সাইন-ইন কাজ করছে।"}
+} as const;
+
+
+export const ATS_TOOL_STRINGS = {
+en:{cv:"Your CV text",cvHint:"Paste your CV text here (or build one free in the Builder and copy its text)…",tip:"Tip: in the Builder, the ATS Match panel analyses your CV directly — no pasting needed.",job:"Job description",jobHint:"Paste the full job advert here — the more detail, the more useful the comparison…",check:"Check job match",free:"Free · Runs in your browser · Nothing is stored or uploaded.",report:"Your ATS report",fix:"Fix it in the Builder",guide:"How ATS keywords work",estimate:"Job match estimate",keyword:"Keyword match",matched:"matched",missing:"missing",missingTitle:"Missing keywords",matchedTitle:"Matched",disclaimer:"This is a keyword and CV-content estimate, not a test against an employer’s ATS software or a guarantee of selection.",fixFirst:"What to fix first"},
+pt:{cv:"Texto do seu CV",cvHint:"Cole aqui o texto do CV (ou crie um grátis no editor e copie o texto)…",tip:"Dica: no editor, o painel ATS analisa o CV diretamente — sem colar texto.",job:"Descrição da vaga",jobHint:"Cole a oferta completa — quanto mais detalhes, melhor a comparação…",check:"Verificar compatibilidade",free:"Grátis · No navegador · Nada é enviado ou guardado.",report:"Relatório ATS",fix:"Corrigir no editor",guide:"Como funcionam as palavras-chave ATS",estimate:"Estimativa de correspondência",keyword:"Correspondência de palavras-chave",matched:"correspondentes",missing:"em falta",missingTitle:"Palavras-chave em falta",matchedTitle:"Correspondências",disclaimer:"Esta é uma estimativa de palavras-chave e conteúdo do CV, não um teste ao ATS do empregador nem uma garantia de seleção.",fixFirst:"O que corrigir primeiro"},
+es:{cv:"Texto de tu CV",cvHint:"Pega aquí el texto de tu CV (o créalo gratis en el editor y copia el texto)…",tip:"Consejo: el panel ATS del editor analiza tu CV directamente, sin pegarlo.",job:"Descripción del empleo",jobHint:"Pega aquí la oferta completa; cuantos más detalles, mejor será la comparación…",check:"Comprobar coincidencia",free:"Gratis · En tu navegador · No se guarda ni envía nada.",report:"Tu informe ATS",fix:"Corregir en el editor",guide:"Cómo funcionan las palabras clave ATS",estimate:"Estimación de coincidencia",keyword:"Coincidencia de palabras clave",matched:"coincidentes",missing:"faltantes",missingTitle:"Palabras clave que faltan",matchedTitle:"Coincidentes",disclaimer:"Esta es una estimación de palabras clave y contenido del CV, no una prueba del ATS de una empresa ni una garantía de selección.",fixFirst:"Qué mejorar primero"},
+fr:{cv:"Texte de votre CV",cvHint:"Collez le texte de votre CV ici (ou créez-le gratuitement dans l’éditeur et copiez-le)…",tip:"Conseil : le panneau ATS de l’éditeur analyse directement votre CV, sans collage.",job:"Description du poste",jobHint:"Collez l’offre complète ici — plus elle est détaillée, plus la comparaison est utile…",check:"Vérifier la correspondance",free:"Gratuit · Dans le navigateur · Rien n’est envoyé ni enregistré.",report:"Votre rapport ATS",fix:"Corriger dans l’éditeur",guide:"Comprendre les mots-clés ATS",estimate:"Estimation de correspondance",keyword:"Correspondance des mots-clés",matched:"correspondants",missing:"manquants",missingTitle:"Mots-clés manquants",matchedTitle:"Correspondances",disclaimer:"Cette estimation porte sur les mots-clés et le contenu du CV ; elle ne teste pas le logiciel ATS d’un employeur et ne garantit pas la sélection.",fixFirst:"À corriger en priorité"},
+bn:{cv:"আপনার CV-এর লেখা",cvHint:"এখানে CV-এর লেখা পেস্ট করুন (অথবা বিল্ডারে বিনামূল্যে তৈরি করে লেখা কপি করুন)…",tip:"পরামর্শ: বিল্ডারের ATS প্যানেল সরাসরি CV বিশ্লেষণ করে—পেস্ট করতে হয় না।",job:"চাকরির বিবরণ",jobHint:"সম্পূর্ণ চাকরির বিজ্ঞপ্তি পেস্ট করুন—বিস্তারিত বেশি হলে তুলনা আরও কার্যকর হবে…",check:"চাকরির সঙ্গে মিল দেখুন",free:"বিনামূল্যে · ব্রাউজারেই চলে · কিছু পাঠানো বা সংরক্ষণ হয় না।",report:"আপনার ATS রিপোর্ট",fix:"বিল্ডারে ঠিক করুন",guide:"ATS কীওয়ার্ড যেভাবে কাজ করে",estimate:"চাকরির সঙ্গে মিলের অনুমান",keyword:"কীওয়ার্ডের মিল",matched:"মিলেছে",missing:"অনুপস্থিত",missingTitle:"অনুপস্থিত কীওয়ার্ড",matchedTitle:"মিলেছে",disclaimer:"এটি কীওয়ার্ড ও CV বিষয়বস্তুর একটি অনুমান; কোনো নিয়োগকর্তার ATS সফটওয়্যারের পরীক্ষা বা নির্বাচনের নিশ্চয়তা নয়।",fixFirst:"প্রথমে যা ঠিক করবেন"}
+} as const;
+
+
+export const WAITLIST_STRINGS = {
+en:{email:"Email address",join:"Join the waitlist",done:"Almost done — your email app should have opened with your waitlist request. Just hit send!",subject:"QuickCV Pro waitlist",body:"Please add {email} to the QuickCV Pro waitlist."},
+pt:{email:"Endereço de e-mail",join:"Entrar na lista",done:"Quase pronto — a sua aplicação de e-mail abriu o pedido. Só falta enviar!",subject:"Lista de espera QuickCV Pro",body:"Adicione {email} à lista de espera do QuickCV Pro."},
+es:{email:"Correo electrónico",join:"Unirme a la lista",done:"Casi listo: tu correo debería haberse abierto con la solicitud. ¡Solo tienes que enviarla!",subject:"Lista de espera QuickCV Pro",body:"Añade {email} a la lista de espera de QuickCV Pro."},
+fr:{email:"Adresse e-mail",join:"Rejoindre la liste",done:"Presque terminé — votre messagerie devrait afficher la demande. Il ne reste qu’à l’envoyer !",subject:"Liste d’attente QuickCV Pro",body:"Veuillez ajouter {email} à la liste d’attente QuickCV Pro."},
+bn:{email:"ইমেইল ঠিকানা",join:"তালিকায় যোগ দিন",done:"প্রায় শেষ—আপনার ইমেইল অ্যাপে অনুরোধটি খোলার কথা। শুধু পাঠিয়ে দিন!",subject:"QuickCV Pro অপেক্ষমাণ তালিকা",body:"{email}-কে QuickCV Pro অপেক্ষমাণ তালিকায় যোগ করুন।"}
+} as const;
+
+
+export const DASHBOARD_STRINGS = {
+en:{workspace:"Your workspace",title:"My CVs",intro:"Cloud-saved CVs with short links you can share anywhere.",notReady:"Cloud accounts are not set up yet",notReadyText:"The Supabase project still needs to be created and connected (URL + anon key env vars). Guest mode keeps working meanwhile.",loading:"Loading your CVs…",empty:"No saved CVs yet",emptyText:"Create your first CV and save it to your cloud workspace.",create:"Create your first CV",public:"Public",private:"Private",updated:"Updated",views:"views",saving:"Saving…",save:"Save",cancel:"Cancel",view:"View",copied:"Copied",copy:"Copy link",edit:"Edit",duplicate:"Duplicate",makePrivate:"Make private",makePublic:"Make public",rename:"Rename",delete:"Delete",cvTitle:"CV title",slug:"Short link slug",publicHint:"Anyone with the link can view this CV",privateHint:"Only you (signed in) can view this CV",slugEmpty:"The short link cannot be empty — use letters, numbers and hyphens.",slugTaken:"That short link is already taken — choose another slug.",saveError:"Could not save those changes.",visibilityError:"Could not change visibility.",duplicateError:"Could not duplicate this CV.",copyLimit:"Could not find a free short link for the copy — rename the original slug first.",deleteConfirm:'Delete "{title}" (short link {slug})? This cannot be undone.',copySuffix:"(copy)"},
+pt:{workspace:"O seu espaço",title:"Os meus CVs",intro:"CVs guardados na nuvem com links curtos para partilhar.",notReady:"As contas cloud ainda não estão configuradas",notReadyText:"Ainda é necessário criar e ligar o projeto Supabase (URL e chave anónima). O modo convidado continua disponível.",loading:"A carregar os seus CVs…",empty:"Ainda não há CVs guardados",emptyText:"Crie o primeiro CV e guarde-o na nuvem.",create:"Criar o primeiro CV",public:"Público",private:"Privado",updated:"Atualizado",views:"visualizações",saving:"A guardar…",save:"Guardar",cancel:"Cancelar",view:"Ver",copied:"Copiado",copy:"Copiar link",edit:"Editar",duplicate:"Duplicar",makePrivate:"Tornar privado",makePublic:"Tornar público",rename:"Renomear",delete:"Eliminar",cvTitle:"Título do CV",slug:"Slug do link curto",publicHint:"Qualquer pessoa com o link pode ver este CV",privateHint:"Só você, com sessão iniciada, pode ver este CV",slugEmpty:"O link curto não pode ficar vazio — use letras, números e hífenes.",slugTaken:"Este link já está ocupado — escolha outro.",saveError:"Não foi possível guardar as alterações.",visibilityError:"Não foi possível alterar a visibilidade.",duplicateError:"Não foi possível duplicar este CV.",copyLimit:"Não foi encontrado um link livre — renomeie primeiro o slug original.",deleteConfirm:'Eliminar "{title}" (link curto {slug})? Esta ação é irreversível.',copySuffix:"(cópia)"},
+es:{workspace:"Tu espacio",title:"Mis CV",intro:"CV guardados en la nube con enlaces cortos para compartir.",notReady:"Las cuentas en la nube aún no están configuradas",notReadyText:"Falta crear y conectar el proyecto de Supabase (URL y clave anónima). El modo invitado sigue disponible.",loading:"Cargando tus CV…",empty:"Aún no hay CV guardados",emptyText:"Crea tu primer CV y guárdalo en tu espacio en la nube.",create:"Crear mi primer CV",public:"Público",private:"Privado",updated:"Actualizado",views:"visitas",saving:"Guardando…",save:"Guardar",cancel:"Cancelar",view:"Ver",copied:"Copiado",copy:"Copiar enlace",edit:"Editar",duplicate:"Duplicar",makePrivate:"Hacer privado",makePublic:"Hacer público",rename:"Renombrar",delete:"Eliminar",cvTitle:"Título del CV",slug:"Slug del enlace corto",publicHint:"Cualquiera con el enlace puede ver este CV",privateHint:"Solo tú, con sesión iniciada, puedes ver este CV",slugEmpty:"El enlace corto no puede estar vacío: usa letras, números y guiones.",slugTaken:"Ese enlace ya está ocupado; elige otro.",saveError:"No se pudieron guardar los cambios.",visibilityError:"No se pudo cambiar la visibilidad.",duplicateError:"No se pudo duplicar este CV.",copyLimit:"No se encontró un enlace libre; cambia primero el slug original.",deleteConfirm:'¿Eliminar "{title}" (enlace {slug})? No se puede deshacer.',copySuffix:"(copia)"},
+fr:{workspace:"Votre espace",title:"Mes CV",intro:"CV enregistrés dans le cloud avec des liens courts à partager.",notReady:"Les comptes cloud ne sont pas encore configurés",notReadyText:"Le projet Supabase doit encore être créé et connecté (URL et clé anonyme). Le mode invité reste disponible.",loading:"Chargement de vos CV…",empty:"Aucun CV enregistré",emptyText:"Créez votre premier CV et enregistrez-le dans votre espace cloud.",create:"Créer mon premier CV",public:"Public",private:"Privé",updated:"Mis à jour",views:"vues",saving:"Enregistrement…",save:"Enregistrer",cancel:"Annuler",view:"Voir",copied:"Copié",copy:"Copier le lien",edit:"Modifier",duplicate:"Dupliquer",makePrivate:"Rendre privé",makePublic:"Rendre public",rename:"Renommer",delete:"Supprimer",cvTitle:"Titre du CV",slug:"Slug du lien court",publicHint:"Toute personne ayant le lien peut voir ce CV",privateHint:"Vous seul, connecté, pouvez voir ce CV",slugEmpty:"Le lien court ne peut pas être vide — utilisez lettres, chiffres et tirets.",slugTaken:"Ce lien est déjà utilisé — choisissez-en un autre.",saveError:"Impossible d’enregistrer ces modifications.",visibilityError:"Impossible de modifier la visibilité.",duplicateError:"Impossible de dupliquer ce CV.",copyLimit:"Aucun lien libre trouvé — renommez d’abord le slug d’origine.",deleteConfirm:'Supprimer « {title} » (lien {slug}) ? Cette action est irréversible.',copySuffix:"(copie)"},
+bn:{workspace:"আপনার কর্মক্ষেত্র",title:"আমার CV",intro:"ক্লাউডে রাখা CV, যেগুলো শর্ট লিংকে যেকোনো জায়গায় শেয়ার করতে পারবেন।",notReady:"ক্লাউড অ্যাকাউন্ট এখনো প্রস্তুত নয়",notReadyText:"Supabase প্রজেক্ট তৈরি ও সংযোগ করতে হবে (URL ও anon key)। এর মধ্যে অতিথি মোড কাজ করবে।",loading:"আপনার CV লোড হচ্ছে…",empty:"এখনো কোনো CV সংরক্ষণ করা হয়নি",emptyText:"প্রথম CV তৈরি করে ক্লাউড কর্মক্ষেত্রে সংরক্ষণ করুন।",create:"প্রথম CV তৈরি করুন",public:"সবার জন্য",private:"ব্যক্তিগত",updated:"আপডেট",views:"বার দেখা হয়েছে",saving:"সংরক্ষণ হচ্ছে…",save:"সংরক্ষণ",cancel:"বাতিল",view:"দেখুন",copied:"কপি হয়েছে",copy:"লিংক কপি",edit:"সম্পাদনা",duplicate:"কপি তৈরি",makePrivate:"ব্যক্তিগত করুন",makePublic:"সবার জন্য করুন",rename:"নাম বদলান",delete:"মুছুন",cvTitle:"CV-এর শিরোনাম",slug:"শর্ট লিংকের নাম",publicHint:"লিংক থাকলে যে কেউ এই CV দেখতে পারবেন",privateHint:"শুধু আপনি সাইন ইন করে এই CV দেখতে পারবেন",slugEmpty:"শর্ট লিংক খালি রাখা যাবে না—অক্ষর, সংখ্যা ও হাইফেন ব্যবহার করুন।",slugTaken:"এই লিংকটি নেওয়া হয়েছে—অন্য নাম দিন।",saveError:"পরিবর্তন সংরক্ষণ করা যায়নি।",visibilityError:"দৃশ্যমানতা বদলানো যায়নি।",duplicateError:"CV কপি করা যায়নি।",copyLimit:"ফাঁকা শর্ট লিংক পাওয়া যায়নি—আগের লিংকের নাম বদলান।",deleteConfirm:'"{title}" ({slug} লিংক) মুছবেন? এটি আর ফেরানো যাবে না।',copySuffix:"(কপি)"}
+} as const;
+
+
+export const LEGAL_STRINGS = {
+en:{privacyTitle:"Privacy Policy",termsTitle:"Terms of Service",updated:"Last updated: 28 December 2026",privacyHeadings:["Who we are","What we collect","Public and private CVs","How we use data","Sharing and processors","Your rights","Security","Changes"],privacyParas:["QuickCV.cv (“QuickCV”, “we”) is a free online CV builder. This policy explains what personal data we process when you use the site, why, and the choices you have. Questions: see our contact page.","Guest mode: your CV draft is stored only in your own browser (localStorage). We never receive it unless you share or save it.\nAccounts (email or Google): your email address and authentication data, handled by Supabase Auth.\nCloud CVs: if you save to cloud, CV contents (including uploaded photos) are stored in our Supabase database (EU West, Ireland) so you can reopen them on any device.\nUploaded photos are resized and cropped in your browser before saving; the resulting image is stored only inside the CV you save.\nAnalytics: Vercel Analytics collects anonymous, aggregate usage data (pages visited, referrers, device type). It does not build advertising profiles.\nATS Checker: analysis runs entirely in your browser. CV text and job descriptions you paste are never sent to or stored by us.","CVs saved as Public can be viewed by anyone who has the short link (e.g. quickcv.cv/c/your-name) — treat public links like published documents. CVs saved as Private are visible only to you while signed in. You can switch a CV between public and private at any time from your Dashboard or the Builder. Guest share links encode the CV in the URL itself — anyone you send the link to can open it.","To provide the builder, cloud saving, sharing and PDF generation you request.\nTo authenticate your account and keep your CVs secure (row-level security).\nTo understand aggregate usage and improve the service.\nWe never sell personal data, and we never use your CV contents for advertising.","We share data only with the infrastructure providers needed to run the site: Supabase (database/auth/hosting of data) and Vercel (hosting/analytics). We do not share your CVs with employers or third parties unless you share a link yourself.","Delete any cloud CV from your Dashboard at any time — deletion is permanent.\nClear your guest draft by clearing browser storage for this site.\nRequest access, correction or deletion of your account data via the contact page.","Connections are encrypted (HTTPS). Passwords are handled by Supabase Auth and never stored by us in plain text. Access to saved CVs is enforced by database row-level security policies.","If we materially change this policy we’ll update this page and its date. Continued use after changes means you accept the updated policy."],termsHeadings:["1. The service","2. Your content and ownership","3. Public links","4. Acceptable use","5. No guarantees","6. Availability","7. Privacy","8. Contact"],termsParas:["QuickCV.cv is a free online CV builder. You can create, edit, share and download CVs as PDF without an account. Optional accounts let you save CVs to the cloud. Features may change over time; the core builder, PDF download and sharing are intended to remain free.","You retain full ownership of everything you write and upload. We claim no rights to your CV content and never sell it. By saving a CV as public or sharing a link, you grant the people you share it with permission to view and download that CV.","Anyone with a public short link (or a guest share link) can view that CV — treat links like published documents and don’t share them more widely than intended. Don’t put sensitive personal data (such as national ID numbers) in a CV you share publicly.","Don’t misuse the service (attempting to access other users’ data, disrupting availability, etc.).\nDon’t upload unlawful, infringing or harmful content.\nDon’t impersonate other people or misrepresent qualifications.\nWe may remove content or accounts that violate these terms.","Templates are designed to be readable by applicant tracking systems, and the ATS checker gives indicative scores — but no tool can guarantee interviews, job offers, or that any particular employer’s system will accept a CV. Always review your CV before sending it.","The service is provided “as is”. We may change, suspend or discontinue features, and we’re not liable for loss caused by unavailable service or deleted cloud data beyond what is required by law. Download your PDF before relying on a saved copy.","How we handle personal data is described in our Privacy Policy.","Questions about these terms: use the contact page." ]},
+pt:{privacyTitle:"Política de Privacidade",termsTitle:"Termos de Serviço",updated:"Última atualização: 28 de dezembro de 2026",privacyHeadings:["Quem somos","O que recolhemos","CVs públicos e privados","Como usamos os dados","Partilha e fornecedores","Os seus direitos","Segurança","Alterações"],privacyParas:["QuickCV.cv (“QuickCV”, “nós”) é um criador de CV online gratuito. Esta política explica que dados pessoais tratamos quando utiliza o site, porquê e quais são as suas opções. Dúvidas: consulte a página de contacto.","Modo convidado: o rascunho do CV fica apenas no seu navegador (localStorage). Não o recebemos, salvo se o partilhar ou guardar.\nContas (e-mail ou Google): endereço de e-mail e dados de autenticação tratados pelo Supabase Auth.\nCVs na nuvem: ao guardar na nuvem, o conteúdo do CV (incluindo fotografias) é guardado na nossa base Supabase (EU West, Irlanda) para poder reabri-lo em qualquer dispositivo.\nAs fotografias são redimensionadas e recortadas no navegador; a imagem resultante fica apenas no CV guardado.\nAnálises: Vercel Analytics recolhe dados de utilização anónimos e agregados (páginas, referências e tipo de dispositivo), sem criar perfis publicitários.\nVerificador ATS: a análise ocorre inteiramente no navegador. O texto do CV e as descrições de emprego coladas não nos são enviados nem armazenados.","Os CVs guardados como Públicos podem ser vistos por qualquer pessoa com o link curto (por exemplo, quickcv.cv/c/o-seu-nome) — trate os links públicos como documentos publicados. Os CVs Privados só são visíveis para si enquanto tiver sessão iniciada. Pode alterar a visibilidade no Painel ou no Editor. Os links de convidado incluem o CV no próprio URL; qualquer pessoa a quem envie o link pode abri-lo.","Para fornecer o editor, a gravação na nuvem, a partilha e a criação de PDF solicitadas.\nPara autenticar a conta e proteger os CVs (segurança ao nível das linhas).\nPara compreender a utilização agregada e melhorar o serviço.\nNunca vendemos dados pessoais nem usamos o conteúdo dos CVs para publicidade.","Partilhamos dados apenas com fornecedores de infraestrutura necessários: Supabase (base de dados/autenticação/alojamento de dados) e Vercel (alojamento/análises). Não partilhamos CVs com empregadores ou terceiros, salvo se partilhar um link.","Pode eliminar permanentemente qualquer CV na nuvem no Painel.\nApague o rascunho de convidado limpando o armazenamento do navegador para este site.\nPeça acesso, correção ou eliminação dos dados da conta através da página de contacto.","As ligações são encriptadas (HTTPS). As palavras-passe são tratadas pelo Supabase Auth e nunca guardadas por nós em texto simples. O acesso aos CVs guardados é controlado por políticas de segurança ao nível das linhas da base de dados.","Se alterarmos materialmente esta política, atualizaremos esta página e a data. A utilização continuada após as alterações significa que aceita a política atualizada."],termsHeadings:["1. O serviço","2. O seu conteúdo e propriedade","3. Links públicos","4. Utilização aceitável","5. Sem garantias","6. Disponibilidade","7. Privacidade","8. Contacto"],termsParas:["QuickCV.cv é um criador de CV online gratuito. Pode criar, editar, partilhar e descarregar CVs em PDF sem conta. As contas opcionais permitem guardar CVs na nuvem. As funcionalidades podem mudar; o editor principal, o PDF e a partilha destinam-se a continuar gratuitos.","Mantém a propriedade total de tudo o que escreve e carrega. Não reivindicamos direitos sobre o conteúdo do CV nem o vendemos. Ao guardar um CV como público ou partilhar um link, permite que os destinatários vejam e descarreguem esse CV.","Qualquer pessoa com um link público curto (ou link de convidado) pode ver o CV. Trate os links como documentos publicados e não os divulgue além do pretendido. Não inclua dados pessoais sensíveis, como números de identificação nacional, num CV público.","Não utilize o serviço indevidamente (por exemplo, tentar aceder a dados de terceiros ou prejudicar a disponibilidade).\nNão carregue conteúdo ilegal, que viole direitos ou prejudicial.\nNão se faça passar por outras pessoas nem deturpe qualificações.\nPodemos remover conteúdo ou contas que violem estes termos.","Os modelos foram concebidos para serem legíveis por sistemas de acompanhamento de candidaturas e o verificador ATS fornece pontuações indicativas; nenhuma ferramenta garante entrevistas, ofertas ou aceitação por um sistema específico. Reveja sempre o CV antes de o enviar.","O serviço é fornecido “tal como está”. Podemos alterar, suspender ou descontinuar funcionalidades e não somos responsáveis por perdas causadas por indisponibilidade ou eliminação de dados na nuvem, salvo quando a lei o exigir. Descarregue o PDF antes de depender de uma cópia guardada.","A forma como tratamos os dados pessoais está descrita na nossa Política de Privacidade.","Dúvidas sobre estes termos: utilize a página de contacto."]},
+es:{privacyTitle:"Política de privacidad",termsTitle:"Términos del servicio",updated:"Última actualización: 28 de diciembre de 2026",privacyHeadings:["Quiénes somos","Qué recopilamos","CV públicos y privados","Cómo usamos los datos","Compartición y proveedores","Tus derechos","Seguridad","Cambios"],privacyParas:["QuickCV.cv (“QuickCV”, “nosotros”) es un creador de CV gratuito en línea. Esta política explica qué datos personales tratamos al usar el sitio, por qué y qué opciones tienes. Dudas: consulta la página de contacto.","Modo invitado: el borrador del CV se guarda solo en tu navegador (localStorage). No lo recibimos salvo que lo compartas o guardes.\nCuentas (correo o Google): dirección de correo y datos de autenticación gestionados por Supabase Auth.\nCV en la nube: al guardar en la nube, el contenido del CV (incluidas las fotos) se almacena en nuestra base de Supabase (EU West, Irlanda) para abrirlo en cualquier dispositivo.\nLas fotos se redimensionan y recortan en tu navegador; la imagen resultante solo se guarda dentro del CV que guardes.\nAnalítica: Vercel Analytics recopila datos de uso anónimos y agregados (páginas, referencias y tipo de dispositivo), sin crear perfiles publicitarios.\nComprobador ATS: el análisis se ejecuta íntegramente en tu navegador. Nunca recibimos ni almacenamos el texto del CV ni las descripciones pegadas.","Los CV guardados como Públicos pueden verlos quienes tengan el enlace corto (por ejemplo, quickcv.cv/c/tu-nombre): trata esos enlaces como documentos publicados. Los CV Privados solo los ves tú al iniciar sesión. Puedes cambiar la visibilidad desde el Panel o el Editor. Los enlaces de invitado codifican el CV en la propia URL; cualquiera que reciba el enlace puede abrirlo.","Para ofrecer el editor, el guardado en la nube, el uso compartido y la generación de PDF que solicitas.\nPara autenticar tu cuenta y proteger tus CV (seguridad a nivel de fila).\nPara comprender el uso agregado y mejorar el servicio.\nNunca vendemos datos personales ni usamos el contenido de los CV para publicidad.","Compartimos datos solo con proveedores de infraestructura necesarios: Supabase (base de datos/autenticación/alojamiento de datos) y Vercel (alojamiento/analítica). No compartimos tus CV con empleadores ni terceros salvo que tú compartas un enlace.","Puedes eliminar permanentemente cualquier CV en la nube desde el Panel.\nBorra el borrador de invitado al borrar el almacenamiento del navegador para este sitio.\nSolicita acceso, corrección o eliminación de los datos de tu cuenta mediante la página de contacto.","Las conexiones están cifradas (HTTPS). Supabase Auth gestiona las contraseñas y nunca las guardamos en texto plano. Las políticas de seguridad a nivel de fila de la base de datos controlan el acceso a los CV guardados.","Si cambiamos sustancialmente esta política, actualizaremos esta página y su fecha. Si sigues usando el sitio después de los cambios, aceptas la política actualizada."],termsHeadings:["1. El servicio","2. Tu contenido y propiedad","3. Enlaces públicos","4. Uso aceptable","5. Sin garantías","6. Disponibilidad","7. Privacidad","8. Contacto"],termsParas:["QuickCV.cv es un creador de CV gratuito en línea. Puedes crear, editar, compartir y descargar CV en PDF sin cuenta. Las cuentas opcionales permiten guardarlos en la nube. Las funciones pueden cambiar; el editor principal, la descarga PDF y el uso compartido están pensados para seguir siendo gratuitos.","Conservas la propiedad plena de todo lo que escribes y subes. No reclamamos derechos sobre el contenido de tu CV ni lo vendemos. Al guardar un CV como público o compartir un enlace, autorizas a sus destinatarios a verlo y descargarlo.","Cualquiera que tenga un enlace público corto (o de invitado) puede ver ese CV. Trata los enlaces como documentos publicados y no los difundas más de lo previsto. No incluyas datos personales sensibles, como números de identidad nacional, en un CV público.","No hagas un uso indebido del servicio (intentar acceder a datos ajenos o interrumpir la disponibilidad, etc.).\nNo subas contenido ilegal, que infrinja derechos o sea dañino.\nNo suplantes a otras personas ni falsees tus cualificaciones.\nPodemos retirar contenido o cuentas que incumplan estos términos.","Las plantillas están diseñadas para que los sistemas de seguimiento de candidaturas puedan leerlas y el comprobador ATS ofrece puntuaciones orientativas; ninguna herramienta garantiza entrevistas, ofertas ni que el sistema de una empresa acepte un CV. Revisa siempre tu CV antes de enviarlo.","El servicio se ofrece «tal cual». Podemos cambiar, suspender o retirar funciones y no respondemos por pérdidas causadas por la falta de disponibilidad o la eliminación de datos en la nube, salvo obligación legal. Descarga tu PDF antes de depender de una copia guardada.","El tratamiento de datos personales se describe en nuestra Política de privacidad.","Si tienes preguntas sobre estos términos, usa la página de contacto."]},
+fr:{privacyTitle:"Politique de confidentialité",termsTitle:"Conditions d’utilisation",updated:"Dernière mise à jour : 28 décembre 2026",privacyHeadings:["Qui sommes-nous ?","Données collectées","CV publics et privés","Utilisation des données","Partage et sous-traitants","Vos droits","Sécurité","Modifications"],privacyParas:["QuickCV.cv (« QuickCV », « nous ») est un créateur de CV gratuit en ligne. Cette politique explique quelles données personnelles nous traitons lorsque vous utilisez le site, pourquoi et quels choix vous avez. Questions : consultez la page de contact.","Mode invité : votre brouillon de CV est conservé uniquement dans votre navigateur (localStorage). Nous ne le recevons pas, sauf si vous le partagez ou l’enregistrez.\nComptes (e-mail ou Google) : votre adresse e-mail et les données d’authentification sont traitées par Supabase Auth.\nCV cloud : si vous enregistrez dans le cloud, le contenu du CV (y compris les photos) est stocké dans notre base Supabase (EU West, Irlande) afin de le rouvrir sur tout appareil.\nLes photos sont redimensionnées et recadrées dans votre navigateur avant l’enregistrement ; l’image obtenue est stockée uniquement dans le CV enregistré.\nAnalyses : Vercel Analytics recueille des données d’utilisation anonymes et agrégées (pages, référents, type d’appareil), sans créer de profils publicitaires.\nVérificateur ATS : l’analyse se déroule entièrement dans votre navigateur. Le texte du CV et les descriptions collés ne nous sont jamais transmis ni stockés.","Les CV enregistrés comme Publics sont accessibles à toute personne possédant le lien court (ex. quickcv.cv/c/votre-nom) : traitez ces liens comme des documents publiés. Les CV Privés ne sont visibles que par vous lorsque vous êtes connecté. Vous pouvez modifier ce réglage depuis le tableau de bord ou l’éditeur. Les liens invités encodent le CV dans l’URL ; toute personne recevant le lien peut l’ouvrir.","Pour fournir l’éditeur, la sauvegarde cloud, le partage et la génération PDF que vous demandez.\nPour authentifier votre compte et protéger vos CV (sécurité au niveau des lignes).\nPour comprendre l’utilisation globale et améliorer le service.\nNous ne vendons jamais de données personnelles et n’utilisons jamais le contenu de vos CV à des fins publicitaires.","Nous partageons les données uniquement avec les prestataires nécessaires au fonctionnement du site : Supabase (base de données/authentification/hébergement des données) et Vercel (hébergement/analyses). Nous ne partageons pas vos CV avec des employeurs ou des tiers, sauf si vous partagez vous-même un lien.","Supprimez à tout moment un CV cloud depuis votre tableau de bord ; la suppression est définitive.\nEffacez votre brouillon invité en supprimant le stockage du navigateur pour ce site.\nDemandez l’accès, la correction ou la suppression des données de votre compte via la page de contact.","Les connexions sont chiffrées (HTTPS). Les mots de passe sont gérés par Supabase Auth et ne sont jamais stockés en clair par nos soins. L’accès aux CV enregistrés est contrôlé par les règles de sécurité au niveau des lignes de la base.","En cas de modification importante, nous mettrons à jour cette page et sa date. La poursuite de l’utilisation après modification vaut acceptation de la politique mise à jour."],termsHeadings:["1. Le service","2. Votre contenu et sa propriété","3. Liens publics","4. Utilisation acceptable","5. Aucune garantie","6. Disponibilité","7. Confidentialité","8. Contact"],termsParas:["QuickCV.cv est un créateur de CV gratuit en ligne. Vous pouvez créer, modifier, partager et télécharger des CV en PDF sans compte. Les comptes facultatifs permettent de sauvegarder les CV dans le cloud. Les fonctionnalités peuvent évoluer ; l’éditeur principal, le PDF et le partage sont destinés à rester gratuits.","Vous conservez l’entière propriété de tout ce que vous rédigez et téléversez. Nous ne revendiquons aucun droit sur le contenu de votre CV et ne le vendons jamais. En enregistrant un CV comme public ou en partageant un lien, vous autorisez les destinataires à consulter et télécharger ce CV.","Toute personne disposant d’un lien court public (ou d’un lien invité) peut consulter le CV. Traitez ces liens comme des documents publiés et ne les diffusez pas au-delà de votre intention. N’incluez pas de données personnelles sensibles, telles que des numéros d’identité nationale, dans un CV public.","N’utilisez pas le service de manière abusive (tentative d’accès aux données d’autrui, perturbation de la disponibilité, etc.).\nNe téléversez pas de contenu illégal, portant atteinte aux droits ou nuisible.\nN’usurpez pas l’identité d’autrui et ne falsifiez pas vos qualifications.\nNous pouvons retirer tout contenu ou compte qui enfreint ces conditions.","Les modèles sont conçus pour être lisibles par les systèmes de suivi des candidatures et le vérificateur ATS fournit des scores indicatifs ; aucun outil ne garantit un entretien, une offre ou l’acceptation d’un CV par le système d’un employeur. Relisez toujours votre CV avant de l’envoyer.","Le service est fourni « en l’état ». Nous pouvons modifier, suspendre ou arrêter des fonctionnalités et ne sommes pas responsables des pertes dues à une indisponibilité ou à la suppression de données cloud, sauf obligation légale. Téléchargez votre PDF avant de vous fier à une copie enregistrée.","Le traitement des données personnelles est décrit dans notre Politique de confidentialité.","Pour toute question sur ces conditions, utilisez la page de contact."]},
+bn:{privacyTitle:"গোপনীয়তা নীতি",termsTitle:"সেবার শর্তাবলি",updated:"সর্বশেষ হালনাগাদ: ২৮ ডিসেম্বর ২০২৬",privacyHeadings:["আমরা কারা","কী তথ্য সংগ্রহ করি","পাবলিক ও ব্যক্তিগত CV","তথ্য কীভাবে ব্যবহার করি","তথ্য শেয়ার ও সেবা-প্রদানকারী","আপনার অধিকার","নিরাপত্তা","পরিবর্তন"],privacyParas:["QuickCV.cv (“QuickCV”, “আমরা”) একটি বিনামূল্যের অনলাইন CV নির্মাতা। সাইট ব্যবহারের সময় কোন ব্যক্তিগত তথ্য প্রক্রিয়া করি, কেন করি এবং আপনার কী কী বিকল্প আছে—এই নীতিতে তা ব্যাখ্যা করা হয়েছে। প্রশ্ন থাকলে যোগাযোগ পৃষ্ঠা দেখুন।","অতিথি মোড: CV খসড়া শুধু আপনার ব্রাউজারে (localStorage) থাকে। আপনি শেয়ার বা সংরক্ষণ না করলে আমরা তা পাই না।\nঅ্যাকাউন্ট (ইমেইল বা Google): আপনার ইমেইল ঠিকানা ও প্রমাণীকরণ তথ্য Supabase Auth পরিচালনা করে।\nক্লাউড CV: ক্লাউডে সংরক্ষণ করলে CV-এর তথ্য (আপলোড করা ছবি সহ) আমাদের Supabase ডেটাবেসে (EU West, Ireland) রাখা হয়, যাতে যেকোনো ডিভাইসে খুলতে পারেন।\nছবি সংরক্ষণের আগে ব্রাউজারেই আকার পরিবর্তন ও ক্রপ হয়; তৈরি ছবি শুধু সংরক্ষিত CV-তে থাকে।\nঅ্যানালিটিক্স: Vercel Analytics বেনামি সামগ্রিক ব্যবহার-তথ্য (দেখা পৃষ্ঠা, রেফারার, ডিভাইসের ধরন) সংগ্রহ করে; বিজ্ঞাপনী প্রোফাইল তৈরি করে না।\nATS যাচাই: বিশ্লেষণ সম্পূর্ণ ব্রাউজারেই চলে। পেস্ট করা CV লেখা ও চাকরির বিবরণ আমাদের কাছে পাঠানো বা সংরক্ষণ করা হয় না।","Public হিসেবে রাখা CV শর্ট লিংক থাকা যে কেউ দেখতে পারেন (যেমন quickcv.cv/c/your-name)—পাবলিক লিংককে প্রকাশিত নথি হিসেবে বিবেচনা করুন। Private CV শুধু সাইন ইন করা অবস্থায় আপনি দেখতে পারেন। ড্যাশবোর্ড বা বিল্ডার থেকে যেকোনো সময় অবস্থা বদলাতে পারবেন। অতিথি শেয়ার লিংকে CV-এর তথ্য URL-এ থাকে—লিংক পাঠালে প্রাপক তা খুলতে পারবেন।","আপনার অনুরোধ করা বিল্ডার, ক্লাউড সংরক্ষণ, শেয়ার ও PDF তৈরি করতে।\nঅ্যাকাউন্ট যাচাই ও CV সুরক্ষিত রাখতে (row-level security)।\nসামগ্রিক ব্যবহার বুঝে সেবা উন্নত করতে।\nআমরা ব্যক্তিগত তথ্য বিক্রি করি না এবং CV-এর তথ্য বিজ্ঞাপনে ব্যবহার করি না।","সাইট চালাতে প্রয়োজনীয় অবকাঠামো-সেবাদাতার সঙ্গেই তথ্য শেয়ার করি: Supabase (ডেটাবেস/প্রমাণীকরণ/তথ্য হোস্টিং) এবং Vercel (হোস্টিং/অ্যানালিটিক্স)। আপনি নিজে লিংক শেয়ার না করলে নিয়োগকর্তা বা তৃতীয় পক্ষের সঙ্গে CV শেয়ার করি না।","ড্যাশবোর্ড থেকে যেকোনো ক্লাউড CV মুছতে পারবেন—মুছে ফেলা স্থায়ী।\nএই সাইটের ব্রাউজার স্টোরেজ মুছে অতিথি খসড়া সরাতে পারবেন।\nযোগাযোগ পৃষ্ঠার মাধ্যমে অ্যাকাউন্টের তথ্য দেখা, সংশোধন বা মুছে ফেলার অনুরোধ করতে পারবেন।","সংযোগ এনক্রিপ্ট করা (HTTPS)। পাসওয়ার্ড Supabase Auth পরিচালনা করে; আমরা কখনো সরল টেক্সট হিসেবে রাখি না। ডেটাবেসের row-level security নীতি সংরক্ষিত CV-তে প্রবেশ নিয়ন্ত্রণ করে।","নীতিতে গুরুত্বপূর্ণ পরিবর্তন হলে এই পৃষ্ঠা ও তারিখ হালনাগাদ করব। পরিবর্তনের পর সাইট ব্যবহার চালিয়ে গেলে হালনাগাদ নীতি মেনে নেওয়া হবে।"],termsHeadings:["১. সেবা","২. আপনার কনটেন্ট ও মালিকানা","৩. পাবলিক লিংক","৪. গ্রহণযোগ্য ব্যবহার","৫. কোনো নিশ্চয়তা নেই","৬. সেবার প্রাপ্যতা","৭. গোপনীয়তা","৮. যোগাযোগ"],termsParas:["QuickCV.cv একটি বিনামূল্যের অনলাইন CV নির্মাতা। অ্যাকাউন্ট ছাড়াই CV তৈরি, সম্পাদনা, শেয়ার ও PDF ডাউনলোড করতে পারবেন। ঐচ্ছিক অ্যাকাউন্টে ক্লাউডে CV রাখা যায়। সুবিধা সময়ের সঙ্গে বদলাতে পারে; মূল বিল্ডার, PDF ডাউনলোড ও শেয়ার বিনামূল্যে রাখার পরিকল্পনা রয়েছে।","আপনি যা লেখেন ও আপলোড করেন তার সম্পূর্ণ মালিকানা আপনারই থাকে। CV-এর কনটেন্টের ওপর আমরা কোনো অধিকার দাবি করি না বা তা বিক্রি করি না। CV পাবলিক হিসেবে সংরক্ষণ বা লিংক শেয়ার করলে প্রাপকদের সেটি দেখা ও ডাউনলোডের অনুমতি দেন।","পাবলিক শর্ট লিংক বা অতিথি শেয়ার লিংক থাকা যে কেউ CV দেখতে পারবেন। লিংককে প্রকাশিত নথি হিসেবে বিবেচনা করুন এবং নির্ধারিত সীমার বাইরে শেয়ার করবেন না। পাবলিক CV-তে জাতীয় পরিচয়পত্র নম্বরের মতো সংবেদনশীল তথ্য দেবেন না।","সেবার অপব্যবহার করবেন না (অন্যের তথ্য দেখার চেষ্টা বা সেবা ব্যাহত করা ইত্যাদি)।\nঅবৈধ, অধিকার লঙ্ঘনকারী বা ক্ষতিকর কনটেন্ট আপলোড করবেন না।\nঅন্যের পরিচয় ধারণ বা যোগ্যতা সম্পর্কে মিথ্যা তথ্য দেবেন না।\nএই শর্ত ভঙ্গকারী কনটেন্ট বা অ্যাকাউন্ট আমরা সরাতে পারি।","টেমপ্লেটগুলো আবেদনকারী-ট্র্যাকিং সিস্টেমে পাঠযোগ্য করার জন্য তৈরি এবং ATS যাচাই আনুমানিক স্কোর দেয়; কোনো টুল ইন্টারভিউ, চাকরির প্রস্তাব বা নির্দিষ্ট নিয়োগকর্তার সিস্টেমে CV গৃহীত হওয়ার নিশ্চয়তা দেয় না। পাঠানোর আগে CV যাচাই করুন।","সেবা “যেমন আছে” ভিত্তিতে দেওয়া হয়। আমরা সুবিধা বদলাতে, স্থগিত বা বন্ধ করতে পারি। আইনত প্রয়োজনীয় সীমা ছাড়া সেবা অনুপলব্ধ থাকা বা ক্লাউড তথ্য মুছে যাওয়ার কারণে ক্ষতির দায় নেব না। সংরক্ষিত কপির ওপর নির্ভর করার আগে PDF ডাউনলোড করুন।","ব্যক্তিগত তথ্য কীভাবে ব্যবহার করি তা আমাদের গোপনীয়তা নীতিতে বর্ণিত।","এই শর্তাবলি নিয়ে প্রশ্ন থাকলে যোগাযোগ পৃষ্ঠা ব্যবহার করুন।"]}
+} as const;
+
 export const SITE_CHROME_STRINGS = {
   "en": {
     "how": "How it works",
