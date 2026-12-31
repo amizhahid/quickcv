@@ -1,4 +1,5 @@
 import test from "node:test";
+import { GUIDES } from "../lib/guides.ts";
 import assert from "node:assert/strict";
 import { UI_LANGUAGES, UI_STRINGS, SITE_CHROME_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLES_INDEX_STRINGS, GUIDES_INDEX_STRINGS, EXAMPLE_CARD_STRINGS, GUIDE_CARD_STRINGS, PRICING_STRINGS, ATS_PAGE_STRINGS, ATS_TOOL_STRINGS, CONTACT_PAGE_STRINGS, LOGIN_STRINGS, WAITLIST_STRINGS, DASHBOARD_STRINGS, LEGAL_STRINGS, BUILDER_STRINGS, COMMON_LANGUAGE_CHIPS } from "../lib/i18n.ts";
 
@@ -73,4 +74,29 @@ test("shared template display names are unique and used consistently across all 
     assert.equal(new Set(names).size, names.length, `duplicate template display names in ${lang}`);
   }
   assert.equal(TEMPLATE_PAGE_STRINGS.bn.templates.executive.name, "এক্সিকিউটিভ");
+});
+
+
+test("translated guide bodies are complete and preserve section counts", () => {
+  const translatedLanguages = ["pt", "es", "fr", "bn"];
+  for (const guide of GUIDES) {
+    for (const lang of translatedLanguages) {
+      const body = guide.bodyTranslations?.[lang];
+      if (!body) continue; // Allows incremental rollout; every translated body is checked.
+      assert.equal(body.sections.length, guide.sections.length, `${guide.slug} has a different section count in ${lang}`);
+      assert.ok(body.sections.length > 0, `${guide.slug} has no sections in ${lang}`);
+      for (const [index, section] of body.sections.entries()) {
+        assert.ok(section.heading.trim(), `${guide.slug} section ${index + 1} has an empty heading in ${lang}`);
+        assert.ok(section.paragraphs.length > 0 && section.paragraphs.every((p) => p.trim()), `${guide.slug} section ${index + 1} has empty paragraphs in ${lang}`);
+        if (guide.sections[index].bullets?.length) {
+          assert.equal(section.bullets?.length, guide.sections[index].bullets.length, `${guide.slug} section ${index + 1} bullet count differs in ${lang}`);
+          assert.ok(section.bullets.every((bullet) => bullet.trim()), `${guide.slug} section ${index + 1} has an empty bullet in ${lang}`);
+        }
+      }
+      assert.equal(body.faqs.length, guide.faqs.length, `${guide.slug} FAQ count differs in ${lang}`);
+      assert.ok(body.faqs.every(([q, a]) => q.trim() && a.trim()), `${guide.slug} has an empty FAQ in ${lang}`);
+    }
+  }
+  const summary = GUIDES.find((guide) => guide.slug === "cv-summary");
+  for (const lang of translatedLanguages) assert.ok(summary.bodyTranslations?.[lang], `cv-summary is missing ${lang}`);
 });
