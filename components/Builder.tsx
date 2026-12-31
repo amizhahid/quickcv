@@ -306,8 +306,8 @@ export default function Builder() {
     const ex = getJobExample(presetSlug);
     if (!ex) return;
     const hasContent = Boolean(data.fullName.trim() || data.title.trim() || data.email.trim() || data.phone.trim() || data.location.trim() || data.website.trim() || data.summary.trim() || data.skills.length || data.languages.length || data.experience.some((e) => Object.values(e).some((v) => typeof v === "string" && v.trim())) || data.education.some((e) => Object.values(e).some((v) => typeof v === "string" && v.trim())) || data.projects.some((p) => Object.values(p).some((v) => typeof v === "string" && v.trim())) || data.photo);
-    if (hasContent && !window.confirm(t.confirmExample.replace("{job}", ex.jobLabel))) return;
-    replaceDraft({ ...ex.data, language: lang }, t.exampleLoaded.replace("{job}", ex.jobLabel));
+    if (hasContent && !window.confirm(t.confirmExample.replace("{job}", exampleCards[ex.slug as keyof typeof exampleCards].title))) return;
+    replaceDraft({ ...ex.data, language: lang }, t.exampleLoaded.replace("{job}", exampleCards[ex.slug as keyof typeof exampleCards].title));
     setPhotoMsg("");
   }
 
@@ -522,7 +522,7 @@ export default function Builder() {
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <select
-                aria-label=b.chooseJob
+                aria-label={b.chooseJob}
                 value={presetSlug}
                 onChange={(e) => setPresetSlug(e.target.value)}
                 className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-base text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
@@ -537,7 +537,7 @@ export default function Builder() {
                 disabled={!presetSlug}
                 className="min-h-[40px] rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Load example
+                {b.loadExample}
               </button>
             </div>
           </section>
@@ -766,7 +766,7 @@ export default function Builder() {
               </div>
               <div className="sm:col-span-2">
                 <label className={labelCls} htmlFor="title">{t.jobTitle}</label>
-                <input id="title" className={inputCls} value={data.title} onChange={(e) => set({ title: e.target.value })} placeholder="Marketing Specialist" />
+                <input id="title" className={inputCls} value={data.title} onChange={(e) => set({ title: e.target.value })} placeholder={lang === "bn" ? "মার্কেটিং বিশেষজ্ঞ" : lang === "pt" ? "Especialista de marketing" : lang === "es" ? "Especialista en marketing" : lang === "fr" ? "Spécialiste marketing" : "Marketing Specialist"} />
               </div>
               <div>
                 <label className={labelCls} htmlFor="email">{t.email}</label>
