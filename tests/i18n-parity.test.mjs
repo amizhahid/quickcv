@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { UI_LANGUAGES, UI_STRINGS, SITE_CHROME_STRINGS, TEMPLATE_PAGE_STRINGS } from "../lib/i18n.ts";
+import { UI_LANGUAGES, UI_STRINGS, SITE_CHROME_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLES_INDEX_STRINGS, GUIDES_INDEX_STRINGS } from "../lib/i18n.ts";
 
 const languages = UI_LANGUAGES.map(({ id }) => id);
 
@@ -40,3 +40,6 @@ test("shared site chrome has complete, non-empty translations in all supported l
 test("templates page has complete, non-empty translations in all supported languages", () => {
   assertDictionaryParity("TEMPLATE_PAGE_STRINGS", TEMPLATE_PAGE_STRINGS);
 });
+
+test("examples index has complete translations", () => assertDictionaryParity("EXAMPLES_INDEX_STRINGS", EXAMPLES_INDEX_STRINGS));
+test("guides index has complete translations", () => assertDictionaryParity("GUIDES_INDEX_STRINGS", GUIDES_INDEX_STRINGS));
