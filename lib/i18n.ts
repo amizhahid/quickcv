@@ -1019,6 +1019,15 @@ fr:{cv:"Texte de votre CV",cvHint:"Collez le texte de votre CV ici (ou créez-le
 bn:{cv:"আপনার CV-এর লেখা",cvHint:"এখানে CV-এর লেখা পেস্ট করুন (অথবা বিল্ডারে বিনামূল্যে তৈরি করে লেখা কপি করুন)…",tip:"পরামর্শ: বিল্ডারের ATS প্যানেল সরাসরি CV বিশ্লেষণ করে—পেস্ট করতে হয় না।",job:"চাকরির বিবরণ",jobHint:"সম্পূর্ণ চাকরির বিজ্ঞপ্তি পেস্ট করুন—বিস্তারিত বেশি হলে তুলনা আরও কার্যকর হবে…",check:"চাকরির সঙ্গে মিল দেখুন",free:"বিনামূল্যে · ব্রাউজারেই চলে · কিছু পাঠানো বা সংরক্ষণ হয় না।",report:"আপনার ATS রিপোর্ট",fix:"বিল্ডারে ঠিক করুন",guide:"ATS কীওয়ার্ড যেভাবে কাজ করে"}
 } as const;
 
+
+export const WAITLIST_STRINGS = {
+en:{email:"Email address",join:"Join the waitlist",done:"Almost done — your email app should have opened with your waitlist request. Just hit send!",subject:"QuickCV Pro waitlist",body:"Please add {email} to the QuickCV Pro waitlist."},
+pt:{email:"Endereço de e-mail",join:"Entrar na lista",done:"Quase pronto — a sua aplicação de e-mail abriu o pedido. Só falta enviar!",subject:"Lista de espera QuickCV Pro",body:"Adicione {email} à lista de espera do QuickCV Pro."},
+es:{email:"Correo electrónico",join:"Unirme a la lista",done:"Casi listo: tu correo debería haberse abierto con la solicitud. ¡Solo tienes que enviarla!",subject:"Lista de espera QuickCV Pro",body:"Añade {email} a la lista de espera de QuickCV Pro."},
+fr:{email:"Adresse e-mail",join:"Rejoindre la liste",done:"Presque terminé — votre messagerie devrait afficher la demande. Il ne reste qu’à l’envoyer !",subject:"Liste d’attente QuickCV Pro",body:"Veuillez ajouter {email} à la liste d’attente QuickCV Pro."},
+bn:{email:"ইমেইল ঠিকানা",join:"তালিকায় যোগ দিন",done:"প্রায় শেষ—আপনার ইমেইল অ্যাপে অনুরোধটি খোলার কথা। শুধু পাঠিয়ে দিন!",subject:"QuickCV Pro অপেক্ষমাণ তালিকা",body:"{email}-কে QuickCV Pro অপেক্ষমাণ তালিকায় যোগ করুন।"}
+} as const;
+
 export const SITE_CHROME_STRINGS = {
   "en": {
     "how": "How it works",
