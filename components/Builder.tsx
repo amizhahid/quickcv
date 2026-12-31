@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Camera, Check, Download, Eraser, Link2, Plus, Save, Sparkles, Trash2, X,
+  Camera, Check, Download, Eraser, Link2, Menu, Plus, Save, Sparkles, Trash2, X,
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
 import QrCard from "@/components/QrCard";
@@ -31,6 +31,8 @@ const CLOUD_STORAGE_PREFIX = "quickcv:cloud-draft:";
 const inputCls =
   "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 placeholder:text-slate-400 sm:text-sm";
 const labelCls = "mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500";
+const repeatableCardCls = "qc-repeatable-card rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/70";
+const repeatableGridCls = "grid gap-2 sm:grid-cols-2";
 const CROP_BOX = 176; // px, on-screen crop square
 const CROP_OUTPUT = 640; // px, stored square JPEG size (print-sharp)
 
@@ -47,7 +49,10 @@ export default function Builder() {
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
-  const moreRef = useRef<HTMLDetailsElement | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const wasMobileMenuOpen = useRef(false);
   const shareButtonRef = useRef<HTMLButtonElement | null>(null);
   const shareDialogRef = useRef<HTMLElement | null>(null);
   const shareCloseRef = useRef<HTMLButtonElement | null>(null);
@@ -151,7 +156,7 @@ export default function Builder() {
   useEffect(() => {
     if (!shareOpen) return;
     const returnFocusTo = shareButtonRef.current;
-    const moreSummary = moreRef.current?.querySelector("summary");
+    const mobileMenuTrigger = mobileMenuTriggerRef.current;
     const dialog = shareDialogRef.current;
     const focusable = () => dialog?.querySelectorAll<HTMLElement>('button, textarea, input, a[href], [tabindex]:not([tabindex="-1"])') ?? [];
     shareCloseRef.current?.focus();
@@ -168,21 +173,37 @@ export default function Builder() {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       window.setTimeout(() => {
-        const hostDetails = returnFocusTo?.closest("details");
-        const btnVisible = returnFocusTo && returnFocusTo.getClientRects().length > 0 && (!hostDetails || hostDetails.open);
+        const btnVisible = returnFocusTo && returnFocusTo.getClientRects().length > 0 && returnFocusTo.checkVisibility();
         if (btnVisible) returnFocusTo.focus();
-        else (moreSummary as HTMLElement | null)?.focus();
+        else mobileMenuTrigger?.focus();
       }, 0);
     };
   }, [shareOpen]);
 
   useEffect(() => {
-    function onPointerDown(event: PointerEvent) {
-      if (moreRef.current?.open && !moreRef.current.contains(event.target as Node)) moreRef.current.removeAttribute("open");
+    if (!mobileMenuOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMobileMenuOpen(false);
+        mobileMenuTriggerRef.current?.focus();
+      }
     }
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, []);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      wasMobileMenuOpen.current = true;
+      const first = mobileMenuRef.current?.querySelector<HTMLElement>("a[href],button:not([disabled]),select,input,[tabindex]:not([tabindex='-1'])");
+      first?.focus();
+    } else if (wasMobileMenuOpen.current) {
+      wasMobileMenuOpen.current = false;
+      // Navigation unmounts/remounts the page, so focusing is harmless if the old trigger is gone.
+      mobileMenuTriggerRef.current?.focus({ preventScroll: true });
+    }
+  }, [mobileMenuOpen]);
 
   // Autosave (with a debounced "saved" timestamp for the indicator)
   useEffect(() => {
@@ -456,7 +477,7 @@ export default function Builder() {
             </div>
             <span className="text-sm font-medium text-slate-600">
               {score}% {t.complete}
-              {savedLabel && <span className="font-normal text-slate-400"> · {b.saved} {savedLabel}</span>}
+              {savedLabel && <span className="font-normal text-slate-600 dark:text-slate-300"> · {b.saved} {savedLabel}</span>}
             </span>
           </div>
 
@@ -483,29 +504,94 @@ export default function Builder() {
             <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="rounded-lg bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">
               <Download size={16} className="inline" /> {pdfBusy ? "…" : t.downloadShort}
             </button>
-            <details ref={moreRef} className="relative">
-              <summary tabIndex={0} className="list-none cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800">{t.more}</summary>
-              <div className="absolute right-0 top-full z-[70] mt-2 grid min-w-48 gap-2 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-xl">
-                <nav aria-label={nav.siteNavigation} className="grid gap-1 border-b border-slate-200 pb-2 text-sm font-semibold">
-                  <Link href="/#how" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.how}</Link>
-                  <Link href="/templates" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.templates}</Link>
-                  <Link href="/examples" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.examples}</Link>
-                  <Link href="/guides" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.guides}</Link>
-                  <Link href="/ats" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.ats}</Link>
-                  <Link href="/pricing" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.pricing}</Link>
-                  <Link href="/#faq" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.faq}</Link>
-                </nav>
-                <ThemeToggle compact />
-                <AuthNav />
-                <button onClick={() => { moreRef.current?.removeAttribute("open"); if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Sparkles size={15} className="mr-2 inline" />{t.sample}</button>
-                <button onClick={() => { moreRef.current?.removeAttribute("open"); clearDraft(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Eraser size={15} className="mr-2 inline" />{t.clear}</button>
-                <button onClick={() => { moreRef.current?.removeAttribute("open"); void saveCloud(); }} disabled={cloudBusy} className="rounded-lg border px-3 py-2 text-left text-sm"><Save size={15} className="mr-2 inline" />{cloudBusy ? t.saving : t.save}</button>
-                <button onClick={(e) => { moreRef.current?.removeAttribute("open"); shareButtonRef.current = e.currentTarget; share(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Link2 size={15} className="mr-2 inline" />{t.share}</button>
-              </div>
-            </details>
+            <button
+              ref={mobileMenuTriggerRef}
+              type="button"
+              aria-label={mobileMenuOpen ? b.closeBuilderMenu : b.builderMenu}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="qc-builder-mobile-menu"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+            >
+              <Menu size={18} aria-hidden /> {b.menuLabel}
+            </button>
           </div>
         </div>
-        <p className="border-t border-slate-100 px-4 py-1.5 text-center text-xs text-slate-500 md:hidden">
+        {mobileMenuOpen && (
+          <div className="fixed inset-0 z-[90] sm:hidden" role="presentation">
+            <button
+              type="button"
+              aria-label={b.closeBuilderMenu}
+              onClick={() => setMobileMenuOpen(false)}
+              className="absolute inset-0 cursor-default bg-slate-950/55"
+            />
+            <div
+              id="qc-builder-mobile-menu"
+              ref={mobileMenuRef}
+              role="dialog"
+              aria-modal="false"
+              aria-label={b.builderMenu}
+              className="qc-builder-mobile-menu absolute inset-x-3 top-[4.75rem] block max-h-[calc(100dvh-6rem)] space-y-4 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="font-bold leading-tight">{b.builderMenu}</p>
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-300">{b.builderMenuHint}</p>
+                </div>
+                <button
+                  type="button"
+                  aria-label={b.closeBuilderMenu}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-700 dark:border-slate-600 dark:text-slate-100"
+                >
+                  <X size={18} aria-hidden />
+                </button>
+              </div>
+
+              <section aria-labelledby="qc-builder-menu-nav-heading">
+                <h2 id="qc-builder-menu-nav-heading" className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">{b.menuNavigation}</h2>
+                <nav aria-label={nav.siteNavigation} className="grid gap-1 text-[15px] font-medium">
+                  {[
+                    { href: "/#how", label: nav.how },
+                    { href: "/templates", label: nav.templates },
+                    { href: "/examples", label: nav.examples },
+                    { href: "/guides", label: nav.guides },
+                    { href: "/ats", label: nav.ats },
+                    { href: "/pricing", label: nav.pricing },
+                    { href: "/#faq", label: nav.faq },
+                  ].map((item) => (
+                    <Link key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 items-center rounded-lg px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800">{item.label}</Link>
+                  ))}
+                </nav>
+              </section>
+
+              <section aria-labelledby="qc-builder-menu-document-heading" className="border-t border-slate-200 pt-3 dark:border-slate-700">
+                <h2 id="qc-builder-menu-document-heading" className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">{b.menuDocument}</h2>
+                <div className="grid gap-2">
+                  <button onClick={() => { setMobileMenuOpen(false); if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-left text-[15px] font-medium dark:border-slate-600 dark:bg-slate-800"><Sparkles size={16} className="shrink-0" />{t.sample}</button>
+                  <button onClick={() => { setMobileMenuOpen(false); void saveCloud(); }} disabled={cloudBusy} className="flex min-h-11 items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-left text-[15px] font-medium text-indigo-700 disabled:opacity-60 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200"><Save size={16} className="shrink-0" />{cloudBusy ? t.saving : t.save}</button>
+                  <button onClick={(e) => { setMobileMenuOpen(false); shareButtonRef.current = e.currentTarget; share(); }} className="flex min-h-11 items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-left text-[15px] font-medium text-white dark:bg-slate-100 dark:text-slate-900"><Link2 size={16} className="shrink-0" />{copied ? t.linkCopied : t.share}</button>
+                  <button onClick={() => { setMobileMenuOpen(false); clearDraft(); }} className="flex min-h-11 items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-left text-[15px] font-semibold text-rose-700 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-200"><Eraser size={16} className="shrink-0" />{t.clear}</button>
+                  <p className="px-1 text-xs text-slate-500 dark:text-slate-300">{b.dangerZone}</p>
+                </div>
+              </section>
+
+              <section aria-labelledby="qc-builder-menu-settings-heading" className="border-t border-slate-200 pt-3 dark:border-slate-700">
+                <h2 id="qc-builder-menu-settings-heading" className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">{b.menuSettings}</h2>
+                <div className="grid gap-3">
+                  <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-600 dark:bg-slate-800">
+                    <span className="text-sm text-slate-600 dark:text-slate-200">{b.themeSettings}</span>
+                    <ThemeToggle />
+                  </div>
+                  <div className="rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-600 dark:bg-slate-800 [&_label]:w-full [&_span]:justify-between">
+                    <AuthNav />
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        )}
+        <p className="qc-builder-status border-t border-slate-100 px-4 py-1.5 text-center text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-200 md:hidden">
           {score}% {t.complete}
           {savedLabel ? ` · ${b.savedAtLabel} ${savedLabel}` : ""} · {b.savedPdf}
         </p>
@@ -804,8 +890,8 @@ export default function Builder() {
             <p className="mt-1 text-xs text-slate-500">{t.experienceHint}</p>
             <div className="mt-4 space-y-4">
               {data.experience.map((e) => (
-                <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
-                  <div className="grid gap-2 sm:grid-cols-2">
+                <div key={e.id} className={repeatableCardCls}>
+                  <div className={repeatableGridCls}>
                     <div><label className={labelCls} htmlFor={`exp-role-${e.id}`}>{t.jobTitle}</label><input id={`exp-role-${e.id}`} className={inputCls} value={e.role} onChange={(ev) => updateItem("experience", e.id, { role: ev.target.value })} placeholder={t.jobTitle} /></div>
                     <div><label className={labelCls} htmlFor={`exp-company-${e.id}`}>{t.company}</label><input id={`exp-company-${e.id}`} className={inputCls} value={e.company} onChange={(ev) => updateItem("experience", e.id, { company: ev.target.value })} placeholder={t.company} /></div>
                     <div><label className={labelCls} htmlFor={`exp-start-${e.id}`}>{t.startYear}</label><input id={`exp-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("experience", e.id, { start: ev.target.value })} placeholder={lang === "bn" ? "শুরু (যেমন ২০২২)" : lang === "pt" ? "Início (ex.: 2022)" : lang === "es" ? "Inicio (p. ej., 2022)" : lang === "fr" ? "Début (ex. 2022)" : "Start (e.g. 2022)"} /></div>
@@ -813,7 +899,7 @@ export default function Builder() {
                       <div><label className={labelCls} htmlFor={`exp-end-${e.id}`}>{t.endYear}</label><input id={`exp-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("experience", e.id, { end: ev.target.value })} placeholder={lang === "bn" ? "শেষ (যেমন ২০২৪)" : lang === "pt" ? "Fim (ex.: 2024)" : lang === "es" ? "Fin (p. ej., 2024)" : lang === "fr" ? "Fin (ex. 2024)" : "End (e.g. 2024)"} /></div>
                     )}
                   </div>
-                  <label className="mt-2 flex items-center gap-2 text-sm text-slate-600">
+                  <label className="mt-2 flex min-h-11 items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-100">
                     <input type="checkbox" checked={e.current} onChange={(ev) => updateItem("experience", e.id, { current: ev.target.checked })} className="h-4 w-4 accent-indigo-600" />
                     {t.currentJob}
                   </label>
@@ -836,12 +922,12 @@ export default function Builder() {
             </div>
             <div className="mt-4 space-y-4">
               {data.education.map((e) => (
-                <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
-                  <div className="grid gap-2 sm:grid-cols-2">
+                <div key={e.id} className={repeatableCardCls}>
+                  <div className={repeatableGridCls}>
                     <div><label className={labelCls} htmlFor={`edu-school-${e.id}`}>{t.schoolOrUniversity}</label><input id={`edu-school-${e.id}`} className={inputCls} value={e.school} onChange={(ev) => updateItem("education", e.id, { school: ev.target.value })} placeholder={t.schoolOrUniversity} /></div>
                     <div><label className={labelCls} htmlFor={`edu-field-${e.id}`}>{t.fieldOfStudy}</label><input id={`edu-field-${e.id}`} className={inputCls} value={e.field} onChange={(ev) => updateItem("education", e.id, { field: ev.target.value })} placeholder={t.fieldOfStudy} /></div>
                     <div><label className={labelCls} htmlFor={`edu-degree-${e.id}`}>{t.degree}</label><input id={`edu-degree-${e.id}`} className={inputCls} value={e.degree} onChange={(ev) => updateItem("education", e.id, { degree: ev.target.value })} placeholder={t.degree} /></div>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid gap-2 sm:grid-cols-2">
                       <div><label className={labelCls} htmlFor={`edu-start-${e.id}`}>{t.startYear}</label><input id={`edu-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("education", e.id, { start: ev.target.value })} placeholder={t.startYear} /></div>
                       <div><label className={labelCls} htmlFor={`edu-end-${e.id}`}>{t.endYear}</label><input id={`edu-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("education", e.id, { end: ev.target.value })} placeholder={t.endYear} /></div>
                     </div>
@@ -865,8 +951,8 @@ export default function Builder() {
             </div>
             <div className="mt-4 space-y-4">
               {data.projects.map((p) => (
-                <div key={p.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
-                  <div className="grid gap-2 sm:grid-cols-2">
+                <div key={p.id} className={repeatableCardCls}>
+                  <div className={repeatableGridCls}>
                     <div><label className={labelCls} htmlFor={`project-name-${p.id}`}>{t.projectName}</label><input id={`project-name-${p.id}`} className={inputCls} value={p.name} onChange={(ev) => updateItem("projects", p.id, { name: ev.target.value })} placeholder={t.projectName} /></div>
                     <div><label className={labelCls} htmlFor={`project-link-${p.id}`}>{t.projectLink}</label><input id={`project-link-${p.id}`} className={inputCls} value={p.link} onChange={(ev) => updateItem("projects", p.id, { link: ev.target.value })} placeholder={lang === "bn" ? "লিংক (ঐচ্ছিক)" : lang === "pt" ? "Link (opcional)" : lang === "es" ? "Enlace (opcional)" : lang === "fr" ? "Lien (facultatif)" : "Link (optional)"} /></div>
                   </div>
@@ -889,14 +975,14 @@ export default function Builder() {
               </div>
               <div>
                 <label className={labelCls} htmlFor="languages">{t.languages}</label>
-                <input id="languages" list="common-languages" className={inputCls} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder={COMMON_LANGUAGE_CHIPS[lang].slice(0, 2).map((item) => item.value).join(", ")} />
+                <input id="languages" list="common-languages" className={`${inputCls} languages-combobox`} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder={b.languagesPlaceholder} aria-describedby="languages-hint" />
                 <datalist id="common-languages">
                   {COMMON_LANGUAGE_CHIPS[lang].map((item) => (
                     <option key={item.value} value={item.value} />
                   ))}
                 </datalist>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs text-slate-400">{t.languagesHint}</span>
+                  <span id="languages-hint" className="text-xs text-slate-500 dark:text-slate-300">{b.languagesHintShort}</span>
                   {COMMON_LANGUAGE_CHIPS[lang].map((item) => (
                     <button
                       key={item.value}

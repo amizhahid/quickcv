@@ -156,6 +156,20 @@ html.dark .qc-site-header .qc-button-primary { color:#fff; }
 html.dark .qc-site-header [class*="border-t"] { border-color:#30364f !important; }
 html.dark .qc-builder .bg-white { background-color:#1b2035 !important; }
 html.dark .qc-builder .text-slate-700, html.dark .qc-builder .text-slate-600 { color:#c4c9dc !important; }
+
+html.dark .qc-builder .qc-repeatable-card { background:#202640 !important; border-color:#3a4260 !important; }
+html.dark .qc-builder .qc-repeatable-card label { color:#d7dbee !important; }
+html.dark .qc-builder .qc-repeatable-card input:not([type="checkbox"]) { background:#111426 !important; border-color:#3a4260 !important; color:#eef0ff !important; }
+html.dark .qc-builder .qc-repeatable-card input:not([type="checkbox"])::placeholder { color:#9aa3bf !important; }
+html.dark .qc-builder .qc-repeatable-card input[type="checkbox"] { accent-color:#818cf8; }
+html.dark .qc-builder-status { color:#d7dbee !important; }
+.qc-builder .languages-combobox { padding-right:2.75rem; }
+.qc-builder-mobile-menu { overscroll-behavior:contain; scrollbar-gutter:stable; }
+@media (prefers-reduced-motion: no-preference) {
+  .qc-builder-mobile-menu { animation:qc-builder-menu-in .16s ease-out; }
+}
+@keyframes qc-builder-menu-in { from { opacity:.96; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+
 html.dark .qc-builder .border-slate-200 { border-color:#30364f !important; }
 html.dark .qc-builder .qc-button-primary { color:#fff; }
 /* CV paper always stays white (screen preview + print), in both themes. */
