@@ -718,7 +718,7 @@ export default function Builder() {
                   {data.photo ? (
                     <div
                       role="img"
-                      aria-label=b.uploadedPhoto
+                      aria-label={b.uploadedPhoto}
                       className="h-16 w-16 shrink-0 rounded-full bg-cover bg-center ring-2 ring-indigo-100"
                       style={{ backgroundImage: `url("${data.photo}")` }}
                     />
@@ -925,7 +925,7 @@ export default function Builder() {
               rows={5}
               value={jdText}
               onChange={(e) => setJdText(e.target.value)}
-              placeholder=b.atsPlaceholder
+              placeholder={b.atsPlaceholder}
               className={`${inputCls} mt-3`}
             />
             {atsAnalysis ? (
