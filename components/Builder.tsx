@@ -18,7 +18,7 @@ import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
 import { analyzeCVData } from "@/lib/ats";
 import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
-import { UI_LANGUAGES, SITE_CHROME_STRINGS, detectUiLang, type UiLang } from "@/lib/i18n";
+import { UI_LANGUAGES, SITE_CHROME_STRINGS, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
   ACCENTS, COMMON_LANGUAGES, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
   emptyProject, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
@@ -55,6 +55,9 @@ export default function Builder() {
   const { user } = useUser();
   const { lang, setLang, t } = useLanguage();
   const nav = SITE_CHROME_STRINGS[lang];
+  const b = BUILDER_STRINGS[lang];
+  const templateStrings = TEMPLATE_PAGE_STRINGS[lang].templates;
+  const exampleCards = EXAMPLE_CARD_STRINGS[lang];
   const [slugInput, setSlugInput] = useState("");
   const [savedSlug, setSavedSlug] = useState("");
   const [isPublic, setIsPublic] = useState(false);
@@ -238,11 +241,11 @@ export default function Builder() {
     if (!file) return;
     setPhotoMsg("");
     if (!["image/jpeg", "image/png"].includes(file.type)) {
-      setPhotoMsg("Please choose an image file (JPG or PNG).");
+      setPhotoMsg(b.photoType);
       return;
     }
     if (file.size > 12 * 1024 * 1024) {
-      setPhotoMsg("That image is too large — please choose one under 12 MB.");
+      setPhotoMsg(b.photoSize);
       return;
     }
     const url = URL.createObjectURL(file);
@@ -261,7 +264,7 @@ export default function Builder() {
       setCropUrl(url);
     } catch {
       URL.revokeObjectURL(url);
-      setPhotoMsg("Could not read that photo — please try a JPG or PNG.");
+      setPhotoMsg(b.photoRead);
     }
   }
 
@@ -343,7 +346,7 @@ export default function Builder() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      window.prompt("Copy your QuickCV share link:", shareUrl);
+      window.prompt(b.copySharePrompt, shareUrl);
     }
   }
 
@@ -353,33 +356,33 @@ export default function Builder() {
     setCloudMsg("");
     setCloudCopied(false);
     if (!isSupabaseConfigured) {
-      setCloudMsg("Cloud accounts are being set up — guest Share/Download work meanwhile.");
+      setCloudMsg(b.cloudSetup);
       return;
     }
     if (!user) {
-      setCloudMsg("Sign in first to save to the cloud (free account, top right).");
+      setCloudMsg(b.signInFirst);
       return;
     }
     const slug = slugify(slugInput || data.fullName) || "my-cv";
-    const title = [data.fullName, data.title].filter(Boolean).join(" — ") || "My CV";
+    const title = [data.fullName, data.title].filter(Boolean).join(" — ") || (lang === "pt" ? "O meu CV" : lang === "es" ? "Mi CV" : lang === "fr" ? "Mon CV" : lang === "bn" ? "আমার CV" : "My CV");
     const payload: CVData = { ...data, language: lang };
     setCloudBusy(true);
     try {
       const existing = await getCVBySlug(slug).catch(() => null);
       if (existing && existing.user_id !== user.id) {
-        throw new Error("That short link is already taken by another user — change the slug and try again.");
+        throw new Error(b.alreadyTaken);
       }
       if (existing) {
         await updateCVInCloud({ id: existing.id, title, data: payload, isPublic });
-        setCloudMsg(`Updated! Short link: quickcv.cv/c/${slug}`);
+        setCloudMsg(`${lang === "en" ? "Updated" : lang === "pt" ? "Atualizado" : lang === "es" ? "Actualizado" : lang === "fr" ? "Mis à jour" : "হালনাগাদ"}! ${lang === "en" ? "Short link" : lang === "pt" ? "Link curto" : lang === "es" ? "Enlace corto" : lang === "fr" ? "Lien court" : "শর্ট লিংক"}: quickcv.cv/c/${slug}`);
       } else {
         await saveCVToCloud({ userId: user.id, slug, title, data: payload, isPublic });
-        setCloudMsg(`Saved! Short link: quickcv.cv/c/${slug}`);
+        setCloudMsg(`${lang === "en" ? "Saved" : lang === "pt" ? "Guardado" : lang === "es" ? "Guardado" : lang === "fr" ? "Enregistré" : "সংরক্ষিত"}! ${lang === "en" ? "Short link" : lang === "pt" ? "Link curto" : lang === "es" ? "Enlace corto" : lang === "fr" ? "Lien court" : "শর্ট লিংক"}: quickcv.cv/c/${slug}`);
       }
       setSlugInput(slug);
       setSavedSlug(slug);
     } catch (e) {
-      setCloudMsg(e instanceof Error ? e.message : "Could not save to the cloud.");
+      setCloudMsg(e instanceof Error ? e.message : b.saveError);
     } finally {
       setCloudBusy(false);
     }
@@ -392,7 +395,7 @@ export default function Builder() {
       setCloudCopied(true);
       setTimeout(() => setCloudCopied(false), 2500);
     } catch {
-      window.prompt("Copy your short link:", `${window.location.origin}/c/${savedSlug}`);
+      window.prompt(b.copyShortPrompt, `${window.location.origin}/c/${savedSlug}`);
     }
   }
 
@@ -406,7 +409,7 @@ export default function Builder() {
     } catch {
       // Server PDF unavailable (offline etc.) — fall back to the print sheet,
       // which is tuned to print the same clean one-page A4.
-      setPdfMsg("Opening the print dialog instead — choose “Save as PDF”, A4, margins: None.");
+      setPdfMsg(b.printFallback);
       printCV(payload);
     } finally {
       setPdfBusy(false);
@@ -416,13 +419,13 @@ export default function Builder() {
   const bulletLines = data.experience.flatMap((e) => e.description.split("\n").map((line) => line.trim()).filter(Boolean));
   const quantified = bulletLines.filter((line) => /\d/.test(line)).length;
   const scoreChecks = [
-    { label: "Name + job title", ok: Boolean(data.fullName.trim() && data.title.trim()), href: "#fullName" },
-    { label: "Valid email + phone", ok: /^\S+@\S+\.\S+$/.test(data.email) && data.phone.trim().length > 3, href: "#email" },
-    { label: "Summary (80+ characters)", ok: data.summary.trim().length >= 80, href: "#summary" },
-    { label: "Valid experience entry", ok: data.experience.some((e) => e.role.trim() && e.company.trim() && e.description.trim() && (!e.start.trim() || e.current || !e.end.trim() || Number(e.end) >= Number(e.start))), href: "#experience-section" },
-    { label: "Quantified achievement bullets", ok: bulletLines.length > 0 && quantified / bulletLines.length >= 0.4, href: "#experience-section" },
-    { label: "6+ skills listed", ok: data.skills.length >= 6, href: "#skills" },
-    { label: "Education added", ok: data.education.some((e) => e.school.trim()), href: "#education-section" },
+    { label: b.nameJob, ok: Boolean(data.fullName.trim() && data.title.trim()), href: "#fullName" },
+    { label: b.emailPhone, ok: /^\S+@\S+\.\S+$/.test(data.email) && data.phone.trim().length > 3, href: "#email" },
+    { label: b.summary80, ok: data.summary.trim().length >= 80, href: "#summary" },
+    { label: b.experienceEntry, ok: data.experience.some((e) => e.role.trim() && e.company.trim() && e.description.trim() && (!e.start.trim() || e.current || !e.end.trim() || Number(e.end) >= Number(e.start))), href: "#experience-section" },
+    { label: b.quantified, ok: bulletLines.length > 0 && quantified / bulletLines.length >= 0.4, href: "#experience-section" },
+    { label: b.sixSkills, ok: data.skills.length >= 6, href: "#skills" },
+    { label: b.educationAdded, ok: data.education.some((e) => e.school.trim()), href: "#education-section" },
   ];
   const score = Math.round(scoreChecks.filter((item) => item.ok).length / scoreChecks.length * 100);
 
@@ -442,11 +445,11 @@ export default function Builder() {
       {/* Builder top bar */}
       <header className="qc-site-header print:hidden">
         <div className="mx-auto flex max-w-[1600px] flex-nowrap items-center gap-2 px-3 py-2 sm:flex-wrap sm:gap-3 sm:px-4 sm:py-3">
-          <Link href="/" aria-label="QuickCV.cv home">
+          <Link href="/" aria-label={nav.home}>
             <Logo />
           </Link>
 
-          <div className="mx-auto hidden items-center gap-2 md:flex" title="CV completeness">
+          <div className="mx-auto hidden items-center gap-2 md:flex" title=b.completeness>
             <div className="h-2 w-40 overflow-hidden rounded-full bg-slate-200">
               <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${score}%` }} />
             </div>
@@ -482,7 +485,7 @@ export default function Builder() {
             <details ref={moreRef} className="relative">
               <summary tabIndex={0} className="list-none cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800">{t.more}</summary>
               <div className="absolute right-0 top-full z-[70] mt-2 grid min-w-48 gap-2 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-xl">
-                <nav aria-label="Site navigation" className="grid gap-1 border-b border-slate-200 pb-2 text-sm font-semibold">
+                <nav aria-label={nav.siteNavigation} className="grid gap-1 border-b border-slate-200 pb-2 text-sm font-semibold">
                   <Link href="/#how" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.how}</Link>
                   <Link href="/templates" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.templates}</Link>
                   <Link href="/examples" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.examples}</Link>
@@ -519,14 +522,14 @@ export default function Builder() {
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <select
-                aria-label="Choose a job example"
+                aria-label=b.chooseJob
                 value={presetSlug}
                 onChange={(e) => setPresetSlug(e.target.value)}
                 className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-base text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
               >
                 <option value="">Choose a job…</option>
                 {JOB_EXAMPLES.map((ex) => (
-                  <option key={ex.slug} value={ex.slug}>{ex.jobLabel}</option>
+                  <option key={ex.slug} value={ex.slug}>{exampleCards[ex.slug as keyof typeof exampleCards].title}</option>
                 ))}
               </select>
               <button
@@ -564,7 +567,7 @@ export default function Builder() {
               {TEMPLATES.map((tpl) => (
                 <button
                   key={tpl.id}
-                  title={tpl.blurb}
+                  title={templateStrings[tpl.id].description}
                   onClick={() => set({ template: tpl.id })}
                   className={`rounded-xl border px-2 py-2.5 text-sm font-semibold transition ${data.template === tpl.id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}
                 >
@@ -577,7 +580,7 @@ export default function Builder() {
               {ACCENTS.map((a) => (
                 <button
                   key={a.id}
-                  title={a.label}
+                  title={b.accentNames[ACCENTS.findIndex((item) => item.id === a.id)]} aria-label={b.accentNames[ACCENTS.findIndex((item) => item.id === a.id)]}
                   onClick={() => set({ accent: a.value })}
                   className={`h-8 w-8 rounded-full border-2 transition ${data.accent === a.value ? "scale-110 border-slate-900" : "border-transparent hover:scale-105"}`}
                   style={{ backgroundColor: a.value }}
@@ -623,17 +626,17 @@ export default function Builder() {
                 disabled={cloudBusy}
                 className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60"
               >
-                <Save size={15} /> {cloudBusy ? "Saving…" : savedSlug ? "Update cloud copy" : "Save to cloud"}
+                <Save size={15} /> {cloudBusy ? b.savingCloud : savedSlug ? b.updateCloud : b.saveCloud}
               </button>
               {savedSlug && (
                 <button onClick={() => void copyCloudLink()} className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white ${cloudCopied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
-                  {cloudCopied ? <Check size={15} /> : <Link2 size={15} />} {cloudCopied ? "Short link copied!" : "Copy short link"}
+                  {cloudCopied ? <Check size={15} /> : <Link2 size={15} />} {cloudCopied ? b.shortCopied : b.copyShort}
                 </button>
               )}
             </div>
             {savedSlug && <QrCard path={`/c/${savedSlug}`} title={`quickcv.cv/c/${savedSlug}`} />}
             {cloudMsg && (
-              <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-medium ${cloudMsg.startsWith("Saved") || cloudMsg.startsWith("Updated") ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`}>
+              <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-medium ${cloudMsg.startsWith("Saved") || cloudMsg.startsWith("Updated") || cloudMsg.startsWith("Guardado") || cloudMsg.startsWith("Atualizado") || cloudMsg.startsWith("Mis à jour") || cloudMsg.startsWith("সংরক্ষিত") || cloudMsg.startsWith("হালনাগাদ") ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`}>
                 {cloudMsg}
               </p>
             )}
@@ -716,7 +719,7 @@ export default function Builder() {
                   {data.photo ? (
                     <div
                       role="img"
-                      aria-label="Uploaded CV photo"
+                      aria-label=b.uploadedPhoto
                       className="h-16 w-16 shrink-0 rounded-full bg-cover bg-center ring-2 ring-indigo-100"
                       style={{ backgroundImage: `url("${data.photo}")` }}
                     />
@@ -777,7 +780,7 @@ export default function Builder() {
               </div>
               <div>
                 <label className={labelCls} htmlFor="location">{t.location}</label>
-                <input id="location" className={inputCls} value={data.location} onChange={(e) => set({ location: e.target.value })} placeholder="Praia, Cabo Verde" />
+                <input id="location" className={inputCls} value={data.location} onChange={(e) => set({ location: e.target.value })} placeholder={lang === "bn" ? "ঢাকা, বাংলাদেশ" : "Praia, Cabo Verde"} />
               </div>
               <div>
                 <label className={labelCls} htmlFor="website">{t.website}</label>
@@ -785,7 +788,7 @@ export default function Builder() {
               </div>
               <div className="sm:col-span-2">
                 <label className={labelCls} htmlFor="summary">{t.summary}</label>
-                <textarea id="summary" rows={4} className={inputCls} value={data.summary} onChange={(e) => set({ summary: e.target.value })} placeholder="2–4 sentences: who you are, your experience, and your biggest strengths…" />
+                <textarea id="summary" rows={4} className={inputCls} value={data.summary} onChange={(e) => set({ summary: e.target.value })} placeholder={lang === "bn" ? "২–৪ বাক্যে নিজের পরিচয়, অভিজ্ঞতা ও প্রধান দক্ষতা লিখুন…" : lang === "pt" ? "2–4 frases: quem é, a sua experiência e principais pontos fortes…" : lang === "es" ? "2–4 frases: quién eres, tu experiencia y tus principales fortalezas…" : lang === "fr" ? "2 à 4 phrases : profil, expérience et principaux atouts…" : "2–4 sentences: who you are, your experience, and your biggest strengths…"} />
               </div>
             </div>
           </section>
@@ -805,16 +808,16 @@ export default function Builder() {
                   <div className="grid gap-2 sm:grid-cols-2">
                     <div><label className={labelCls} htmlFor={`exp-role-${e.id}`}>{t.jobTitle}</label><input id={`exp-role-${e.id}`} className={inputCls} value={e.role} onChange={(ev) => updateItem("experience", e.id, { role: ev.target.value })} placeholder={t.jobTitle} /></div>
                     <div><label className={labelCls} htmlFor={`exp-company-${e.id}`}>{t.company}</label><input id={`exp-company-${e.id}`} className={inputCls} value={e.company} onChange={(ev) => updateItem("experience", e.id, { company: ev.target.value })} placeholder={t.company} /></div>
-                    <div><label className={labelCls} htmlFor={`exp-start-${e.id}`}>{t.startYear}</label><input id={`exp-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("experience", e.id, { start: ev.target.value })} placeholder="Start (e.g. 2022)" /></div>
+                    <div><label className={labelCls} htmlFor={`exp-start-${e.id}`}>{t.startYear}</label><input id={`exp-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("experience", e.id, { start: ev.target.value })} placeholder={lang === "bn" ? "শুরু (যেমন ২০২২)" : lang === "pt" ? "Início (ex.: 2022)" : lang === "es" ? "Inicio (p. ej., 2022)" : lang === "fr" ? "Début (ex. 2022)" : "Start (e.g. 2022)"} /></div>
                     {!e.current && (
-                      <div><label className={labelCls} htmlFor={`exp-end-${e.id}`}>{t.endYear}</label><input id={`exp-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("experience", e.id, { end: ev.target.value })} placeholder="End (e.g. 2024)" /></div>
+                      <div><label className={labelCls} htmlFor={`exp-end-${e.id}`}>{t.endYear}</label><input id={`exp-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("experience", e.id, { end: ev.target.value })} placeholder={lang === "bn" ? "শেষ (যেমন ২০২৪)" : lang === "pt" ? "Fim (ex.: 2024)" : lang === "es" ? "Fin (p. ej., 2024)" : lang === "fr" ? "Fin (ex. 2024)" : "End (e.g. 2024)"} /></div>
                     )}
                   </div>
                   <label className="mt-2 flex items-center gap-2 text-sm text-slate-600">
                     <input type="checkbox" checked={e.current} onChange={(ev) => updateItem("experience", e.id, { current: ev.target.checked })} className="h-4 w-4 accent-indigo-600" />
                     {t.currentJob}
                   </label>
-                  <label className={`${labelCls} mt-2`} htmlFor={`exp-description-${e.id}`}>{t.experienceDetails}</label><textarea id={`exp-description-${e.id}`} rows={3} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("experience", e.id, { description: ev.target.value })} placeholder={"Key achievements, one per line…\nGrew sales by 30%"} />
+                  <label className={`${labelCls} mt-2`} htmlFor={`exp-description-${e.id}`}>{t.experienceDetails}</label><textarea id={`exp-description-${e.id}`} rows={3} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("experience", e.id, { description: ev.target.value })} placeholder={lang === "bn" ? "প্রতি লাইনে একটি অর্জন…\nবিক্রয় ৩০% বাড়িয়েছি" : lang === "pt" ? "Principais resultados, um por linha…\nAumentei as vendas em 30%" : lang === "es" ? "Logros clave, uno por línea…\nAumenté las ventas un 30%" : lang === "fr" ? "Réalisations clés, une par ligne…\nHausse des ventes de 30 %" : "Key achievements, one per line…\nGrew sales by 30%"} />
                   <button onClick={() => removeItem("experience", e.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
                     <Trash2 size={14} /> {t.remove}
                   </button>
@@ -839,8 +842,8 @@ export default function Builder() {
                     <div><label className={labelCls} htmlFor={`edu-field-${e.id}`}>{t.fieldOfStudy}</label><input id={`edu-field-${e.id}`} className={inputCls} value={e.field} onChange={(ev) => updateItem("education", e.id, { field: ev.target.value })} placeholder={t.fieldOfStudy} /></div>
                     <div><label className={labelCls} htmlFor={`edu-degree-${e.id}`}>{t.degree}</label><input id={`edu-degree-${e.id}`} className={inputCls} value={e.degree} onChange={(ev) => updateItem("education", e.id, { degree: ev.target.value })} placeholder={t.degree} /></div>
                     <div className="grid grid-cols-2 gap-2">
-                      <div><label className={labelCls} htmlFor={`edu-start-${e.id}`}>{t.startYear}</label><input id={`edu-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("education", e.id, { start: ev.target.value })} placeholder="Start" /></div>
-                      <div><label className={labelCls} htmlFor={`edu-end-${e.id}`}>{t.endYear}</label><input id={`edu-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("education", e.id, { end: ev.target.value })} placeholder="End" /></div>
+                      <div><label className={labelCls} htmlFor={`edu-start-${e.id}`}>{t.startYear}</label><input id={`edu-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("education", e.id, { start: ev.target.value })} placeholder={t.startYear} /></div>
+                      <div><label className={labelCls} htmlFor={`edu-end-${e.id}`}>{t.endYear}</label><input id={`edu-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("education", e.id, { end: ev.target.value })} placeholder={t.endYear} /></div>
                     </div>
                   </div>
                   <label className={`${labelCls} mt-2`} htmlFor={`edu-description-${e.id}`}>{t.educationNotes}</label><textarea id={`edu-description-${e.id}`} rows={2} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("education", e.id, { description: ev.target.value })} placeholder="Optional notes (thesis, honours…)" />
@@ -865,9 +868,9 @@ export default function Builder() {
                 <div key={p.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
                     <div><label className={labelCls} htmlFor={`project-name-${p.id}`}>{t.projectName}</label><input id={`project-name-${p.id}`} className={inputCls} value={p.name} onChange={(ev) => updateItem("projects", p.id, { name: ev.target.value })} placeholder={t.projectName} /></div>
-                    <div><label className={labelCls} htmlFor={`project-link-${p.id}`}>{t.projectLink}</label><input id={`project-link-${p.id}`} className={inputCls} value={p.link} onChange={(ev) => updateItem("projects", p.id, { link: ev.target.value })} placeholder="Link (optional)" /></div>
+                    <div><label className={labelCls} htmlFor={`project-link-${p.id}`}>{t.projectLink}</label><input id={`project-link-${p.id}`} className={inputCls} value={p.link} onChange={(ev) => updateItem("projects", p.id, { link: ev.target.value })} placeholder={lang === "bn" ? "লিংক (ঐচ্ছিক)" : lang === "pt" ? "Link (opcional)" : lang === "es" ? "Enlace (opcional)" : lang === "fr" ? "Lien (facultatif)" : "Link (optional)"} /></div>
                   </div>
-                  <label className={`${labelCls} mt-2`} htmlFor={`project-description-${p.id}`}>{t.projectDescription}</label><textarea id={`project-description-${p.id}`} rows={2} className={`${inputCls} mt-2`} value={p.description} onChange={(ev) => updateItem("projects", p.id, { description: ev.target.value })} placeholder="What was it? What was the result?" />
+                  <label className={`${labelCls} mt-2`} htmlFor={`project-description-${p.id}`}>{t.projectDescription}</label><textarea id={`project-description-${p.id}`} rows={2} className={`${inputCls} mt-2`} value={p.description} onChange={(ev) => updateItem("projects", p.id, { description: ev.target.value })} placeholder={lang === "bn" ? "কী ছিল? ফলাফল কী?" : lang === "pt" ? "O que foi? Qual foi o resultado?" : lang === "es" ? "¿Qué fue? ¿Cuál fue el resultado?" : lang === "fr" ? "De quoi s’agissait-il ? Quel résultat ?" : "What was it? What was the result?"} />
                   <button onClick={() => removeItem("projects", p.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
                     <Trash2 size={14} /> {t.remove}
                   </button>
@@ -881,12 +884,12 @@ export default function Builder() {
             <h2 className="font-bold text-slate-900">{t.skillsLanguages}</h2>
             <div className="mt-4 grid gap-3">
               <div>
-                <label id="skills-label" className={labelCls} htmlFor="skills">{t.skills} (separated by commas)</label>
-                <textarea id="skills" rows={2} className={inputCls} value={skillsInput} onChange={(e) => { setSkillsInput(e.target.value); set({ skills: parseList(e.target.value) }); }} placeholder="Excel, Customer service, Photoshop…" />
+                <label id="skills-label" className={labelCls} htmlFor="skills">{t.skills} {b.skillsComma}</label>
+                <textarea id="skills" rows={2} className={inputCls} value={skillsInput} onChange={(e) => { setSkillsInput(e.target.value); set({ skills: parseList(e.target.value) }); }} placeholder={lang === "bn" ? "এক্সেল, গ্রাহকসেবা, ফটোশপ…" : lang === "pt" ? "Excel, Atendimento ao cliente, Photoshop…" : lang === "es" ? "Excel, Atención al cliente, Photoshop…" : lang === "fr" ? "Excel, Service client, Photoshop…" : "Excel, Customer service, Photoshop…"} />
               </div>
               <div>
                 <label className={labelCls} htmlFor="languages">{t.languages}</label>
-                <input id="languages" list="common-languages" className={inputCls} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder="Portuguese (Native), English (Fluent)" />
+                <input id="languages" list="common-languages" className={inputCls} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder={lang === "bn" ? "বাংলা (মাতৃভাষা), ইংরেজি (সাবলীল)" : lang === "pt" ? "Português (Nativo), Inglês (Fluente)" : lang === "es" ? "Portugués (Nativo), Inglés (Fluido)" : lang === "fr" ? "Portugais (natif), Anglais (courant)" : "Portuguese (Native), English (Fluent)"} />
                 <datalist id="common-languages">
                   {COMMON_LANGUAGES.map((l) => (
                     <option key={l} value={l} />
@@ -910,7 +913,6 @@ export default function Builder() {
             <p className="mt-3 text-xs text-slate-500">
               Your draft auto-saves in this browser. Use <strong>Sample</strong> to refill the example, <strong>Clear</strong> to start blank.
             </p>
-            <p className="mt-1 text-xs text-slate-400">Your draft auto-saves in this browser. Sign in to save a copy to your cloud dashboard.</p>
           </section>
 
           {/* ATS Match */}
@@ -925,7 +927,7 @@ export default function Builder() {
               rows={5}
               value={jdText}
               onChange={(e) => setJdText(e.target.value)}
-              placeholder="Paste the job advert here…"
+              placeholder=b.atsPlaceholder
               className={`${inputCls} mt-3`}
             />
             {atsAnalysis ? (
@@ -957,7 +959,7 @@ export default function Builder() {
             </button>
           </div>
           <p className="print:hidden mx-auto mt-3 max-w-md text-center text-xs text-slate-400">
-            {pdfMsg || "Your PDF is generated as a clean A4 file — one page for a typical CV, with a second page only if the content doesn't fit."}
+            {pdfMsg || b.pdfGenerated}
           </p>
           <div className="print:hidden mx-auto mt-5 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm">
             <div className="flex items-baseline justify-between">
