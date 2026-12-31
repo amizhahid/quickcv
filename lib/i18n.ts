@@ -652,7 +652,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "A maioria das pessoas termina o primeiro CV no QuickCV.cv em menos de dez minutos.",
     steps: [
       { title: "1. Preencha o formulário", text: "Nome, experiência, educação, competências — escreva à esquerda e veja o seu CV aparecer ao vivo à direita. Sem conhecimentos de design." },
-      { title: "2. Escolha um modelo", text: "Seis modelos — Profissional, Moderno, Minimalista, Executivo, Criativo e Compacto — em dez cores, com fotografia opcional. Todos prontos a enviar aos empregadores.,
+      { title: "2. Escolha um modelo", text: "Seis modelos — Profissional, Moderno, Minimalista, Executivo, Criativo e Compacto — em dez cores, com fotografia opcional. Todos prontos a enviar aos empregadores." },
       { title: "3. Descarregue ou partilhe", text: "Descarregue um PDF cuidado para candidaturas ou copie um link para LinkedIn, WhatsApp e email. Feito em minutos." },
     ],
     templatesTitle: "Escolha o seu estilo",
@@ -703,7 +703,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "La mayoría termina su primer CV en QuickCV.cv en menos de diez minutos.",
     steps: [
       { title: "1. Completa el formulario", text: "Nombre, experiencia, educación, habilidades — escribe a la izquierda y mira tu CV aparecer en vivo a la derecha. Sin conocimientos de diseño." },
-      { title: "2. Elige una plantilla", text: "Seis plantillas — Profesional, Moderno, Minimalista, Ejecutivo, Creativo y Compacto — en diez colores, con foto opcional. Todas listas para enviar a empleadores.,
+      { title: "2. Elige una plantilla", text: "Seis plantillas — Profesional, Moderno, Minimalista, Ejecutivo, Creativo y Compacto — en diez colores, con foto opcional. Todas listas para enviar a empleadores." },
       { title: "3. Descarga o comparte", text: "Descarga un PDF cuidado para postularte o copia un enlace para LinkedIn, WhatsApp y correo. En minutos." },
     ],
     templatesTitle: "Elige tu estilo",
@@ -754,7 +754,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "La plupart des utilisateurs terminent leur premier CV sur QuickCV.cv en moins de dix minutes.",
     steps: [
       { title: "1. Remplissez le formulaire", text: "Nom, expérience, formation, compétences — tapez à gauche et voyez votre CV apparaître en direct à droite. Aucune compétence en design requise." },
-      { title: "2. Choisissez un modèle", text: "Six modèles — Professionnel, Moderne, Minimaliste, Exécutif, Créatif et Compact — en dix couleurs, avec photo facultative. Tous prêts à être envoyés aux employeurs.,
+      { title: "2. Choisissez un modèle", text: "Six modèles — Professionnel, Moderne, Minimaliste, Exécutif, Créatif et Compact — en dix couleurs, avec photo facultative. Tous prêts à être envoyés aux employeurs." },
       { title: "3. Téléchargez ou partagez", text: "Téléchargez un PDF soigné pour vos candidatures, ou copiez un lien pour LinkedIn, WhatsApp et l’e-mail. En quelques minutes." },
     ],
     templatesTitle: "Choisissez votre style",
@@ -805,7 +805,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "বেশিরভাগ মানুষ দশ মিনিটের কম সময়ে QuickCV.cv-তে প্রথম CV শেষ করেন।",
     steps: [
       { title: "1. ফর্ম পূরণ করুন", text: "নাম, অভিজ্ঞতা, শিক্ষা, দক্ষতা — বামে টাইপ করুন আর ডানে আপনার CV লাইভ দেখুন। কোনো ডিজাইন দক্ষতা লাগবে না।" },
-      { title: "2. একটি টেমপ্লেট বেছে নিন", text: "ছয়টি টেমপ্লেট — পেশাদার, আধুনিক, মিনিমাল, নির্বাহী, সৃজনশীল ও কমপ্যাক্ট — দশটি রঙে, ঐচ্ছিক ছবিসহ। প্রতিটি টেমপ্লেট নিয়োগকর্তার কাছে পাঠানোর জন্য প্রস্তুত।,
+      { title: "2. একটি টেমপ্লেট বেছে নিন", text: "ছয়টি টেমপ্লেট — পেশাদার, আধুনিক, মিনিমাল, নির্বাহী, সৃজনশীল ও কমপ্যাক্ট — দশটি রঙে, ঐচ্ছিক ছবিসহ। প্রতিটি টেমপ্লেট নিয়োগকর্তার কাছে পাঠানোর জন্য প্রস্তুত।" },
       { title: "3. ডাউনলোড বা শেয়ার করুন", text: "আবেদনের জন্য পরিপাটি একটি PDF ডাউনলোড করুন, অথবা LinkedIn, WhatsApp ও ইমেইলের জন্য একটি শেয়ার লিংক কপি করুন। মিনিটেই শেষ।" },
     ],
     templatesTitle: "আপনার স্টাইল বেছে নিন",
