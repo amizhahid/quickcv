@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
+import ScaledPreview from "@/components/ScaledPreview";
 import { useLanguage } from "@/components/LanguageProvider";
 import { getJobExample, JOB_EXAMPLES } from "@/lib/examples";
 
@@ -40,7 +41,7 @@ export default function ExampleDetail({ slug }: { slug: string }) {
         </div>
         <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-6">
           <p className="mb-3 text-center text-xs font-medium uppercase tracking-wide text-slate-400">{t.preview}</p>
-          <div className="overflow-hidden"><div className="origin-top-left scale-[0.30] min-[400px]:scale-[0.36] sm:scale-[0.57] lg:scale-[0.62]"><div className="h-[1124px] w-[794px]"><div className="h-full w-full"><pre className="whitespace-pre-wrap text-xs">{ex.data.fullName}\n{ex.data.title}\n{ex.data.summary}\n{ex.data.experience.map(x=>x.role+"\n"+x.description).join("\n")}\n{ex.data.education.map(x=>x.degree+" "+x.field).join("\n")}\n{ex.data.skills.join(" · ")}</pre></div></div></div></div>
+          <ScaledPreview data={ex.data} heightClass="h-[337px] min-[400px]:h-[404px] sm:h-[640px] lg:h-[696px]" innerClassName="scale-[0.30] min-[400px]:scale-[0.36] sm:scale-[0.57] lg:scale-[0.62]" />
           <p className="mt-3 text-center text-sm text-slate-500">{t.swap}</p>
         </div>
       </div>
