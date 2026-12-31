@@ -441,5 +441,5 @@ export function localizedExampleData(slug: string, lang: UiLang, base: CVData): 
 
 export function localizedExampleLabel(slug: string, lang: UiLang): string {
   if (lang === "en") return "";
-  return DATA[lang]?.[slug]?.job ?? "";
+  return EXAMPLE_TRANSLATIONS[lang]?.[slug]?.job ?? "";
 }
