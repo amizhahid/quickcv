@@ -1,3 +1,5 @@
+QuickCV.cv — free CV maker with live preview, PDF download and share links. https://quickcv.cv
+
 # QuickCV.cv
 
 **Create CV → Share link → Download PDF.** Free, no signup needed.
