@@ -90,10 +90,10 @@ export default function Builder() {
     const validAccent =
       accentParam && /^#[0-9a-fA-F]{6}$/.test(accentParam) ? accentParam : null;
     const accentPatch = validAccent ? { accent: validAccent } : {};
-    let storedLang: UiLang | null = null;
+    let storedLang: UiLang = "en";
     try {
       const rawLang = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-      storedLang = rawLang ? detectUiLang(rawLang, navigator.language) : null;
+      storedLang = detectUiLang(rawLang, navigator.language);
     } catch {
       /* storage unavailable */
     }
