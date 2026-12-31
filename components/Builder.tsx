@@ -6,10 +6,8 @@ import {
   Camera, Check, Download, Eraser, Link2, Plus, Save, Sparkles, Trash2, X,
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
+import SiteHeader from "@/components/SiteHeader";
 import QrCard from "@/components/QrCard";
-import Logo from "@/components/Logo";
-import AuthNav from "@/components/AuthNav";
-import ThemeToggle from "@/components/ThemeToggle";
 import { useUser } from "@/components/useUser";
 import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/cloud-cvs";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -18,7 +16,7 @@ import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
 import { analyzeCVData } from "@/lib/ats";
 import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
-import { UI_LANGUAGES, SITE_CHROME_STRINGS, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, detectUiLang, type UiLang } from "@/lib/i18n";
+import { UI_LANGUAGES, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
   ACCENTS, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
   emptyProject, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
@@ -31,6 +29,8 @@ const CLOUD_STORAGE_PREFIX = "quickcv:cloud-draft:";
 const inputCls =
   "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 placeholder:text-slate-400 sm:text-sm";
 const labelCls = "mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500";
+const repeatableCardCls = "qc-repeatable-card rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/70";
+const repeatableGridCls = "grid gap-2 sm:grid-cols-2";
 const CROP_BOX = 176; // px, on-screen crop square
 const CROP_OUTPUT = 640; // px, stored square JPEG size (print-sharp)
 
@@ -47,14 +47,12 @@ export default function Builder() {
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
-  const moreRef = useRef<HTMLDetailsElement | null>(null);
   const shareButtonRef = useRef<HTMLButtonElement | null>(null);
   const shareDialogRef = useRef<HTMLElement | null>(null);
   const shareCloseRef = useRef<HTMLButtonElement | null>(null);
   const [undoCloud, setUndoCloud] = useState<{ savedSlug: string; slugInput: string; isPublic: boolean } | null>(null);
   const { user } = useUser();
   const { lang, setLang, t } = useLanguage();
-  const nav = SITE_CHROME_STRINGS[lang];
   const b = BUILDER_STRINGS[lang];
   useEffect(() => { document.title = `${b.builderTitle} — QuickCV.cv`; }, [b.builderTitle]);
   const templateStrings = TEMPLATE_PAGE_STRINGS[lang].templates;
@@ -151,7 +149,6 @@ export default function Builder() {
   useEffect(() => {
     if (!shareOpen) return;
     const returnFocusTo = shareButtonRef.current;
-    const moreSummary = moreRef.current?.querySelector("summary");
     const dialog = shareDialogRef.current;
     const focusable = () => dialog?.querySelectorAll<HTMLElement>('button, textarea, input, a[href], [tabindex]:not([tabindex="-1"])') ?? [];
     shareCloseRef.current?.focus();
@@ -168,21 +165,12 @@ export default function Builder() {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       window.setTimeout(() => {
-        const hostDetails = returnFocusTo?.closest("details");
-        const btnVisible = returnFocusTo && returnFocusTo.getClientRects().length > 0 && (!hostDetails || hostDetails.open);
+        const btnVisible = returnFocusTo && returnFocusTo.getClientRects().length > 0 && returnFocusTo.checkVisibility();
         if (btnVisible) returnFocusTo.focus();
-        else (moreSummary as HTMLElement | null)?.focus();
+        else returnFocusTo?.focus();
       }, 0);
     };
   }, [shareOpen]);
-
-  useEffect(() => {
-    function onPointerDown(event: PointerEvent) {
-      if (moreRef.current?.open && !moreRef.current.contains(event.target as Node)) moreRef.current.removeAttribute("open");
-    }
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, []);
 
   // Autosave (with a debounced "saved" timestamp for the indicator)
   useEffect(() => {
@@ -443,73 +431,34 @@ export default function Builder() {
       <div className="hidden print:block">
         <CVPreview data={data} printArea language={lang} />
       </div>
-      {/* Builder top bar */}
-      <header className="qc-site-header print:hidden">
-        <div className="mx-auto flex max-w-[1600px] flex-nowrap items-center gap-2 px-3 py-2 sm:flex-wrap sm:gap-3 sm:px-4 sm:py-3">
-          <Link href="/" aria-label={nav.home}>
-            <Logo />
-          </Link>
-
-          <div className="mx-auto hidden items-center gap-2 md:flex" title={b.completeness}>
-            <div className="h-2 w-40 overflow-hidden rounded-full bg-slate-200">
-              <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${score}%` }} />
-            </div>
-            <span className="text-sm font-medium text-slate-600">
-              {score}% {t.complete}
-              {savedLabel && <span className="font-normal text-slate-400"> · {b.saved} {savedLabel}</span>}
-            </span>
-          </div>
-
-          <div className="ml-auto hidden flex-wrap items-center gap-2 sm:flex">
-            <ThemeToggle compact />
-            <AuthNav className="mr-1" />
-            <button onClick={() => { if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
-              <Sparkles size={16} /> {t.sample}
-            </button>
-            <button onClick={clearDraft} className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
-              <Eraser size={16} /> {t.clear}
-            </button>
-            <button onClick={() => void saveCloud()} disabled={cloudBusy} className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-60">
-              <Save size={16} /> {cloudBusy ? t.saving : t.save}
-            </button>
-            <button onClick={(e) => { shareButtonRef.current = e.currentTarget; share(); }} className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
-              {copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? t.linkCopied : t.share}
-            </button>
-            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60">
-              <Download size={16} /> {pdfBusy ? t.preparingPdf : t.downloadPdf}
-            </button>
-          </div>
-          <div className="ml-auto flex items-center gap-2 sm:hidden">
-            <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="rounded-lg bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">
-              <Download size={16} className="inline" /> {pdfBusy ? "…" : t.downloadShort}
-            </button>
-            <details ref={moreRef} className="relative">
-              <summary tabIndex={0} className="list-none cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800">{t.more}</summary>
-              <div className="absolute right-0 top-full z-[70] mt-2 grid min-w-48 gap-2 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-xl">
-                <nav aria-label={nav.siteNavigation} className="grid gap-1 border-b border-slate-200 pb-2 text-sm font-semibold">
-                  <Link href="/#how" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.how}</Link>
-                  <Link href="/templates" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.templates}</Link>
-                  <Link href="/examples" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.examples}</Link>
-                  <Link href="/guides" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.guides}</Link>
-                  <Link href="/ats" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.ats}</Link>
-                  <Link href="/pricing" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.pricing}</Link>
-                  <Link href="/#faq" onClick={() => moreRef.current?.removeAttribute("open")}>{nav.faq}</Link>
-                </nav>
-                <ThemeToggle compact />
-                <AuthNav />
-                <button onClick={() => { moreRef.current?.removeAttribute("open"); if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Sparkles size={15} className="mr-2 inline" />{t.sample}</button>
-                <button onClick={() => { moreRef.current?.removeAttribute("open"); clearDraft(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Eraser size={15} className="mr-2 inline" />{t.clear}</button>
-                <button onClick={() => { moreRef.current?.removeAttribute("open"); void saveCloud(); }} disabled={cloudBusy} className="rounded-lg border px-3 py-2 text-left text-sm"><Save size={15} className="mr-2 inline" />{cloudBusy ? t.saving : t.save}</button>
-                <button onClick={(e) => { moreRef.current?.removeAttribute("open"); shareButtonRef.current = e.currentTarget; share(); }} className="rounded-lg border px-3 py-2 text-left text-sm"><Link2 size={15} className="mr-2 inline" />{t.share}</button>
-              </div>
-            </details>
-          </div>
+      {/* Shared site header — identical to every other page (owner requirement). */}
+      <SiteHeader />
+      <div className="qc-builder-toolbar print:hidden">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-nowrap items-center gap-2 px-3 py-2 sm:px-4">
+          <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 truncate rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60">
+            <Download size={16} className="shrink-0" /> <span className="truncate">{pdfBusy ? t.preparingPdf : t.downloadPdf}</span>
+          </button>
+          <button onClick={(e) => { shareButtonRef.current = e.currentTarget; share(); }} aria-label={copied ? t.copiedShare : t.copyShareLink} className={`inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 truncate rounded-xl px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900"}`}>
+            {copied ? <Check size={16} className="shrink-0" /> : <Link2 size={16} className="shrink-0" />} <span className="truncate">{copied ? t.linkCopied : t.share}</span>
+          </button>
+          <button onClick={() => void saveCloud()} disabled={cloudBusy} aria-label={cloudBusy ? b.savingCloud : savedSlug ? b.updateCloud : b.saveCloud} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 disabled:opacity-60 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200">
+            <Save size={16} className="shrink-0" /> <span className="hidden min-[420px]:inline">{cloudBusy ? t.saving : t.save}</span>
+          </button>
         </div>
-        <p className="border-t border-slate-100 px-4 py-1.5 text-center text-xs text-slate-500 md:hidden">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-nowrap items-center gap-2 px-3 pb-2 sm:px-4">
+          <button onClick={() => { if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+            <Sparkles size={15} className="shrink-0" /> <span className="truncate">{t.sample}</span>
+          </button>
+          <span aria-hidden="true" className="h-6 w-px shrink-0 bg-slate-200 dark:bg-slate-700" />
+          <button onClick={clearDraft} aria-label={`${b.clearAction}. ${t.confirmClear}`} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-200">
+            <Eraser size={15} className="shrink-0" /> <span className="truncate">{t.clear}</span>
+          </button>
+        </div>
+        <p className="qc-builder-status border-t border-slate-100 px-4 py-1.5 text-center text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-200 md:hidden">
           {score}% {t.complete}
           {savedLabel ? ` · ${b.savedAtLabel} ${savedLabel}` : ""} · {b.savedPdf}
         </p>
-      </header>
+      </div>
 
       <main className="qc-builder-main mx-auto grid w-full max-w-[1600px] gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(390px,480px)_minmax(0,1fr)] print:hidden">
         <h1 className="sr-only">{t.buildYourCv}</h1>
@@ -804,8 +753,8 @@ export default function Builder() {
             <p className="mt-1 text-xs text-slate-500">{t.experienceHint}</p>
             <div className="mt-4 space-y-4">
               {data.experience.map((e) => (
-                <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
-                  <div className="grid gap-2 sm:grid-cols-2">
+                <div key={e.id} className={repeatableCardCls}>
+                  <div className={repeatableGridCls}>
                     <div><label className={labelCls} htmlFor={`exp-role-${e.id}`}>{t.jobTitle}</label><input id={`exp-role-${e.id}`} className={inputCls} value={e.role} onChange={(ev) => updateItem("experience", e.id, { role: ev.target.value })} placeholder={t.jobTitle} /></div>
                     <div><label className={labelCls} htmlFor={`exp-company-${e.id}`}>{t.company}</label><input id={`exp-company-${e.id}`} className={inputCls} value={e.company} onChange={(ev) => updateItem("experience", e.id, { company: ev.target.value })} placeholder={t.company} /></div>
                     <div><label className={labelCls} htmlFor={`exp-start-${e.id}`}>{t.startYear}</label><input id={`exp-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("experience", e.id, { start: ev.target.value })} placeholder={lang === "bn" ? "শুরু (যেমন ২০২২)" : lang === "pt" ? "Início (ex.: 2022)" : lang === "es" ? "Inicio (p. ej., 2022)" : lang === "fr" ? "Début (ex. 2022)" : "Start (e.g. 2022)"} /></div>
@@ -813,7 +762,7 @@ export default function Builder() {
                       <div><label className={labelCls} htmlFor={`exp-end-${e.id}`}>{t.endYear}</label><input id={`exp-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("experience", e.id, { end: ev.target.value })} placeholder={lang === "bn" ? "শেষ (যেমন ২০২৪)" : lang === "pt" ? "Fim (ex.: 2024)" : lang === "es" ? "Fin (p. ej., 2024)" : lang === "fr" ? "Fin (ex. 2024)" : "End (e.g. 2024)"} /></div>
                     )}
                   </div>
-                  <label className="mt-2 flex items-center gap-2 text-sm text-slate-600">
+                  <label className="mt-2 flex min-h-11 items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-100">
                     <input type="checkbox" checked={e.current} onChange={(ev) => updateItem("experience", e.id, { current: ev.target.checked })} className="h-4 w-4 accent-indigo-600" />
                     {t.currentJob}
                   </label>
@@ -836,12 +785,12 @@ export default function Builder() {
             </div>
             <div className="mt-4 space-y-4">
               {data.education.map((e) => (
-                <div key={e.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
-                  <div className="grid gap-2 sm:grid-cols-2">
+                <div key={e.id} className={repeatableCardCls}>
+                  <div className={repeatableGridCls}>
                     <div><label className={labelCls} htmlFor={`edu-school-${e.id}`}>{t.schoolOrUniversity}</label><input id={`edu-school-${e.id}`} className={inputCls} value={e.school} onChange={(ev) => updateItem("education", e.id, { school: ev.target.value })} placeholder={t.schoolOrUniversity} /></div>
                     <div><label className={labelCls} htmlFor={`edu-field-${e.id}`}>{t.fieldOfStudy}</label><input id={`edu-field-${e.id}`} className={inputCls} value={e.field} onChange={(ev) => updateItem("education", e.id, { field: ev.target.value })} placeholder={t.fieldOfStudy} /></div>
                     <div><label className={labelCls} htmlFor={`edu-degree-${e.id}`}>{t.degree}</label><input id={`edu-degree-${e.id}`} className={inputCls} value={e.degree} onChange={(ev) => updateItem("education", e.id, { degree: ev.target.value })} placeholder={t.degree} /></div>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid gap-2 sm:grid-cols-2">
                       <div><label className={labelCls} htmlFor={`edu-start-${e.id}`}>{t.startYear}</label><input id={`edu-start-${e.id}`} inputMode="numeric" className={inputCls} value={e.start} onChange={(ev) => updateItem("education", e.id, { start: ev.target.value })} placeholder={t.startYear} /></div>
                       <div><label className={labelCls} htmlFor={`edu-end-${e.id}`}>{t.endYear}</label><input id={`edu-end-${e.id}`} inputMode="numeric" aria-invalid={Boolean(e.start && e.end && Number(e.end) < Number(e.start))} className={inputCls} value={e.end} onChange={(ev) => updateItem("education", e.id, { end: ev.target.value })} placeholder={t.endYear} /></div>
                     </div>
@@ -865,8 +814,8 @@ export default function Builder() {
             </div>
             <div className="mt-4 space-y-4">
               {data.projects.map((p) => (
-                <div key={p.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
-                  <div className="grid gap-2 sm:grid-cols-2">
+                <div key={p.id} className={repeatableCardCls}>
+                  <div className={repeatableGridCls}>
                     <div><label className={labelCls} htmlFor={`project-name-${p.id}`}>{t.projectName}</label><input id={`project-name-${p.id}`} className={inputCls} value={p.name} onChange={(ev) => updateItem("projects", p.id, { name: ev.target.value })} placeholder={t.projectName} /></div>
                     <div><label className={labelCls} htmlFor={`project-link-${p.id}`}>{t.projectLink}</label><input id={`project-link-${p.id}`} className={inputCls} value={p.link} onChange={(ev) => updateItem("projects", p.id, { link: ev.target.value })} placeholder={lang === "bn" ? "লিংক (ঐচ্ছিক)" : lang === "pt" ? "Link (opcional)" : lang === "es" ? "Enlace (opcional)" : lang === "fr" ? "Lien (facultatif)" : "Link (optional)"} /></div>
                   </div>
@@ -889,14 +838,14 @@ export default function Builder() {
               </div>
               <div>
                 <label className={labelCls} htmlFor="languages">{t.languages}</label>
-                <input id="languages" list="common-languages" className={inputCls} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder={COMMON_LANGUAGE_CHIPS[lang].slice(0, 2).map((item) => item.value).join(", ")} />
+                <input id="languages" list="common-languages" className={`${inputCls} languages-combobox`} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder={b.languagesPlaceholder} aria-describedby="languages-hint" />
                 <datalist id="common-languages">
                   {COMMON_LANGUAGE_CHIPS[lang].map((item) => (
                     <option key={item.value} value={item.value} />
                   ))}
                 </datalist>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs text-slate-400">{t.languagesHint}</span>
+                  <span id="languages-hint" className="text-xs text-slate-500 dark:text-slate-300">{b.languagesHintShort}</span>
                   {COMMON_LANGUAGE_CHIPS[lang].map((item) => (
                     <button
                       key={item.value}
