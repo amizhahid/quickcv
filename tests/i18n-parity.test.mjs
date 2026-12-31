@@ -114,6 +114,8 @@ test("all 20 example CVs have complete localized content in all five languages",
       assert.ok(data.title.trim() && data.summary.trim(), `${base.slug} has empty CV title/summary in ${lang}`);
       assert.ok(data.skills.length && data.skills.every((x) => x.trim()), `${base.slug} has empty skills in ${lang}`);
       assert.ok(data.languages.length && data.languages.every((x) => x.trim()), `${base.slug} has empty language labels in ${lang}`);
+      assert.equal(data.skills.length, base.data.skills.length, `${base.slug} skill count differs in ${lang}`);
+      assert.equal(data.languages.length, base.data.languages.length, `${base.slug} language count differs in ${lang}`);
       assert.equal(data.experience.length, base.data.experience.length, `${base.slug} experience count differs in ${lang}`);
       assert.equal(data.education.length, base.data.education.length, `${base.slug} education count differs in ${lang}`);
       assert.equal(data.projects.length, base.data.projects.length, `${base.slug} project count differs in ${lang}`);
@@ -126,7 +128,11 @@ test("all 20 example CVs have complete localized content in all five languages",
       });
       data.education.forEach((entry, i) => {
         assert.ok(entry.school.trim() && entry.degree.trim() && entry.field.trim() && entry.description.trim(), `${base.slug} education ${i + 1} is incomplete in ${lang}`);
-        if (lang !== "en") assert.notEqual(entry.description, base.data.education[i].description, `${base.slug} education description ${i + 1} is still English in ${lang}`);
+        if (lang !== "en") {
+          assert.notEqual(entry.degree, base.data.education[i].degree, `${base.slug} education degree ${i + 1} is still English in ${lang}`);
+          assert.notEqual(entry.field, base.data.education[i].field, `${base.slug} education field ${i + 1} is still English in ${lang}`);
+          assert.notEqual(entry.description, base.data.education[i].description, `${base.slug} education description ${i + 1} is still English in ${lang}`);
+        }
       });
       data.projects.forEach((entry, i) => {
         assert.ok(entry.name.trim() && entry.description.trim(), `${base.slug} project ${i + 1} is incomplete in ${lang}`);
