@@ -28,6 +28,7 @@ export async function generateMetadata({
       url: `/templates/${tpl.id}`,
       type: "website",
     },
+    twitter: { card: "summary_large_image", title, description: tpl.seoDescription, images: ["/opengraph-image"] },
   };
 }
 
