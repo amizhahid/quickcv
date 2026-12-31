@@ -449,13 +449,13 @@ export default function Builder() {
             <Logo />
           </Link>
 
-          <div className="mx-auto hidden items-center gap-2 md:flex" title=b.completeness>
+          <div className="mx-auto hidden items-center gap-2 md:flex" title={b.completeness}>
             <div className="h-2 w-40 overflow-hidden rounded-full bg-slate-200">
               <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${score}%` }} />
             </div>
             <span className="text-sm font-medium text-slate-600">
               {score}% {t.complete}
-              {savedLabel && <span className="font-normal text-slate-400"> · Saved {savedLabel}</span>}
+              {savedLabel && <span className="font-normal text-slate-400"> · {b.saved} {savedLabel}</span>}
             </span>
           </div>
 
