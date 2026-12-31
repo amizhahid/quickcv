@@ -4,11 +4,12 @@ import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { GUIDES } from "@/lib/guides";
 import { useLanguage } from "@/components/LanguageProvider";
-import { GUIDES_INDEX_STRINGS } from "@/lib/i18n";
+import { GUIDES_INDEX_STRINGS, GUIDE_CARD_STRINGS } from "@/lib/i18n";
 
 export default function GuidesPage() {
   const { lang } = useLanguage();
   const t = GUIDES_INDEX_STRINGS[lang];
+  const cards = GUIDE_CARD_STRINGS[lang];
   return (
     <div className="qc-page">
       <main className="mx-auto max-w-6xl px-4 py-12">
@@ -18,9 +19,9 @@ export default function GuidesPage() {
         <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
           {GUIDES.map((g) => (
             <article key={g.slug} className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_6px_22px_rgba(25,39,75,.045)] transition hover:-translate-y-1 hover:shadow-lg">
-              <h2 className="text-lg font-bold leading-snug">{g.title}</h2>
-              <p className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-400"><Clock size={12} /> {g.minutes}</p>
-              <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-slate-600">{g.description}</p>
+              <h2 className="text-lg font-bold leading-snug">{cards[g.slug as keyof typeof cards].title}</h2>
+              <p className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-400"><Clock size={12} /> {`${cards[g.slug as keyof typeof cards].minutes} ${cards[g.slug as keyof typeof cards].readTimeLabel}`}</p>
+              <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-slate-600">{cards[g.slug as keyof typeof cards].description}</p>
               <Link href={`/guides/${g.slug}`} className="mt-5 inline-flex min-h-[40px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">{t.read} <ArrowRight size={15} /></Link>
             </article>
           ))}
