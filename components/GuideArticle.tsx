@@ -19,6 +19,7 @@ export default function GuideArticle({ slug }: { slug: string }) {
   const guide = getGuide(slug);
   if (!guide) return null;
   const t = UI[lang];
+  const body = lang === "en" ? guide : (guide.bodyTranslations?.[lang] ?? guide);
   const card = GUIDE_CARD_STRINGS[lang][slug as keyof typeof GUIDE_CARD_STRINGS.en];
   const others = GUIDES.filter((g) => g.slug !== guide.slug);
   const title = card.title;
@@ -35,7 +36,7 @@ export default function GuideArticle({ slug }: { slug: string }) {
       <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-slate-400"><Clock size={14} /> {card.minutes} {card.readTimeLabel} · {t.author}</p>
       <p className="mt-3 leading-relaxed text-slate-600">{card.description}</p>
       <article className="mt-8 space-y-10">
-        {guide.sections.map((section) => (
+        {body.sections.map((section) => (
           <section key={section.heading}>
             <h2 className="text-xl font-bold">{section.heading}</h2>
             {section.paragraphs.map((p, i) => <p key={i} className="mt-3 leading-relaxed text-slate-700">{p}</p>)}
@@ -47,7 +48,7 @@ export default function GuideArticle({ slug }: { slug: string }) {
       </article>
       <section className="mt-14">
         <h2 className="text-2xl font-bold">{t.faq}</h2>
-        <div className="mt-6 space-y-3">{guide.faqs.map(([q, a]) => <details key={q} className="group rounded-2xl border border-slate-200 p-5 [&_summary::-webkit-details-marker]:hidden"><summary className="min-h-[28px] cursor-pointer font-semibold">{q}</summary><p className="mt-2 text-sm leading-relaxed text-slate-600">{a}</p></details>)}</div>
+        <div className="mt-6 space-y-3">{body.faqs.map(([q, a]) => <details key={q} className="group rounded-2xl border border-slate-200 p-5 [&_summary::-webkit-details-marker]:hidden"><summary className="min-h-[28px] cursor-pointer font-semibold">{q}</summary><p className="mt-2 text-sm leading-relaxed text-slate-600">{a}</p></details>)}</div>
       </section>
       <div className="mt-14 rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white">
         <h2 className="text-2xl font-bold sm:text-3xl">{t.practice}</h2>
