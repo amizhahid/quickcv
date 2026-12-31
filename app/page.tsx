@@ -9,7 +9,8 @@ import CVPreview from "@/components/CVPreview";
 import ScaledPreview from "@/components/ScaledPreview";
 import { TEMPLATES, sampleCV, type TemplateId } from "@/lib/cv";
 import { useLanguage } from "@/components/LanguageProvider";
-import { LANDING_STRINGS } from "@/lib/i18n";
+import { useEffect } from "react";
+import { LANDING_STRINGS, TEMPLATE_PAGE_STRINGS } from "@/lib/i18n";
 
 const stepIcons = [MousePointerClick, Sparkles, Download];
 const featureIcons = [Download, Link2, ShieldCheck, Wallet];
@@ -25,6 +26,8 @@ function TemplateMock({ id }: { id: TemplateId }) {
 export default function Home() {
   const { lang } = useLanguage();
   const L = LANDING_STRINGS[lang];
+  useEffect(() => { document.title = `${L.heroTitleA} ${L.heroTitleAccent} ${L.heroTitleB} — QuickCV.cv`; }, [L.heroTitleA, L.heroTitleAccent, L.heroTitleB]);
+  const templateCopy = TEMPLATE_PAGE_STRINGS[lang].templates;
   return (
     <div className="qc-page overflow-x-clip">
       {/* Nav */}
@@ -106,8 +109,8 @@ export default function Home() {
           {TEMPLATES.map((t) => (
             <div key={t.id} className="qc-card p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
               <TemplateMock id={t.id} />
-              <h3 className="mt-4 font-bold">{t.name}</h3>
-              <p className="mt-1 text-sm text-slate-600">{t.blurb}</p>
+              <h3 className="mt-4 font-bold">{templateCopy[t.id].name}</h3>
+              <p className="mt-1 text-sm text-slate-600">{templateCopy[t.id].description}</p>
               <Link href={`/builder?template=${t.id}`} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
                 {L.useTemplate} <ArrowRight size={16} />
               </Link>

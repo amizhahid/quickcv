@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { UI_LANGUAGES, UI_STRINGS, SITE_CHROME_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLES_INDEX_STRINGS, GUIDES_INDEX_STRINGS, EXAMPLE_CARD_STRINGS, GUIDE_CARD_STRINGS, PRICING_STRINGS, ATS_PAGE_STRINGS, ATS_TOOL_STRINGS, CONTACT_PAGE_STRINGS, LOGIN_STRINGS, WAITLIST_STRINGS, DASHBOARD_STRINGS, LEGAL_STRINGS } from "../lib/i18n.ts";
+import { UI_LANGUAGES, UI_STRINGS, SITE_CHROME_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLES_INDEX_STRINGS, GUIDES_INDEX_STRINGS, EXAMPLE_CARD_STRINGS, GUIDE_CARD_STRINGS, PRICING_STRINGS, ATS_PAGE_STRINGS, ATS_TOOL_STRINGS, CONTACT_PAGE_STRINGS, LOGIN_STRINGS, WAITLIST_STRINGS, DASHBOARD_STRINGS, LEGAL_STRINGS, BUILDER_STRINGS, COMMON_LANGUAGE_CHIPS } from "../lib/i18n.ts";
 
 const languages = UI_LANGUAGES.map(({ id }) => id);
 
@@ -61,4 +61,16 @@ test("example card translations cover all 20 slugs in all supported languages", 
 test("guide card translations cover every guide and include localized read-time labels", () => {
   assertDictionaryParity("GUIDE_CARD_STRINGS", GUIDE_CARD_STRINGS);
   for (const lang of languages) assert.equal(Object.keys(GUIDE_CARD_STRINGS[lang]).length, 7);
+});
+
+test("builder strings have complete translations in all supported languages", () => assertDictionaryParity("BUILDER_STRINGS", BUILDER_STRINGS));
+
+test("common language quick-add chips have localized labels and CV values in all supported languages", () => assertDictionaryParity("COMMON_LANGUAGE_CHIPS", COMMON_LANGUAGE_CHIPS));
+
+test("shared template display names are unique and used consistently across all interface languages", () => {
+  for (const lang of ["en", "pt", "es", "fr", "bn"]) {
+    const names = Object.values(TEMPLATE_PAGE_STRINGS[lang].templates).map((template) => template.name);
+    assert.equal(new Set(names).size, names.length, `duplicate template display names in ${lang}`);
+  }
+  assert.equal(TEMPLATE_PAGE_STRINGS.bn.templates.executive.name, "এক্সিকিউটিভ");
 });
