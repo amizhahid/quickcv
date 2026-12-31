@@ -9,6 +9,7 @@ import CVPreview from "@/components/CVPreview";
 import ScaledPreview from "@/components/ScaledPreview";
 import { TEMPLATES, sampleCV, type TemplateId } from "@/lib/cv";
 import { useLanguage } from "@/components/LanguageProvider";
+import { useEffect } from "react";
 import { LANDING_STRINGS, TEMPLATE_PAGE_STRINGS } from "@/lib/i18n";
 
 const stepIcons = [MousePointerClick, Sparkles, Download];
@@ -25,6 +26,7 @@ function TemplateMock({ id }: { id: TemplateId }) {
 export default function Home() {
   const { lang } = useLanguage();
   const L = LANDING_STRINGS[lang];
+  useEffect(() => { document.title = `${L.heroTitleA} ${L.heroTitleAccent} ${L.heroTitleB} — QuickCV.cv`; }, [L.heroTitleA, L.heroTitleAccent, L.heroTitleB]);
   const templateCopy = TEMPLATE_PAGE_STRINGS[lang].templates;
   return (
     <div className="qc-page overflow-x-clip">
