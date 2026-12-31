@@ -18,7 +18,7 @@ import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
 import { analyzeCVData } from "@/lib/ats";
 import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
-import { UI_LANGUAGES, SITE_CHROME_STRINGS, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, detectUiLang, type UiLang } from "@/lib/i18n";
+import { UI_LANGUAGES, SITE_CHROME_STRINGS, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
   ACCENTS, COMMON_LANGUAGES, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
   emptyProject, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
@@ -56,6 +56,7 @@ export default function Builder() {
   const { lang, setLang, t } = useLanguage();
   const nav = SITE_CHROME_STRINGS[lang];
   const b = BUILDER_STRINGS[lang];
+  useEffect(() => { document.title = `${b.builderTitle} — QuickCV.cv`; }, [b.builderTitle]);
   const templateStrings = TEMPLATE_PAGE_STRINGS[lang].templates;
   const exampleCards = EXAMPLE_CARD_STRINGS[lang];
   const [slugInput, setSlugInput] = useState("");
@@ -434,7 +435,7 @@ export default function Builder() {
     [data, jdText],
   );
 
-  const savedLabel = savedAt ? new Date(savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : null;
+  const savedLabel = savedAt ? new Date(savedAt).toLocaleTimeString(b.timeLocale, { hour: "2-digit", minute: "2-digit" }) : null;
 
   return (
     <div className="qc-page qc-builder print:min-h-0">
@@ -506,7 +507,7 @@ export default function Builder() {
         </div>
         <p className="border-t border-slate-100 px-4 py-1.5 text-center text-xs text-slate-500 md:hidden">
           {score}% {t.complete}
-          {savedLabel ? ` · Saved ${savedLabel}` : ""} · PDF downloads as a clean one-page A4 file
+          {savedLabel ? ` · ${b.savedAtLabel} ${savedLabel}` : ""} · {b.savedPdf}
         </p>
       </header>
 
@@ -571,7 +572,7 @@ export default function Builder() {
                   onClick={() => set({ template: tpl.id })}
                   className={`rounded-xl border px-2 py-2.5 text-sm font-semibold transition ${data.template === tpl.id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}
                 >
-                  {tpl.name}
+                  {templateStrings[tpl.id].name}
                 </button>
               ))}
             </div>
@@ -888,7 +889,7 @@ export default function Builder() {
               </div>
               <div>
                 <label className={labelCls} htmlFor="languages">{t.languages}</label>
-                <input id="languages" list="common-languages" className={inputCls} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder={lang === "bn" ? "বাংলা (মাতৃভাষা), ইংরেজি (সাবলীল)" : lang === "pt" ? "Português (Nativo), Inglês (Fluente)" : lang === "es" ? "Portugués (Nativo), Inglés (Fluido)" : lang === "fr" ? "Portugais (natif), Anglais (courant)" : "Portuguese (Native), English (Fluent)"} />
+                <input id="languages" list="common-languages" className={inputCls} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder={COMMON_LANGUAGE_CHIPS[lang].slice(0, 2).map((item) => item.value).join(", ")} />
                 <datalist id="common-languages">
                   {COMMON_LANGUAGES.map((l) => (
                     <option key={l} value={l} />
