@@ -960,6 +960,643 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
 };
 
 
+
+export const EXAMPLE_CARD_STRINGS = {
+  "en": {
+    "marketing": {
+      "title": "Marketing CV Example",
+      "description": "A results-led marketing CV featuring social growth, paid campaigns and traffic-driving content. Replace the figures with your own achievements."
+    },
+    "teacher": {
+      "title": "Teacher CV Example",
+      "description": "For primary and secondary teachers, showcasing classroom outcomes, curriculum expertise and parent communication."
+    },
+    "developer": {
+      "title": "Developer CV Example",
+      "description": "For frontend and full-stack roles, with skills first, linked projects and a modern layout tech recruiters expect."
+    },
+    "administrator": {
+      "title": "Administrator CV Example",
+      "description": "Highlights organisation, accuracy and office software in a compact, ATS-friendly one-page layout."
+    },
+    "designer": {
+      "title": "Designer CV Example",
+      "description": "A creative CV with portfolio links and Figma and Adobe skills, presented for design hiring managers."
+    },
+    "sales": {
+      "title": "Sales CV Example",
+      "description": "Numbers-led sales experience: targets, revenue and new clients in an executive B2B-ready layout."
+    },
+    "nurse": {
+      "title": "Nurse CV Example",
+      "description": "For hospital and clinic roles, putting clinical skills, certifications and patient outcomes first."
+    },
+    "accountant": {
+      "title": "Accountant CV Example",
+      "description": "Showcases reconciliations, VAT, payroll and audit support in a compact ATS-friendly layout."
+    },
+    "engineer": {
+      "title": "Engineer CV Example",
+      "description": "For construction and infrastructure roles, quantifying projects, site work and certifications."
+    },
+    "customer-service": {
+      "title": "Customer Service CV Example",
+      "description": "Highlights satisfaction, first-contact resolution and languages in a friendly professional layout."
+    },
+    "student": {
+      "title": "Student CV Example (First Job)",
+      "description": "For first-time applicants, presenting education, projects, volunteering and skills without work history."
+    },
+    "receptionist": {
+      "title": "Receptionist CV Example",
+      "description": "Highlights first impressions, switchboard, booking systems and languages in a clean minimal layout."
+    },
+    "manager": {
+      "title": "Manager CV Example",
+      "description": "For operations managers and team leads, showcasing budgets, team growth and process improvements."
+    },
+    "driver": {
+      "title": "Driver CV Example",
+      "description": "Shows licence categories, a clean record and route experience in a compact ATS-friendly format."
+    },
+    "chef": {
+      "title": "Chef CV Example",
+      "description": "For hotel and restaurant kitchens, featuring covers served, cuisine strengths and hygiene certifications."
+    },
+    "electrician": {
+      "title": "Electrician CV Example",
+      "description": "Highlights certifications, voltage experience and safety record in a compact layout."
+    },
+    "cashier": {
+      "title": "Cashier CV Example",
+      "description": "Focuses on till reconciliation, queue speed and loss prevention in a clear retail-ready layout."
+    },
+    "security-guard": {
+      "title": "Security Guard CV Example",
+      "description": "Presents licence, incident record and post experience in a concise professional layout."
+    },
+    "hairdresser": {
+      "title": "Hairdresser CV Example",
+      "description": "Showcases daily clients, services and salon experience in a creative, readable layout."
+    },
+    "project-manager": {
+      "title": "Project Manager CV Example",
+      "description": "Highlights budgets, deadlines and team sizes delivered in an executive project-leadership layout."
+    }
+  },
+  "pt": {
+    "marketing": {
+      "title": "Exemplo de CV de Marketing",
+      "description": "CV orientado para resultados, com crescimento nas redes sociais, campanhas pagas e conteúdos que geram tráfego. Adapte os números à sua experiência."
+    },
+    "teacher": {
+      "title": "Exemplo de CV de Professor",
+      "description": "Para docentes do ensino básico e secundário, destacando resultados em sala de aula, currículo e comunicação com encarregados de educação."
+    },
+    "developer": {
+      "title": "Exemplo de CV de Programador",
+      "description": "Para funções frontend e full-stack, com competências em destaque, projetos ligados e um visual moderno para recrutadores de tecnologia."
+    },
+    "administrator": {
+      "title": "Exemplo de CV de Administrativo",
+      "description": "Destaca organização, rigor e competências informáticas num modelo compacto, compatível com ATS e de uma página."
+    },
+    "designer": {
+      "title": "Exemplo de CV de Designer",
+      "description": "CV criativo com portefólio e competências em Figma e Adobe, apresentado para recrutadores de design."
+    },
+    "sales": {
+      "title": "Exemplo de CV de Vendas",
+      "description": "Experiência de vendas com resultados: metas, receita e novos clientes num modelo executivo adequado a funções B2B."
+    },
+    "nurse": {
+      "title": "Exemplo de CV de Enfermeiro",
+      "description": "Para hospitais e clínicas, destacando competências clínicas, certificações e resultados no cuidado dos doentes."
+    },
+    "accountant": {
+      "title": "Exemplo de CV de Contabilista",
+      "description": "Apresenta reconciliações, IVA, salários e apoio à auditoria num modelo compacto compatível com ATS."
+    },
+    "engineer": {
+      "title": "Exemplo de CV de Engenheiro",
+      "description": "Para construção e infraestruturas, quantificando projetos, trabalho em obra e certificações."
+    },
+    "customer-service": {
+      "title": "Exemplo de CV de Apoio ao Cliente",
+      "description": "Destaca satisfação, resolução no primeiro contacto e idiomas num modelo profissional acessível."
+    },
+    "student": {
+      "title": "Exemplo de CV de Estudante (Primeiro emprego)",
+      "description": "Para quem procura o primeiro emprego, valorizando formação, projetos, voluntariado e competências."
+    },
+    "receptionist": {
+      "title": "Exemplo de CV de Rececionista",
+      "description": "Destaca atendimento inicial, central telefónica, reservas e idiomas num modelo minimalista."
+    },
+    "manager": {
+      "title": "Exemplo de CV de Gestor",
+      "description": "Para gestão operacional e liderança de equipas, mostrando orçamentos, crescimento das equipas e melhorias."
+    },
+    "driver": {
+      "title": "Exemplo de CV de Motorista",
+      "description": "Apresenta categorias de carta, registo sem acidentes e experiência de rotas num formato compacto compatível com ATS."
+    },
+    "chef": {
+      "title": "Exemplo de CV de Cozinheiro",
+      "description": "Para cozinhas de hotéis e restaurantes, com número de refeições, especialidades e certificações de higiene."
+    },
+    "electrician": {
+      "title": "Exemplo de CV de Eletricista",
+      "description": "Destaca certificações, experiência com tensão elétrica e segurança num modelo compacto."
+    },
+    "cashier": {
+      "title": "Exemplo de CV de Operador de Caixa",
+      "description": "Foca reconciliação de caixa, rapidez no atendimento e prevenção de perdas num formato claro para o retalho."
+    },
+    "security-guard": {
+      "title": "Exemplo de CV de Segurança",
+      "description": "Apresenta licença, registo de incidentes e experiência em postos num formato profissional conciso."
+    },
+    "hairdresser": {
+      "title": "Exemplo de CV de Cabeleireiro",
+      "description": "Mostra clientes por dia, serviços e experiência em salão num modelo criativo e legível."
+    },
+    "project-manager": {
+      "title": "Exemplo de CV de Gestor de Projetos",
+      "description": "Destaca orçamentos, prazos e dimensão das equipas num modelo executivo."
+    }
+  },
+  "es": {
+    "marketing": {
+      "title": "Ejemplo de CV de Marketing",
+      "description": "CV orientado a resultados, con crecimiento en redes, campañas pagadas y contenido que atrae tráfico. Adapta las cifras a tu experiencia."
+    },
+    "teacher": {
+      "title": "Ejemplo de CV de Profesor",
+      "description": "Para docentes de primaria y secundaria: resultados en el aula, competencias curriculares y comunicación con las familias."
+    },
+    "developer": {
+      "title": "Ejemplo de CV de Desarrollador",
+      "description": "Para puestos frontend y full-stack, con habilidades destacadas, proyectos enlazados y diseño moderno para selección tecnológica."
+    },
+    "administrator": {
+      "title": "Ejemplo de CV de Administración",
+      "description": "Destaca organización, precisión y herramientas de oficina en un formato compacto, compatible con ATS y de una página."
+    },
+    "designer": {
+      "title": "Ejemplo de CV de Diseñador",
+      "description": "CV creativo con enlaces al portafolio y habilidades de Figma y Adobe, pensado para responsables de diseño."
+    },
+    "sales": {
+      "title": "Ejemplo de CV de Ventas",
+      "description": "Experiencia comercial basada en cifras: objetivos, ingresos y nuevos clientes en un diseño ejecutivo para B2B."
+    },
+    "nurse": {
+      "title": "Ejemplo de CV de Enfermero",
+      "description": "Para hospitales y clínicas, con competencias clínicas, certificaciones y resultados de atención al paciente."
+    },
+    "accountant": {
+      "title": "Ejemplo de CV de Contable",
+      "description": "Presenta conciliaciones, IVA, nóminas y apoyo a auditorías en un formato compacto compatible con ATS."
+    },
+    "engineer": {
+      "title": "Ejemplo de CV de Ingeniero",
+      "description": "Para construcción e infraestructuras, cuantificando proyectos, trabajo en obra y certificaciones."
+    },
+    "customer-service": {
+      "title": "Ejemplo de CV de Atención al Cliente",
+      "description": "Destaca satisfacción, resolución en el primer contacto e idiomas en un diseño profesional y cercano."
+    },
+    "student": {
+      "title": "Ejemplo de CV de Estudiante (Primer empleo)",
+      "description": "Para quienes buscan su primer empleo: formación, proyectos, voluntariado y habilidades sin experiencia laboral."
+    },
+    "receptionist": {
+      "title": "Ejemplo de CV de Recepcionista",
+      "description": "Destaca la atención inicial, centralita, reservas e idiomas en un diseño minimalista."
+    },
+    "manager": {
+      "title": "Ejemplo de CV de Gerente",
+      "description": "Para operaciones y liderazgo de equipos, mostrando presupuestos, crecimiento de equipos y mejoras de procesos."
+    },
+    "driver": {
+      "title": "Ejemplo de CV de Conductor",
+      "description": "Incluye categorías de permiso, historial limpio y experiencia de rutas en un formato compacto compatible con ATS."
+    },
+    "chef": {
+      "title": "Ejemplo de CV de Cocinero",
+      "description": "Para cocinas de hoteles y restaurantes, con servicios atendidos, especialidades y certificados de higiene."
+    },
+    "electrician": {
+      "title": "Ejemplo de CV de Electricista",
+      "description": "Destaca certificaciones, experiencia eléctrica y seguridad en un diseño compacto."
+    },
+    "cashier": {
+      "title": "Ejemplo de CV de Cajero",
+      "description": "Se centra en arqueo de caja, rapidez en colas y prevención de pérdidas, ideal para comercios."
+    },
+    "security-guard": {
+      "title": "Ejemplo de CV de Vigilante de Seguridad",
+      "description": "Presenta licencia, historial de incidentes y experiencia en puestos en un formato profesional conciso."
+    },
+    "hairdresser": {
+      "title": "Ejemplo de CV de Peluquero",
+      "description": "Muestra clientes diarios, servicios y experiencia en salón con un diseño creativo y legible."
+    },
+    "project-manager": {
+      "title": "Ejemplo de CV de Jefe de Proyecto",
+      "description": "Destaca presupuestos, plazos y tamaño de los equipos en un diseño ejecutivo."
+    }
+  },
+  "fr": {
+    "marketing": {
+      "title": "Exemple de CV Marketing",
+      "description": "Un CV axé sur les résultats : croissance sociale, campagnes payantes et contenus générant du trafic. Adaptez les chiffres à votre parcours."
+    },
+    "teacher": {
+      "title": "Exemple de CV Enseignant",
+      "description": "Pour le primaire et le secondaire, avec résultats en classe, compétences pédagogiques et communication avec les familles."
+    },
+    "developer": {
+      "title": "Exemple de CV Développeur",
+      "description": "Pour les postes frontend et full-stack : compétences en tête, projets liés et mise en page moderne appréciée dans la tech."
+    },
+    "administrator": {
+      "title": "Exemple de CV Administratif",
+      "description": "Met en avant organisation, précision et logiciels de bureau dans un format compact, compatible ATS et sur une page."
+    },
+    "designer": {
+      "title": "Exemple de CV Designer",
+      "description": "CV créatif avec portfolio et compétences Figma et Adobe, présenté pour les recruteurs du design."
+    },
+    "sales": {
+      "title": "Exemple de CV Commercial",
+      "description": "Un parcours commercial chiffré : objectifs atteints, chiffre d’affaires et nouveaux clients dans un format exécutif B2B."
+    },
+    "nurse": {
+      "title": "Exemple de CV Infirmier",
+      "description": "Pour hôpitaux et cliniques, avec compétences cliniques, certifications et résultats auprès des patients."
+    },
+    "accountant": {
+      "title": "Exemple de CV Comptable",
+      "description": "Présente rapprochements, TVA, paie et soutien aux audits dans un format compact compatible ATS."
+    },
+    "engineer": {
+      "title": "Exemple de CV Ingénieur",
+      "description": "Pour le BTP et les infrastructures, avec projets, chantiers et certifications quantifiés."
+    },
+    "customer-service": {
+      "title": "Exemple de CV Service client",
+      "description": "Met en avant satisfaction, résolution au premier contact et langues dans une présentation professionnelle et accueillante."
+    },
+    "student": {
+      "title": "Exemple de CV Étudiant (Premier emploi)",
+      "description": "Pour un premier poste, valorisant études, projets, bénévolat et compétences sans expérience professionnelle."
+    },
+    "receptionist": {
+      "title": "Exemple de CV Réceptionniste",
+      "description": "Met en avant accueil, standard, réservations et langues dans une mise en page minimaliste."
+    },
+    "manager": {
+      "title": "Exemple de CV Manager",
+      "description": "Pour les opérations et l’encadrement : budgets, développement des équipes et amélioration des processus."
+    },
+    "driver": {
+      "title": "Exemple de CV Chauffeur",
+      "description": "Présente catégories de permis, dossier sans incident et expérience des itinéraires dans un format compact compatible ATS."
+    },
+    "chef": {
+      "title": "Exemple de CV Cuisinier",
+      "description": "Pour les cuisines d’hôtels et restaurants, avec couverts servis, spécialités et certifications d’hygiène."
+    },
+    "electrician": {
+      "title": "Exemple de CV Électricien",
+      "description": "Met en avant certifications, expérience électrique et sécurité dans une mise en page compacte."
+    },
+    "cashier": {
+      "title": "Exemple de CV Caissier",
+      "description": "Met l’accent sur les clôtures de caisse, la rapidité en file et la prévention des pertes."
+    },
+    "security-guard": {
+      "title": "Exemple de CV Agent de sécurité",
+      "description": "Présente licence, incidents et expérience de poste dans un format professionnel concis."
+    },
+    "hairdresser": {
+      "title": "Exemple de CV Coiffeur",
+      "description": "Présente clients par jour, prestations et expérience en salon dans une mise en page créative et lisible."
+    },
+    "project-manager": {
+      "title": "Exemple de CV Chef de projet",
+      "description": "Met en avant budgets, délais et taille des équipes dans une présentation exécutive."
+    }
+  },
+  "bn": {
+    "marketing": {
+      "title": "মার্কেটিং CV-এর উদাহরণ",
+      "description": "সোশ্যাল মিডিয়ার বৃদ্ধি, পেইড ক্যাম্পেইন ও ট্রাফিক আনা কনটেন্টের পরিমাপযোগ্য ফলাফলসহ মার্কেটিং CV। নিজের অভিজ্ঞতা অনুযায়ী সংখ্যা বদলান।"
+    },
+    "teacher": {
+      "title": "শিক্ষক CV-এর উদাহরণ",
+      "description": "প্রাথমিক ও মাধ্যমিক শিক্ষকদের জন্য—শ্রেণিকক্ষের ফলাফল, পাঠ্যক্রম দক্ষতা ও অভিভাবকদের সঙ্গে যোগাযোগ তুলে ধরে।"
+    },
+    "developer": {
+      "title": "ডেভেলপার CV-এর উদাহরণ",
+      "description": "ফ্রন্টএন্ড ও ফুল-স্ট্যাক পদের জন্য—দক্ষতা আগে, লিংকসহ প্রকল্প এবং প্রযুক্তি নিয়োগকারীদের উপযোগী আধুনিক বিন্যাস।"
+    },
+    "administrator": {
+      "title": "প্রশাসনিক CV-এর উদাহরণ",
+      "description": "সংগঠিত কাজ, নির্ভুলতা ও অফিস সফটওয়্যার দক্ষতা তুলে ধরে; কমপ্যাক্ট, ATS-বান্ধব এক পৃষ্ঠার বিন্যাস।"
+    },
+    "designer": {
+      "title": "ডিজাইনার CV-এর উদাহরণ",
+      "description": "পোর্টফোলিও লিংক এবং Figma ও Adobe দক্ষতাসহ সৃজনশীল CV, ডিজাইন নিয়োগকারীদের উপযোগীভাবে সাজানো।"
+    },
+    "sales": {
+      "title": "সেলস CV-এর উদাহরণ",
+      "description": "লক্ষ্যমাত্রা অর্জন, আয় বৃদ্ধি ও নতুন গ্রাহকের সংখ্যাসহ ফলাফলভিত্তিক সেলস CV; B2B পদের উপযোগী।"
+    },
+    "nurse": {
+      "title": "নার্স CV-এর উদাহরণ",
+      "description": "হাসপাতাল ও ক্লিনিকের পদের জন্য—ক্লিনিক্যাল দক্ষতা, সনদ ও রোগীসেবার ফলাফল সামনে রাখে।"
+    },
+    "accountant": {
+      "title": "অ্যাকাউন্ট্যান্ট CV-এর উদাহরণ",
+      "description": "হিসাব মিল, VAT, বেতন ব্যবস্থাপনা ও অডিট সহায়তার অভিজ্ঞতা কমপ্যাক্ট ATS-বান্ধব বিন্যাসে তুলে ধরে।"
+    },
+    "engineer": {
+      "title": "ইঞ্জিনিয়ার CV-এর উদাহরণ",
+      "description": "নির্মাণ ও অবকাঠামো খাতের জন্য—প্রকল্প, সাইটের কাজ ও সনদের পরিমাপযোগ্য বিবরণসহ।"
+    },
+    "customer-service": {
+      "title": "কাস্টমার সার্ভিস CV-এর উদাহরণ",
+      "description": "গ্রাহক সন্তুষ্টি, প্রথম যোগাযোগেই সমাধান ও ভাষাজ্ঞান তুলে ধরে সহজবোধ্য পেশাদার বিন্যাসে।"
+    },
+    "student": {
+      "title": "শিক্ষার্থী CV-এর উদাহরণ (প্রথম চাকরি)",
+      "description": "প্রথম চাকরিপ্রার্থীদের জন্য—কাজের অভিজ্ঞতা না থাকলেও শিক্ষা, প্রকল্প, স্বেচ্ছাসেবা ও দক্ষতা তুলে ধরে।"
+    },
+    "receptionist": {
+      "title": "রিসেপশনিস্ট CV-এর উদাহরণ",
+      "description": "প্রথম অভ্যর্থনা, ফোন পরিচালনা, বুকিং সিস্টেম ও ভাষাজ্ঞান তুলে ধরে পরিচ্ছন্ন মিনিমাল বিন্যাসে।"
+    },
+    "manager": {
+      "title": "ম্যানেজার CV-এর উদাহরণ",
+      "description": "অপারেশন ও দল পরিচালনার জন্য—বাজেট, দলের উন্নয়ন এবং কাজের প্রক্রিয়া উন্নতির ফলাফল দেখায়।"
+    },
+    "driver": {
+      "title": "ড্রাইভার CV-এর উদাহরণ",
+      "description": "ড্রাইভিং লাইসেন্সের শ্রেণি, পরিচ্ছন্ন রেকর্ড ও রুটের অভিজ্ঞতা কমপ্যাক্ট ATS-বান্ধব বিন্যাসে তুলে ধরে।"
+    },
+    "chef": {
+      "title": "শেফ CV-এর উদাহরণ",
+      "description": "হোটেল ও রেস্তোরাঁর রান্নাঘরের জন্য—পরিবেশিত খাবারের সংখ্যা, বিশেষ রান্না ও স্বাস্থ্যবিধির সনদসহ।"
+    },
+    "electrician": {
+      "title": "ইলেকট্রিশিয়ান CV-এর উদাহরণ",
+      "description": "সনদ, বৈদ্যুতিক কাজের অভিজ্ঞতা ও নিরাপত্তার রেকর্ড কমপ্যাক্ট বিন্যাসে তুলে ধরে।"
+    },
+    "cashier": {
+      "title": "ক্যাশিয়ার CV-এর উদাহরণ",
+      "description": "ক্যাশ মিল, দ্রুত গ্রাহকসেবা ও ক্ষতি প্রতিরোধের দক্ষতাকে পরিষ্কার বিন্যাসে তুলে ধরে।"
+    },
+    "security-guard": {
+      "title": "নিরাপত্তাকর্মী CV-এর উদাহরণ",
+      "description": "লাইসেন্স, ঘটনার রেকর্ড ও দায়িত্ব পালনের অভিজ্ঞতা সংক্ষিপ্ত পেশাদার বিন্যাসে তুলে ধরে।"
+    },
+    "hairdresser": {
+      "title": "হেয়ারড্রেসার CV-এর উদাহরণ",
+      "description": "প্রতিদিনের গ্রাহক, সেবা ও সেলুনের অভিজ্ঞতা সৃজনশীল কিন্তু সহজপাঠ্য বিন্যাসে দেখায়।"
+    },
+    "project-manager": {
+      "title": "প্রজেক্ট ম্যানেজার CV-এর উদাহরণ",
+      "description": "বাজেট, সময়সীমা ও দলের আকারসহ সম্পন্ন প্রকল্পের ফলাফল নির্বাহী বিন্যাসে তুলে ধরে।"
+    }
+  }
+} as const;
+
+export const GUIDE_CARD_STRINGS = {
+  "en": {
+    "cv-summary": {
+      "title": "How to Write a CV Summary (With Examples)",
+      "description": "A CV summary is 2–4 lines that tell recruiters who you are, what you have achieved and why you fit the role. Learn a quick structure with ready-to-use examples.",
+      "minutes": "4",
+      "readTimeLabel": "min read"
+    },
+    "ats-keywords": {
+      "title": "ATS Keywords: Words That Get You Interviews",
+      "description": "Learn to find the important terms in a job advert and add them naturally to your CV so your relevant skills are easier to spot.",
+      "minutes": "5",
+      "readTimeLabel": "min read"
+    },
+    "one-page-cv": {
+      "title": "One-Page CV: What to Cut (and What to Keep)",
+      "description": "A one-page CV needs smart priorities. See what to keep, what to remove first and how to fit experience without tiny text.",
+      "minutes": "4",
+      "readTimeLabel": "min read"
+    },
+    "cover-letter": {
+      "title": "How to Write a Cover Letter (With a Working Template)",
+      "description": "Build a concise cover letter that explains why this company, why you and the proof you can do the job—with useful opening lines.",
+      "minutes": "5",
+      "readTimeLabel": "min read"
+    },
+    "cv-mistakes": {
+      "title": "7 CV Mistakes That Cost You Interviews",
+      "description": "Vague bullets, missing numbers and generic summaries can weaken an application. Learn seven common mistakes and quick fixes.",
+      "minutes": "4",
+      "readTimeLabel": "min read"
+    },
+    "career-change-cv": {
+      "title": "Career Change CV: Reframe Your Experience",
+      "description": "Show how skills from your previous career transfer to a new field, and shape a CV that makes your move credible.",
+      "minutes": "5",
+      "readTimeLabel": "min read"
+    },
+    "no-experience-cv": {
+      "title": "CV With No Experience: Your First Job Guide",
+      "description": "Turn education, projects, volunteering and skills into a strong first CV, even before you have formal work history.",
+      "minutes": "5",
+      "readTimeLabel": "min read"
+    }
+  },
+  "pt": {
+    "cv-summary": {
+      "title": "Como escrever um resumo de CV (com exemplos)",
+      "description": "O resumo do CV apresenta, em 2–4 linhas, quem é, o que alcançou e porque se adequa à função. Aprenda uma estrutura rápida com exemplos.",
+      "minutes": "4",
+      "readTimeLabel": "min de leitura"
+    },
+    "ats-keywords": {
+      "title": "Palavras-chave ATS: termos que ajudam a conseguir entrevistas",
+      "description": "Saiba identificar os termos importantes numa oferta e integrá-los naturalmente no CV para destacar as suas competências.",
+      "minutes": "5",
+      "readTimeLabel": "min de leitura"
+    },
+    "one-page-cv": {
+      "title": "CV de uma página: o que cortar e o que manter",
+      "description": "Um CV de uma página exige prioridades claras. Veja o que manter, o que retirar primeiro e como incluir experiência sem letra minúscula.",
+      "minutes": "4",
+      "readTimeLabel": "min de leitura"
+    },
+    "cover-letter": {
+      "title": "Como escrever uma carta de apresentação (com modelo)",
+      "description": "Crie uma carta concisa que explique porquê esta empresa, porquê você e que provas tem de conseguir fazer o trabalho.",
+      "minutes": "5",
+      "readTimeLabel": "min de leitura"
+    },
+    "cv-mistakes": {
+      "title": "7 erros no CV que podem custar entrevistas",
+      "description": "Pontos vagos, falta de números e resumos genéricos enfraquecem candidaturas. Conheça sete erros comuns e soluções rápidas.",
+      "minutes": "4",
+      "readTimeLabel": "min de leitura"
+    },
+    "career-change-cv": {
+      "title": "CV para mudar de carreira: valorize a sua experiência",
+      "description": "Mostre como as competências da carreira anterior se transferem para outra área e construa um CV convincente.",
+      "minutes": "5",
+      "readTimeLabel": "min de leitura"
+    },
+    "no-experience-cv": {
+      "title": "CV sem experiência: guia para o primeiro emprego",
+      "description": "Transforme formação, projetos, voluntariado e competências num bom primeiro CV, mesmo sem experiência profissional formal.",
+      "minutes": "5",
+      "readTimeLabel": "min de leitura"
+    }
+  },
+  "es": {
+    "cv-summary": {
+      "title": "Cómo escribir un resumen de CV (con ejemplos)",
+      "description": "El resumen explica en 2–4 líneas quién eres, qué has logrado y por qué encajas. Aprende una estructura rápida con ejemplos prácticos.",
+      "minutes": "4",
+      "readTimeLabel": "min de lectura"
+    },
+    "ats-keywords": {
+      "title": "Palabras clave ATS: términos que te acercan a una entrevista",
+      "description": "Aprende a detectar los términos importantes de una oferta e incorporarlos con naturalidad para destacar tus habilidades relevantes.",
+      "minutes": "5",
+      "readTimeLabel": "min de lectura"
+    },
+    "one-page-cv": {
+      "title": "CV de una página: qué quitar y qué conservar",
+      "description": "Un CV de una página exige prioridades. Descubre qué mantener, qué eliminar primero y cómo incluir experiencia sin reducir demasiado la letra.",
+      "minutes": "4",
+      "readTimeLabel": "min de lectura"
+    },
+    "cover-letter": {
+      "title": "Cómo escribir una carta de presentación (con plantilla)",
+      "description": "Redacta una carta breve que explique por qué la empresa, por qué tú y qué demuestra que puedes hacer el trabajo.",
+      "minutes": "5",
+      "readTimeLabel": "min de lectura"
+    },
+    "cv-mistakes": {
+      "title": "7 errores de CV que pueden costarte entrevistas",
+      "description": "Viñetas vagas, falta de cifras y resúmenes genéricos debilitan candidaturas. Conoce siete errores frecuentes y cómo corregirlos.",
+      "minutes": "4",
+      "readTimeLabel": "min de lectura"
+    },
+    "career-change-cv": {
+      "title": "CV para cambiar de carrera: replantea tu experiencia",
+      "description": "Muestra cómo tus habilidades anteriores se trasladan a otro sector y crea un CV que dé credibilidad al cambio.",
+      "minutes": "5",
+      "readTimeLabel": "min de lectura"
+    },
+    "no-experience-cv": {
+      "title": "CV sin experiencia: guía para tu primer empleo",
+      "description": "Convierte estudios, proyectos, voluntariado y habilidades en un buen primer CV, aunque aún no tengas experiencia formal.",
+      "minutes": "5",
+      "readTimeLabel": "min de lectura"
+    }
+  },
+  "fr": {
+    "cv-summary": {
+      "title": "Comment rédiger un résumé de CV (avec exemples)",
+      "description": "En 2 à 4 lignes, le résumé présente votre profil, vos résultats et votre adéquation au poste. Découvrez une méthode rapide et des exemples.",
+      "minutes": "4",
+      "readTimeLabel": "min de lecture"
+    },
+    "ats-keywords": {
+      "title": "Mots-clés ATS : les termes qui mènent aux entretiens",
+      "description": "Apprenez à repérer les termes importants d’une offre et à les intégrer naturellement pour mettre en valeur vos compétences.",
+      "minutes": "5",
+      "readTimeLabel": "min de lecture"
+    },
+    "one-page-cv": {
+      "title": "CV d’une page : quoi supprimer et quoi garder",
+      "description": "Un CV d’une page demande des choix. Découvrez les éléments à conserver, ceux à couper et comment gagner de la place sans réduire la police.",
+      "minutes": "4",
+      "readTimeLabel": "min de lecture"
+    },
+    "cover-letter": {
+      "title": "Comment rédiger une lettre de motivation (avec modèle)",
+      "description": "Rédigez une lettre concise : pourquoi cette entreprise, pourquoi vous et quelles preuves montrent que vous pouvez réussir le poste.",
+      "minutes": "5",
+      "readTimeLabel": "min de lecture"
+    },
+    "cv-mistakes": {
+      "title": "7 erreurs de CV qui peuvent vous coûter un entretien",
+      "description": "Des puces vagues, peu de chiffres et un résumé générique affaiblissent une candidature. Découvrez sept erreurs et leurs solutions.",
+      "minutes": "4",
+      "readTimeLabel": "min de lecture"
+    },
+    "career-change-cv": {
+      "title": "CV pour une reconversion : reformulez votre expérience",
+      "description": "Montrez comment vos compétences précédentes s’appliquent à un nouveau secteur et construisez un CV qui crédibilise votre transition.",
+      "minutes": "5",
+      "readTimeLabel": "min de lecture"
+    },
+    "no-experience-cv": {
+      "title": "CV sans expérience : guide pour un premier emploi",
+      "description": "Transformez études, projets, bénévolat et compétences en un premier CV solide, même sans expérience professionnelle formelle.",
+      "minutes": "5",
+      "readTimeLabel": "min de lecture"
+    }
+  },
+  "bn": {
+    "cv-summary": {
+      "title": "CV-এর সারসংক্ষেপ কীভাবে লিখবেন (উদাহরণসহ)",
+      "description": "২–৪ লাইনে নিজের পরিচয়, অর্জন ও পদের উপযোগিতা তুলে ধরুন। দ্রুত লেখার কাঠামো ও ব্যবহারযোগ্য উদাহরণ জানুন।",
+      "minutes": "4",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "ats-keywords": {
+      "title": "ATS কীওয়ার্ড: যে শব্দগুলো ইন্টারভিউ পেতে সাহায্য করে",
+      "description": "চাকরির বিজ্ঞপ্তির গুরুত্বপূর্ণ শব্দ খুঁজে নিজের CV-তে স্বাভাবিকভাবে যুক্ত করে প্রাসঙ্গিক দক্ষতা তুলে ধরতে শিখুন।",
+      "minutes": "5",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "one-page-cv": {
+      "title": "এক পৃষ্ঠার CV: কী বাদ দেবেন, কী রাখবেন",
+      "description": "এক পৃষ্ঠার CV-তে অগ্রাধিকার জরুরি। কোন তথ্য রাখবেন, আগে কী বাদ দেবেন এবং ছোট ফন্ট ছাড়া কীভাবে জায়গা করবেন জানুন।",
+      "minutes": "4",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "cover-letter": {
+      "title": "কভার লেটার কীভাবে লিখবেন (কার্যকর নমুনাসহ)",
+      "description": "কেন এই প্রতিষ্ঠান, কেন আপনি এবং কাজটি পারবেন তার প্রমাণ—এই বিষয়গুলো নিয়ে সংক্ষিপ্ত কভার লেটার লিখুন।",
+      "minutes": "5",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "cv-mistakes": {
+      "title": "CV-এর ৭টি ভুল যা ইন্টারভিউয়ের সুযোগ কমায়",
+      "description": "অস্পষ্ট বুলেট, সংখ্যা না থাকা ও সাধারণ সারসংক্ষেপ আবেদন দুর্বল করে। সাতটি সাধারণ ভুল ও দ্রুত সমাধান জানুন।",
+      "minutes": "4",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "career-change-cv": {
+      "title": "ক্যারিয়ার বদলের CV: আগের অভিজ্ঞতাকে নতুনভাবে তুলে ধরুন",
+      "description": "আগের পেশার দক্ষতা নতুন ক্ষেত্রে কীভাবে কাজে লাগবে তা দেখিয়ে বিশ্বাসযোগ্য CV তৈরি করুন।",
+      "minutes": "5",
+      "readTimeLabel": "মিনিট পড়তে"
+    },
+    "no-experience-cv": {
+      "title": "অভিজ্ঞতা ছাড়া CV: প্রথম চাকরির গাইড",
+      "description": "আনুষ্ঠানিক কাজের অভিজ্ঞতা না থাকলেও শিক্ষা, প্রকল্প, স্বেচ্ছাসেবা ও দক্ষতা দিয়ে শক্তিশালী প্রথম CV তৈরি করুন।",
+      "minutes": "5",
+      "readTimeLabel": "মিনিট পড়তে"
+    }
+  }
+} as const;
+
 export const EXAMPLES_INDEX_STRINGS = {
   en: { eyebrow:"CV examples by job", title:"CV examples you can edit as your own", intro:"Pick the example closest to your job, open it in the builder, and replace the words with yours. Download a clean one-page PDF when you’re done — free, no signup.", edit:"Edit this CV", view:"View example", ctaTitle:"Your job not listed?", ctaBody:"Start from a template instead — Professional is safe for every industry, and you can switch styles anytime.", ctaButton:"Browse CV templates" },
   pt: { eyebrow:"Exemplos de CV por profissão", title:"Exemplos de CV para adaptar", intro:"Escolha o exemplo mais próximo da sua profissão, abra-o no editor e substitua o texto pelo seu. No final, descarregue um PDF de uma página — grátis e sem registo.", edit:"Editar este CV", view:"Ver exemplo", ctaTitle:"A sua profissão não está na lista?", ctaBody:"Comece por um modelo — o Profissional adapta-se a qualquer setor e pode mudar de estilo quando quiser.", ctaButton:"Ver modelos de CV" },
