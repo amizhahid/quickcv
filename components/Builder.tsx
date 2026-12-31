@@ -762,7 +762,7 @@ export default function Builder() {
               </div>
               <div className="sm:col-span-2">
                 <label className={labelCls} htmlFor="fullName">{t.fullName}</label>
-                <input id="fullName" className={inputCls} value={data.fullName} onChange={(e) => set({ fullName: e.target.value })} placeholder="Ana Silva" />
+                <input id="fullName" className={inputCls} value={data.fullName} onChange={(e) => set({ fullName: e.target.value })} placeholder={lang === "bn" ? "আনা সিলভা" : "Ana Silva"} />
               </div>
               <div className="sm:col-span-2">
                 <label className={labelCls} htmlFor="title">{t.jobTitle}</label>
@@ -770,12 +770,12 @@ export default function Builder() {
               </div>
               <div>
                 <label className={labelCls} htmlFor="email">{t.email}</label>
-                <input id="email" type="email" className={inputCls} value={data.email} onChange={(e) => set({ email: e.target.value })} placeholder="you@email.com" aria-invalid={Boolean(validationAttempted && data.email.trim() && !/^\S+@\S+\.\S+$/.test(data.email))} aria-describedby="email-error" />
+                <input id="email" type="email" className={inputCls} value={data.email} onChange={(e) => set({ email: e.target.value })} placeholder={lang === "bn" ? "আপনার@ইমেইল.com" : "you@email.com"} aria-invalid={Boolean(validationAttempted && data.email.trim() && !/^\S+@\S+\.\S+$/.test(data.email))} aria-describedby="email-error" />
                 {validationAttempted && data.email.trim() && !/^\S+@\S+\.\S+$/.test(data.email) && <p id="email-error" className="mt-1 text-sm text-rose-700">{t.emailError}</p>}
               </div>
               <div>
                 <label className={labelCls} htmlFor="phone">{t.phone}</label>
-                <input id="phone" className={inputCls} value={data.phone} onChange={(e) => set({ phone: e.target.value })} placeholder="+238 991 00 00" />
+                <input id="phone" className={inputCls} value={data.phone} onChange={(e) => set({ phone: e.target.value })} placeholder={lang === "bn" ? "+৮৮০ ১৭১১ ০০ ০০০০" : "+238 991 00 00"} />
               </div>
               <div>
                 <label className={labelCls} htmlFor="location">{t.location}</label>
@@ -783,7 +783,7 @@ export default function Builder() {
               </div>
               <div>
                 <label className={labelCls} htmlFor="website">{t.website}</label>
-                <input id="website" className={inputCls} value={data.website} onChange={(e) => set({ website: e.target.value })} placeholder="linkedin.com/in/you" />
+                <input id="website" className={inputCls} value={data.website} onChange={(e) => set({ website: e.target.value })} placeholder={lang === "bn" ? "linkedin.com/in/আপনি" : "linkedin.com/in/you"} />
               </div>
               <div className="sm:col-span-2">
                 <label className={labelCls} htmlFor="summary">{t.summary}</label>
