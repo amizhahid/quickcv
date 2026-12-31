@@ -1,7 +1,6 @@
 import test from "node:test";
 import { GUIDES } from "../lib/guides.ts";
 import { EXAMPLE_TRANSLATIONS, localizedExampleData } from "../lib/example-translations.ts";
-import { JOB_EXAMPLES } from "../lib/examples.ts";
 import assert from "node:assert/strict";
 import { UI_LANGUAGES, UI_STRINGS, SITE_CHROME_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLES_INDEX_STRINGS, GUIDES_INDEX_STRINGS, EXAMPLE_CARD_STRINGS, GUIDE_CARD_STRINGS, PRICING_STRINGS, ATS_PAGE_STRINGS, ATS_TOOL_STRINGS, CONTACT_PAGE_STRINGS, LOGIN_STRINGS, WAITLIST_STRINGS, DASHBOARD_STRINGS, LEGAL_STRINGS, BUILDER_STRINGS, COMMON_LANGUAGE_CHIPS } from "../lib/i18n.ts";
 
@@ -105,11 +104,17 @@ test("translated guide bodies are complete and preserve section counts", () => {
 
 
 test("localized example previews use translated CV headings/date labels and employment types", () => {
-  const developer = JOB_EXAMPLES.find((example) => example.slug === "developer");
-  assert.ok(developer);
+  const base = {
+    experience: [
+      { id: "current", role: "Frontend Developer", company: "Island Tech Labs", start: "2023", end: "", current: true, description: "Built products" },
+      { id: "freelance", role: "Web Developer (Freelance)", company: "Self-employed", start: "2021", end: "2023", current: false, description: "Delivered websites" },
+    ],
+    education: [],
+    projects: [],
+  };
   const expectedEmployment = { pt: "Trabalhador independente", es: "Por cuenta propia", fr: "Indépendant", bn: "স্বনিয়োজিত" };
   for (const lang of ["pt", "es", "fr", "bn"]) {
-    const data = localizedExampleData("developer", lang, developer.data);
+    const data = localizedExampleData("developer", lang, base);
     assert.equal(data.language, lang, `CV preview labels are not localized in ${lang}`);
     assert.equal(data.experience[1].company, expectedEmployment[lang], `employment type is not localized in ${lang}`);
   }
