@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, Clock } from "lucide-react";
 import { GUIDES, getGuide } from "@/lib/guides";
 import { useLanguage } from "@/components/LanguageProvider";
-import { GUIDE_CARD_STRINGS } from "@/lib/i18n";
+import { EXAMPLE_CARD_STRINGS, GUIDE_CARD_STRINGS } from "@/lib/i18n";
 
 const UI = {
   en: { home:"Home", guides:"CV Guides", author:"QuickCV.cv guides", faq:"Frequently asked questions", practice:"Put this into practice — free", practiceBody:"Open the builder, apply the guide, download your PDF.", build:"Build my CV", examples:"See examples", more:"More guides" },
@@ -22,6 +22,19 @@ export default function GuideArticle({ slug }: { slug: string }) {
   const body = lang === "en" ? guide : (guide.bodyTranslations?.[lang] ?? guide);
   const card = GUIDE_CARD_STRINGS[lang][slug as keyof typeof GUIDE_CARD_STRINGS.en];
   const others = GUIDES.filter((g) => g.slug !== guide.slug);
+  const relatedByGuide: Record<string, string[]> = {
+    "cv-summary": ["marketing", "teacher", "developer"],
+    "ats-keywords": ["developer", "marketing", "accountant"],
+    "one-page-cv": ["manager", "student", "driver"],
+    "cover-letter": ["student", "marketing", "sales"],
+    "cv-mistakes": ["teacher", "accountant", "administrator"],
+    "career-change-cv": ["manager", "electrician", "nurse"],
+    "no-experience-cv": ["student", "receptionist", "cashier"],
+  };
+  const relatedExamples = (relatedByGuide[slug] ?? ["student", "developer"]).map((exampleSlug) => ({
+    slug: exampleSlug,
+    title: EXAMPLE_CARD_STRINGS[lang][exampleSlug as keyof typeof EXAMPLE_CARD_STRINGS.en].title,
+  }));
   const title = card.title;
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
