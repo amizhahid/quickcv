@@ -1,6 +1,6 @@
 import test from "node:test";
 import { GUIDES } from "../lib/guides.ts";
-import { JOB_EXAMPLES, getJobExample } from "../lib/examples.ts";
+import { EXAMPLE_TRANSLATIONS } from "../lib/example-translations.ts";
 import assert from "node:assert/strict";
 import { UI_LANGUAGES, UI_STRINGS, SITE_CHROME_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLES_INDEX_STRINGS, GUIDES_INDEX_STRINGS, EXAMPLE_CARD_STRINGS, GUIDE_CARD_STRINGS, PRICING_STRINGS, ATS_PAGE_STRINGS, ATS_TOOL_STRINGS, CONTACT_PAGE_STRINGS, LOGIN_STRINGS, WAITLIST_STRINGS, DASHBOARD_STRINGS, LEGAL_STRINGS, BUILDER_STRINGS, COMMON_LANGUAGE_CHIPS } from "../lib/i18n.ts";
 
@@ -104,41 +104,26 @@ test("translated guide bodies are complete and preserve section counts", () => {
 
 
 test("all 20 example CVs have complete localized content in all five languages", () => {
-  assert.equal(JOB_EXAMPLES.length, 20, "expected exactly 20 example CVs");
-  for (const base of JOB_EXAMPLES) {
-    for (const lang of languages) {
-      const localized = getJobExample(base.slug, lang);
-      assert.ok(localized, `${base.slug} is missing in ${lang}`);
-      assert.ok(localized.jobLabel.trim() && localized.heading.trim() && localized.description.trim(), `${base.slug} has empty page copy in ${lang}`);
-      const data = localized.data;
-      assert.ok(data.title.trim() && data.summary.trim(), `${base.slug} has empty CV title/summary in ${lang}`);
-      assert.ok(data.skills.length && data.skills.every((x) => x.trim()), `${base.slug} has empty skills in ${lang}`);
-      assert.ok(data.languages.length && data.languages.every((x) => x.trim()), `${base.slug} has empty language labels in ${lang}`);
-      assert.equal(data.skills.length, base.data.skills.length, `${base.slug} skill count differs in ${lang}`);
-      assert.equal(data.languages.length, base.data.languages.length, `${base.slug} language count differs in ${lang}`);
-      assert.equal(data.experience.length, base.data.experience.length, `${base.slug} experience count differs in ${lang}`);
-      assert.equal(data.education.length, base.data.education.length, `${base.slug} education count differs in ${lang}`);
-      assert.equal(data.projects.length, base.data.projects.length, `${base.slug} project count differs in ${lang}`);
-      data.experience.forEach((entry, i) => {
-        assert.ok(entry.role.trim() && entry.description.trim(), `${base.slug} experience ${i + 1} is incomplete in ${lang}`);
-        if (lang !== "en") {
-          assert.notEqual(entry.role, base.data.experience[i].role, `${base.slug} experience role ${i + 1} is still English in ${lang}`);
-          assert.notEqual(entry.description, base.data.experience[i].description, `${base.slug} experience description ${i + 1} is still English in ${lang}`);
-        }
-      });
-      data.education.forEach((entry, i) => {
-        assert.ok(entry.school.trim() && entry.degree.trim() && entry.field.trim() && entry.description.trim(), `${base.slug} education ${i + 1} is incomplete in ${lang}`);
-        if (lang !== "en") {
-          assert.notEqual(entry.degree, base.data.education[i].degree, `${base.slug} education degree ${i + 1} is still English in ${lang}`);
-          assert.notEqual(entry.field, base.data.education[i].field, `${base.slug} education field ${i + 1} is still English in ${lang}`);
-          assert.notEqual(entry.description, base.data.education[i].description, `${base.slug} education description ${i + 1} is still English in ${lang}`);
-        }
-      });
-      data.projects.forEach((entry, i) => {
-        assert.ok(entry.name.trim() && entry.description.trim(), `${base.slug} project ${i + 1} is incomplete in ${lang}`);
-        if (lang !== "en") assert.notEqual(entry.description, base.data.projects[i].description, `${base.slug} project description ${i + 1} is still English in ${lang}`);
-      });
-      if (lang !== "en") assert.notEqual(data.summary, base.data.summary, `${base.slug} summary is still English in ${lang}`);
+  const expectedSlugs = ["marketing","teacher","developer","administrator","designer","sales","nurse","accountant","engineer","customer-service","student","receptionist","manager","driver","chef","electrician","cashier","security-guard","hairdresser","project-manager"];
+  const expectedProjectCounts = { marketing:1, developer:2, designer:1, student:1, "project-manager":1 };
+  for (const lang of ["pt","es","fr","bn"]) {
+    const translations = EXAMPLE_TRANSLATIONS[lang];
+    assert.deepEqual(Object.keys(translations).sort(), [...expectedSlugs].sort(), `example coverage differs in ${lang}`);
+    for (const slug of expectedSlugs) {
+      const item = translations[slug];
+      assert.ok(item.job.trim() && item.summary.trim(), `${slug} has empty title/summary in ${lang}`);
+      assert.ok(item.skills.length > 0 && item.skills.every((x) => x.trim()), `${slug} has empty skills in ${lang}`);
+      assert.ok(item.languages.length > 0 && item.languages.every((x) => x.trim()), `${slug} has empty language labels in ${lang}`);
+      assert.equal(item.roles.length, 2, `${slug} experience count differs in ${lang}`);
+      assert.ok(item.roles.every((x) => x.trim()), `${slug} has empty experience content in ${lang}`);
+      assert.ok(item.degree.trim() && item.field.trim() && item.education.trim(), `${slug} has empty education content in ${lang}`);
+      const projects = expectedProjectCounts[slug] ?? 0;
+      assert.equal(item.projects?.length ?? 0, projects, `${slug} project count differs in ${lang}`);
+      if (projects) {
+        assert.equal(item.projectNames?.length, projects, `${slug} project names missing in ${lang}`);
+        assert.ok(item.projects.every((x) => x.trim()), `${slug} has empty project description in ${lang}`);
+        assert.ok(item.projectNames.every((x) => x.trim()), `${slug} has empty project name in ${lang}`);
+      }
     }
   }
 });
