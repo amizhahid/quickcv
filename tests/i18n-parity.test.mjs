@@ -66,3 +66,11 @@ test("guide card translations cover every guide and include localized read-time 
 test("builder strings have complete translations in all supported languages", () => assertDictionaryParity("BUILDER_STRINGS", BUILDER_STRINGS));
 
 test("common language quick-add chips have localized labels and CV values in all supported languages", () => assertDictionaryParity("COMMON_LANGUAGE_CHIPS", COMMON_LANGUAGE_CHIPS));
+
+test("shared template display names are unique and used consistently across all interface languages", () => {
+  for (const lang of ["en", "pt", "es", "fr", "bn"]) {
+    const names = Object.values(TEMPLATE_PAGE_STRINGS[lang].templates).map((template) => template.name);
+    assert.equal(new Set(names).size, names.length, `duplicate template display names in ${lang}`);
+  }
+  assert.equal(TEMPLATE_PAGE_STRINGS.bn.templates.executive.name, "এক্সিকিউটিভ");
+});
