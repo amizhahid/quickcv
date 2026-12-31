@@ -50,14 +50,14 @@ body {
 .qc-input { width:100%; min-height:44px; border:1px solid var(--qc-border); border-radius:11px; background:white; padding:10px 13px; color:var(--qc-ink); outline:none; transition:border-color .18s,box-shadow .18s; }
 .qc-input:focus { border-color:var(--qc-primary); box-shadow:0 0 0 3px rgba(49,87,213,.12); }
 .qc-site-header { position:sticky; top:0; z-index:50; border-bottom:1px solid rgba(230,233,240,.9); background:rgba(255,255,255,.88); backdrop-filter:blur(18px); }
-.qc-site-header-inner { width:min(100% - 32px, 1240px); min-height:72px; margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.qc-site-header-inner { width:min(100% - 32px, 1240px); min-height:72px; margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; }
 .qc-mobile-menu { border:1px solid var(--qc-border); border-radius:11px; background:white; padding:9px; color:var(--qc-ink); }
 .qc-section { padding-block:clamp(52px,7vw,88px); }
 .qc-heading { color:var(--qc-ink); font-weight:800; letter-spacing:-.04em; line-height:1.08; }
 .qc-muted { color:var(--qc-muted); }
 @media (max-width: 640px) {
   .qc-container { width:min(100% - 24px, 1160px); }
-  .qc-site-header-inner { width:calc(100% - 24px); min-height:64px; gap:10px; }
+  .qc-site-header-inner { width:calc(100% - 24px); min-height:64px; gap:8px; }
   .qc-card { border-radius:15px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -176,3 +176,21 @@ html.dark .bg-gradient-to-br .bg-white { background-color:#ffffff !important; co
 html.dark .bg-\[\#f3f5fb\] { background-color:#111426 !important; }
 html.dark .bg-\[\#f0f3fa\] { background-color:#171c31 !important; }
 html.dark .bg-\[\#edf2ff\] { background-color:#292747 !important; color:#aaa5ff !important; }
+
+/* Keep the brand intact: the logo never shrinks; optional controls move into the menu. */
+.qc-site-header { width:100%; max-width:100%; }
+.qc-site-header-inner { gap:8px; }
+.qc-site-header-inner > a:first-child { min-width:max-content; flex:none; white-space:nowrap; }
+.qc-site-header-inner > a:first-child > * { flex:none; white-space:nowrap; }
+.qc-site-header-inner > div:last-child { flex:none; margin-left:auto; gap:8px; }
+.qc-mobile-menu { flex:none; }
+#qc-mobile-navigation, #qc-mobile-navigation nav { min-width:0; max-width:100%; }
+#qc-mobile-navigation nav > a { min-width:0; overflow-wrap:anywhere; }
+#qc-mobile-navigation nav > div { width:100%; }
+#qc-mobile-navigation .qc-button-primary { max-width:100%; white-space:normal; text-align:center; }
+/* Bar CTA only exists at xl+; below that the CTA lives inside the mobile menu.
+   .qc-button-primary sets display:inline-flex, which outranks Tailwind's `hidden`
+   utility (equal specificity, later/same layer order), so hide it explicitly. */
+@media (max-width: 1279.98px) {
+  .qc-site-header-inner > div:last-child > .qc-button-primary { display:none !important; }
+}

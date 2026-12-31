@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import Logo from "@/components/Logo";
-import SiteHeader from "@/components/SiteHeader";
 import AtsTool from "@/components/AtsTool";
 
 export const metadata: Metadata = {
@@ -33,10 +31,7 @@ export default function AtsPage() {
   return (
     <div className="qc-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <SiteHeader active="ats" />
-
-
-      <main className="mx-auto max-w-6xl px-4 py-12">
+<main className="mx-auto max-w-6xl px-4 py-12">
         <p className="text-center text-sm font-semibold uppercase tracking-wide text-indigo-600">Free ATS checker</p>
         <h1 className="mx-auto mt-2 max-w-2xl text-center text-3xl font-bold leading-tight sm:text-4xl">
           How closely does your CV match this job?
@@ -91,18 +86,7 @@ export default function AtsPage() {
         </div>
       </main>
 
-      <footer className="border-t border-slate-100 py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-sm text-slate-500">
-          <Logo markSize={28} />
-          <p>Create · Share · Download — made with ♥ for job seekers everywhere.</p>
-          <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <Link href="/privacy" className="hover:text-indigo-600">Privacy</Link>
-            <Link href="/terms" className="hover:text-indigo-600">Terms</Link>
-            <Link href="/contact" className="hover:text-indigo-600">Contact</Link>
-            <Link href="/builder" className="font-semibold text-indigo-600 hover:text-indigo-500">Start your CV</Link>
-          </span>
-        </div>
-      </footer>
+      
     </div>
   );
 }

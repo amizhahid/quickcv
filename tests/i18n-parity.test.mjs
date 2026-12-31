@@ -1,0 +1,38 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { UI_LANGUAGES, UI_STRINGS, SITE_CHROME_STRINGS } from "../lib/i18n.ts";
+
+const languages = UI_LANGUAGES.map(({ id }) => id);
+
+function assertDictionaryParity(name, dictionary) {
+  const expectedKeys = Object.keys(dictionary.en);
+  assert.ok(expectedKeys.length > 0, `${name} English dictionary must not be empty`);
+
+  for (const lang of languages) {
+    assert.ok(dictionary[lang], `${name} is missing language ${lang}`);
+    assert.deepEqual(
+      Object.keys(dictionary[lang]).sort(),
+      [...expectedKeys].sort(),
+      `${name} keys differ for ${lang}`,
+    );
+
+    for (const key of expectedKeys) {
+      const value = dictionary[lang][key];
+      assert.notEqual(value, undefined, `${name}.${key} is missing in ${lang}`);
+      assert.notEqual(value, null, `${name}.${key} is null in ${lang}`);
+      assert.notEqual(
+        typeof value === "string" ? value.trim() : value,
+        "",
+        `${name}.${key} is empty in ${lang}`,
+      );
+    }
+  }
+}
+
+test("main UI dictionary has complete, non-empty translations in all supported languages", () => {
+  assertDictionaryParity("UI_STRINGS", UI_STRINGS);
+});
+
+test("shared site chrome has complete, non-empty translations in all supported languages", () => {
+  assertDictionaryParity("SITE_CHROME_STRINGS", SITE_CHROME_STRINGS);
+});

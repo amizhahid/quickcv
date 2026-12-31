@@ -5,6 +5,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import LanguageProvider from "@/components/LanguageProvider";
+import SiteChrome from "@/components/SiteChrome";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -56,7 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <Script id="qc-theme-init" strategy="beforeInteractive">
           {`(function(){try{var t=localStorage.getItem('quickcv:theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`}
         </Script>
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider><SiteChrome>{children}</SiteChrome></LanguageProvider>
         <Analytics />
       </body>
     </html>
