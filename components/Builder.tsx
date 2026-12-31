@@ -20,7 +20,7 @@ import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
 import { UI_LANGUAGES, SITE_CHROME_STRINGS, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
-  ACCENTS, COMMON_LANGUAGES, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
+  ACCENTS, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
   emptyProject, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
   type CVData, type TemplateId,
 } from "@/lib/cv";
@@ -594,7 +594,7 @@ export default function Builder() {
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.cloudTitle}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
-              {BUILDER_STRINGS[lang].withFree}{" "}
+              {BUILDER_STRINGS[lang].withFree}
               <span className="font-mono font-semibold text-indigo-600">quickcv.cv/c/{effectiveSlug}</span>.
               {BUILDER_STRINGS[lang].guestShare}
             </p>
@@ -891,20 +891,20 @@ export default function Builder() {
                 <label className={labelCls} htmlFor="languages">{t.languages}</label>
                 <input id="languages" list="common-languages" className={inputCls} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder={COMMON_LANGUAGE_CHIPS[lang].slice(0, 2).map((item) => item.value).join(", ")} />
                 <datalist id="common-languages">
-                  {COMMON_LANGUAGES.map((l) => (
-                    <option key={l} value={l} />
+                  {COMMON_LANGUAGE_CHIPS[lang].map((item) => (
+                    <option key={item.value} value={item.value} />
                   ))}
                 </datalist>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
                   <span className="text-xs text-slate-400">{t.languagesHint}</span>
-                  {COMMON_LANGUAGES.map((l) => (
+                  {COMMON_LANGUAGE_CHIPS[lang].map((item) => (
                     <button
-                      key={l}
+                      key={item.value}
                       type="button"
-                      onClick={() => addLanguage(l)}
+                      onClick={() => addLanguage(item.value)}
                       className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
                     >
-                      {l}
+                      {item.label}
                     </button>
                   ))}
                 </div>
