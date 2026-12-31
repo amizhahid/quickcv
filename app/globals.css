@@ -188,3 +188,9 @@ html.dark .bg-\[\#edf2ff\] { background-color:#292747 !important; color:#aaa5ff 
 #qc-mobile-navigation nav > a { min-width:0; overflow-wrap:anywhere; }
 #qc-mobile-navigation nav > div { width:100%; }
 #qc-mobile-navigation .qc-button-primary { max-width:100%; white-space:normal; text-align:center; }
+/* Bar CTA only exists at xl+; below that the CTA lives inside the mobile menu.
+   .qc-button-primary sets display:inline-flex, which outranks Tailwind's `hidden`
+   utility (equal specificity, later/same layer order), so hide it explicitly. */
+@media (max-width: 1279.98px) {
+  .qc-site-header-inner > div:last-child > .qc-button-primary { display:none !important; }
+}

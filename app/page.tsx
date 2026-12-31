@@ -26,7 +26,7 @@ export default function Home() {
   const { lang } = useLanguage();
   const L = LANDING_STRINGS[lang];
   return (
-    <div className="qc-page">
+    <div className="qc-page overflow-x-clip">
       {/* Nav */}
 {/* Hero */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-12 lg:grid-cols-[1.02fr_.98fr] lg:pt-20">
