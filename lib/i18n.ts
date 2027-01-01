@@ -701,11 +701,11 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "Most people finish their first CV on QuickCV.cv in under ten minutes.",
     steps: [
       { title: "1. Fill in the form", text: "Name, experience, education, skills — type on the left and watch your CV appear live on the right. No design skills needed." },
-      { title: "2. Pick a template", text: "Ten templates — international styles plus Bangladeshi/Asian formats like BD Govt/Bank — in ten colours, with an optional photo. Every template is clean and ready to send to employers." },
+      { title: "2. Pick a template", text: "Twelve templates — international styles plus Bangladeshi/Asian formats like BD Govt/Bank — in ten colours, with an optional photo. Every template is clean and ready to send to employers." },
       { title: "3. Download or share", text: "Download a polished PDF for applications, or copy a share link for LinkedIn, WhatsApp and email. Done in minutes." },
     ],
     templatesTitle: "Pick your style",
-    templatesSub: "Ten professional templates, ten accent colours and an optional photo. Switch anytime; your words stay the same.",
+    templatesSub: "Twelve professional templates, ten accent colours and an optional photo. Switch anytime; your words stay the same.",
     useTemplate: "Use this template",
     featuresTitle: "Why QuickCV.cv?",
     features: [
@@ -728,7 +728,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Start your CV",
     examplesLink: "CV examples by job",
     guidesLink: "CV guides",
-    stats: ["10 templates", "20 job examples", "Free A4 PDF", "No watermark"],
+    stats: ["12 templates", "20 job examples", "Free A4 PDF", "No watermark"],
   },
   pt: {
     navHow: "Como funciona",
@@ -752,11 +752,11 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "A maioria das pessoas termina o primeiro CV no QuickCV.cv em menos de dez minutos.",
     steps: [
       { title: "1. Preencha o formulário", text: "Nome, experiência, educação, competências — preencha os seus dados e veja o CV atualizar em direto. Sem conhecimentos de design." },
-      { title: "2. Escolha um modelo", text: "Dez modelos — estilos internacionais e formatos de Bangladesh/Ásia como BD Governo/Banco — em dez cores, com fotografia opcional. Todos prontos a enviar aos empregadores." },
+      { title: "2. Escolha um modelo", text: "Doze modelos — estilos internacionais e formatos de Bangladesh/Ásia como BD Governo/Banco — em dez cores, com fotografia opcional. Todos prontos a enviar aos empregadores." },
       { title: "3. Descarregue ou partilhe", text: "Descarregue um PDF cuidado para candidaturas ou copie um link para LinkedIn, WhatsApp e email. Feito em minutos." },
     ],
     templatesTitle: "Escolha o seu estilo",
-    templatesSub: "Dez modelos profissionais, dez cores e uma fotografia opcional. Mude quando quiser; as suas palavras ficam iguais.",
+    templatesSub: "Doze modelos profissionais, dez cores e uma fotografia opcional. Mude quando quiser; as suas palavras ficam iguais.",
     useTemplate: "Usar este modelo",
     featuresTitle: "Porquê o QuickCV.cv?",
     features: [
@@ -779,7 +779,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Começar o CV",
     examplesLink: "Exemplos de CV por profissão",
     guidesLink: "Guias de CV",
-    stats: ["10 modelos", "20 exemplos de CV", "PDF grátis em A4", "Sem marca de água"],
+    stats: ["12 modelos", "20 exemplos de CV", "PDF grátis em A4", "Sem marca de água"],
   },
   es: {
     navHow: "Cómo funciona",
@@ -803,11 +803,11 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "La mayoría termina su primer CV en QuickCV.cv en menos de diez minutos.",
     steps: [
       { title: "1. Completa el formulario", text: "Nombre, experiencia, educación, habilidades — completa tus datos y verás tu CV actualizarse en directo. Sin conocimientos de diseño." },
-      { title: "2. Elige una plantilla", text: "Diez plantillas — estilos internacionales y formatos de Bangladés/Asia como BD Gobierno/Banco — en diez colores, con foto opcional. Todas listas para enviar a empleadores." },
+      { title: "2. Elige una plantilla", text: "Doce plantillas — estilos internacionales y formatos de Bangladés/Asia como BD Gobierno/Banco — en diez colores, con foto opcional. Todas listas para enviar a empleadores." },
       { title: "3. Descarga o comparte", text: "Descarga un PDF cuidado para postularte o copia un enlace para LinkedIn, WhatsApp y correo. En minutos." },
     ],
     templatesTitle: "Elige tu estilo",
-    templatesSub: "Diez plantillas profesionales, diez colores y una foto opcional. Cambia cuando quieras; tus palabras se mantienen.",
+    templatesSub: "Doce plantillas profesionales, diez colores y una foto opcional. Cambia cuando quieras; tus palabras se mantienen.",
     useTemplate: "Usar esta plantilla",
     featuresTitle: "¿Por qué QuickCV.cv?",
     features: [
@@ -830,7 +830,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Empezar mi CV",
     examplesLink: "Ejemplos de CV por trabajo",
     guidesLink: "Guías de CV",
-    stats: ["10 plantillas", "20 ejemplos de CV", "PDF gratuito en A4", "Sin marca de agua"],
+    stats: ["12 plantillas", "20 ejemplos de CV", "PDF gratuito en A4", "Sin marca de agua"],
   },
   fr: {
     navHow: "Comment ça marche",
@@ -854,11 +854,11 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "La plupart des utilisateurs terminent leur premier CV sur QuickCV.cv en moins de dix minutes.",
     steps: [
       { title: "1. Remplissez le formulaire", text: "Nom, expérience, formation, compétences — renseignez vos informations et voyez votre CV se mettre à jour en direct. Aucune compétence en design requise." },
-      { title: "2. Choisissez un modèle", text: "Dix modèles — styles internationaux et formats Bangladesh/Asie comme BD Gouvernement/Banque — en dix couleurs, avec photo facultative. Tous prêts à être envoyés aux employeurs." },
+      { title: "2. Choisissez un modèle", text: "Douze modèles — styles internationaux et formats Bangladesh/Asie comme BD Gouvernement/Banque — en dix couleurs, avec photo facultative. Tous prêts à être envoyés aux employeurs." },
       { title: "3. Téléchargez ou partagez", text: "Téléchargez un PDF soigné pour vos candidatures, ou copiez un lien pour LinkedIn, WhatsApp et l’e-mail. En quelques minutes." },
     ],
     templatesTitle: "Choisissez votre style",
-    templatesSub: "Dix modèles professionnels, dix couleurs d’accent et une photo optionnelle. Changez à tout moment ; vos textes restent les mêmes.",
+    templatesSub: "Douze modèles professionnels, dix couleurs d’accent et une photo optionnelle. Changez à tout moment ; vos textes restent les mêmes.",
     useTemplate: "Utiliser ce modèle",
     featuresTitle: "Pourquoi QuickCV.cv ?",
     features: [
@@ -881,7 +881,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Commencer mon CV",
     examplesLink: "Exemples de CV par métier",
     guidesLink: "Guides de CV",
-    stats: ["10 modèles", "20 exemples de CV", "PDF gratuit en A4", "Sans filigrane"],
+    stats: ["12 modèles", "20 exemples de CV", "PDF gratuit en A4", "Sans filigrane"],
   },
   bn: {
     navHow: "কীভাবে কাজ করে",
@@ -905,11 +905,11 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "বেশিরভাগ মানুষ দশ মিনিটের কম সময়ে QuickCV.cv-তে প্রথম CV শেষ করেন।",
     steps: [
       { title: "1. ফর্ম পূরণ করুন", text: "নাম, অভিজ্ঞতা, শিক্ষা, দক্ষতা — আপনার তথ্য লিখুন এবং সাথে সাথে CV আপডেট হতে দেখুন। কোনো ডিজাইন দক্ষতা লাগবে না।" },
-      { title: "2. একটি টেমপ্লেট বেছে নিন", text: "দশটি টেমপ্লেট — আন্তর্জাতিক স্টাইলসহ বিডি সরকারি/ব্যাংক জাতীয় বাংলাদেশি/এশীয় ফরম্যাট — দশটি রঙে, ঐচ্ছিক ছবিসহ। প্রতিটি টেমপ্লেট নিয়োগকর্তার কাছে পাঠানোর জন্য প্রস্তুত।" },
+      { title: "2. একটি টেমপ্লেট বেছে নিন", text: "বারোটি টেমপ্লেট — আন্তর্জাতিক স্টাইলসহ বিডি সরকারি/ব্যাংক জাতীয় বাংলাদেশি/এশীয় ফরম্যাট — দশটি রঙে, ঐচ্ছিক ছবিসহ। প্রতিটি টেমপ্লেট নিয়োগকর্তার কাছে পাঠানোর জন্য প্রস্তুত।" },
       { title: "3. ডাউনলোড বা শেয়ার করুন", text: "আবেদনের জন্য পরিপাটি একটি PDF ডাউনলোড করুন, অথবা LinkedIn, WhatsApp ও ইমেইলের জন্য একটি শেয়ার লিংক কপি করুন। মিনিটেই শেষ।" },
     ],
     templatesTitle: "আপনার স্টাইল বেছে নিন",
-    templatesSub: "দশটি পেশাদার টেমপ্লেট, দশটি অ্যাকসেন্ট রঙ ও একটি ঐচ্ছিক ছবি। যেকোনো সময় বদলান; আপনার লেখা একই থাকবে।",
+    templatesSub: "বারোটি পেশাদার টেমপ্লেট, দশটি অ্যাকসেন্ট রঙ ও একটি ঐচ্ছিক ছবি। যেকোনো সময় বদলান; আপনার লেখা একই থাকবে।",
     useTemplate: "এই টেমপ্লেট ব্যবহার করুন",
     featuresTitle: "কেন QuickCV.cv?",
     features: [
@@ -932,7 +932,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "আমার CV শুরু করুন",
     examplesLink: "পেশা অনুযায়ী CV উদাহরণ",
     guidesLink: "CV গাইড",
-    stats: ["10টি টেমপ্লেট", "20টি চাকরির উদাহরণ", "বিনামূল্যে A4 PDF", "কোনো ওয়াটারমার্ক নেই"],
+    stats: ["12টি টেমপ্লেট", "20টি চাকরির উদাহরণ", "বিনামূল্যে A4 PDF", "কোনো ওয়াটারমার্ক নেই"],
   },
 };
 
@@ -957,7 +957,7 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
   en: {
     eyebrow: "Free CV templates",
     title: "CV templates for every job — download free as PDF",
-    intro: "Ten templates, ten accent colours and an optional photo. Every template generates a clean A4 PDF — no signup, no watermark. Switch anytime; your words stay the same.",
+    intro: "Twelve templates, ten accent colours and an optional photo. Every template generates a clean A4 PDF — no signup, no watermark. Switch anytime; your words stay the same.",
     tplCatIntl: "International",
     tplCatBdAsia: "Bangladeshi / Asian",
     useTemplate: "Use this template",
@@ -986,7 +986,7 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
   pt: {
     eyebrow: "Modelos de CV gratuitos",
     title: "Modelos de CV para todas as profissões — descarregue grátis em PDF",
-    intro: "Dez modelos, dez cores de destaque e uma fotografia opcional. Cada modelo cria um PDF A4 limpo, sem registo nem marca de água. Mude quando quiser; o texto mantém-se.",
+    intro: "Doze modelos, dez cores de destaque e uma fotografia opcional. Cada modelo cria um PDF A4 limpo, sem registo nem marca de água. Mude quando quiser; o texto mantém-se.",
     tplCatIntl: "Internacional",
     tplCatBdAsia: "Bangladesh / Ásia",
     useTemplate: "Usar este modelo",
@@ -1015,7 +1015,7 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
   es: {
     eyebrow: "Plantillas de CV gratis",
     title: "Plantillas de CV para cualquier empleo — descarga gratis en PDF",
-    intro: "Diez plantillas, diez colores de acento y una foto opcional. Cada plantilla genera un PDF A4 limpo, sin registro ni marca de agua. Cambia cuando quieras; tu texto se mantiene.",
+    intro: "Doce plantillas, doce colores de acento y una foto opcional. Cada plantilla genera un PDF A4 limpo, sin registro ni marca de agua. Cambia cuando quieras; tu texto se mantiene.",
     tplCatIntl: "Internacional",
     tplCatBdAsia: "Bangladés / Asia",
     useTemplate: "Usar esta plantilla",
@@ -1044,7 +1044,7 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
   fr: {
     eyebrow: "Modèles de CV gratuits",
     title: "Des modèles de CV pour chaque métier — téléchargez gratuitement en PDF",
-    intro: "Dix modèles, dix couleurs d’accent et une photo facultative. Chaque modèle produit un PDF A4 propre, sans inscription ni filigrane. Changez à tout moment ; votre texte reste identique.",
+    intro: "Douze modèles, douze couleurs d’accent et une photo facultative. Chaque modèle produit un PDF A4 propre, sans inscription ni filigrane. Changez à tout moment ; votre texte reste identique.",
     tplCatIntl: "International",
     tplCatBdAsia: "Bangladesh / Asie",
     useTemplate: "Utiliser ce modèle",
@@ -1073,7 +1073,7 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
   bn: {
     eyebrow: "বিনামূল্যের CV টেমপ্লেট",
     title: "সব ধরনের চাকরির জন্য CV টেমপ্লেট — বিনামূল্যে PDF ডাউনলোড করুন",
-    intro: "দশটি টেমপ্লেট, দশটি অ্যাকসেন্ট রং এবং ঐচ্ছিক ছবি। প্রতিটি টেমপ্লেট থেকে পরিষ্কার A4 PDF তৈরি হয়—সাইন-আপ বা ওয়াটারমার্ক নেই। যেকোনো সময় বদলান; আপনার লেখা একই থাকবে।",
+    intro: "বারোটি টেমপ্লেট, দশটি অ্যাকসেন্ট রং এবং ঐচ্ছিক ছবি। প্রতিটি টেমপ্লেট থেকে পরিষ্কার A4 PDF তৈরি হয়—সাইন-আপ বা ওয়াটারমার্ক নেই। যেকোনো সময় বদলান; আপনার লেখা একই থাকবে।",
     tplCatIntl: "আন্তর্জাতিক",
     tplCatBdAsia: "বাংলাদেশি / এশীয়",
     useTemplate: "এই টেমপ্লেট ব্যবহার করুন",
@@ -1757,11 +1757,11 @@ export const GUIDES_INDEX_STRINGS = {
 
 
 export const PRICING_STRINGS = {
-en:{eyebrow:"Pricing",title:"Free forever. Pro when you need superpowers.",intro:"Everything you need to build and send a professional CV is free — no credit card, no watermark, no limits. Pro will add AI help for people applying to many jobs.",free:"Free",forever:"forever",noCard:"No credit card. Start instantly as a guest.",freeItems:["Unlimited CVs (guest + cloud)","All 6 templates × 10 colours","Photo upload with drag-to-crop","Unlimited one-page PDF downloads — no watermark","Share links + QR codes","Cloud saving, dashboard & view counts","ATS Match checker in the Builder","20 job examples + CV guides"],start:"Start building free",pro:"Pro",soon:"COMING SOON",from:"From €6",month:"/month planned",founders:"Founding members lock launch pricing. Cancel anytime.",proItems:["AI summary & bullet-point writer","AI job tailoring (match any advert in minutes)","Unlimited ATS deep-checks vs job descriptions","Premium templates (exclusive layouts & fonts)","Custom short-link slug of your choice","Priority support"],waitLabel:"Join the waitlist for launch updates:",faq:"Pricing FAQ",questions:["Is QuickCV really free?","When does Pro launch?","Will my CVs stay safe if I don’t upgrade?","Why charge at all?"],answers:["Yes — building, downloading PDFs, sharing links and ATS checks are free with no watermark and no account required. Cloud saving needs a free account.","We’re building the AI features now (summary/bullet writing and job tailoring). Join the waitlist above and we’ll email you at launch — founding members get the launch price locked.","Always. Free CVs are never deleted for billing reasons, and your data stays yours — private by default unless you share a public link.","Hosting, PDF generation and AI APIs cost money. Pro funds those while keeping the core builder free forever."]},
-pt:{eyebrow:"Preços",title:"Grátis para sempre. Pro quando precisar de mais.",intro:"Tudo o que precisa para criar e enviar um CV profissional é grátis — sem cartão, marca de água ou limites. O Pro acrescentará ajuda de IA para candidaturas a vários empregos.",free:"Grátis",forever:"para sempre",noCard:"Sem cartão. Comece já como convidado.",freeItems:["CVs ilimitados (convidado e nuvem)","6 modelos × 10 cores","Carregar e recortar foto","PDFs de uma página ilimitados, sem marca de água","Links de partilha e códigos QR","Nuvem, painel e contagem de visualizações","Verificador ATS no editor","20 exemplos de emprego e guias de CV"],start:"Criar CV grátis",pro:"Pro",soon:"EM BREVE",from:"Desde €6",month:"/mês previsto",founders:"Membros fundadores garantem o preço de lançamento. Cancele quando quiser.",proItems:["Resumo e tópicos com IA","Adaptação do CV a ofertas com IA","Verificações ATS ilimitadas e detalhadas","Modelos premium exclusivos","Slug personalizado para link curto","Suporte prioritário"],waitLabel:"Receba novidades do lançamento:",faq:"Perguntas sobre preços",questions:["O QuickCV é mesmo grátis?","Quando será lançado o Pro?","Os meus CVs ficam seguros sem atualizar?","Porque cobrar?"],answers:["Sim. Criar, descarregar PDFs, partilhar links e verificar ATS é grátis, sem marca de água ou conta. Guardar na nuvem exige uma conta gratuita.","Estamos a desenvolver as funções de IA. Entre na lista e enviaremos um e-mail no lançamento; os membros fundadores mantêm o preço inicial.","Sim. Os CVs gratuitos nunca são apagados por motivos de faturação e os seus dados continuam a ser seus — privados por predefinição.","Alojamento, PDFs e APIs de IA têm custos. O Pro financia-os e mantém o editor principal grátis."]},
-es:{eyebrow:"Precios",title:"Gratis para siempre. Pro cuando necesites más.",intro:"Todo lo necesario para crear y enviar un CV profesional es gratis: sin tarjeta, marca de agua ni límites. Pro añadirá ayuda de IA para solicitar muchos empleos.",free:"Gratis",forever:"para siempre",noCard:"Sin tarjeta. Empieza como invitado.",freeItems:["CV ilimitados (invitado y nube)","6 plantillas × 10 colores","Subida y recorte de foto","PDF de una página ilimitados, sin marca de agua","Enlaces y códigos QR","Nube, panel y visitas","Comprobador ATS en el editor","20 ejemplos de empleo y guías"],start:"Crear CV gratis",pro:"Pro",soon:"PRÓXIMAMENTE",from:"Desde 6 €",month:"/mes previsto",founders:"Los miembros fundadores fijan el precio de lanzamiento. Cancela cuando quieras.",proItems:["Resumen y viñetas con IA","Adaptación del CV a ofertas con IA","Revisiones ATS detalladas ilimitadas","Plantillas premium exclusivas","Slug personalizado para enlaces cortos","Soporte prioritario"],waitLabel:"Recibe novedades del lanzamiento:",faq:"Preguntas sobre precios",questions:["¿QuickCV es realmente gratis?","¿Cuándo sale Pro?","¿Mis CV estarán seguros si no actualizo?","¿Por qué cobrar?"],answers:["Sí. Crear, descargar PDF, compartir enlaces y revisar ATS es gratis, sin marca de agua ni cuenta. Guardar en la nube requiere una cuenta gratuita.","Estamos creando las funciones de IA. Apúntate y te avisaremos por correo; los miembros fundadores conservan el precio inicial.","Siempre. Nunca se borran CV gratis por motivos de pago y tus datos siguen siendo tuyos, privados salvo que compartas un enlace público.","El alojamiento, los PDF y las API de IA cuestan dinero. Pro los financia y mantiene gratis el editor principal."]},
-fr:{eyebrow:"Tarifs",title:"Gratuit pour toujours. Pro quand vous en avez besoin.",intro:"Tout le nécessaire pour créer et envoyer un CV professionnel est gratuit : sans carte, filigrane ni limite. Pro ajoutera une aide IA pour les candidatures multiples.",free:"Gratuit",forever:"pour toujours",noCard:"Sans carte bancaire. Commencez comme invité.",freeItems:["CV illimités (invité et cloud)","6 modèles × 10 couleurs","Ajout et recadrage de photo","PDF d’une page illimités, sans filigrane","Liens de partage et QR codes","Cloud, tableau de bord et vues","Vérificateur ATS dans l’éditeur","20 exemples de métiers et guides"],start:"Créer un CV gratuit",pro:"Pro",soon:"BIENTÔT",from:"Dès 6 €",month:"/mois prévu",founders:"Les membres fondateurs conservent le tarif de lancement. Résiliation libre.",proItems:["Résumé et puces rédigés par IA","Adaptation du CV aux offres par IA","Analyses ATS approfondies illimitées","Modèles premium exclusifs","Slug personnalisé pour lien court","Assistance prioritaire"],waitLabel:"Recevez les nouvelles du lancement :",faq:"Questions sur les tarifs",questions:["QuickCV est-il vraiment gratuit ?","Quand Pro sera-t-il lancé ?","Mes CV restent-ils en sécurité sans mise à niveau ?","Pourquoi faire payer ?"],answers:["Oui. Création, PDF, partage et vérification ATS sont gratuits, sans filigrane ni compte. La sauvegarde cloud demande un compte gratuit.","Nous développons les fonctions IA. Inscrivez-vous et nous vous écrirons au lancement ; les membres fondateurs gardent le tarif initial.","Toujours. Les CV gratuits ne sont jamais supprimés pour facturation et vos données restent les vôtres, privées sauf partage public.","L’hébergement, les PDF et les API IA coûtent de l’argent. Pro les finance tout en gardant l’éditeur principal gratuit."]},
-bn:{eyebrow:"মূল্য",title:"আজীবন বিনামূল্যে। বাড়তি সুবিধার জন্য Pro।",intro:"পেশাদার CV তৈরি ও পাঠানোর প্রয়োজনীয় সবকিছু বিনামূল্যে—কার্ড, ওয়াটারমার্ক বা সীমা নেই। অনেক চাকরিতে আবেদনের জন্য Pro-তে AI সহায়তা যোগ হবে।",free:"বিনামূল্যে",forever:"আজীবন",noCard:"কার্ড লাগবে না। অতিথি হিসেবে শুরু করুন।",freeItems:["সীমাহীন CV (অতিথি ও ক্লাউড)","৬টি টেমপ্লেট × ১০টি রং","ছবি আপলোড ও কাটছাঁট","ওয়াটারমার্ক ছাড়া সীমাহীন এক-পৃষ্ঠার PDF","শেয়ার লিংক ও QR কোড","ক্লাউড সেভ, ড্যাশবোর্ড ও ভিউ সংখ্যা","বিল্ডারে ATS মিল যাচাই","২০টি চাকরির উদাহরণ ও CV গাইড"],start:"বিনামূল্যে তৈরি করুন",pro:"Pro",soon:"শিগগিরই আসছে",from:"€৬ থেকে",month:"/মাস (পরিকল্পিত)",founders:"প্রথম সদস্যরা লঞ্চের মূল্য ধরে রাখতে পারবেন। যেকোনো সময় বাতিল করুন।",proItems:["AI সারসংক্ষেপ ও বুলেট লেখক","AI দিয়ে চাকরির বিজ্ঞপ্তি অনুযায়ী CV সাজানো","সীমাহীন বিস্তারিত ATS যাচাই","এক্সক্লুসিভ প্রিমিয়াম টেমপ্লেট","নিজস্ব শর্ট-লিংক নাম","অগ্রাধিকার সহায়তা"],waitLabel:"লঞ্চের খবর পেতে তালিকায় যোগ দিন:",faq:"মূল্য সম্পর্কে প্রশ্ন",questions:["QuickCV কি সত্যিই বিনামূল্যে?","Pro কবে আসবে?","আপগ্রেড না করলেও CV নিরাপদ থাকবে?","টাকা নেওয়া হবে কেন?"],answers:["হ্যাঁ। তৈরি, PDF ডাউনলোড, লিংক শেয়ার ও ATS যাচাই বিনামূল্যে; ওয়াটারমার্ক বা অ্যাকাউন্ট লাগে না। ক্লাউডে রাখতে বিনামূল্যের অ্যাকাউন্ট লাগবে।","AI সুবিধাগুলো তৈরি হচ্ছে। তালিকায় যোগ দিন; চালুর সময় ইমেইল পাবেন এবং প্রথম সদস্যরা শুরুর মূল্য পাবেন।","অবশ্যই। বিলের কারণে বিনামূল্যের CV মুছে ফেলা হয় না। পাবলিক লিংক না দিলে আপনার তথ্য ব্যক্তিগতই থাকে।","হোস্টিং, PDF তৈরি ও AI API-তে খরচ হয়। Pro সেই খরচ মেটাবে, মূল বিল্ডার বিনামূল্যে রেখেই।"]}
+en:{eyebrow:"Pricing",title:"Free forever. Pro when you need superpowers.",intro:"Everything you need to build and send a professional CV is free — no credit card, no watermark, no limits. Pro will add AI help for people applying to many jobs.",free:"Free",forever:"forever",noCard:"No credit card. Start instantly as a guest.",freeItems:["Unlimited CVs (guest + cloud)","All 12 templates × 10 colours","Photo upload with drag-to-crop","Unlimited one-page PDF downloads — no watermark","Share links + QR codes","Cloud saving, dashboard & view counts","ATS Match checker in the Builder","20 job examples + CV guides"],start:"Start building free",pro:"Pro",soon:"COMING SOON",from:"From €6",month:"/month planned",founders:"Founding members lock launch pricing. Cancel anytime.",proItems:["AI summary & bullet-point writer","AI job tailoring (match any advert in minutes)","Unlimited ATS deep-checks vs job descriptions","Premium templates (exclusive layouts & fonts)","Custom short-link slug of your choice","Priority support"],waitLabel:"Join the waitlist for launch updates:",faq:"Pricing FAQ",questions:["Is QuickCV really free?","When does Pro launch?","Will my CVs stay safe if I don’t upgrade?","Why charge at all?"],answers:["Yes — building, downloading PDFs, sharing links and ATS checks are free with no watermark and no account required. Cloud saving needs a free account.","We’re building the AI features now (summary/bullet writing and job tailoring). Join the waitlist above and we’ll email you at launch — founding members get the launch price locked.","Always. Free CVs are never deleted for billing reasons, and your data stays yours — private by default unless you share a public link.","Hosting, PDF generation and AI APIs cost money. Pro funds those while keeping the core builder free forever."]},
+pt:{eyebrow:"Preços",title:"Grátis para sempre. Pro quando precisar de mais.",intro:"Tudo o que precisa para criar e enviar um CV profissional é grátis — sem cartão, marca de água ou limites. O Pro acrescentará ajuda de IA para candidaturas a vários empregos.",free:"Grátis",forever:"para sempre",noCard:"Sem cartão. Comece já como convidado.",freeItems:["CVs ilimitados (convidado e nuvem)","12 modelos × 10 cores","Carregar e recortar foto","PDFs de uma página ilimitados, sem marca de água","Links de partilha e códigos QR","Nuvem, painel e contagem de visualizações","Verificador ATS no editor","20 exemplos de emprego e guias de CV"],start:"Criar CV grátis",pro:"Pro",soon:"EM BREVE",from:"Desde €6",month:"/mês previsto",founders:"Membros fundadores garantem o preço de lançamento. Cancele quando quiser.",proItems:["Resumo e tópicos com IA","Adaptação do CV a ofertas com IA","Verificações ATS ilimitadas e detalhadas","Modelos premium exclusivos","Slug personalizado para link curto","Suporte prioritário"],waitLabel:"Receba novidades do lançamento:",faq:"Perguntas sobre preços",questions:["O QuickCV é mesmo grátis?","Quando será lançado o Pro?","Os meus CVs ficam seguros sem atualizar?","Porque cobrar?"],answers:["Sim. Criar, descarregar PDFs, partilhar links e verificar ATS é grátis, sem marca de água ou conta. Guardar na nuvem exige uma conta gratuita.","Estamos a desenvolver as funções de IA. Entre na lista e enviaremos um e-mail no lançamento; os membros fundadores mantêm o preço inicial.","Sim. Os CVs gratuitos nunca são apagados por motivos de faturação e os seus dados continuam a ser seus — privados por predefinição.","Alojamento, PDFs e APIs de IA têm custos. O Pro financia-os e mantém o editor principal grátis."]},
+es:{eyebrow:"Precios",title:"Gratis para siempre. Pro cuando necesites más.",intro:"Todo lo necesario para crear y enviar un CV profesional es gratis: sin tarjeta, marca de agua ni límites. Pro añadirá ayuda de IA para solicitar muchos empleos.",free:"Gratis",forever:"para siempre",noCard:"Sin tarjeta. Empieza como invitado.",freeItems:["CV ilimitados (invitado y nube)","12 plantillas × 10 colores","Subida y recorte de foto","PDF de una página ilimitados, sin marca de agua","Enlaces y códigos QR","Nube, panel y visitas","Comprobador ATS en el editor","20 ejemplos de empleo y guías"],start:"Crear CV gratis",pro:"Pro",soon:"PRÓXIMAMENTE",from:"Desde 6 €",month:"/mes previsto",founders:"Los miembros fundadores fijan el precio de lanzamiento. Cancela cuando quieras.",proItems:["Resumen y viñetas con IA","Adaptación del CV a ofertas con IA","Revisiones ATS detalladas ilimitadas","Plantillas premium exclusivas","Slug personalizado para enlaces cortos","Soporte prioritario"],waitLabel:"Recibe novedades del lanzamiento:",faq:"Preguntas sobre precios",questions:["¿QuickCV es realmente gratis?","¿Cuándo sale Pro?","¿Mis CV estarán seguros si no actualizo?","¿Por qué cobrar?"],answers:["Sí. Crear, descargar PDF, compartir enlaces y revisar ATS es gratis, sin marca de agua ni cuenta. Guardar en la nube requiere una cuenta gratuita.","Estamos creando las funciones de IA. Apúntate y te avisaremos por correo; los miembros fundadores conservan el precio inicial.","Siempre. Nunca se borran CV gratis por motivos de pago y tus datos siguen siendo tuyos, privados salvo que compartas un enlace público.","El alojamiento, los PDF y las API de IA cuestan dinero. Pro los financia y mantiene gratis el editor principal."]},
+fr:{eyebrow:"Tarifs",title:"Gratuit pour toujours. Pro quand vous en avez besoin.",intro:"Tout le nécessaire pour créer et envoyer un CV professionnel est gratuit : sans carte, filigrane ni limite. Pro ajoutera une aide IA pour les candidatures multiples.",free:"Gratuit",forever:"pour toujours",noCard:"Sans carte bancaire. Commencez comme invité.",freeItems:["CV illimités (invité et cloud)","12 modèles × 10 couleurs","Ajout et recadrage de photo","PDF d’une page illimités, sans filigrane","Liens de partage et QR codes","Cloud, tableau de bord et vues","Vérificateur ATS dans l’éditeur","20 exemples de métiers et guides"],start:"Créer un CV gratuit",pro:"Pro",soon:"BIENTÔT",from:"Dès 6 €",month:"/mois prévu",founders:"Les membres fondateurs conservent le tarif de lancement. Résiliation libre.",proItems:["Résumé et puces rédigés par IA","Adaptation du CV aux offres par IA","Analyses ATS approfondies illimitées","Modèles premium exclusifs","Slug personnalisé pour lien court","Assistance prioritaire"],waitLabel:"Recevez les nouvelles du lancement :",faq:"Questions sur les tarifs",questions:["QuickCV est-il vraiment gratuit ?","Quand Pro sera-t-il lancé ?","Mes CV restent-ils en sécurité sans mise à niveau ?","Pourquoi faire payer ?"],answers:["Oui. Création, PDF, partage et vérification ATS sont gratuits, sans filigrane ni compte. La sauvegarde cloud demande un compte gratuit.","Nous développons les fonctions IA. Inscrivez-vous et nous vous écrirons au lancement ; les membres fondateurs gardent le tarif initial.","Toujours. Les CV gratuits ne sont jamais supprimés pour facturation et vos données restent les vôtres, privées sauf partage public.","L’hébergement, les PDF et les API IA coûtent de l’argent. Pro les finance tout en gardant l’éditeur principal gratuit."]},
+bn:{eyebrow:"মূল্য",title:"আজীবন বিনামূল্যে। বাড়তি সুবিধার জন্য Pro।",intro:"পেশাদার CV তৈরি ও পাঠানোর প্রয়োজনীয় সবকিছু বিনামূল্যে—কার্ড, ওয়াটারমার্ক বা সীমা নেই। অনেক চাকরিতে আবেদনের জন্য Pro-তে AI সহায়তা যোগ হবে।",free:"বিনামূল্যে",forever:"আজীবন",noCard:"কার্ড লাগবে না। অতিথি হিসেবে শুরু করুন।",freeItems:["সীমাহীন CV (অতিথি ও ক্লাউড)","১২টি টেমপ্লেট × ১০টি রং","ছবি আপলোড ও কাটছাঁট","ওয়াটারমার্ক ছাড়া সীমাহীন এক-পৃষ্ঠার PDF","শেয়ার লিংক ও QR কোড","ক্লাউড সেভ, ড্যাশবোর্ড ও ভিউ সংখ্যা","বিল্ডারে ATS মিল যাচাই","২০টি চাকরির উদাহরণ ও CV গাইড"],start:"বিনামূল্যে তৈরি করুন",pro:"Pro",soon:"শিগগিরই আসছে",from:"€৬ থেকে",month:"/মাস (পরিকল্পিত)",founders:"প্রথম সদস্যরা লঞ্চের মূল্য ধরে রাখতে পারবেন। যেকোনো সময় বাতিল করুন।",proItems:["AI সারসংক্ষেপ ও বুলেট লেখক","AI দিয়ে চাকরির বিজ্ঞপ্তি অনুযায়ী CV সাজানো","সীমাহীন বিস্তারিত ATS যাচাই","এক্সক্লুসিভ প্রিমিয়াম টেমপ্লেট","নিজস্ব শর্ট-লিংক নাম","অগ্রাধিকার সহায়তা"],waitLabel:"লঞ্চের খবর পেতে তালিকায় যোগ দিন:",faq:"মূল্য সম্পর্কে প্রশ্ন",questions:["QuickCV কি সত্যিই বিনামূল্যে?","Pro কবে আসবে?","আপগ্রেড না করলেও CV নিরাপদ থাকবে?","টাকা নেওয়া হবে কেন?"],answers:["হ্যাঁ। তৈরি, PDF ডাউনলোড, লিংক শেয়ার ও ATS যাচাই বিনামূল্যে; ওয়াটারমার্ক বা অ্যাকাউন্ট লাগে না। ক্লাউডে রাখতে বিনামূল্যের অ্যাকাউন্ট লাগবে।","AI সুবিধাগুলো তৈরি হচ্ছে। তালিকায় যোগ দিন; চালুর সময় ইমেইল পাবেন এবং প্রথম সদস্যরা শুরুর মূল্য পাবেন।","অবশ্যই। বিলের কারণে বিনামূল্যের CV মুছে ফেলা হয় না। পাবলিক লিংক না দিলে আপনার তথ্য ব্যক্তিগতই থাকে।","হোস্টিং, PDF তৈরি ও AI API-তে খরচ হয়। Pro সেই খরচ মেটাবে, মূল বিল্ডার বিনামূল্যে রেখেই।"]}
 } as const;
 
 export const ATS_PAGE_STRINGS = {

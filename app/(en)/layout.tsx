@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "QuickCV.cv — Create, Share & Download Your CV",
     description:
-      "Make a professional CV online for free. Edit your details, choose from six templates, and download a PDF with no signup or watermark.",
+      "Make a professional CV online for free. Edit your details, choose from twelve templates, and download a PDF with no signup or watermark.",
     url: "https://quickcv.cv/",
     images: ["/opengraph-image"],
     siteName: "QuickCV.cv",
