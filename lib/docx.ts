@@ -162,8 +162,8 @@ export function buildCvDocx(data: CVData): Document {
   }
 
   const summary = (data.summary || data.careerObjective || "").trim();
-  const order = (data.sectionOrder && data.sectionOrder.length ? data.sectionOrder : ["summary","experience","education","projects","skills","languages","references","bd"]) as string[];
-  const hidden = new Set(data.hiddenSections || []);
+  const order = (data.sectionOrder && data.sectionOrder.length ? data.sectionOrder : ["summary", "experience", "education", "projects", "skills", "languages", "references", "bd"]) as string[];
+  const hidden = new Set<string>((data.hiddenSections || []) as string[]);
   const customById = new Map((data.customSections || []).map((s) => [s.id, s]));
 
   const pushSummary = () => {
