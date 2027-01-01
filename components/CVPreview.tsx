@@ -228,6 +228,32 @@ export default function CVPreview({ data, printArea = false, language }: { data:
       </section>
     );
 
+  const fullOrder = [...new Set(order)];
+  for (const s of data.customSections || []) {
+    const cid = `custom:${s.id}`;
+    if (!fullOrder.includes(cid)) fullOrder.push(cid);
+  }
+  const renderOrdered = (nodes: Record<string, React.ReactNode>, seq: string[] = fullOrder) =>
+    seq
+      .filter((id) => !hidden.has(id))
+      .map((id) => ({ id, node: id.startsWith("custom:") ? customBlock(id.slice("custom:".length)) : nodes[id] }))
+      .filter((x) => x.node)
+      .map(({ id, node }) => <div key={id}>{node}</div>);
+  // BD templates: hidden always applies; order applies when changed from
+  // default, otherwise keep the official BD sequence.
+  const bdSeq = isDefaultOrder
+    ? ["summary", "bd", "education", "experience", "projects", "skills", "languages", "references", ...fullOrder.filter((id) => id.startsWith("custom:"))]
+    : fullOrder;
+  const stdNodes = (center = false): Record<string, React.ReactNode> => ({
+    summary: profileBlock(center),
+    experience: experienceBlock(),
+    education: educationBlock(),
+    projects: projectsBlock(),
+    skills: skillsBlock(),
+    languages: languagesBlock(),
+    references: referencesBlock(),
+  });
+
   /* ---------- MODERN (sidebar) ---------- */
   if (data.template === "modern") {
     return (
@@ -251,16 +277,11 @@ export default function CVPreview({ data, printArea = false, language }: { data:
             </div>
           )}
           <div className="mt-6 space-y-6">
-            {skillsBlock(true)}
-            {languagesBlock(true)}
+            {renderOrdered({ skills: skillsBlock(true), languages: languagesBlock(true) }, fullOrder.filter((id) => id === "skills" || id === "languages"))}
           </div>
         </aside>
         <div className="space-y-6 p-7">
-          {profileBlock()}
-          {experienceBlock()}
-          {educationBlock()}
-          {projectsBlock()}
-          {referencesBlock()}
+          {renderOrdered({ summary: profileBlock(), experience: experienceBlock(), education: educationBlock(), projects: projectsBlock(), references: referencesBlock() })}
         </div>
       </div>
     );
@@ -279,15 +300,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           <Photo src={photo} className="h-20 w-20 rounded-full" />
         </div>
         <div className="mt-8 space-y-7">
-          {profileBlock()}
-          {experienceBlock()}
-          {educationBlock()}
-          {projectsBlock()}
-          {referencesBlock()}
-          <div className="grid grid-cols-2 gap-6">
-            {skillsBlock()}
-            {languagesBlock()}
-          </div>
+          {renderOrdered(stdNodes())}
         </div>
       </div>
     );
@@ -307,15 +320,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
         </header>
         <div className="mt-1 border-b border-slate-200 pb-1" />
         <div className="mt-7 space-y-7">
-          {profileBlock()}
-          {experienceBlock()}
-          {educationBlock()}
-          {projectsBlock()}
-          {referencesBlock()}
-          <div className="grid grid-cols-2 gap-6">
-            {skillsBlock()}
-            {languagesBlock()}
-          </div>
+          {renderOrdered(stdNodes())}
         </div>
       </div>
     );
@@ -334,15 +339,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           </div>
         </header>
         <div className="space-y-6 p-8">
-          {profileBlock()}
-          {experienceBlock()}
-          {educationBlock()}
-          {projectsBlock()}
-          {referencesBlock()}
-          <div className="grid grid-cols-2 gap-6">
-            {skillsBlock()}
-            {languagesBlock()}
-          </div>
+          {renderOrdered(stdNodes())}
         </div>
       </div>
     );
@@ -367,8 +364,9 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           <Photo src={photo} className="h-20 w-20 rounded-lg" />
         </header>
         <div className="mt-6 space-y-6">
-          {profileBlock()}
-          {hasExp && (
+          {renderOrdered({
+            ...stdNodes(),
+            experience: hasExp && (
             <section>
               <SectionTitle accent={accent}>{labels.experience}</SectionTitle>
               <div>
@@ -385,8 +383,8 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 )}
               </div>
             </section>
-          )}
-          {hasEdu && (
+            ),
+            education: hasEdu && (
             <section>
               <SectionTitle accent={accent}>{labels.education}</SectionTitle>
               <div>
@@ -405,23 +403,20 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 )}
               </div>
             </section>
-          )}
-          {projectsBlock()}
-          {referencesBlock()}
-          <div className="grid grid-cols-2 gap-6">
-            {data.skills.length > 0 && (
+            ),
+            skills: data.skills.length > 0 && (
               <section>
                 <SectionTitle accent={accent}>{labels.skills}</SectionTitle>
                 <p className="mt-2 text-[12px] leading-relaxed text-slate-600">{data.skills.join(" · ")}</p>
               </section>
-            )}
-            {data.languages.length > 0 && (
+            ),
+            languages: data.languages.length > 0 && (
               <section>
                 <SectionTitle accent={accent}>{labels.languages}</SectionTitle>
                 <p className="mt-2 text-[12px] leading-relaxed text-slate-600">{data.languages.join(" · ")}</p>
               </section>
-            )}
-          </div>
+            ),
+          })}
         </div>
       </div>
     );
@@ -454,13 +449,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
             <Photo src={photo} className="h-20 w-20 rounded-md" />
           </header>
           <div className="mt-8 space-y-6">
-            {profileBlock()}
-            {experienceBlock()}
-            {educationBlock()}
-            {projectsBlock()}
-            {referencesBlock()}
-            {gridList(labels.skills, data.skills)}
-            {gridList(labels.languages, data.languages)}
+            {renderOrdered({ ...stdNodes(), skills: gridList(labels.skills, data.skills), languages: gridList(labels.languages, data.languages) })}
           </div>
         </div>
       </div>
@@ -480,21 +469,19 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           <Photo src={photo} className="h-16 w-16 rounded-lg grayscale" />
         </header>
         <div className="mt-4 space-y-4">
-          {profileBlock()}
-          {experienceBlock()}
-          {educationBlock()}
-          {projectsBlock()}
-          {referencesBlock()}
-          {data.skills.length > 0 && (
-            <p className="text-[12px] leading-relaxed text-slate-700">
-              <strong className="font-bold text-slate-900">{labels.skills}:</strong> {data.skills.join(" · ")}
-            </p>
-          )}
-          {data.languages.length > 0 && (
-            <p className="text-[12px] leading-relaxed text-slate-700">
-              <strong className="font-bold text-slate-900">{labels.languages}:</strong> {data.languages.join(" · ")}
-            </p>
-          )}
+          {renderOrdered({
+            ...stdNodes(),
+            skills: data.skills.length > 0 && (
+              <p className="text-[12px] leading-relaxed text-slate-700">
+                <strong className="font-bold text-slate-900">{labels.skills}:</strong> {data.skills.join(" · ")}
+              </p>
+            ),
+            languages: data.languages.length > 0 && (
+              <p className="text-[12px] leading-relaxed text-slate-700">
+                <strong className="font-bold text-slate-900">{labels.languages}:</strong> {data.languages.join(" · ")}
+              </p>
+            ),
+          })}
         </div>
       </div>
     );
@@ -533,13 +520,14 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           </div>
         </header>
         <div className="mt-5 space-y-5">
-          {objective && (
+          {renderOrdered({
+            summary: objective && (
             <section>
               <SectionTitle accent={accent}>{labels.careerObjective}</SectionTitle>
               <p className="mt-2 text-[12.5px] leading-relaxed text-slate-700">{objective}</p>
             </section>
-          )}
-          {personalRows.length > 0 && (
+            ),
+            bd: personalRows.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.personalDetails}</SectionTitle>
               <table className="mt-2 w-full border-collapse">
@@ -553,8 +541,8 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 </tbody>
               </table>
             </section>
-          )}
-          {eduRows.length > 0 && (
+            ),
+            education: eduRows.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.education}</SectionTitle>
               <table className="mt-2 w-full border-collapse">
@@ -580,22 +568,23 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 </tbody>
               </table>
             </section>
-          )}
-          {experienceBlock()}
-          {projectsBlock()}
-          {data.skills.length > 0 && (
+            ),
+            experience: experienceBlock(),
+            projects: projectsBlock(),
+            skills: data.skills.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.skills}</SectionTitle>
               <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.skills.join(" • ")}</p>
             </section>
-          )}
-          {data.languages.length > 0 && (
+            ),
+            languages: data.languages.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.languages}</SectionTitle>
               <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.languages.join(" • ")}</p>
             </section>
-          )}
-          {referencesBlock()}
+            ),
+            references: referencesBlock(),
+          }, bdSeq)}
           <section>
             <SectionTitle accent={accent}>{labels.declaration}</SectionTitle>
             <p className="mt-2 text-[12.5px] leading-relaxed text-slate-700">{decl}</p>
@@ -646,13 +635,14 @@ export default function CVPreview({ data, printArea = false, language }: { data:
         </header>
         <div className="grid grid-cols-[1fr_215px] gap-6 p-7">
           <div className="min-w-0 space-y-5">
-            {objective && (
+            {renderOrdered({
+              summary: objective && (
               <section>
                 <SectionTitle accent={accent}>{labels.careerObjective}</SectionTitle>
                 <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{objective}</p>
               </section>
-            )}
-            {eduRows.length > 0 && (
+              ),
+              education: eduRows.length > 0 && (
               <section>
                 <SectionTitle accent={accent}>{labels.education}</SectionTitle>
                 <table className="mt-2 w-full border-collapse">
@@ -678,12 +668,14 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                   </tbody>
                 </table>
               </section>
-            )}
-            {experienceBlock()}
-            {projectsBlock()}
+              ),
+              experience: experienceBlock(),
+              projects: projectsBlock(),
+            }, bdSeq.filter((id) => ["summary", "education", "experience", "projects"].includes(id) || id.startsWith("custom:")))}
           </div>
           <aside className="min-w-0 space-y-5">
-            {personalRows.length > 0 && (
+            {renderOrdered({
+              bd: personalRows.length > 0 && (
               <section>
                 <SectionTitle accent={accent}>{labels.personalDetails}</SectionTitle>
                 <dl className="mt-2 space-y-2">
@@ -695,10 +687,10 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                   ))}
                 </dl>
               </section>
-            )}
-            {skillsBlock()}
-            {languagesBlock()}
-            {(data.references || []).some((r) => r.name || r.designation || r.organization || r.phone || r.email) && (
+              ),
+              skills: skillsBlock(),
+              languages: languagesBlock(),
+              references: (data.references || []).some((r) => r.name || r.designation || r.organization || r.phone || r.email) && (
               <section>
                 <SectionTitle accent={accent}>{labels.references}</SectionTitle>
                 <div className="mt-2 space-y-3">
@@ -713,7 +705,8 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                   ))}
                 </div>
               </section>
-            )}
+              ),
+            }, bdSeq.filter((id) => ["bd", "skills", "languages", "references"].includes(id)))}
           </aside>
         </div>
         <section className="px-7 pb-7">
@@ -769,13 +762,14 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           <Photo src={photo} className="h-24 w-24 shrink-0 rounded-none border border-slate-300" />
         </header>
         <div className="mt-5 space-y-5">
-          {objective && (
+          {renderOrdered({
+            summary: objective && (
             <section>
               <SectionTitle accent={accent}>{labels.careerObjective}</SectionTitle>
               <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{objective}</p>
             </section>
-          )}
-          {personalRows.length > 0 && (
+            ),
+            bd: personalRows.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.personalDetails}</SectionTitle>
               <table className="mt-2 w-full border-collapse">
@@ -789,8 +783,8 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 </tbody>
               </table>
             </section>
-          )}
-          {eduRows.length > 0 && (
+            ),
+            education: eduRows.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.education}</SectionTitle>
               <table className="mt-2 w-full border-collapse">
@@ -816,8 +810,8 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 </tbody>
               </table>
             </section>
-          )}
-          {expItems.length > 0 && (
+            ),
+            experience: expItems.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.experience}</SectionTitle>
               <table className="mt-2 w-full border-collapse">
@@ -841,21 +835,22 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 </tbody>
               </table>
             </section>
-          )}
-          {projectsBlock()}
-          {data.skills.length > 0 && (
+            ),
+            projects: projectsBlock(),
+            skills: data.skills.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.skills}</SectionTitle>
               <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.skills.join(" • ")}</p>
             </section>
-          )}
-          {data.languages.length > 0 && (
+            ),
+            languages: data.languages.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.languages}</SectionTitle>
               <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.languages.join(" • ")}</p>
             </section>
-          )}
-          {referencesBlock()}
+            ),
+            references: referencesBlock(),
+          }, bdSeq)}
           <section>
             <SectionTitle accent={accent}>{labels.declaration}</SectionTitle>
             <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{decl}</p>
@@ -991,13 +986,6 @@ export default function CVPreview({ data, printArea = false, language }: { data:
             </section>
           )),
     };
-    const bdOrder = isDefaultOrder
-      ? ["summary", "bd", "education", "experience", "projects", "skills", "languages", "references", ...order.filter((id) => id.startsWith("custom:"))]
-      : order;
-    const bdRendered = bdOrder
-      .filter((id) => !hidden.has(id))
-      .map((id) => ({ id, node: id.startsWith("custom:") ? customBlock(id.slice("custom:".length)) : bdSectionNodes[id] }))
-      .filter((x) => x.node);
     return (
       <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <header className="flex items-start justify-between gap-4 border-b-2 pb-4" style={{ borderColor: accent }}>
@@ -1010,7 +998,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
         </header>
 
         <div className="mt-5 space-y-5">
-          {bdRendered.map(({ id, node }) => <div key={id}>{node}</div>)}
+          {renderOrdered(bdSectionNodes, bdSeq)}
 
           <section>
             <SectionTitle accent={accent}>{labels.declaration}</SectionTitle>
@@ -1045,15 +1033,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           </div>
         </header>
         <div className="space-y-6 p-10">
-          {profileBlock()}
-          {experienceBlock()}
-          {educationBlock()}
-          {projectsBlock()}
-          <div className="grid grid-cols-2 gap-6">
-            {skillsBlock()}
-            {languagesBlock()}
-          </div>
-          {referencesBlock()}
+          {renderOrdered(stdNodes())}
         </div>
       </div>
     );
@@ -1069,15 +1049,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           {contact && <p className="mt-2 text-[11px] text-slate-500">{contact}</p>}
         </header>
         <div className="mt-6 space-y-6">
-          {profileBlock(true)}
-          {experienceBlock()}
-          {educationBlock()}
-          {projectsBlock()}
-          {referencesBlock()}
-          <div className="grid grid-cols-2 gap-6">
-            {skillsBlock()}
-            {languagesBlock()}
-          </div>
+          {renderOrdered(stdNodes(true))}
         </div>
       </div>
     );
@@ -1102,13 +1074,6 @@ export default function CVPreview({ data, printArea = false, language }: { data:
       languages: languagesBlock(),
       references: referencesBlock(),
     };
-    const bdOrder = isDefaultOrder
-      ? ["summary", "bd", "education", "experience", "projects", "skills", "languages", "references", ...order.filter((id) => id.startsWith("custom:"))]
-      : order;
-    const bdRendered = bdOrder
-      .filter((id) => !hidden.has(id))
-      .map((id) => ({ id, node: id.startsWith("custom:") ? customBlock(id.slice("custom:".length)) : bdSectionNodes[id] }))
-      .filter((x) => x.node);
     return (
       <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <header className="border-b-2 pb-4" style={{ borderColor: accent }}>
@@ -1122,7 +1087,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           </div>
         </header>
         <div className="mt-5 space-y-5">
-          {bdRendered.map(({ id, node }) => <div key={id}>{node}</div>)}
+          {renderOrdered(bdSectionNodes, bdSeq)}
           {(data.declaration || true) && <section><SectionTitle accent={accent}>{labels.declaration}</SectionTitle><p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.declaration || (data.language==="bn"?"আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।":"I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")}</p><p className="mt-6 text-[12px] font-semibold text-slate-900">{labels.signature}: {name}</p></section>}
         </div>
       </div>
@@ -1143,12 +1108,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           {contact && <p className="mt-3 text-[10.5px] text-white/90">{contact}</p>}
         </header>
         <div className="space-y-6 p-10">
-          {(data.summary || data.careerObjective) && <section><SectionTitle accent={accent}>{labels.profile}</SectionTitle><p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.summary || data.careerObjective}</p></section>}
-          {experienceBlock()}
-          {educationBlock()}
-          {projectsBlock()}
-          <div className="grid grid-cols-2 gap-6">{skillsBlock()}{languagesBlock()}</div>
-          {referencesBlock()}
+          {renderOrdered({ ...stdNodes(), summary: (data.summary || data.careerObjective) && <section><SectionTitle accent={accent}>{labels.profile}</SectionTitle><p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.summary || data.careerObjective}</p></section> }, bdSeq)}
         </div>
       </div>
     );
@@ -1162,7 +1122,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
         {contact && <p className="mt-2 text-[11.5px] text-slate-500">{contact}</p>}
       </header>
       <div className="mt-6 space-y-6">
-        {order.map((id) => {
+        {fullOrder.map((id) => {
           if (hidden.has(id)) return null;
           if (id === "summary") return <div key={id}>{profileBlock(true)}</div>;
           if (id === "experience") return <div key={id}>{experienceBlock()}</div>;

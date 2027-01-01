@@ -752,6 +752,18 @@ export default function CVDocument({ data }: { data: CVData }) {
     });
   };
 
+  // BD templates: hidden always applies; order applies when changed from
+  // default, otherwise keep the official BD sequence.
+  const bdSeq = isDefaultOrder
+    ? ["summary", "bd", "education", "experience", "projects", "skills", "languages", "references", ...order.filter((id) => id.startsWith("custom:"))]
+    : order;
+  const renderOrdered = (nodes: Record<string, ReactNode>, seq: string[] = bdSeq): ReactNode[] =>
+    seq
+      .filter((id) => !hidden.has(id))
+      .map((id) => ({ id, node: id.startsWith("custom:") ? customBlock(id.slice("custom:".length)) : nodes[id] }))
+      .filter((x) => x.node)
+      .map(({ id, node }) => (isValidElement(node) ? cloneElement(node as ReactElement, { key: id } as never) : node));
+
   if (data.template === "modern") {
     const contacts = contactItems(data);
     return (
@@ -963,14 +975,14 @@ export default function CVDocument({ data }: { data: CVData }) {
             </View>
           </View>
 
-          {objective ? (
+          {renderOrdered({
+            summary: objective ? (
             <View style={{ marginTop: 14 }} wrap={objective.length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.careerObjective}</SectionTitle>
               <T roles={roles} st={{ ...serifBody, marginTop:6 }}>{objective}</T>
             </View>
-          ) : null}
-
-          {personalRows.length > 0 ? (
+            ) : null,
+            bd: personalRows.length > 0 ? (
             <View style={{ marginTop: 14 }} wrap={personalRows.length <= 12 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.personalDetails}</SectionTitle>
               <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
@@ -986,9 +998,8 @@ export default function CVDocument({ data }: { data: CVData }) {
                 ))}
               </View>
             </View>
-          ) : null}
-
-          {eduRows.length > 0 ? (
+            ) : null,
+            education: eduRows.length > 0 ? (
             <View style={{ marginTop: 14 }}>
             <View wrap={false}>
               <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
@@ -1045,26 +1056,23 @@ export default function CVDocument({ data }: { data: CVData }) {
             ))}
             
             </View>
-          ) : null}
-
-          <ExperienceBlock s={s} roles={roles} data={data} />
-          <ProjectsBlock s={s} roles={roles} data={data} />
-
-          {data.skills.length > 0 ? (
+            ) : null,
+            experience: <ExperienceBlock s={s} roles={roles} data={data} />,
+            projects: <ProjectsBlock s={s} roles={roles} data={data} />,
+            skills: data.skills.length > 0 ? (
             <View style={{ marginTop: 14 }} wrap={data.skills.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.skills}</SectionTitle>
               <T roles={roles} st={{ ...serifBody, marginTop:6 }}>{data.skills.join(" • ")}</T>
             </View>
-          ) : null}
-
-          {data.languages.length > 0 ? (
+            ) : null,
+            languages: data.languages.length > 0 ? (
             <View style={{ marginTop: 14 }} wrap={data.languages.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.languages}</SectionTitle>
               <T roles={roles} st={{ ...serifBody, marginTop:6 }}>{data.languages.join(" • ")}</T>
             </View>
-          ) : null}
-
-          <ReferencesBlock s={s} roles={roles} data={data} />
+            ) : null,
+            references: <ReferencesBlock s={s} roles={roles} data={data} />,
+          })}
 
           <View style={{ marginTop: 16 }} wrap={false}>
             <SectionTitle s={s} roles={roles}>{labels.declaration}</SectionTitle>
@@ -1117,14 +1125,14 @@ export default function CVDocument({ data }: { data: CVData }) {
 
           <View style={{ flexDirection:"row", paddingLeft:20, paddingRight:20, paddingTop:14 }}>
             <View style={{ flex:1, paddingRight:14 }}>
-              {objective ? (
+              {renderOrdered({
+                summary: objective ? (
                 <View wrap={objective.length <= 600 ? false : undefined}>
                   <SectionTitle s={s} roles={roles}>{labels.careerObjective}</SectionTitle>
                   <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{objective}</T>
                 </View>
-              ) : null}
-
-              {eduRows.length > 0 ? (
+                ) : null,
+                education: eduRows.length > 0 ? (
                 <View style={{ marginTop: 14 }}>
                 <View wrap={false}>
                   <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
@@ -1181,14 +1189,15 @@ export default function CVDocument({ data }: { data: CVData }) {
                 ))}
                 
                 </View>
-              ) : null}
-
-              <ExperienceBlock s={s} roles={roles} data={data} />
-              <ProjectsBlock s={s} roles={roles} data={data} />
+                ) : null,
+                experience: <ExperienceBlock s={s} roles={roles} data={data} />,
+                projects: <ProjectsBlock s={s} roles={roles} data={data} />,
+              }, bdSeq.filter((id) => ["summary", "education", "experience", "projects"].includes(id) || id.startsWith("custom:")))}
             </View>
 
             <View style={{ width: 152 }}>
-              {personalRows.length > 0 ? (
+              {renderOrdered({
+                bd: personalRows.length > 0 ? (
                 <View wrap={personalRows.length <= 12 ? false : undefined}>
                   <SectionTitle s={s} roles={roles}>{labels.personalDetails}</SectionTitle>
                   <View style={{ marginTop:6 }}>
@@ -1200,14 +1209,18 @@ export default function CVDocument({ data }: { data: CVData }) {
                     ))}
                   </View>
                 </View>
-              ) : null}
-              <View style={{ marginTop: 6 }}>
-                <SkillsBlock s={s} roles={roles} data={data} />
-              </View>
-              <View style={{ marginTop: 10 }}>
-                <LanguagesBlock s={s} roles={roles} data={data} />
-              </View>
-              {refs.length > 0 ? (
+                ) : null,
+                skills: (
+                  <View style={{ marginTop: 6 }}>
+                    <SkillsBlock s={s} roles={roles} data={data} />
+                  </View>
+                ),
+                languages: (
+                  <View style={{ marginTop: 10 }}>
+                    <LanguagesBlock s={s} roles={roles} data={data} />
+                  </View>
+                ),
+                references: refs.length > 0 ? (
                 <View style={{ marginTop: 10 }}>
                   <SectionTitle s={s} roles={roles}>{labels.references}</SectionTitle>
                   <View style={{ marginTop:5 }}>
@@ -1222,7 +1235,8 @@ export default function CVDocument({ data }: { data: CVData }) {
                     ))}
                   </View>
                 </View>
-              ) : null}
+                ) : null,
+              }, bdSeq.filter((id) => ["bd", "skills", "languages", "references"].includes(id)))}
             </View>
           </View>
 
@@ -1279,14 +1293,14 @@ export default function CVDocument({ data }: { data: CVData }) {
             {photo ? <PdfImage src={photo} style={{ width:72, height:72, borderWidth:0.5, borderColor:"#cbd5e1" }} cache /> : null}
           </View>
 
-          {objective ? (
+          {renderOrdered({
+            summary: objective ? (
             <View style={{ marginTop: 14 }} wrap={objective.length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.careerObjective}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{objective}</T>
             </View>
-          ) : null}
-
-          {personalRows.length > 0 ? (
+            ) : null,
+            bd: personalRows.length > 0 ? (
             <View style={{ marginTop: 14 }} wrap={personalRows.length <= 12 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.personalDetails}</SectionTitle>
               <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
@@ -1302,9 +1316,8 @@ export default function CVDocument({ data }: { data: CVData }) {
                 ))}
               </View>
             </View>
-          ) : null}
-
-          {eduRows.length > 0 ? (
+            ) : null,
+            education: eduRows.length > 0 ? (
             <View style={{ marginTop: 14 }}>
             <View wrap={false}>
               <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
@@ -1361,9 +1374,8 @@ export default function CVDocument({ data }: { data: CVData }) {
             ))}
             
             </View>
-          ) : null}
-
-          {expItems.length > 0 ? (
+            ) : null,
+            experience: expItems.length > 0 ? (
             <View style={{ marginTop: 14 }}>
             <View wrap={false}>
               <SectionTitle s={s} roles={roles}>{labels.experience}</SectionTitle>
@@ -1418,25 +1430,22 @@ export default function CVDocument({ data }: { data: CVData }) {
             ))}
             
             </View>
-          ) : null}
-
-          <ProjectsBlock s={s} roles={roles} data={data} />
-
-          {data.skills.length > 0 ? (
+            ) : null,
+            projects: <ProjectsBlock s={s} roles={roles} data={data} />,
+            skills: data.skills.length > 0 ? (
             <View style={{ marginTop: 14 }} wrap={data.skills.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.skills}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{data.skills.join(" • ")}</T>
             </View>
-          ) : null}
-
-          {data.languages.length > 0 ? (
+            ) : null,
+            languages: data.languages.length > 0 ? (
             <View style={{ marginTop: 14 }} wrap={data.languages.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.languages}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{data.languages.join(" • ")}</T>
             </View>
-          ) : null}
-
-          <ReferencesBlock s={s} roles={roles} data={data} />
+            ) : null,
+            references: <ReferencesBlock s={s} roles={roles} data={data} />,
+          })}
 
           <View style={{ marginTop: 16 }} wrap={false}>
             <SectionTitle s={s} roles={roles}>{labels.declaration}</SectionTitle>
