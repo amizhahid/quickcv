@@ -4,6 +4,7 @@ import { cacheLife } from "next/cache";
 import { CalendarClock, ExternalLink, Newspaper } from "lucide-react";
 import { getServerSupabase } from "@/lib/supabase";
 import type { Circular } from "@/lib/admin";
+import JobAlertForm from "@/components/JobAlertForm";
 
 export const metadata: Metadata = {
   title: "Bangladesh Job Circulars — BCS, Bank & Govt Jobs | QuickCV.cv",
@@ -126,6 +127,8 @@ export default async function CircularsPage() {
             })}
           </div>
         )}
+        <JobAlertForm />
+        <p className="mt-6 text-sm text-slate-600">Exam coming up? <Link href="/result-admit-card" className="font-semibold text-indigo-600">Admit card &amp; result official links</Link> · <Link href="/biodata" className="font-semibold text-indigo-600">Biodata maker</Link></p>
       </main>
     </div>
   );

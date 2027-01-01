@@ -2761,6 +2761,7 @@ export interface PhotoResizerStrings {
     passport: { label: string; hint: string };
     bcs: { label: string; hint: string };
     bank: { label: string; hint: string };
+    sigbank: { label: string; hint: string };
     custom: { label: string; hint: string };
   };
   cropHint: string;
@@ -2809,6 +2810,7 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
       passport: { label: "Passport", hint: "413×531 px" },
       bcs: { label: "BCS / Govt", hint: "300×300 px · ≤100 KB" },
       bank: { label: "Bank job", hint: "200×200 px · ≤50 KB" },
+      sigbank: { label: "Bank signature", hint: "200×80 px · ≤30 KB" },
       custom: { label: "Custom", hint: "Your size + KB limit" },
     },
     cropHint: "Drag the image to adjust the crop, or use the zoom slider.",
@@ -2865,6 +2867,7 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
       passport: { label: "Passaporte", hint: "413×531 px" },
       bcs: { label: "BCS / Governo", hint: "300×300 px · ≤100 KB" },
       bank: { label: "Emprego bancário", hint: "200×200 px · ≤50 KB" },
+      sigbank: { label: "Assinatura bancária", hint: "200×80 px · ≤30 KB" },
       custom: { label: "Personalizado", hint: "O seu tamanho + limite KB" },
     },
     cropHint: "Arraste a imagem para ajustar o recorte ou use o cursor de zoom.",
@@ -2921,6 +2924,7 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
       passport: { label: "Pasaporte", hint: "413×531 px" },
       bcs: { label: "BCS / Gobierno", hint: "300×300 px · ≤100 KB" },
       bank: { label: "Empleo bancario", hint: "200×200 px · ≤50 KB" },
+      sigbank: { label: "Firma bancaria", hint: "200×80 px · ≤30 KB" },
       custom: { label: "Personalizado", hint: "Tu tamaño + límite KB" },
     },
     cropHint: "Arrastra la imagen para ajustar el recorte o usa el control de zoom.",
@@ -2977,6 +2981,7 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
       passport: { label: "Passeport", hint: "413×531 px" },
       bcs: { label: "BCS / Gouvernement", hint: "300×300 px · ≤100 Ko" },
       bank: { label: "Emploi bancaire", hint: "200×200 px · ≤50 KB" },
+      sigbank: { label: "Signature bancaire", hint: "200×80 px · ≤30 KB" },
       custom: { label: "Personnalisé", hint: "Votre taille + limite Ko" },
     },
     cropHint: "Glissez l’image pour ajuster le recadrage ou utilisez le curseur de zoom.",
@@ -3033,6 +3038,7 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
       passport: { label: "পাসপোর্ট", hint: "413×531 px" },
       bcs: { label: "BCS / সরকারি", hint: "300×300 px · ≤100 KB" },
       bank: { label: "ব্যাংক জব", hint: "200×200 px · ≤50 KB" },
+      sigbank: { label: "ব্যাংক স্বাক্ষর", hint: "200×80 px · ≤30 KB" },
       custom: { label: "কাস্টম", hint: "নিজের সাইজ + KB সীমা" },
     },
     cropHint: "ছবিটি ড্র্যাগ করে ক্রপ ঠিক করুন, অথবা জুম স্লাইডার ব্যবহার করুন।",

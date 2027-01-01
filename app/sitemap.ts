@@ -48,6 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
+    { url: `${BASE}/biodata`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/result-admit-card`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/circulars`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/cv-score-checker`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/cover-letter-examples`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.8 },
