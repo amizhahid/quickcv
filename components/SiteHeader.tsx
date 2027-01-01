@@ -19,6 +19,8 @@ export default function SiteHeader({ active }: { active?: string }) {
     { href: "/examples", key: "examples", label: t.examples },
     { href: "/guides", key: "guides", label: t.guides },
     { href: "/ats", key: "ats", label: t.ats },
+    { href: "/photo-resizer", key: "photoResizer", label: t.photoResizer },
+    { href: "/cover-letter", key: "coverLetter", label: t.coverLetter },
     { href: "/pricing", key: "pricing", label: t.pricing },
     { href: "/#faq", key: "faq", label: t.faq },
   ];

@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${BASE}/ats`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/photo-resizer`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/cover-letter`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/pricing`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/privacy`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/terms`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },

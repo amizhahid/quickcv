@@ -1066,6 +1066,9 @@ export default function Builder() {
             )}
           </section>
 
+          <section className="rounded-2xl border border-indigo-200/70 bg-indigo-50/70 p-4 text-sm dark:border-indigo-500/30 dark:bg-indigo-950/30">
+            <Link href="/cover-letter" className="font-semibold text-indigo-700 hover:text-indigo-500 dark:text-indigo-200">{t.coverLetterCta}</Link>
+          </section>
         </div>
 
         {/* ---------- PREVIEW ---------- */}
