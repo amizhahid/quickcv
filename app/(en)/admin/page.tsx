@@ -254,7 +254,7 @@ export default function AdminPage() {
               </select>
             </div>
             <div>
-              <label className={labelCls}>Deadline</label>
+              <label className={labelCls}>Deadline *</label>
               <input type="date" className={inputCls} value={form.deadline ?? ""} onChange={(e) => setForm({ ...form, deadline: e.target.value || null })} />
             </div>
             <div>
