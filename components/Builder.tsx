@@ -6,13 +6,11 @@ import dynamic from "next/dynamic";
 import {
   Camera, Check, ChevronDown, ChevronUp, Download, Eraser, Eye, EyeOff, FileText, GripVertical, Link2, Plus, Save, Sparkles, Trash2, Upload, X,
 } from "lucide-react";
-import QRCode from "react-qr-code";
 import CVPreview from "@/components/CVPreview";
 import SiteHeader from "@/components/SiteHeader";
-import QrCard from "@/components/QrCard";
 import { useUser } from "@/components/useUser";
 import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/cloud-cvs";
-import { isSupabaseConfigured } from "@/lib/supabase";
+import { isSupabaseConfigured } from "@/lib/supabase-config";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
 import { getJobPackSample } from "@/lib/job-packs";
@@ -30,6 +28,9 @@ import {
 } from "@/lib/cv";
 
 const CvImportDialog = dynamic(() => import("@/components/CvImportDialog"), { ssr: false });
+// QR only appears after saving/sharing — keep react-qr-code out of initial bundle.
+const QRCode = dynamic(() => import("react-qr-code"), { ssr: false });
+const QrCard = dynamic(() => import("@/components/QrCard"), { ssr: false });
 
 const GUEST_STORAGE_KEY = "quickcv:guest-draft:v2";
 const LEGACY_STORAGE_KEY = "quickcv-draft-v1";

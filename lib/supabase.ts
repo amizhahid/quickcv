@@ -3,8 +3,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-/** True once the owner has created the Supabase project and set env vars. */
-export const isSupabaseConfigured = Boolean(url && anonKey);
+import { isSupabaseConfigured } from "@/lib/supabase-config";
+export { isSupabaseConfigured };
 
 /**
  * Browser Supabase client (anon key is safe to expose — Row Level Security

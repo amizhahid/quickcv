@@ -9,11 +9,16 @@ import type { UiLang } from "@/lib/i18n";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
+// Mono/Bengali/serif are not preloaded: they load on demand via CSS only
+// when actually used, saving ~300KB of font preload on Latin pages.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });
 
 const bengali = Noto_Sans_Bengali({
@@ -21,6 +26,7 @@ const bengali = Noto_Sans_Bengali({
   subsets: ["bengali"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  preload: false,
 });
 
 const bengaliSerif = Noto_Serif_Bengali({
@@ -28,6 +34,7 @@ const bengaliSerif = Noto_Serif_Bengali({
   subsets: ["bengali"],
   weight: ["400", "700"],
   display: "swap",
+  preload: false,
 });
 
 export default function RootShell({

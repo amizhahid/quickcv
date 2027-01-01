@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check,Copy,ExternalLink,Eye,Files,FileText,Globe,Loader2,Lock,Pencil,Tag,Trash2 } from "lucide-react";
 import { useUser } from "@/components/useUser";
 import { deleteCV,getCVBySlug,listUserCVs,saveCVToCloud,setCVVisibility,slugify,updateCVMetadata,type SavedCVRow } from "@/lib/cloud-cvs";
-import { isSupabaseConfigured } from "@/lib/supabase";
+import { isSupabaseConfigured } from "@/lib/supabase-config";
 import { useLanguage } from "@/components/LanguageProvider";
 import { DASHBOARD_STRINGS, TEMPLATE_PAGE_STRINGS } from "@/lib/i18n";
 export default function DashboardPage(){

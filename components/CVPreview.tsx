@@ -1024,7 +1024,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
       <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <header className="px-10 py-8 text-white [print-color-adjust:exact]" style={{ backgroundColor: "#1f2937", borderBottom: `4px solid ${accent}` }}>
           <div className="flex items-center gap-5">
-            {photo && <img src={photo} alt="" className="h-20 w-20 rounded-full border-2 border-white/30 object-cover" />}
+            {photo && <img src={photo} alt="" width={80} height={80} decoding="async" className="h-20 w-20 rounded-full border-2 border-white/30 object-cover" />}
             <div>
               <p className="text-[28px] font-bold leading-tight">{name}</p>
               {data.title && <p className="mt-1 text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: accent }}>{data.title}</p>}
@@ -1043,7 +1043,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
     return (
       <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle, fontFamily: '"Noto Serif Bengali", Georgia, "Times New Roman", serif' }}>
         <header className="border-b border-slate-300 pb-5 text-center">
-          {photo && <img src={photo} alt="" className="mx-auto mb-3 h-20 w-20 rounded-full object-cover" />}
+          {photo && <img src={photo} alt="" width={80} height={80} decoding="async" className="mx-auto mb-3 h-20 w-20 rounded-full object-cover" />}
           <p className="text-[28px] font-bold leading-tight text-slate-900">{name}</p>
           {data.title && <p className="mt-2 text-[12px] uppercase tracking-[0.2em] text-slate-600">{data.title}</p>}
           {contact && <p className="mt-2 text-[11px] text-slate-500">{contact}</p>}
@@ -1083,7 +1083,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
               {data.title && <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.14em]" style={{ color: accent }}>{data.title}</p>}
               {contact && <p className="mt-2 text-[11px] text-slate-600">{contact}</p>}
             </div>
-            {photo && <img src={photo} alt="" className="h-24 w-20 rounded object-cover border border-slate-200" />}
+            {photo && <img src={photo} alt="" width={80} height={96} decoding="async" className="h-24 w-20 rounded object-cover border border-slate-200" />}
           </div>
         </header>
         <div className="mt-5 space-y-5">
@@ -1103,7 +1103,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
               <p className="text-[26px] font-bold leading-tight">{name}</p>
               {data.title && <p className="mt-1 text-[12px] uppercase tracking-[0.16em] text-white/90">{data.title}</p>}
             </div>
-            {photo && <img src={photo} alt="" className="h-20 w-20 rounded-md border-2 border-white/30 object-cover bg-white" />}
+            {photo && <img src={photo} alt="" width={80} height={80} decoding="async" className="h-20 w-20 rounded-md border-2 border-white/30 object-cover bg-white" />}
           </div>
           {contact && <p className="mt-3 text-[10.5px] text-white/90">{contact}</p>}
         </header>

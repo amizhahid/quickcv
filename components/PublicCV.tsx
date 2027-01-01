@@ -8,9 +8,10 @@ import ThemeToggle from "@/components/ThemeToggle";
 import CVPreview from "@/components/CVPreview";
 import Logo from "@/components/Logo";
 import { getCVBySlug, incrementCVViews, type SavedCVRow } from "@/lib/cloud-cvs";
-import QrCard from "@/components/QrCard";
+import dynamic from "next/dynamic";
+const QrCard = dynamic(() => import("@/components/QrCard"), { ssr: false });
 import { sanitizeCVData, type CVData } from "@/lib/cv";
-import { isSupabaseConfigured } from "@/lib/supabase";
+import { isSupabaseConfigured } from "@/lib/supabase-config";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 import { useLanguage } from "@/components/LanguageProvider";
 
