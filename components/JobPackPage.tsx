@@ -36,8 +36,8 @@ export default function JobPackPage({ slug }: { slug: string }) {
   const t = JOB_PACK_STRINGS[lang];
   const copy = getJobPackCopy(pack, lang);
   const jsonLd = jobPackJsonLd(slug);
-  const exampleCard = EXAMPLE_CARD_STRINGS[lang][pack.exampleSlug as keyof typeof EXAMPLE_CARD_STRINGS.en];
-  const guideCard = GUIDE_CARD_STRINGS[lang][pack.guideSlug as keyof typeof GUIDE_CARD_STRINGS.en];
+  const exampleCard = (EXAMPLE_CARD_STRINGS as any)[lang]?.[pack.exampleSlug] as {title:string;description:string}|undefined;
+  const guideCard = (GUIDE_CARD_STRINGS as any)[lang]?.[pack.guideSlug] as {title:string;description:string}|undefined;
   const builderHref = localizedHref(`/builder?job=${pack.slug}`);
 
   async function handleCopy(key: string, text: string) {
@@ -126,11 +126,11 @@ export default function JobPackPage({ slug }: { slug: string }) {
         <section className="mt-12 grid gap-4 sm:grid-cols-2">
           <Link href={localizedHref(`/examples/${pack.exampleSlug}`)} className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
             <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600">{t.relatedExample}</span>
-            <span className="mt-1 block font-bold text-slate-900 group-hover:text-indigo-700">{exampleCard.title}</span>
+            <span className="mt-1 block font-bold text-slate-900 group-hover:text-indigo-700">{exampleCard?.title ?? pack.exampleSlug}</span>
           </Link>
           <Link href={localizedHref(`/guides/${pack.guideSlug}`)} className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
             <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600">{t.relatedGuide}</span>
-            <span className="mt-1 block font-bold text-slate-900 group-hover:text-indigo-700">{guideCard.title}</span>
+            <span className="mt-1 block font-bold text-slate-900 group-hover:text-indigo-700">{guideCard?.title ?? pack.guideSlug}</span>
           </Link>
         </section>
 
