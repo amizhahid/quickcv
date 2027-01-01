@@ -40,6 +40,7 @@ export interface UiStrings {
   downloadWord: string;
   preparingWord: string;
   photoResizerLink: string;
+  coverLetterCta: string;
   complete: string;
   templateColour: string;
   templatesIntl: string;
@@ -136,6 +137,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     downloadWord: "Word",
     preparingWord: "Preparing Word…",
     photoResizerLink: "Need a passport-size photo? Open Photo Resizer →",
+    coverLetterCta: "Need a cover letter? Open Cover Letter Maker →",
     complete: "complete",
     templateColour: "Template & colour",
     templatesIntl: "International",
@@ -222,6 +224,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     downloadWord: "Word",
     preparingWord: "A preparar Word…",
     photoResizerLink: "Precisa de uma fotografia tipo passe? Abra o Photo Resizer →",
+    coverLetterCta: "Precisa de uma carta de apresentação? Abrir o Criador de Cartas →",
     complete: "concluído",
     templateColour: "Modelo e cor",
     templatesIntl: "Internacional",
@@ -308,6 +311,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     downloadWord: "Word",
     preparingWord: "Preparando Word…",
     photoResizerLink: "¿Necesitas una foto tamaño carné? Abre Photo Resizer →",
+    coverLetterCta: "¿Necesitas una carta de presentación? Abrir el Creador de Cartas →",
     complete: "completo",
     templateColour: "Plantilla y color",
     templatesIntl: "Internacional",
@@ -394,6 +398,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     downloadWord: "Word",
     preparingWord: "Préparation du Word…",
     photoResizerLink: "Besoin d’une photo d’identité ? Ouvrir Photo Resizer →",
+    coverLetterCta: "Besoin d’une lettre de motivation ? Ouvrir le créateur de lettres →",
     complete: "terminé",
     templateColour: "Modèle et couleur",
     templatesIntl: "International",
@@ -480,6 +485,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     downloadWord: "Word",
     preparingWord: "Word তৈরি হচ্ছে…",
     photoResizerLink: "পাসপোর্ট সাইজের ছবি দরকার? Photo Resizer খুলুন →",
+    coverLetterCta: "কভার লেটার দরকার? Cover Letter Maker খুলুন →",
     complete: "সম্পূর্ণ",
     templateColour: "টেমপ্লেট ও রঙ",
     templatesIntl: "আন্তর্জাতিক",
@@ -1816,6 +1822,8 @@ export const SITE_CHROME_STRINGS = {
     "examples": "CV examples by job",
     "guides": "CV guides",
     "ats": "ATS Checker",
+    "photoResizer": "Photo Resizer",
+    "coverLetter": "Cover Letter",
     "pricing": "Pricing",
     "faq": "FAQ",
     "create": "Create my CV",
@@ -1840,6 +1848,8 @@ export const SITE_CHROME_STRINGS = {
     "examples": "Exemplos de CV por profissão",
     "guides": "Guias de CV",
     "ats": "Verificador ATS",
+    "photoResizer": "Redimensionar Foto",
+    "coverLetter": "Carta de Apresentação",
     "pricing": "Preços",
     "faq": "Perguntas frequentes",
     "create": "Criar o meu CV",
@@ -1864,6 +1874,8 @@ export const SITE_CHROME_STRINGS = {
     "examples": "Ejemplos de CV por profesión",
     "guides": "Guías de CV",
     "ats": "Comprobador ATS",
+    "photoResizer": "Redimensionar Foto",
+    "coverLetter": "Carta de Presentación",
     "pricing": "Precios",
     "faq": "Preguntas frecuentes",
     "create": "Crear mi CV",
@@ -1888,6 +1900,8 @@ export const SITE_CHROME_STRINGS = {
     "examples": "Exemples de CV par métier",
     "guides": "Guides CV",
     "ats": "Vérificateur ATS",
+    "photoResizer": "Redimensionner une Photo",
+    "coverLetter": "Lettre de Motivation",
     "pricing": "Tarifs",
     "faq": "FAQ",
     "create": "Créer mon CV",
@@ -1912,6 +1926,8 @@ export const SITE_CHROME_STRINGS = {
     "examples": "পেশাভিত্তিক CV উদাহরণ",
     "guides": "CV গাইড",
     "ats": "ATS যাচাই",
+    "photoResizer": "ফটো রিসাইজার",
+    "coverLetter": "কভার লেটার",
     "pricing": "মূল্য",
     "faq": "সাধারণ প্রশ্ন",
     "create": "আমার CV তৈরি করুন",
@@ -2289,6 +2305,289 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
     ctaTitle: "এর সাথে একটি CV দরকার?",
     ctaBody: "QuickCV-তে ফ্রি CV বানান, রিসাইজ করা ছবি বসান এবং পরিষ্কার PDF বা Word ডাউনলোড করুন।",
     ctaButton: "আমার ফ্রি CV তৈরি করুন",
+  },
+};
+
+export interface CoverLetterStrings {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  autosave: string;
+  letterLanguage: string;
+  english: string;
+  bangla: string;
+  templateLabel: string;
+  templates: {
+    general: { label: string; hint: string };
+    bank: { label: string; hint: string };
+    fresher: { label: string; hint: string };
+  };
+  fromCvNote: string;
+  contact: string;
+  contactHint: string;
+  recipientName: string;
+  company: string;
+  address: string;
+  jobTitle: string;
+  date: string;
+  greeting: string;
+  body: string;
+  closing: string;
+  signatureName: string;
+  accent: string;
+  livePreview: string;
+  downloadPdf: string;
+  preparingPdf: string;
+  downloadWord: string;
+  preparingWord: string;
+  pdfReady: string;
+  pdfError: string;
+  howTitle: string;
+  howSteps: [string, string][];
+  faqTitle: string;
+  faqs: [string, string][];
+}
+
+export const COVER_LETTER_STRINGS: Record<UiLang, CoverLetterStrings> = {
+  en: {
+    eyebrow: "Free tool · no signup",
+    title: "Cover Letter Maker",
+    intro: "Write a clear, professional cover letter in minutes. Pick a ready template for general, bank/government or fresher applications, fill the fields and download a clean A4 PDF or Word file.",
+    autosave: "Your draft auto-saves in this browser.",
+    letterLanguage: "Letter language",
+    english: "English",
+    bangla: "বাংলা",
+    templateLabel: "Ready template",
+    templates: {
+      general: { label: "General", hint: "Any private-sector job" },
+      bank: { label: "Bank / Govt", hint: "Formal bank, government or NGO application" },
+      fresher: { label: "Fresher", hint: "Recent graduate with little experience" },
+    },
+    fromCvNote: "Name and contact are prefilled from your CV draft when available.",
+    contact: "Your contact lines",
+    contactHint: "Email, phone, location — one per line.",
+    recipientName: "Recipient name",
+    company: "Company / organization",
+    address: "Recipient address",
+    jobTitle: "Job title / position",
+    date: "Date",
+    greeting: "Greeting",
+    body: "Letter body",
+    closing: "Closing",
+    signatureName: "Signature name",
+    accent: "Accent colour",
+    livePreview: "Live preview — A4",
+    downloadPdf: "Download PDF",
+    preparingPdf: "Preparing PDF…",
+    downloadWord: "Word",
+    preparingWord: "Preparing Word…",
+    pdfReady: "PDF downloads as a clean A4 file.",
+    pdfError: "Could not generate the PDF — please try again.",
+    howTitle: "How it works",
+    howSteps: [
+      ["1. Pick a template", "Choose General, Bank / Govt or Fresher and the letter language (English or Bangla). The body fills with ready text using your fields."],
+      ["2. Fill the details", "Add recipient, company, job title and date. Your name and contact are reused from your CV draft if present. Edit any paragraph freely."],
+      ["3. Download", "Save a selectable A4 PDF (Bengali fonts embedded for Bangla) or an editable Word .docx file."],
+    ],
+    faqTitle: "FAQ",
+    faqs: [
+      ["Is the cover letter free?", "Yes — free to write, preview and download as PDF or Word, with no signup and no watermark."],
+      ["Does it support Bangla?", "Yes. Choose বাংলা as the letter language for Bangla templates and headings, and the PDF embeds Bengali fonts."],
+      ["Will it match my CV?", "Your name and contact details are prefilled from your saved CV draft in this browser. You can edit them here without changing your CV."],
+      ["Can I edit the template text?", "Yes — every field, including the body, is editable. Templates are a starting point filled with your details."],
+    ],
+  },
+  pt: {
+    eyebrow: "Ferramenta gratuita · sem registo",
+    title: "Cover Letter Maker",
+    intro: "Escreva uma carta de apresentação clara e profissional em minutos. Escolha um modelo pronto para candidaturas gerais, bancárias/governamentais ou de recém-licenciado, preencha os campos e descarregue um PDF A4 ou Word limpo.",
+    autosave: "O seu rascunho é guardado automaticamente neste navegador.",
+    letterLanguage: "Idioma da carta",
+    english: "English",
+    bangla: "বাংলা",
+    templateLabel: "Modelo pronto",
+    templates: {
+      general: { label: "Geral", hint: "Qualquer emprego no setor privado" },
+      bank: { label: "Banco / Governo", hint: "Candidatura formal a banco, governo ou ONG" },
+      fresher: { label: "Recém-licenciado", hint: "Recém-formado com pouca experiência" },
+    },
+    fromCvNote: "O nome e o contacto são pré-preenchidos a partir do seu rascunho de CV, se existir.",
+    contact: "As suas linhas de contacto",
+    contactHint: "E-mail, telefone, localização — uma por linha.",
+    recipientName: "Nome do destinatário",
+    company: "Empresa / organização",
+    address: "Morada do destinatário",
+    jobTitle: "Cargo / função",
+    date: "Data",
+    greeting: "Saudação",
+    body: "Corpo da carta",
+    closing: "Despedida",
+    signatureName: "Nome da assinatura",
+    accent: "Cor de destaque",
+    livePreview: "Pré-visualização — A4",
+    downloadPdf: "Descarregar PDF",
+    preparingPdf: "A preparar PDF…",
+    downloadWord: "Word",
+    preparingWord: "A preparar Word…",
+    pdfReady: "O PDF é descarregado num ficheiro A4 limpo.",
+    pdfError: "Não foi possível gerar o PDF — tente novamente.",
+    howTitle: "Como funciona",
+    howSteps: [
+      ["1. Escolha um modelo", "Escolha Geral, Banco / Governo ou Recém-licenciado e o idioma da carta (inglês ou bengali). O corpo é preenchido com texto pronto usando os seus campos."],
+      ["2. Preencha os dados", "Adicione destinatário, empresa, cargo e data. O seu nome e contacto são reutilizados do rascunho de CV, se existir. Edite qualquer parágrafo."],
+      ["3. Descarregue", "Guarde um PDF A4 selecionável (fontes bengalis incorporadas em bengali) ou um ficheiro Word .docx editável."],
+    ],
+    faqTitle: "Perguntas frequentes",
+    faqs: [
+      ["A carta de apresentação é gratuita?", "Sim — gratuita para escrever, pré-visualizar e descarregar em PDF ou Word, sem registo nem marca de água."],
+      ["Suporta bengali?", "Sim. Escolha বাংলা como idioma da carta para modelos e títulos em bengali; o PDF incorpora fontes bengalis."],
+      ["Vai combinar com o meu CV?", "O nome e os contactos são pré-preenchidos a partir do rascunho de CV guardado neste navegador. Pode editá-los aqui sem alterar o CV."],
+      ["Posso editar o texto do modelo?", "Sim — todos os campos, incluindo o corpo, são editáveis. Os modelos são um ponto de partida preenchido com os seus dados."],
+    ],
+  },
+  es: {
+    eyebrow: "Herramienta gratis · sin registro",
+    title: "Cover Letter Maker",
+    intro: "Escribe una carta de presentación clara y profesional en minutos. Elige una plantilla lista para solicitudes generales, de banca/gobierno o de recién graduado, completa los campos y descarga un PDF A4 o Word limpio.",
+    autosave: "Tu borrador se guarda automáticamente en este navegador.",
+    letterLanguage: "Idioma de la carta",
+    english: "English",
+    bangla: "বাংলা",
+    templateLabel: "Plantilla lista",
+    templates: {
+      general: { label: "General", hint: "Cualquier empleo privado" },
+      bank: { label: "Banca / Gobierno", hint: "Solicitud formal a banca, gobierno u ONG" },
+      fresher: { label: "Recién graduado", hint: "Recién titulado con poca experiencia" },
+    },
+    fromCvNote: "El nombre y el contacto se rellenan desde tu borrador de CV si existe.",
+    contact: "Tus líneas de contacto",
+    contactHint: "Correo, teléfono, ubicación — una por línea.",
+    recipientName: "Nombre del destinatario",
+    company: "Empresa / organización",
+    address: "Dirección del destinatario",
+    jobTitle: "Puesto / cargo",
+    date: "Fecha",
+    greeting: "Saludo",
+    body: "Cuerpo de la carta",
+    closing: "Despedida",
+    signatureName: "Nombre de la firma",
+    accent: "Color de acento",
+    livePreview: "Vista previa — A4",
+    downloadPdf: "Descargar PDF",
+    preparingPdf: "Preparando PDF…",
+    downloadWord: "Word",
+    preparingWord: "Preparando Word…",
+    pdfReady: "El PDF se descarga como un archivo A4 limpio.",
+    pdfError: "No se pudo generar el PDF; inténtalo de nuevo.",
+    howTitle: "Cómo funciona",
+    howSteps: [
+      ["1. Elige una plantilla", "Elige General, Banca / Gobierno o Recién graduado y el idioma de la carta (inglés o bengalí). El cuerpo se rellena con texto listo usando tus campos."],
+      ["2. Completa los datos", "Añade destinatario, empresa, puesto y fecha. Tu nombre y contacto se reutilizan del borrador de CV si existe. Edita cualquier párrafo."],
+      ["3. Descarga", "Guarda un PDF A4 seleccionable (fuentes bengalíes incrustadas en bengalí) o un archivo Word .docx editable."],
+    ],
+    faqTitle: "Preguntas frecuentes",
+    faqs: [
+      ["¿La carta de presentación es gratis?", "Sí: gratis para escribir, previsualizar y descargar en PDF o Word, sin registro ni marca de agua."],
+      ["¿Admite bengalí?", "Sí. Elige বাংলা como idioma de la carta para plantillas y títulos en bengalí; el PDF incrusta fuentes bengalíes."],
+      ["¿Coincidirá con mi CV?", "El nombre y los datos de contacto se rellenan desde tu borrador de CV guardado en este navegador. Puedes editarlos aquí sin cambiar tu CV."],
+      ["¿Puedo editar el texto de la plantilla?", "Sí: todos los campos, incluido el cuerpo, son editables. Las plantillas son un punto de partida rellenado con tus datos."],
+    ],
+  },
+  fr: {
+    eyebrow: "Outil gratuit · sans inscription",
+    title: "Cover Letter Maker",
+    intro: "Rédigez une lettre de motivation claire et professionnelle en quelques minutes. Choisissez un modèle prêt pour une candidature générale, banque/administration ou débutant, remplissez les champs et téléchargez un PDF A4 ou Word propre.",
+    autosave: "Votre brouillon est enregistré automatiquement dans ce navigateur.",
+    letterLanguage: "Langue de la lettre",
+    english: "English",
+    bangla: "বাংলা",
+    templateLabel: "Modèle prêt",
+    templates: {
+      general: { label: "Général", hint: "Tout emploi du secteur privé" },
+      bank: { label: "Banque / Administration", hint: "Candidature formelle banque, administration ou ONG" },
+      fresher: { label: "Débutant", hint: "Jeune diplômé avec peu d’expérience" },
+    },
+    fromCvNote: "Le nom et les coordonnées sont préremplis depuis votre brouillon de CV s’il existe.",
+    contact: "Vos coordonnées",
+    contactHint: "E-mail, téléphone, localisation — une par ligne.",
+    recipientName: "Nom du destinataire",
+    company: "Entreprise / organisme",
+    address: "Adresse du destinataire",
+    jobTitle: "Poste / fonction",
+    date: "Date",
+    greeting: "Formule d’appel",
+    body: "Corps de la lettre",
+    closing: "Formule de politesse",
+    signatureName: "Nom de la signature",
+    accent: "Couleur d’accent",
+    livePreview: "Aperçu en direct — A4",
+    downloadPdf: "Télécharger le PDF",
+    preparingPdf: "Préparation du PDF…",
+    downloadWord: "Word",
+    preparingWord: "Préparation du Word…",
+    pdfReady: "Le PDF est téléchargé dans un fichier A4 propre.",
+    pdfError: "Impossible de générer le PDF — veuillez réessayer.",
+    howTitle: "Comment ça marche",
+    howSteps: [
+      ["1. Choisissez un modèle", "Choisissez Général, Banque / Administration ou Débutant et la langue de la lettre (anglais ou bengali). Le corps se remplit avec le texte prêt à l’emploi et vos champs."],
+      ["2. Remplissez les détails", "Ajoutez destinataire, entreprise, poste et date. Votre nom et vos coordonnées sont repris du brouillon de CV s’il existe. Modifiez librement chaque paragraphe."],
+      ["3. Téléchargez", "Enregistrez un PDF A4 sélectionnable (polices bengalies intégrées en bengali) ou un fichier Word .docx modifiable."],
+    ],
+    faqTitle: "FAQ",
+    faqs: [
+      ["La lettre de motivation est-elle gratuite ?", "Oui — gratuite pour rédiger, prévisualiser et télécharger en PDF ou Word, sans inscription ni filigrane."],
+      ["Prend-elle en charge le bengali ?", "Oui. Choisissez বাংলা comme langue de la lettre pour les modèles et titres en bengali ; le PDF intègre les polices bengalies."],
+      ["Correspondra-t-elle à mon CV ?", "Le nom et les coordonnées sont préremplis depuis votre brouillon de CV enregistré dans ce navigateur. Vous pouvez les modifier ici sans changer votre CV."],
+      ["Puis-je modifier le texte du modèle ?", "Oui — tous les champs, y compris le corps, sont modifiables. Les modèles sont un point de départ rempli avec vos informations."],
+    ],
+  },
+  bn: {
+    eyebrow: "ফ্রি টুল · সাইন-আপ ছাড়া",
+    title: "Cover Letter Maker",
+    intro: "কয়েক মিনিটেই একটি পরিষ্কার ও পেশাদার কভার লেটার লিখুন। সাধারণ, ব্যাংক/সরকারি বা ফ্রেশার আবেদনের জন্য প্রস্তুত টেমপ্লেট বেছে নিন, ঘরগুলো পূরণ করুন এবং পরিষ্কার A4 PDF বা Word ফাইল ডাউনলোড করুন।",
+    autosave: "আপনার খসড়া এই ব্রাউজারে স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।",
+    letterLanguage: "চিঠির ভাষা",
+    english: "English",
+    bangla: "বাংলা",
+    templateLabel: "প্রস্তুত টেমপ্লেট",
+    templates: {
+      general: { label: "সাধারণ", hint: "যেকোনো বেসরকারি চাকরি" },
+      bank: { label: "ব্যাংক / সরকারি", hint: "ব্যাংক, সরকারি বা এনজিওর আনুষ্ঠানিক আবেদন" },
+      fresher: { label: "ফ্রেশার", hint: "সদ্য স্নাতক, অভিজ্ঞতা কম" },
+    },
+    fromCvNote: "সিভি খসড়া থাকলে সেখান থেকে নাম ও যোগাযোগ স্বয়ংক্রিয়ভাবে বসে যাবে।",
+    contact: "আপনার যোগাযোগ",
+    contactHint: "ইমেইল, ফোন, ঠিকানা — প্রতি লাইনে একটি।",
+    recipientName: "প্রাপকের নাম",
+    company: "প্রতিষ্ঠান / কোম্পানি",
+    address: "প্রাপকের ঠিকানা",
+    jobTitle: "পদবি / পদ",
+    date: "তারিখ",
+    greeting: "সম্বোধন",
+    body: "চিঠির মূল অংশ",
+    closing: "সমাপ্তি",
+    signatureName: "স্বাক্ষরের নাম",
+    accent: "অ্যাকসেন্ট রং",
+    livePreview: "লাইভ প্রিভিউ — A4",
+    downloadPdf: "PDF ডাউনলোড",
+    preparingPdf: "PDF তৈরি হচ্ছে…",
+    downloadWord: "Word",
+    preparingWord: "Word তৈরি হচ্ছে…",
+    pdfReady: "PDF পরিষ্কার A4 ফাইল হিসেবে ডাউনলোড হবে।",
+    pdfError: "PDF তৈরি করা যায়নি—আবার চেষ্টা করুন।",
+    howTitle: "কীভাবে কাজ করে",
+    howSteps: [
+      ["1. টেমপ্লেট বেছে নিন", "সাধারণ, ব্যাংক / সরকারি বা ফ্রেশার এবং চিঠির ভাষা (ইংরেজি বা বাংলা) বেছে নিন। ঘরগুলোর তথ্য দিয়ে মূল অংশ প্রস্তুত লেখায় ভরে যাবে।"],
+      ["2. তথ্য দিন", "প্রাপক, প্রতিষ্ঠান, পদ ও তারিখ যোগ করুন। সিভি খসড়া থাকলে নাম ও যোগাযোগ সেখান থেকে নেওয়া হবে। যেকোনো অনুচ্ছেদ সম্পাদনা করুন।"],
+      ["3. ডাউনলোড করুন", "নির্বাচনযোগ্য A4 PDF (বাংলার জন্য এমবেডেড বাংলা ফন্ট) বা সম্পাদনাযোগ্য Word .docx ফাইল সংরক্ষণ করুন।"],
+    ],
+    faqTitle: "সাধারণ প্রশ্ন",
+    faqs: [
+      ["কভার লেটার কি ফ্রি?", "হ্যাঁ — লেখা, প্রিভিউ ও PDF বা Word ডাউনলোড সম্পূর্ণ ফ্রি; সাইন-আপ বা ওয়াটারমার্ক নেই।"],
+      ["বাংলা কি সমর্থিত?", "হ্যাঁ। চিঠির ভাষা বাংলা বেছে নিলে বাংলা টেমপ্লেট ও শিরোনাম ব্যবহার হয় এবং PDF-এ বাংলা ফন্ট এমবেড হয়।"],
+      ["এটি কি আমার সিভির সঙ্গে মিলবে?", "এই ব্রাউজারে সংরক্ষিত সিভি খসড়া থেকে নাম ও যোগাযোগ স্বয়ংক্রিয়ভাবে বসে। এখানে বদলালে সিভি বদলাবে না।"],
+      ["টেমপ্লেটের লেখা সম্পাদনা করা যাবে?", "হ্যাঁ — মূল অংশসহ সব ঘর সম্পাদনাযোগ্য। টেমপ্লেট শুধু আপনার তথ্য দিয়ে ভরা একটি শুরুর বিন্দু।"],
+    ],
   },
 };
 
