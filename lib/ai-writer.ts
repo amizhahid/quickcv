@@ -12,7 +12,11 @@ export type AiWriteRequest = {
 };
 
 const DEFAULT_BASE_URL = "https://api.groq.com/openai/v1";
-const DEFAULT_MODEL = "openai/gpt-oss-120b";
+const DEFAULT_MODELS = [
+  "openai/gpt-oss-120b",
+  "qwen/qwen3.8-27b",
+  "openai/gpt-oss-20b",
+] as const;
 const MAX_TEXT = 4000;
 const MAX_TITLE = 120;
 const MAX_ROLE = 120;
@@ -25,10 +29,11 @@ export function isAiConfigured(): boolean {
 }
 
 export function getAiConfig() {
+  const explicitModel = process.env.AI_MODEL?.trim();
   return {
     apiKey: process.env.AI_API_KEY?.trim() || "",
     baseUrl: (process.env.AI_BASE_URL?.trim() || DEFAULT_BASE_URL).replace(/\/$/, ""),
-    model: process.env.AI_MODEL?.trim() || DEFAULT_MODEL,
+    models: explicitModel ? [explicitModel] : [...DEFAULT_MODELS],
   };
 }
 
@@ -130,43 +135,54 @@ function buildPrompt(req: AiWriteRequest): { system: string; user: string } {
 }
 
 export async function generateAiText(req: AiWriteRequest): Promise<string> {
-  const { apiKey, baseUrl, model } = getAiConfig();
+  const { apiKey, baseUrl, models } = getAiConfig();
   if (!apiKey) throw new Error("AI_NOT_CONFIGURED");
 
   const { system, user } = buildPrompt(req);
-  const response = await fetch(`${baseUrl}/chat/completions`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model,
-      temperature: 0.4,
-      max_tokens: req.mode === "improve_experience" ? 350 : 220,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-    }),
-    cache: "no-store",
-    signal: AbortSignal.timeout(20_000),
-  });
+  let lastError: (Error & { status?: number; detail?: string }) | null = null;
 
-  if (!response.ok) {
-    let detail = "";
-    try { detail = (await response.text()).slice(0, 300); } catch { /* ignore */ }
-    const err = new Error(`AI_PROVIDER_${response.status}${detail ? `:${detail}` : ""}`) as Error & { status?: number; detail?: string };
-    err.status = response.status;
-    err.detail = detail;
-    throw err;
+  for (let i = 0; i < models.length; i++) {
+    const model = models[i];
+    const response = await fetch(`${baseUrl}/chat/completions`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.4,
+        max_tokens: req.mode === "improve_experience" ? 350 : 220,
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: user },
+        ],
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(20_000),
+    });
+
+    if (!response.ok) {
+      let detail = "";
+      try { detail = (await response.text()).slice(0, 300); } catch { /* ignore */ }
+      const err = new Error(`AI_PROVIDER_${response.status}${detail ? `:${detail}` : ""}`) as Error & { status?: number; detail?: string };
+      err.status = response.status;
+      err.detail = detail;
+      lastError = err;
+      const canRotate = i < models.length - 1 && (response.status === 429 || response.status === 404);
+      console.error("[ai-writer] provider request failed", { status: response.status, model, willTryNext: canRotate });
+      if (canRotate) continue;
+      throw err;
+    }
+
+    const payload = (await response.json()) as {
+      choices?: Array<{ message?: { content?: string | null } }>;
+    };
+    const text = payload?.choices?.[0]?.message?.content?.trim() || "";
+    if (!text) throw new Error("AI_EMPTY");
+    // Guard against accidental fences/preamble
+    return text.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim().slice(0, MAX_TEXT);
   }
 
-  const payload = (await response.json()) as {
-    choices?: Array<{ message?: { content?: string | null } }>;
-  };
-  const text = payload?.choices?.[0]?.message?.content?.trim() || "";
-  if (!text) throw new Error("AI_EMPTY");
-  // Guard against accidental fences/preamble
-  return text.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim().slice(0, MAX_TEXT);
+  throw lastError || new Error("AI_PROVIDER_EXHAUSTED");
 }

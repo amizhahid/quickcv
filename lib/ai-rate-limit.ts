@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 
 const DAY_TTL_SECONDS = 172800; // 48h, covers UTC day boundary
 const DEFAULT_IP_LIMIT = 10;
-const DEFAULT_GLOBAL_LIMIT = 200;
+const DEFAULT_GLOBAL_LIMIT = 280; // 3 free models * ~100/day minus safety margin
 
 const RATE_LIMIT_SCRIPT = [
   "local ip = redis.call('INCR', KEYS[1])",
