@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import HomePage from "@/app/(en)/page";
+import TemplatesPage from "@/app/(en)/templates/page";
+import TemplatePage from "@/app/(en)/templates/[template]/page";
+import ExamplesPage from "@/app/(en)/examples/page";
+import JobExamplePage from "@/app/(en)/examples/[job]/page";
+import GuidesPage from "@/app/(en)/guides/page";
+import GuidePage from "@/app/(en)/guides/[slug]/page";
+import BuilderPage from "@/app/(en)/builder/page";
+import CoverLetterPage from "@/app/(en)/cover-letter/page";
+import PhotoResizerPage from "@/app/(en)/photo-resizer/page";
+import AtsPage from "@/app/(en)/ats/page";
+import PricingPage from "@/app/(en)/pricing/page";
+import ContactPage from "@/app/(en)/contact/page";
+import PrivacyPage from "@/app/(en)/privacy/page";
+import TermsPage from "@/app/(en)/terms/page";
+import GovtCvPage from "@/app/(en)/govt-cv-format-bangladesh/page";
+import LoginPage from "@/app/(en)/login/page";
+import DashboardPage from "@/app/(en)/dashboard/page";
+import JobPackPage from "@/components/JobPackPage";
+import { buildLocaleMetadata, getLocaleStaticParams, resolveLocaleRoute } from "@/lib/locale-routes";
+import { isUrlLocale } from "@/lib/locale-path";
+
+export function generateStaticParams() {
+  return getLocaleStaticParams();
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug?: string[] }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (!isUrlLocale(locale)) return {};
+  return buildLocaleMetadata(locale, slug);
+}
+
+export default async function LocalePage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug?: string[] }>;
+}) {
+  const { locale, slug } = await params;
+  if (!isUrlLocale(locale)) notFound();
+  const route = resolveLocaleRoute(slug);
+  if (!route) notFound();
+
+  switch (route.kind) {
+    case "home":
+      return <HomePage />;
+    case "templates":
+      return <TemplatesPage />;
+    case "template":
+      return <TemplatePage params={Promise.resolve({ template: route.template })} />;
+    case "examples":
+      return <ExamplesPage />;
+    case "example":
+      return <JobExamplePage params={Promise.resolve({ job: route.job })} />;
+    case "guides":
+      return <GuidesPage />;
+    case "guide":
+      return <GuidePage params={Promise.resolve({ slug: route.slug })} />;
+    case "job":
+      return <JobPackPage slug={route.slug} />;
+    case "builder":
+      return <BuilderPage />;
+    case "cover-letter":
+      return <CoverLetterPage />;
+    case "photo-resizer":
+      return <PhotoResizerPage />;
+    case "ats":
+      return <AtsPage />;
+    case "pricing":
+      return <PricingPage />;
+    case "contact":
+      return <ContactPage />;
+    case "privacy":
+      return <PrivacyPage />;
+    case "terms":
+      return <TermsPage />;
+    case "govt":
+      return <GovtCvPage />;
+    case "login":
+      return <LoginPage />;
+    case "dashboard":
+      return <DashboardPage />;
+  }
+}

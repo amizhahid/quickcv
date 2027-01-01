@@ -28,7 +28,7 @@ async function copyText(text: string): Promise<void> {
 }
 
 export default function JobPackPage({ slug }: { slug: string }) {
-  const { lang } = useLanguage();
+  const { lang, localizedHref } = useLanguage();
   const pack = getJobPack(slug);
   const [copied, setCopied] = useState<string | null>(null);
   if (!pack) return null;
@@ -38,7 +38,7 @@ export default function JobPackPage({ slug }: { slug: string }) {
   const jsonLd = jobPackJsonLd(slug);
   const exampleCard = EXAMPLE_CARD_STRINGS[lang][pack.exampleSlug as keyof typeof EXAMPLE_CARD_STRINGS.en];
   const guideCard = GUIDE_CARD_STRINGS[lang][pack.guideSlug as keyof typeof GUIDE_CARD_STRINGS.en];
-  const builderHref = `/builder?job=${pack.slug}`;
+  const builderHref = localizedHref(`/builder?job=${pack.slug}`);
 
   async function handleCopy(key: string, text: string) {
     try {
@@ -55,7 +55,7 @@ export default function JobPackPage({ slug }: { slug: string }) {
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
       <main className="mx-auto max-w-4xl px-4 py-10">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-slate-500">
-          <Link href="/" className="hover:text-slate-900">{t.home}</Link>
+          <Link href={localizedHref("/")} className="hover:text-slate-900">{t.home}</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span className="font-medium text-slate-900">{t.jobs[pack.slug as keyof typeof t.jobs]}</span>
         </nav>
@@ -124,11 +124,11 @@ export default function JobPackPage({ slug }: { slug: string }) {
         </section>
 
         <section className="mt-12 grid gap-4 sm:grid-cols-2">
-          <Link href={`/examples/${pack.exampleSlug}`} className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+          <Link href={localizedHref(`/examples/${pack.exampleSlug}`)} className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
             <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600">{t.relatedExample}</span>
             <span className="mt-1 block font-bold text-slate-900 group-hover:text-indigo-700">{exampleCard.title}</span>
           </Link>
-          <Link href={`/guides/${pack.guideSlug}`} className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+          <Link href={localizedHref(`/guides/${pack.guideSlug}`)} className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
             <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600">{t.relatedGuide}</span>
             <span className="mt-1 block font-bold text-slate-900 group-hover:text-indigo-700">{guideCard.title}</span>
           </Link>

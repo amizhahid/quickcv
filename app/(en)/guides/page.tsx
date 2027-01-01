@@ -7,7 +7,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { GUIDES_INDEX_STRINGS, GUIDE_CARD_STRINGS } from "@/lib/i18n";
 
 export default function GuidesPage() {
-  const { lang } = useLanguage();
+  const { lang, localizedHref } = useLanguage();
   const t = GUIDES_INDEX_STRINGS[lang];
   const cards = GUIDE_CARD_STRINGS[lang];
   return (
@@ -22,7 +22,7 @@ export default function GuidesPage() {
               <h2 className="text-lg font-bold leading-snug">{cards[g.slug as keyof typeof cards].title}</h2>
               <p className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-400"><Clock size={12} /> {`${cards[g.slug as keyof typeof cards].minutes} ${cards[g.slug as keyof typeof cards].readTimeLabel}`}</p>
               <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-slate-600">{cards[g.slug as keyof typeof cards].description}</p>
-              <Link href={`/guides/${g.slug}`} className="mt-5 inline-flex min-h-[40px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">{t.read} <ArrowRight size={15} /></Link>
+              <Link href={localizedHref(`/guides/${g.slug}`)} className="mt-5 inline-flex min-h-[40px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">{t.read} <ArrowRight size={15} /></Link>
             </article>
           ))}
         </div>
@@ -30,8 +30,8 @@ export default function GuidesPage() {
           <h2 className="text-2xl font-bold sm:text-3xl">{t.ctaTitle}</h2>
           <p className="mx-auto mt-2 max-w-md text-indigo-100">{t.ctaBody}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href="/builder" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">{t.build} <ArrowRight size={18} /></Link>
-            <Link href="/examples" className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">{t.examples}</Link>
+            <Link href={localizedHref("/builder")} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">{t.build} <ArrowRight size={18} /></Link>
+            <Link href={localizedHref("/examples")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">{t.examples}</Link>
           </div>
         </div>
       </main>

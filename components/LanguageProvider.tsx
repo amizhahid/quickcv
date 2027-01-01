@@ -1,19 +1,25 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { detectUiLang, UI_STRINGS, type UiLang } from "@/lib/i18n";
+import { localizedPath, stripLocale } from "@/lib/locale-path";
 
 export const LANGUAGE_STORAGE_KEY = "quickcv-lang";
 
 interface LanguageContextValue {
   lang: UiLang;
   setLang: (lang: UiLang) => void;
+  pathLocale: UiLang | null;
+  localizedHref: (href: string) => string;
   t: (typeof UI_STRINGS)["en"];
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
   lang: "en",
   setLang: () => {},
+  pathLocale: null,
+  localizedHref: (href) => href,
   t: UI_STRINGS.en,
 });
 
@@ -21,13 +27,19 @@ export function useLanguage(): LanguageContextValue {
   return useContext(LanguageContext);
 }
 
-export default function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<UiLang>("en");
+export default function LanguageProvider({ children, initialLang }: { children: ReactNode; initialLang?: UiLang }) {
+  const [lang, setLangState] = useState<UiLang>(initialLang ?? "en");
+  const pathname = usePathname();
+  const pathLocale = stripLocale(pathname).locale;
 
-  // One-time sync from browser storage after mount (a lazy initializer
-  // would cause SSR hydration mismatch).
+  // Locale URL wins on /bn, /pt, /es, /fr; EN pages keep the stored/browser preference.
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
+    if (initialLang) {
+      setLangState(initialLang);
+      document.documentElement.lang = initialLang;
+      return;
+    }
     let stored: string | null = null;
     try {
       stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -37,7 +49,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     const detected = detectUiLang(stored, navigator.language);
     setLangState(detected);
     document.documentElement.lang = detected;
-  }, []);
+  }, [initialLang]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const setLang = useCallback((next: UiLang) => {
@@ -50,7 +62,13 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     document.documentElement.lang = next;
   }, []);
 
+  const localizedHref = useCallback((href: string) => {
+    if (!pathLocale || !href.startsWith("/") || href.startsWith("//")) return href;
+    const { path } = stripLocale(href);
+    return localizedPath(path, pathLocale);
+  }, [pathLocale]);
+
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t: UI_STRINGS[lang] }}>{children}</LanguageContext.Provider>
+    <LanguageContext.Provider value={{ lang, setLang, pathLocale, localizedHref, t: UI_STRINGS[lang] }}>{children}</LanguageContext.Provider>
   );
 }

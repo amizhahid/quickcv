@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Globe, LogOut } from "lucide-react";
 import { signOut, useUser } from "@/components/useUser";
 import { useLanguage } from "@/components/LanguageProvider";
 import { UI_LANGUAGES, type UiLang } from "@/lib/i18n";
+import { localizedPath, stripLocale } from "@/lib/locale-path";
 
 /**
  * Header auth controls (visible at every screen size):
@@ -15,8 +16,17 @@ import { UI_LANGUAGES, type UiLang } from "@/lib/i18n";
  */
 export default function AuthNav({ className = "" }: { className?: string }) {
   const { user, loading } = useUser();
-  const { lang, setLang, t } = useLanguage();
+  const { lang, setLang, t, localizedHref } = useLanguage();
   const router = useRouter();
+  const pathname = usePathname();
+
+  function changeLanguage(next: UiLang) {
+    setLang(next);
+    const base = stripLocale(pathname).path;
+    const target = localizedPath(base, next);
+    const search = typeof window === "undefined" ? "" : window.location.search;
+    if (target !== pathname) router.push(`${target}${search}`);
+  }
 
   const switcher = (
     <label className="flex items-center gap-1 text-slate-500" title={t.language}>
@@ -24,7 +34,7 @@ export default function AuthNav({ className = "" }: { className?: string }) {
       <select
         aria-label={t.language}
         value={lang}
-        onChange={(e) => setLang(e.target.value as UiLang)}
+        onChange={(e) => changeLanguage(e.target.value as UiLang)}
         className="cursor-pointer rounded-md bg-transparent py-1 text-xs font-semibold outline-none hover:text-indigo-600 sm:text-sm"
       >
         {UI_LANGUAGES.map((l) => (
@@ -50,7 +60,7 @@ export default function AuthNav({ className = "" }: { className?: string }) {
       <span className={`inline-flex items-center gap-3 whitespace-nowrap ${className}`}>
         {switcher}
         <Link
-          href="/login"
+          href={localizedHref("/login")}
           className="text-sm font-semibold text-slate-700 hover:text-indigo-600"
         >
           {t.signIn}
@@ -64,7 +74,7 @@ export default function AuthNav({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-3 whitespace-nowrap ${className}`}>
       {switcher}
-      <Link href="/dashboard" className="text-sm font-semibold text-slate-700 hover:text-indigo-600">
+      <Link href={localizedHref("/dashboard")} className="text-sm font-semibold text-slate-700 hover:text-indigo-600">
         {t.dashboard}
       </Link>
       <span
@@ -77,7 +87,7 @@ export default function AuthNav({ className = "" }: { className?: string }) {
       <button
         onClick={async () => {
           await signOut();
-          router.push("/");
+          router.push(localizedHref("/"));
           router.refresh();
         }}
         className="flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-rose-600"

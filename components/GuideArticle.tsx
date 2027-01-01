@@ -15,7 +15,7 @@ const UI = {
 } as const;
 
 export default function GuideArticle({ slug }: { slug: string }) {
-  const { lang } = useLanguage();
+  const { lang, localizedHref } = useLanguage();
   const guide = getGuide(slug);
   if (!guide) return null;
   const t = UI[lang];
@@ -39,9 +39,9 @@ export default function GuideArticle({ slug }: { slug: string }) {
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-slate-500">
-        <Link href="/" className="hover:text-slate-900">{t.home}</Link>
+        <Link href={localizedHref("/")} className="hover:text-slate-900">{t.home}</Link>
         <ChevronRight size={14} />
-        <Link href="/guides" className="hover:text-slate-900">{t.guides}</Link>
+        <Link href={localizedHref("/guides")} className="hover:text-slate-900">{t.guides}</Link>
         <ChevronRight size={14} />
         <span className="font-medium text-slate-900">{title}</span>
       </nav>
@@ -67,15 +67,15 @@ export default function GuideArticle({ slug }: { slug: string }) {
         <h2 className="text-2xl font-bold sm:text-3xl">{t.practice}</h2>
         <p className="mx-auto mt-2 max-w-md text-indigo-100">{t.practiceBody}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/builder" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">{t.build} <ArrowRight size={18} /></Link>
-          <Link href="/examples" className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">{t.examples}</Link><Link href="/templates" className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Free CV templates</Link>
+          <Link href={localizedHref("/builder")} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">{t.build} <ArrowRight size={18} /></Link>
+          <Link href={localizedHref("/examples")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">{t.examples}</Link><Link href={localizedHref("/templates")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Free CV templates</Link>
         </div>
       </div>
       <section className="mt-14">
         <h2 className="text-center text-2xl font-bold">{t.more}</h2>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">{others.map((g) => {
           const other = GUIDE_CARD_STRINGS[lang][g.slug as keyof typeof GUIDE_CARD_STRINGS.en];
-          return <Link key={g.slug} href={`/guides/${g.slug}`} className="rounded-2xl border border-slate-200 p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md"><span className="font-bold">{other.title}</span><span className="mt-1 block text-sm text-slate-500">{other.minutes} {other.readTimeLabel}</span></Link>;
+          return <Link key={g.slug} href={localizedHref(`/guides/${g.slug}`)} className="rounded-2xl border border-slate-200 p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md"><span className="font-bold">{other.title}</span><span className="mt-1 block text-sm text-slate-500">{other.minutes} {other.readTimeLabel}</span></Link>;
         })}</div>
       </section>
     </main>

@@ -14,6 +14,7 @@ import { isSupabaseConfigured } from "@/lib/supabase";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
 import { getJobPackSample } from "@/lib/job-packs";
+import { stripLocale } from "@/lib/locale-path";
 import { analyzeCVData } from "@/lib/ats";
 import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
@@ -151,12 +152,15 @@ export default function Builder() {
     const validAccent =
       accentParam && /^#[0-9a-fA-F]{6}$/.test(accentParam) ? accentParam : null;
     const accentPatch = validAccent ? { accent: validAccent } : {};
-    let storedLang: UiLang = "en";
-    try {
-      const rawLang = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-      storedLang = detectUiLang(rawLang, navigator.language);
-    } catch {
-      /* storage unavailable */
+    const urlLocale = stripLocale(window.location.pathname).locale;
+    let storedLang: UiLang = urlLocale ?? "en";
+    if (!urlLocale) {
+      try {
+        const rawLang = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+        storedLang = detectUiLang(rawLang, navigator.language);
+      } catch {
+        /* storage unavailable */
+      }
     }
     const withLang = (d: CVData): CVData => (storedLang ? { ...d, language: storedLang } : d);
 
