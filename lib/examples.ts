@@ -1,6 +1,6 @@
-import { sampleCV, type CVData } from "@/lib/cv";
-import { localizedExampleData, localizedExampleLabel } from "@/lib/example-translations";
-import { EXAMPLE_CARD_STRINGS, type UiLang } from "@/lib/i18n";
+import { sampleCV, type CVData } from "./cv.ts";
+import { localizedExampleData, localizedExampleLabel } from "./example-translations.ts";
+import { EXAMPLE_CARD_STRINGS, type UiLang } from "./i18n.ts";
 
 export interface JobExample {
   slug: string;

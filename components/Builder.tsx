@@ -13,6 +13,7 @@ import { getCVBySlug, saveCVToCloud, slugify, updateCVInCloud } from "@/lib/clou
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { downloadCVPdf, printCV } from "@/lib/download-pdf";
 import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
+import { getJobPackSample } from "@/lib/job-packs";
 import { analyzeCVData } from "@/lib/ats";
 import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
@@ -177,6 +178,16 @@ export default function Builder() {
         })
         .catch(() => setData(withLang({ ...emptyCV(), ...accentPatch })))
         .finally(() => setLoaded(true));
+      return;
+    }
+
+    // Job pack deep link: /builder?job=bank-job-cv (from job SEO pages)
+    const jobSample = params.get("job") ? getJobPackSample(params.get("job")!, storedLang ?? lang) : undefined;
+    if (jobSample) {
+      const loaded = { ...jobSample, ...accentPatch };
+      setData(loaded);
+      setSkillsInput(loaded.skills.join(", "));
+      setLoaded(true);
       return;
     }
 
