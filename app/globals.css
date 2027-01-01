@@ -219,3 +219,26 @@ html.dark .qc-preview-pane::-webkit-scrollbar-thumb { background: #64748b; }
 @media (max-width: 1279.98px) {
   .qc-site-header-inner > div:last-child > .qc-button-primary { display:none !important; }
 }
+
+/* UI/UX polish 2027-01-02: tap targets, contrast, motion, mobile inputs */
+html { -webkit-tap-highlight-color: transparent; }
+body { line-height:1.55; -webkit-font-smoothing:antialiased; }
+.qc-heading, h1, h2 { text-wrap:balance; }
+.qc-card { transition:border-color .18s, box-shadow .18s, transform .18s; }
+a.qc-card:hover { border-color:#cfc9ff; box-shadow:var(--qc-shadow); }
+.qc-button-primary:active, .qc-button-secondary:active { transform:scale(.98); }
+.qc-button-primary:focus-visible, .qc-button-secondary:focus-visible { outline:3px solid rgba(99,91,255,.35); outline-offset:2px; }
+.qc-site-header { box-shadow:0 1px 0 rgba(25,39,75,.02), 0 8px 24px rgba(25,39,75,.04); }
+#qc-mobile-navigation nav > a { display:flex; align-items:center; min-height:48px; }
+.qc-builder input:not([type="checkbox"]), .qc-builder select, .qc-builder textarea { min-height:44px; }
+.qc-builder input::placeholder, .qc-builder textarea::placeholder, .qc-input::placeholder { color:#8a91a8; }
+details > summary { min-height:44px; display:flex; align-items:center; }
+footer nav a { padding-block:3px; }
+footer nav a:hover { color:var(--qc-primary); }
+@media (max-width:640px){
+  .qc-builder input:not([type="checkbox"]), .qc-builder select, .qc-builder textarea { font-size:16px; }
+  .qc-builder-main > div:first-child > section { padding:16px; border-radius:16px; }
+  .qc-section { padding-block:44px; }
+}
+html.dark a.qc-card:hover { border-color:#514b82; }
+html.dark .qc-builder input::placeholder, html.dark .qc-builder textarea::placeholder { color:#9aa3bf; }

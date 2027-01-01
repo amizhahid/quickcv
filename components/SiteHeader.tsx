@@ -32,7 +32,7 @@ export default function SiteHeader({ active }: { active?: string }) {
     { href: "/cover-letter", key: "coverLetter", label: t.coverLetter, plain: false },
     { href: "/ats", key: "ats", label: t.ats, plain: false },
   ];
-  const linkClass = (key: string) => `rounded-lg px-3 py-2 text-sm font-semibold transition-colors hover:bg-slate-50 hover:text-[#3157d5] ${active === key ? "bg-[#edf2ff] text-[#3157d5]" : "text-slate-600"}`;
+  const linkClass = (key: string) => `rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-indigo-50 hover:text-[#5148e5] ${active === key ? "bg-[#eeecff] text-[#5148e5] ring-1 ring-inset ring-[#d9d6ff]" : "text-slate-600"}`;
   return (
     <header className="qc-site-header">
       <div className="qc-site-header-inner">
@@ -40,10 +40,10 @@ export default function SiteHeader({ active }: { active?: string }) {
         <nav aria-label={t.siteNavigation} className="hidden items-center gap-1 xl:flex">
           {links.map((item) => <Link key={item.key} href={localizedHref(item.href)} aria-current={active === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
           <div className="group relative">
-            <button type="button" aria-haspopup="true" className={linkClass("tools") + " inline-flex items-center gap-1"}>{t.tools} <ChevronDown size={14} /></button>
-            <div className="invisible absolute left-0 top-full z-50 grid w-64 gap-1 rounded-2xl border border-slate-200 bg-white p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <button type="button" aria-haspopup="true" className={linkClass("tools") + " inline-flex items-center gap-1"}>{t.tools} <ChevronDown size={14} className="transition-transform group-hover:rotate-180" /></button>
+            <div className="invisible absolute left-0 top-full z-50 w-64 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"><div className="grid gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-indigo-100">
               {tools.map((item) => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} className={linkClass(item.key)}>{item.label}</Link>)}
-            </div>
+            </div></div>
           </div>
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
@@ -53,7 +53,7 @@ export default function SiteHeader({ active }: { active?: string }) {
           <button type="button" className="qc-mobile-menu shrink-0 xl:hidden" aria-label={open ? t.closeMenu : t.openMenu} aria-expanded={open} aria-controls="qc-mobile-navigation" onClick={() => setOpen(v => !v)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </div>
-      {open && <div id="qc-mobile-navigation" className="border-t border-slate-100 bg-white px-4 pb-4 pt-3 shadow-lg xl:hidden"><nav aria-label={t.mobileNavigation} className="mx-auto grid max-w-6xl gap-1">
+      {open && <div id="qc-mobile-navigation" className="max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-t border-slate-100 bg-white px-4 pb-5 pt-3 shadow-lg xl:hidden"><nav aria-label={t.mobileNavigation} className="mx-auto grid max-w-6xl gap-1">
         {links.map(item => <Link key={item.key} href={localizedHref(item.href)} onClick={() => setOpen(false)} aria-current={active === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
         <p className="px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-slate-400">{t.tools}</p>
         {tools.map(item => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} onClick={() => setOpen(false)} className={linkClass(item.key)}>{item.label}</Link>)}
