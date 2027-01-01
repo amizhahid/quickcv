@@ -93,6 +93,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   const fontStyle = { fontFamily, fontSize: `${fontScale * 100}%` } as const;
   const order = (data.sectionOrder && data.sectionOrder.length ? data.sectionOrder : ["summary", "experience", "education", "projects", "skills", "languages", "references", "bd"]) as string[];
   const hidden = new Set<string>((data.hiddenSections || []) as string[]);
+  const isDefaultOrder = order.filter((id) => !id.startsWith("custom:")).join(",") === "summary,experience,education,projects,skills,languages,references,bd";
   const customById = new Map((data.customSections || []).map((s) => [s.id, s]));
   const customBlock = (id: string) => {
     const section = customById.get(id);
@@ -893,26 +894,16 @@ export default function CVPreview({ data, printArea = false, language }: { data:
     const decl = (data.declaration || (language === "bn" ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")).trim();
     const th = "border border-slate-300 bg-slate-50 px-2 py-1.5 text-[10.5px] font-bold text-slate-800";
     const td = "border border-slate-300 px-2 py-1.5 text-[10.5px] text-slate-700 align-top";
-    return (
-      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
-        <header className="flex items-start justify-between gap-4 border-b-2 pb-4" style={{ borderColor: accent }}>
-          <div className="min-w-0 flex-1">
-            <p className="text-[24px] font-bold leading-tight text-slate-900">{name}</p>
-            {data.title && <p className={`mt-1 text-[12px] font-semibold ${trackCls(data.title, "tracking-wider")}`} style={{ color: accent }}>{data.title}</p>}
-            {contact && <p className="mt-2 text-[11px] leading-relaxed text-slate-600">{contact}</p>}
-          </div>
-          <Photo src={photo} className="h-24 w-24 rounded-md border border-slate-200" />
-        </header>
-
-        <div className="mt-5 space-y-5">
-          {objective && (
+    // Hidden always applies; order applies when changed from default,
+    // otherwise keep the official BD sequence.
+    const bdSectionNodes: Record<string, React.ReactNode> = {
+      summary: (objective && (
             <section>
               <SectionTitle accent={accent}>{labels.careerObjective}</SectionTitle>
               <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{objective}</p>
             </section>
-          )}
-
-          {personalRows.length > 0 && (
+          )),
+      bd: (personalRows.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.personalDetails}</SectionTitle>
               <table className="mt-2 w-full border-collapse">
@@ -926,9 +917,8 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 </tbody>
               </table>
             </section>
-          )}
-
-          {eduRows.length > 0 && (
+          )),
+      education: (eduRows.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.education}</SectionTitle>
               <table className="mt-2 w-full border-collapse">
@@ -954,9 +944,8 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 </tbody>
               </table>
             </section>
-          )}
-
-          {hasExp && (
+          )),
+      experience: (hasExp && (
             <section>
               <SectionTitle accent={accent}>{labels.experience}</SectionTitle>
               <div className="mt-2 space-y-3">
@@ -971,25 +960,21 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 ))}
               </div>
             </section>
-          )}
-
-          {projectsBlock()}
-
-          {data.skills.length > 0 && (
+          )),
+      projects: (projectsBlock()),
+      skills: (data.skills.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.skills}</SectionTitle>
               <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.skills.join(" • ")}</p>
             </section>
-          )}
-
-          {data.languages.length > 0 && (
+          )),
+      languages: (data.languages.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.languages}</SectionTitle>
               <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.languages.join(" • ")}</p>
             </section>
-          )}
-
-          {refs.length > 0 && (
+          )),
+      references: (refs.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.references}</SectionTitle>
               <div className="mt-2.5 grid grid-cols-2 gap-4">
@@ -1004,7 +989,28 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 ))}
               </div>
             </section>
-          )}
+          )),
+    };
+    const bdOrder = isDefaultOrder
+      ? ["summary", "bd", "education", "experience", "projects", "skills", "languages", "references", ...order.filter((id) => id.startsWith("custom:"))]
+      : order;
+    const bdRendered = bdOrder
+      .filter((id) => !hidden.has(id))
+      .map((id) => ({ id, node: id.startsWith("custom:") ? customBlock(id.slice("custom:".length)) : bdSectionNodes[id] }))
+      .filter((x) => x.node);
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
+        <header className="flex items-start justify-between gap-4 border-b-2 pb-4" style={{ borderColor: accent }}>
+          <div className="min-w-0 flex-1">
+            <p className="text-[24px] font-bold leading-tight text-slate-900">{name}</p>
+            {data.title && <p className={`mt-1 text-[12px] font-semibold ${trackCls(data.title, "tracking-wider")}`} style={{ color: accent }}>{data.title}</p>}
+            {contact && <p className="mt-2 text-[11px] leading-relaxed text-slate-600">{contact}</p>}
+          </div>
+          <Photo src={photo} className="h-24 w-24 rounded-md border border-slate-200" />
+        </header>
+
+        <div className="mt-5 space-y-5">
+          {bdRendered.map(({ id, node }) => <div key={id}>{node}</div>)}
 
           <section>
             <SectionTitle accent={accent}>{labels.declaration}</SectionTitle>
@@ -1084,6 +1090,25 @@ export default function CVPreview({ data, printArea = false, language }: { data:
       [labels.religion, data.bd?.religion], [labels.maritalStatus, data.bd?.maritalStatus],
       [labels.presentAddress, data.bd?.presentAddress], [labels.permanentAddress, data.bd?.permanentAddress],
     ].filter(([,v]) => String(v||"").trim());
+    // Hidden always applies; order applies when changed from default,
+    // otherwise keep the official BD sequence.
+    const bdSectionNodes: Record<string, React.ReactNode> = {
+      summary: (data.summary || data.careerObjective) && <section><SectionTitle accent={accent}>{labels.careerObjective}</SectionTitle><p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.summary || data.careerObjective}</p></section>,
+      bd: rows.length > 0 && <section><SectionTitle accent={accent}>{labels.personalDetails}</SectionTitle><div className="mt-2 grid grid-cols-1 gap-1">{rows.map(([k,v]) => <div key={String(k)} className="grid grid-cols-[180px_1fr] gap-2 text-[11px]"><span className="font-semibold text-slate-700">{k}</span><span className="text-slate-700">{String(v)}</span></div>)}</div></section>,
+      education: educationBlock(),
+      experience: experienceBlock(),
+      projects: projectsBlock(),
+      skills: skillsBlock(),
+      languages: languagesBlock(),
+      references: referencesBlock(),
+    };
+    const bdOrder = isDefaultOrder
+      ? ["summary", "bd", "education", "experience", "projects", "skills", "languages", "references", ...order.filter((id) => id.startsWith("custom:"))]
+      : order;
+    const bdRendered = bdOrder
+      .filter((id) => !hidden.has(id))
+      .map((id) => ({ id, node: id.startsWith("custom:") ? customBlock(id.slice("custom:".length)) : bdSectionNodes[id] }))
+      .filter((x) => x.node);
     return (
       <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <header className="border-b-2 pb-4" style={{ borderColor: accent }}>
@@ -1097,13 +1122,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           </div>
         </header>
         <div className="mt-5 space-y-5">
-          {(data.summary || data.careerObjective) && <section><SectionTitle accent={accent}>{labels.careerObjective}</SectionTitle><p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.summary || data.careerObjective}</p></section>}
-          {rows.length > 0 && <section><SectionTitle accent={accent}>{labels.personalDetails}</SectionTitle><div className="mt-2 grid grid-cols-1 gap-1">{rows.map(([k,v]) => <div key={String(k)} className="grid grid-cols-[180px_1fr] gap-2 text-[11px]"><span className="font-semibold text-slate-700">{k}</span><span className="text-slate-700">{String(v)}</span></div>)}</div></section>}
-          {educationBlock()}
-          {experienceBlock()}
-          {projectsBlock()}
-          <div className="grid grid-cols-2 gap-6">{skillsBlock()}{languagesBlock()}</div>
-          {referencesBlock()}
+          {bdRendered.map(({ id, node }) => <div key={id}>{node}</div>)}
           {(data.declaration || true) && <section><SectionTitle accent={accent}>{labels.declaration}</SectionTitle><p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.declaration || (data.language==="bn"?"আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।":"I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")}</p><p className="mt-6 text-[12px] font-semibold text-slate-900">{labels.signature}: {name}</p></section>}
         </div>
       </div>

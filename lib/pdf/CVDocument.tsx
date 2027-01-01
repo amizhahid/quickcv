@@ -1,5 +1,5 @@
 import { Document, Image as PdfImage, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
-import type { ReactNode } from "react";
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import type { CVData } from "@/lib/cv";
 import { cvLabels } from "@/lib/i18n";
 import { BENGALI_SANS_FAMILY, BENGALI_SERIF_FAMILY, containsBengali, cvNeedsBengaliFont, splitScriptRuns } from "@/lib/pdf/fonts";
@@ -623,6 +623,135 @@ export default function CVDocument({ data }: { data: CVData }) {
   const labels = cvLabels(data.language);
   const photo = photoSrc(data.photo);
 
+  // Section order / hidden / custom — same semantics as CVPreview + docx.
+  const DEFAULT_ORDER = ["summary", "experience", "education", "projects", "skills", "languages", "references", "bd"];
+  const rawOrder = (data.sectionOrder && data.sectionOrder.length ? data.sectionOrder : DEFAULT_ORDER) as string[];
+  const order = [...new Set(rawOrder)];
+  for (const cs of data.customSections || []) {
+    const cid = `custom:${cs.id}`;
+    if (!order.includes(cid)) order.push(cid);
+  }
+  const hidden = new Set<string>((data.hiddenSections || []) as string[]);
+  const customById = new Map((data.customSections || []).map((cs) => [cs.id, cs]));
+  const isDefaultOrder = order.filter((id) => !id.startsWith("custom:")).join(",") === DEFAULT_ORDER.join(",");
+
+  const customBlock = (id: string): ReactNode => {
+    const section = customById.get(id);
+    if (!section) return null;
+    const entries = (section.entries || []).filter((e) => e.title || e.subtitle || e.date || e.description);
+    if (!entries.length && !section.title.trim()) return null;
+    const renderEntry = (e: (typeof entries)[number]) => (
+      <View key={e.id} style={s.entry} wrap={false}>
+        <View style={s.entryHead}>
+          <T roles={roles} st={s.entryTitle}>{e.title || "—"}</T>
+          {e.date ? <T roles={roles} st={s.entryDate}>{e.date}</T> : null}
+        </View>
+        {e.subtitle ? <T roles={roles} st={s.entryOrg}>{e.subtitle}</T> : null}
+        <Bullets s={s} roles={roles} text={e.description || ""} />
+      </View>
+    );
+    const [first, ...rest] = entries;
+    return (
+      <View style={s.section} wrap={entries.length <= 3 ? false : undefined}>
+        <View wrap={false}>
+          <SectionTitle s={s} roles={roles}>{section.title.trim() || "Section"}</SectionTitle>
+          {first ? renderEntry(first) : null}
+        </View>
+        {rest.map(renderEntry)}
+      </View>
+    );
+  };
+
+  type Variant = "flow" | "creative" | "modern-main" | "modern-side" | "compact" | "timeline" | "bold" | "pro";
+  const summaryBlock = (variant: Variant): ReactNode => {
+    if (!data.summary.trim()) return null;
+    if (variant === "pro") {
+      return (
+        <View style={s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
+          <SectionTitle s={s} roles={roles} center>{labels.profile}</SectionTitle>
+          <T roles={roles} st={s.proSummary}>{data.summary}</T>
+        </View>
+      );
+    }
+    if (variant === "compact") {
+      return (
+        <View style={{ marginTop: 11 }} wrap={data.summary.trim().length <= 600 ? false : undefined}>
+          <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
+          <T roles={roles} st={s.summary}>{data.summary}</T>
+        </View>
+      );
+    }
+    // modern-main / flow(creative): no top margin when first; orderedSections
+    // adds marginTop when it ends up later in the order.
+    const plain = variant === "modern-main" || variant === "creative";
+    return (
+      <View style={plain ? undefined : s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
+        <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
+        <T roles={roles} st={variant === "flow" ? s.minSummary : s.summary}>{data.summary}</T>
+      </View>
+    );
+  };
+
+  const sectionBlock = (id: string, variant: Variant): ReactNode => {
+    if (id.startsWith("custom:")) return variant === "modern-side" ? null : customBlock(id.slice("custom:".length));
+    switch (id) {
+      case "summary": return variant === "modern-side" ? null : summaryBlock(variant);
+      case "experience":
+        return variant === "modern-side" ? null
+          : variant === "timeline" ? <TimelineExperience s={s} roles={roles} data={data} />
+          : <ExperienceBlock s={s} roles={roles} data={data} />;
+      case "education":
+        return variant === "modern-side" ? null
+          : variant === "timeline" ? <TimelineEducation s={s} roles={roles} data={data} />
+          : <EducationBlock s={s} roles={roles} data={data} />;
+      case "projects": return variant === "modern-side" ? null : <ProjectsBlock s={s} roles={roles} data={data} />;
+      case "references": return variant === "modern-side" ? null : <ReferencesBlock s={s} roles={roles} data={data} />;
+      case "skills":
+        if (variant === "modern-side") return data.skills.length ? <View style={s.sidebarSection}><SkillsBlock s={s} roles={roles} data={data} light /></View> : null;
+        if (variant === "modern-main") return null; // skills live in the sidebar
+        if (variant === "compact") return data.skills.length ? (
+          <Text wrap={false} style={s.compactInline}>
+            <T roles={roles} st={s.compactInlineStrong}>{`${labels.skills}: `}</T>
+            <T roles={roles} st={s.compactInline}>{data.skills.join(" · ")}</T>
+          </Text>
+        ) : null;
+        if (variant === "timeline") return data.skills.length ? <View style={s.section}><InlineList s={s} roles={roles} title={labels.skills} items={data.skills} /></View> : null;
+        if (variant === "bold") return <GridList s={s} roles={roles} title={labels.skills} items={data.skills} />;
+        return data.skills.length ? <View style={s.section}><SkillsBlock s={s} roles={roles} data={data} /></View> : null;
+      case "languages":
+        if (variant === "modern-side") return data.languages.length ? <View style={s.sidebarSection}><LanguagesBlock s={s} roles={roles} data={data} light /></View> : null;
+        if (variant === "modern-main") return null;
+        if (variant === "compact") return data.languages.length ? (
+          <Text wrap={false} style={s.compactInline}>
+            <T roles={roles} st={s.compactInlineStrong}>{`${labels.languages}: `}</T>
+            <T roles={roles} st={s.compactInline}>{data.languages.join(" · ")}</T>
+          </Text>
+        ) : null;
+        if (variant === "timeline") return data.languages.length ? <View style={s.section}><InlineList s={s} roles={roles} title={labels.languages} items={data.languages} /></View> : null;
+        if (variant === "bold") return <GridList s={s} roles={roles} title={labels.languages} items={data.languages} />;
+        return data.languages.length ? <View style={s.section}><LanguagesBlock s={s} roles={roles} data={data} /></View> : null;
+      default: return null; // "bd" personal details only render on BD templates
+    }
+  };
+
+  const orderedSections = (variant: Variant): ReactNode[] => {
+    const rendered: { id: string; node: ReactNode }[] = [];
+    for (const id of order) {
+      if (hidden.has(id)) continue;
+      const node = sectionBlock(id, variant);
+      if (node) rendered.push({ id, node });
+    }
+    return rendered.map(({ id, node }, i) => {
+      if (!isValidElement(node)) return node;
+      const el = node as ReactElement<{ style?: unknown }>;
+      // Plain (modern) summary has no top margin; add one unless it is first.
+      if (id === "summary" && (variant === "modern-main" || variant === "creative") && i > 0) {
+        return cloneElement(el, { key: id, style: [el.props.style, { marginTop: 17 }] } as never);
+      }
+      return cloneElement(el, { key: id } as never);
+    });
+  };
+
   if (data.template === "modern") {
     const contacts = contactItems(data);
     return (
@@ -646,27 +775,9 @@ export default function CVDocument({ data }: { data: CVData }) {
                 </View>
               </View>
             ) : null}
-            <View style={s.sidebarSection}>
-              <SkillsBlock s={s} roles={roles} data={data} light />
-            </View>
-            {data.languages.length > 0 ? (
-              <View style={s.sidebarSection}>
-                <LanguagesBlock s={s} roles={roles} data={data} light />
-              </View>
-            ) : null}
+            {orderedSections("modern-side")}
           </View>
-          <View style={s.mainCol}>
-            {data.summary.trim() ? (
-              <View wrap={data.summary.trim().length <= 600 ? false : undefined}>
-                <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
-                <T roles={roles} st={s.summary}>{data.summary}</T>
-              </View>
-            ) : null}
-            <ExperienceBlock s={s} roles={roles} data={data} />
-            <EducationBlock s={s} roles={roles} data={data} />
-            <ProjectsBlock s={s} roles={roles} data={data} />
-            <ReferencesBlock s={s} roles={roles} data={data} />
-          </View>
+          <View style={s.mainCol}>{orderedSections("modern-main")}</View>
         </Page>
       </Document>
     );
@@ -685,24 +796,7 @@ export default function CVDocument({ data }: { data: CVData }) {
             </View>
             {photo ? <PdfImage src={photo} style={s.photoCircle} cache /> : null}
           </View>
-          {data.summary.trim() ? (
-            <View style={s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
-              <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
-              <T roles={roles} st={s.minSummary}>{data.summary}</T>
-            </View>
-          ) : null}
-          <ExperienceBlock s={s} roles={roles} data={data} />
-          <EducationBlock s={s} roles={roles} data={data} />
-          <ProjectsBlock s={s} roles={roles} data={data} />
-          <ReferencesBlock s={s} roles={roles} data={data} />
-          <View style={s.twoCol}>
-            <View style={s.twoColLeft}>
-              <SkillsBlock s={s} roles={roles} data={data} />
-            </View>
-            <View style={s.twoColRight}>
-              <LanguagesBlock s={s} roles={roles} data={data} />
-            </View>
-          </View>
+          {orderedSections("flow")}
         </Page>
       </Document>
     );
@@ -731,24 +825,7 @@ export default function CVDocument({ data }: { data: CVData }) {
             {photo ? <PdfImage src={photo} style={[s.photoCircle, { borderWidth: 1.5, borderColor: accent }]} cache /> : null}
           </View>
           <View style={{ borderBottomWidth: 0.5, borderBottomColor: "#cbd5e1", marginTop: 3 }} />
-          {data.summary.trim() ? (
-            <View style={s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
-              <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
-              <T roles={roles} st={s.minSummary}>{data.summary}</T>
-            </View>
-          ) : null}
-          <ExperienceBlock s={s} roles={roles} data={data} />
-          <EducationBlock s={s} roles={roles} data={data} />
-          <ProjectsBlock s={s} roles={roles} data={data} />
-          <ReferencesBlock s={s} roles={roles} data={data} />
-          <View style={s.twoCol}>
-            <View style={s.twoColLeft}>
-              <SkillsBlock s={s} roles={roles} data={data} />
-            </View>
-            <View style={s.twoColRight}>
-              <LanguagesBlock s={s} roles={roles} data={data} />
-            </View>
-          </View>
+          {orderedSections("flow")}
         </Page>
       </Document>
     );
@@ -769,26 +846,7 @@ export default function CVDocument({ data }: { data: CVData }) {
               {contacts ? <T roles={roles} st={s.creativeContact}>{contacts}</T> : null}
             </View>
           </View>
-          <View style={s.creativeBody}>
-            {data.summary.trim() ? (
-              <View wrap={data.summary.trim().length <= 600 ? false : undefined}>
-                <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
-                <T roles={roles} st={s.summary}>{data.summary}</T>
-              </View>
-            ) : null}
-            <ExperienceBlock s={s} roles={roles} data={data} />
-            <EducationBlock s={s} roles={roles} data={data} />
-            <ProjectsBlock s={s} roles={roles} data={data} />
-            <ReferencesBlock s={s} roles={roles} data={data} />
-            <View style={s.twoCol}>
-              <View style={s.twoColLeft}>
-                <SkillsBlock s={s} roles={roles} data={data} />
-              </View>
-              <View style={s.twoColRight}>
-                <LanguagesBlock s={s} roles={roles} data={data} />
-              </View>
-            </View>
-          </View>
+          <View style={s.creativeBody}>{orderedSections("creative")}</View>
         </Page>
       </Document>
     );
@@ -816,28 +874,7 @@ export default function CVDocument({ data }: { data: CVData }) {
             </View>
             {photo ? <PdfImage src={photo} style={s.photoSquare} cache /> : null}
           </View>
-          {data.summary.trim() ? (
-            <View style={{ marginTop: 11 }} wrap={data.summary.trim().length <= 600 ? false : undefined}>
-              <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
-              <T roles={roles} st={s.summary}>{data.summary}</T>
-            </View>
-          ) : null}
-          <ExperienceBlock s={s} roles={roles} data={data} />
-          <EducationBlock s={s} roles={roles} data={data} />
-          <ProjectsBlock s={s} roles={roles} data={data} />
-          <ReferencesBlock s={s} roles={roles} data={data} />
-          {data.skills.length > 0 ? (
-            <Text wrap={false} style={s.compactInline}>
-              <T roles={roles} st={s.compactInlineStrong}>{`${labels.skills}: `}</T>
-              <T roles={roles} st={s.compactInline}>{data.skills.join(" · ")}</T>
-            </Text>
-          ) : null}
-          {data.languages.length > 0 ? (
-            <Text wrap={false} style={s.compactInline}>
-              <T roles={roles} st={s.compactInlineStrong}>{`${labels.languages}: `}</T>
-              <T roles={roles} st={s.compactInline}>{data.languages.join(" · ")}</T>
-            </Text>
-          ) : null}
+          {orderedSections("compact")}
         </Page>
       </Document>
     );
@@ -865,24 +902,7 @@ export default function CVDocument({ data }: { data: CVData }) {
             </View>
             {photo ? <PdfImage src={photo} style={[s.photoSquare, { width: 60, height: 60, borderRadius: 6 }]} cache /> : null}
           </View>
-          {data.summary.trim() ? (
-            <View style={s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
-              <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
-              <T roles={roles} st={s.summary}>{data.summary}</T>
-            </View>
-          ) : null}
-          <TimelineExperience s={s} roles={roles} data={data} />
-          <TimelineEducation s={s} roles={roles} data={data} />
-          <ProjectsBlock s={s} roles={roles} data={data} />
-          <ReferencesBlock s={s} roles={roles} data={data} />
-          <View style={s.twoCol}>
-            <View style={s.twoColLeft}>
-              <InlineList s={s} roles={roles} title={labels.skills} items={data.skills} />
-            </View>
-            <View style={s.twoColRight}>
-              <InlineList s={s} roles={roles} title={labels.languages} items={data.languages} />
-            </View>
-          </View>
+          {orderedSections("timeline")}
         </Page>
       </Document>
     );
@@ -902,18 +922,7 @@ export default function CVDocument({ data }: { data: CVData }) {
             </View>
             {photo ? <PdfImage src={photo} style={[s.photoSquare, { width: 60, height: 60, borderRadius: 4 }]} cache /> : null}
           </View>
-          {data.summary.trim() ? (
-            <View style={s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
-              <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
-              <T roles={roles} st={s.summary}>{data.summary}</T>
-            </View>
-          ) : null}
-          <ExperienceBlock s={s} roles={roles} data={data} />
-          <EducationBlock s={s} roles={roles} data={data} />
-          <ProjectsBlock s={s} roles={roles} data={data} />
-          <ReferencesBlock s={s} roles={roles} data={data} />
-          <GridList s={s} roles={roles} title={labels.skills} items={data.skills} />
-          <GridList s={s} roles={roles} title={labels.languages} items={data.languages} />
+          {orderedSections("bold")}
         </Page>
       </Document>
     );
@@ -1466,26 +1475,17 @@ export default function CVDocument({ data }: { data: CVData }) {
     const decl = (data.declaration || (data.language === "bn" ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")).trim();
     const row = { flexDirection:"row" as const };
     const contacts = contactItems(data).map((c) => c.label).join("  ·  ");
-    return (
-      <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
-        <Page size="A4" style={{ paddingTop: 28, paddingBottom: 28, paddingLeft: 30, paddingRight: 30, backgroundColor: "#ffffff" }}>
-          <View style={{ flexDirection:"row", justifyContent:"space-between", alignItems:"flex-start", borderBottomWidth:2, borderBottomColor: accent, paddingBottom:10 }}>
-            <View style={{ flex:1, paddingRight: 12 }}>
-              <T roles={roles} st={{ fontFamily:"Helvetica-Bold", fontSize:22, lineHeight:1.2, color: INK }}>{name}</T>
-              {data.title.trim() ? <T roles={roles} st={{ fontFamily:"Helvetica-Bold", fontSize:10, letterSpacing:1.4, textTransform:"uppercase", color: accent, marginTop:3 }}>{data.title}</T> : null}
-              {contacts ? <T roles={roles} st={{ fontSize:9, lineHeight:1.5, color: MUTED, marginTop:6 }}>{contacts}</T> : null}
-            </View>
-            {photo ? <PdfImage src={photo} style={{ width:72, height:72, borderRadius:4, borderWidth:0.5, borderColor:"#cbd5e1" }} cache /> : null}
-          </View>
-
-          {objective ? (
+    // Hidden always applies; order applies when the user changed it from the
+    // default — otherwise keep the official BD sequence (objective, personal
+    // details, education table, ...) so the format is not broken.
+    const bdSectionNodes: Record<string, ReactNode> = {
+      summary: (objective ? (
             <View style={{ marginTop: 14 }} wrap={objective.length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.careerObjective}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{objective}</T>
             </View>
-          ) : null}
-
-          {personalRows.length > 0 ? (
+          ) : null),
+      bd: (personalRows.length > 0 ? (
             <View style={{ marginTop: 14 }} wrap={personalRows.length <= 12 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.personalDetails}</SectionTitle>
               <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
@@ -1501,9 +1501,8 @@ export default function CVDocument({ data }: { data: CVData }) {
                 ))}
               </View>
             </View>
-          ) : null}
-
-          {eduRows.length > 0 ? (
+          ) : null),
+      education: (eduRows.length > 0 ? (
             <View style={{ marginTop: 14 }}>
             <View wrap={false}>
               <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
@@ -1560,26 +1559,22 @@ export default function CVDocument({ data }: { data: CVData }) {
             ))}
             
             </View>
-          ) : null}
-
-          <ExperienceBlock s={s} roles={roles} data={data} />
-          <ProjectsBlock s={s} roles={roles} data={data} />
-
-          {data.skills.length > 0 ? (
+          ) : null),
+      experience: (<ExperienceBlock s={s} roles={roles} data={data} />),
+      projects: (<ProjectsBlock s={s} roles={roles} data={data} />),
+      skills: (data.skills.length > 0 ? (
             <View style={{ marginTop: 14 }} wrap={data.skills.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.skills}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{data.skills.join(" • ")}</T>
             </View>
-          ) : null}
-
-          {data.languages.length > 0 ? (
+          ) : null),
+      languages: (data.languages.length > 0 ? (
             <View style={{ marginTop: 14 }} wrap={data.languages.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.languages}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{data.languages.join(" • ")}</T>
             </View>
-          ) : null}
-
-          {refs.length > 0 ? (
+          ) : null),
+      references: (refs.length > 0 ? (
             <View style={{ marginTop: 14 }}>
               <SectionTitle s={s} roles={roles}>{labels.references}</SectionTitle>
               <View style={{ flexDirection:"row", flexWrap:"wrap", marginTop:6 }}>
@@ -1594,7 +1589,30 @@ export default function CVDocument({ data }: { data: CVData }) {
                 ))}
               </View>
             </View>
-          ) : null}
+          ) : null),
+    };
+    const bdOrder = isDefaultOrder
+      ? ["summary", "bd", "education", "experience", "projects", "skills", "languages", "references", ...order.filter((id) => id.startsWith("custom:"))]
+      : order;
+    const bdRendered = bdOrder
+      .filter((id) => !hidden.has(id))
+      .map((id) => ({ id, node: id.startsWith("custom:") ? customBlock(id.slice("custom:".length)) : bdSectionNodes[id] }))
+      .filter((x) => x.node);
+    return (
+      <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
+        <Page size="A4" style={{ paddingTop: 28, paddingBottom: 28, paddingLeft: 30, paddingRight: 30, backgroundColor: "#ffffff" }}>
+          <View style={{ flexDirection:"row", justifyContent:"space-between", alignItems:"flex-start", borderBottomWidth:2, borderBottomColor: accent, paddingBottom:10 }}>
+            <View style={{ flex:1, paddingRight: 12 }}>
+              <T roles={roles} st={{ fontFamily:"Helvetica-Bold", fontSize:22, lineHeight:1.2, color: INK }}>{name}</T>
+              {data.title.trim() ? <T roles={roles} st={{ fontFamily:"Helvetica-Bold", fontSize:10, letterSpacing:1.4, textTransform:"uppercase", color: accent, marginTop:3 }}>{data.title}</T> : null}
+              {contacts ? <T roles={roles} st={{ fontSize:9, lineHeight:1.5, color: MUTED, marginTop:6 }}>{contacts}</T> : null}
+            </View>
+            {photo ? <PdfImage src={photo} style={{ width:72, height:72, borderRadius:4, borderWidth:0.5, borderColor:"#cbd5e1" }} cache /> : null}
+          </View>
+
+          {bdRendered.map(({ id, node }) =>
+            isValidElement(node) ? cloneElement(node as ReactElement, { key: id } as never) : node,
+          )}
 
           <View style={{ marginTop: 16 }} wrap={false}>
             <SectionTitle s={s} roles={roles}>{labels.declaration}</SectionTitle>
@@ -1622,24 +1640,7 @@ export default function CVDocument({ data }: { data: CVData }) {
           {data.title.trim() ? <T roles={roles} st={s.proTitle}>{data.title}</T> : null}
           <ContactLine s={s} roles={roles} data={data} />
         </View>
-        {data.summary.trim() ? (
-          <View style={s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
-            <SectionTitle s={s} roles={roles} center>{labels.profile}</SectionTitle>
-            <T roles={roles} st={s.proSummary}>{data.summary}</T>
-          </View>
-        ) : null}
-        <ExperienceBlock s={s} roles={roles} data={data} />
-        <EducationBlock s={s} roles={roles} data={data} />
-        <ProjectsBlock s={s} roles={roles} data={data} />
-        <ReferencesBlock s={s} roles={roles} data={data} />
-        <View style={s.twoCol}>
-          <View style={s.twoColLeft}>
-            <SkillsBlock s={s} roles={roles} data={data} />
-          </View>
-          <View style={s.twoColRight}>
-            <LanguagesBlock s={s} roles={roles} data={data} />
-          </View>
-        </View>
+        {orderedSections("pro")}
       </Page>
     </Document>
   );
