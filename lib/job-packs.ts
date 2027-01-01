@@ -361,6 +361,1526 @@ export const JOB_PACKS: JobPack[] = [
       faqs: [["শিক্ষার্থী CV-তে কী থাকা উচিত?", "শিক্ষা, প্রকল্প, সংগঠন, স্বেচ্ছাসেবা, খণ্ডকালীন কাজ, দক্ষতা ও প্রাপ্যতা। শুধু অংশ নেওয়ার কথা নয়, আপনি কী অবদান রেখেছেন তা দেখান।"], ["ইন্টার্নশিপের জন্য শিক্ষার্থী CV দেওয়া যাবে?", "হ্যাঁ। উদ্দেশ্য ইন্টার্নশিপ অনুযায়ী বানান, প্রাসঙ্গিক কোর্স ও প্রকল্প তুলে ধরুন এবং কাজের সম্ভাব্য তারিখ লিখুন।"], ["শিক্ষার্থী CV কত লম্বা হবে?", "এক পৃষ্ঠাই যথেষ্ট। Minimal ও Professional টেমপ্লেট পরিষ্কার রাখে, নিয়োগকর্তা সহজে দেখতে পারেন।"]],
     },
   },
+{
+  "slug": "driver-cv",
+  "template": "bd-classic",
+  "exampleSlug": "driver",
+  "guideSlug": "cv-summary",
+  "sampleRole": {
+    "en": "Professional Driver",
+    "bn": "পেশাদার ড্রাইভার"
+  },
+  "sampleCompany": {
+    "en": "Transport Company, Dhaka",
+    "bn": "ট্রান্সপোর্ট কোম্পানি, ঢাকা"
+  },
+  "sampleSkills": {
+    "en": [
+      "Safe Driving",
+      "Route Planning",
+      "Vehicle Maintenance",
+      "GPS Navigation",
+      "Time Management",
+      "Delivery Handling"
+    ],
+    "bn": [
+      "নিরাপদ ড্রাইভিং",
+      "রুট প্ল্যানিং",
+      "গাড়ি রক্ষণাবেক্ষণ",
+      "জিপিএস নেভিগেশন",
+      "সময় ব্যবস্থাপনা",
+      "ডেলিভারি হ্যান্ডলিং"
+    ]
+  },
+  "preload": {
+    "kind": "sample",
+    "tailor": true
+  },
+  "en": {
+    "seoTitle": "Driver CV Bangladesh — Free Driver CV Format PDF | QuickCV.cv",
+    "seoDescription": "Make a driver CV for Bangladesh with license details, route experience, safety record and references. Free PDF in English or Bangla.",
+    "title": "Driver CV in Bangladesh",
+    "eyebrow": "Driver CV guide",
+    "intro": "A driver CV in Bangladesh should show a clean driving record, valid license, route knowledge and reliability. Keep it simple, practical and easy to scan.",
+    "include": [
+      "Valid driving license type and number (if requested)",
+      "Vehicle types you can drive",
+      "Route/city knowledge and years of experience",
+      "Safety record and on-time delivery record",
+      "Basic vehicle maintenance skills",
+      "References with phone numbers"
+    ],
+    "objective": "To work as a responsible driver where my safe driving record, route knowledge and punctuality can support reliable transport and timely deliveries.",
+    "duties": [
+      "Drove company vehicles safely on assigned routes with zero major accidents.",
+      "Completed daily deliveries/pickups on time and maintained trip logs.",
+      "Checked fuel, oil, tires and basic vehicle condition before trips.",
+      "Handled documents, cash or goods carefully and reported issues promptly."
+    ],
+    "structure": [
+      {
+        "label": "Contact & license",
+        "detail": "Phone, address, license type/class and availability."
+      },
+      {
+        "label": "Career objective",
+        "detail": "Short line showing reliability, safety and route experience."
+      },
+      {
+        "label": "Driving experience",
+        "detail": "Employer, vehicle type, routes and key responsibilities."
+      },
+      {
+        "label": "Skills",
+        "detail": "Safe driving, GPS/routes, basic maintenance, time management."
+      },
+      {
+        "label": "References",
+        "detail": "1-2 people who can confirm your work and conduct."
+      }
+    ],
+    "faqs": [
+      [
+        "What should a driver CV include in Bangladesh?",
+        "Include license type, vehicle experience, routes, safety record and contactable references."
+      ],
+      [
+        "Do I need a photo on a driver CV?",
+        "Only if the employer or circular asks for it."
+      ],
+      [
+        "How long should a driver CV be?",
+        "One page is enough for most driver jobs."
+      ]
+    ]
+  },
+  "bn": {
+    "seoTitle": "ড্রাইভার CV বাংলাদেশ — ফ্রি ড্রাইভার CV ফরম্যাট PDF | QuickCV.cv",
+    "seoDescription": "বাংলাদেশের জন্য ড্রাইভার CV তৈরি করুন: লাইসেন্স, রুট অভিজ্ঞতা, সেফটি রেকর্ড ও রেফারেন্সসহ। ইংরেজি বা বাংলায় ফ্রি PDF।",
+    "title": "ড্রাইভার CV (বাংলাদেশ)",
+    "eyebrow": "ড্রাইভার CV গাইড",
+    "intro": "বাংলাদেশে ড্রাইভার CV-তে পরিষ্কার ড্রাইভিং রেকর্ড, বৈধ লাইসেন্স, রুট জ্ঞান এবং নির্ভরযোগ্যতা দেখানো জরুরি। CVটি সহজ ও পড়তে সুবিধাজনক রাখুন।",
+    "include": [
+      "বৈধ ড্রাইভিং লাইসেন্সের ধরন/নম্বর (চাইলে)",
+      "যেসব গাড়ি চালাতে পারেন",
+      "রুট/শহরের জ্ঞান ও অভিজ্ঞতার বছর",
+      "সেফটি রেকর্ড ও সময়মতো কাজের রেকর্ড",
+      "বেসিক গাড়ি রক্ষণাবেক্ষণ দক্ষতা",
+      "ফোন নম্বরসহ রেফারেন্স"
+    ],
+    "objective": "একজন দায়িত্বশীল ড্রাইভার হিসেবে কাজ করতে চাই, যেখানে আমার নিরাপদ ড্রাইভিং রেকর্ড, রুট জ্ঞান এবং সময়নিষ্ঠা নির্ভরযোগ্য পরিবহন ও সময়মতো ডেলিভারি নিশ্চিত করবে।",
+    "duties": [
+      "নির্ধারিত রুটে নিরাপদে কোম্পানির গাড়ি চালিয়েছি, বড় দুর্ঘটনা হয়নি।",
+      "দৈনিক ডেলিভারি/পিকআপ সময়মতো সম্পন্ন এবং ট্রিপ লগ সংরক্ষণ করেছি।",
+      "যাত্রার আগে জ্বালানি, তেল, টায়ার ও গাড়ির বেসিক অবস্থা পরীক্ষা করেছি।",
+      "ডকুমেন্ট, নগদ বা পণ্য সতর্কভাবে হ্যান্ডল করেছি এবং সমস্যা দ্রুত রিপোর্ট করেছি।"
+    ],
+    "structure": [
+      {
+        "label": "যোগাযোগ ও লাইসেন্স",
+        "detail": "ফোন, ঠিকানা, লাইসেন্সের ধরন/ক্লাস এবং কাজের disponibilité।"
+      },
+      {
+        "label": "ক্যারিয়ার অবজেক্টিভ",
+        "detail": "নির্ভরযোগ্যতা, নিরাপত্তা ও রুট অভিজ্ঞতা দেখিয়ে ছোট লাইন।"
+      },
+      {
+        "label": "ড্রাইভিং অভিজ্ঞতা",
+        "detail": "নিয়োগকর্তা, গাড়ির ধরন, রুট ও মূল দায়িত্ব।"
+      },
+      {
+        "label": "দক্ষতা",
+        "detail": "নিরাপদ ড্রাইভিং, GPS/রুট, বেসিক মেইনটেন্যান্স, সময় ব্যবস্থাপনা।"
+      },
+      {
+        "label": "রেফারেন্স",
+        "detail": "আপনার কাজ ও আচরণ নিশ্চিত করতে পারে এমন ১-২ জন।"
+      }
+    ],
+    "faqs": [
+      [
+        "ড্রাইভার CV-তে কী থাকবে?",
+        "লাইসেন্সের ধরন, গাড়ি চালানোর অভিজ্ঞতা, রুট, সেফটি রেকর্ড ও যোগাযোগযোগ্য রেফারেন্স দিন।"
+      ],
+      [
+        "ড্রাইভার CV-তে ছবি লাগবে?",
+        "নিয়োগকর্তা বা সার্কুলার চাইলে দিন।"
+      ],
+      [
+        "ড্রাইভার CV কত পৃষ্ঠার?",
+        "বেশিরভাগ ড্রাইভার চাকরির জন্য এক পৃষ্ঠা যথেষ্ট।"
+      ]
+    ]
+  }
+},
+{
+  "slug": "data-entry-cv",
+  "template": "modern",
+  "exampleSlug": "administrator",
+  "guideSlug": "ats-keywords",
+  "sampleRole": {
+    "en": "Data Entry Operator",
+    "bn": "ডাটা এন্ট্রি অপারেটর"
+  },
+  "sampleCompany": {
+    "en": "Office Services Ltd, Dhaka",
+    "bn": "অফিস সার্ভিসেস লিমিটেড, ঢাকা"
+  },
+  "sampleSkills": {
+    "en": [
+      "MS Excel",
+      "Google Sheets",
+      "Typing Speed",
+      "Data Accuracy",
+      "CRM Entry",
+      "Document Scanning"
+    ],
+    "bn": [
+      "MS Excel",
+      "Google Sheets",
+      "টাইপিং স্পিড",
+      "ডাটা নির্ভুলতা",
+      "CRM এন্ট্রি",
+      "ডকুমেন্ট স্ক্যানিং"
+    ]
+  },
+  "preload": {
+    "kind": "sample",
+    "tailor": true
+  },
+  "en": {
+    "seoTitle": "Data Entry CV Bangladesh — Free Data Entry Operator CV | QuickCV.cv",
+    "seoDescription": "Build a data entry CV for Bangladesh with typing speed, Excel skills, accuracy and office experience. Free PDF in English or Bangla.",
+    "title": "Data Entry CV (Bangladesh)",
+    "eyebrow": "Data entry CV guide",
+    "intro": "Data entry employers look for speed, accuracy and comfort with Excel/Google Sheets. Show your typing speed, error-free work and the type of records you handled.",
+    "include": [
+      "Typing speed and accuracy (if tested)",
+      "Excel/Google Sheets and data tools",
+      "Types of records handled (invoices, forms, CRM)",
+      "Daily volume and accuracy rate",
+      "Bangla/English typing ability",
+      "Education and basic computer training"
+    ],
+    "objective": "To work as a data entry operator where my fast typing, Excel skills and attention to detail can ensure accurate records and timely reporting.",
+    "duties": [
+      "Entered 300+ records daily in Excel/CRM with high accuracy.",
+      "Verified data against source documents and corrected errors.",
+      "Prepared daily/weekly spreadsheets and basic reports for the team.",
+      "Scanned, filed and organized documents for quick retrieval."
+    ],
+    "structure": [
+      {
+        "label": "Contact",
+        "detail": "Phone, email, location and availability."
+      },
+      {
+        "label": "Objective",
+        "detail": "Mention typing, accuracy and the office/data role you want."
+      },
+      {
+        "label": "Experience",
+        "detail": "Data volume, tools used and accuracy/result."
+      },
+      {
+        "label": "Skills",
+        "detail": "Excel, Sheets, typing speed, Bangla/English typing, CRM."
+      },
+      {
+        "label": "Education",
+        "detail": "HSC/degree and any computer training."
+      }
+    ],
+    "faqs": [
+      [
+        "What skills are needed for a data entry CV?",
+        "Excel/Sheets, typing speed, accuracy, and basic office software are key."
+      ],
+      [
+        "Should I mention typing speed?",
+        "Yes, if you know it. Include WPM and accuracy if possible."
+      ],
+      [
+        "Is one page enough for data entry CV?",
+        "Yes. One clean page is ideal for most data entry jobs."
+      ]
+    ]
+  },
+  "bn": {
+    "seoTitle": "ডাটা এন্ট্রি CV বাংলাদেশ — ফ্রি ডাটা এন্ট্রি অপারেটর CV | QuickCV.cv",
+    "seoDescription": "বাংলাদেশের জন্য ডাটা এন্ট্রি CV তৈরি করুন: টাইপিং স্পিড, Excel দক্ষতা, নির্ভুলতা ও অফিস অভিজ্ঞতাসহ। ফ্রি PDF।",
+    "title": "ডাটা এন্ট্রি CV (বাংলাদেশ)",
+    "eyebrow": "ডাটা এন্ট্রি CV গাইড",
+    "intro": "ডাটা এন্ট্রি নিয়োগকর্তারা গতি, নির্ভুলতা এবং Excel/Google Sheets-এ দক্ষতা দেখেন। আপনার টাইপিং স্পিড, ত্রুটিমুক্ত কাজ এবং কোন ধরনের ডাটা হ্যান্ডেল করেছেন তা দেখান।",
+    "include": [
+      "টাইপিং স্পিড ও নির্ভুলতা (পরীক্ষিত হলে)",
+      "Excel/Google Sheets ও ডাটা টুলস",
+      "কোন ধরনের রেকর্ড হ্যান্ডেল করেছেন (ইনভয়েস, ফর্ম, CRM)",
+      "দৈনিক ভলিউম ও নির্ভুলতার হার",
+      "বাংলা/ইংরেজি টাইপিং দক্ষতা",
+      "শিক্ষা ও বেসিক কম্পিউটার ট্রেনিং"
+    ],
+    "objective": "ডাটা এন্ট্রি অপারেটর হিসেবে কাজ করতে চাই, যেখানে আমার দ্রুত টাইপিং, Excel দক্ষতা ও খুঁটিনাটি নজর নির্ভুল রেকর্ড ও সময়মতো রিপোর্টিং নিশ্চিত করবে।",
+    "duties": [
+      "Excel/CRM-এ প্রতিদিন ৩০০+ রেকর্ড উচ্চ নির্ভুলতায় এন্ট্রি করেছি।",
+      "সোর্স ডকুমেন্টের সাথে ডাটা যাচাই ও ত্রুটি সংশোধন করেছি।",
+      "টিমের জন্য দৈনিক/সাপ্তাহিক স্প্রেডশিট ও বেসিক রিপোর্ট প্রস্তুত করেছি।",
+      "দ্রুত খুঁজে পাওয়ার জন্য ডকুমেন্ট স্ক্যান, ফাইল ও সংগঠিত করেছি।"
+    ],
+    "structure": [
+      {
+        "label": "যোগাযোগ",
+        "detail": "ফোন, ইমেইল, লোকেশন ও কাজের disponibilité।"
+      },
+      {
+        "label": "অবজেক্টিভ",
+        "detail": "টাইপিং, নির্ভুলতা এবং কাঙ্ক্ষিত ডাটা/অফিস রোল উল্লেখ করুন।"
+      },
+      {
+        "label": "অভিজ্ঞতা",
+        "detail": "ডাটা ভলিউম, ব্যবহৃত টুলস এবং নির্ভুলতা/ফলাফল।"
+      },
+      {
+        "label": "দক্ষতা",
+        "detail": "Excel, Sheets, টাইপিং স্পিড, বাংলা/ইংরেজি টাইপিং, CRM।"
+      },
+      {
+        "label": "শিক্ষা",
+        "detail": "HSC/ডিগ্রি এবং কম্পিউটার ট্রেনিং।"
+      }
+    ],
+    "faqs": [
+      [
+        "ডাটা এন্ট্রি CV-তে কোন স্কিল লাগবে?",
+        "Excel/Sheets, টাইপিং স্পিড, নির্ভুলতা এবং বেসিক অফিস সফটওয়্যার গুরুত্বপূর্ণ।"
+      ],
+      [
+        "টাইপিং স্পিড লিখব?",
+        "হ্যাঁ, জানলে লিখুন। সম্ভব হলে WPM ও নির্ভুলতা দিন।"
+      ],
+      [
+        "ডাটা এন্ট্রি CV এক পৃষ্ঠার যথেষ্ট?",
+        "হ্যাঁ। অধিকাংশ ডাটা এন্ট্রি চাকরির জন্য এক পৃষ্ঠার পরিষ্কার CV আদর্শ।"
+      ]
+    ]
+  }
+},
+{
+  "slug": "ngo-cv",
+  "template": "professional",
+  "exampleSlug": "administrator",
+  "guideSlug": "cv-summary",
+  "sampleRole": {
+    "en": "Field Officer (NGO)",
+    "bn": "ফিল্ড অফিসার (এনজিও)"
+  },
+  "sampleCompany": {
+    "en": "Development NGO, Khulna",
+    "bn": "ডেভেলপমেন্ট এনজিও, খুলনা"
+  },
+  "sampleSkills": {
+    "en": [
+      "Community Mobilization",
+      "Field Reporting",
+      "Data Collection",
+      "MS Office",
+      "Project Support",
+      "Communication"
+    ],
+    "bn": [
+      "কমিউনিটি মবিলাইজেশন",
+      "ফিল্ড রিপোর্টিং",
+      "ডাটা কালেকশন",
+      "MS Office",
+      "প্রজেক্ট সাপোর্ট",
+      "যোগাযোগ"
+    ]
+  },
+  "preload": {
+    "kind": "sample",
+    "tailor": true
+  },
+  "en": {
+    "seoTitle": "NGO CV Bangladesh — Free NGO Job CV Format PDF | QuickCV.cv",
+    "seoDescription": "Create an NGO CV for Bangladesh with field work, reporting, community mobilization and project skills. Free PDF in English or Bangla.",
+    "title": "NGO CV in Bangladesh",
+    "eyebrow": "NGO CV guide",
+    "intro": "NGO recruiters want to see field impact, reporting skills and community work. Use clear numbers (beneficiaries, sessions, locations) and show you can work with donors and local communities.",
+    "include": [
+      "Project/field role and location coverage",
+      "Beneficiaries reached and activities delivered",
+      "Reporting, data collection and MS Office/Kobo tools",
+      "Community mobilization and training facilitation",
+      "Education relevant to social/development work",
+      "References from supervisor/NGO"
+    ],
+    "objective": "To contribute as an NGO field officer where my community mobilization, field reporting and project support skills can help deliver measurable impact for beneficiaries.",
+    "duties": [
+      "Mobilized community members and supported project activities across assigned areas.",
+      "Collected field data and prepared weekly/monthly reports for supervisors.",
+      "Facilitated awareness/training sessions and documented attendance and outcomes.",
+      "Coordinated with local stakeholders and beneficiaries to meet project targets."
+    ],
+    "structure": [
+      {
+        "label": "Contact",
+        "detail": "Phone, email, location and willingness to travel/field work."
+      },
+      {
+        "label": "Objective",
+        "detail": "Short NGO-focused objective tied to community impact."
+      },
+      {
+        "label": "Experience",
+        "detail": "Field activities, beneficiary numbers, reporting and tools."
+      },
+      {
+        "label": "Skills",
+        "detail": "Mobilization, reporting, Kobo/MS Office, communication."
+      },
+      {
+        "label": "Education & references",
+        "detail": "Relevant degree and supervisor references."
+      }
+    ],
+    "faqs": [
+      [
+        "What makes a strong NGO CV in Bangladesh?",
+        "Show field impact with numbers, reporting skills, and community/project experience."
+      ],
+      [
+        "Should I include volunteer work?",
+        "Yes. Volunteer/community work is valuable for NGO roles."
+      ],
+      [
+        "Which language should I use?",
+        "Follow the job posting. Many NGOs accept English; local roles may prefer Bangla."
+      ]
+    ]
+  },
+  "bn": {
+    "seoTitle": "এনজিও CV বাংলাদেশ — ফ্রি এনজিও জব CV ফরম্যাট PDF | QuickCV.cv",
+    "seoDescription": "বাংলাদেশের এনজিও চাকরির জন্য CV তৈরি করুন: ফিল্ডওয়ার্ক, রিপোর্টিং, কমিউনিটি মবিলাইজেশন ও প্রজেক্ট স্কিলসহ। ফ্রি PDF।",
+    "title": "এনজিও CV (বাংলাদেশ)",
+    "eyebrow": "এনজিও CV গাইড",
+    "intro": "এনজিও নিয়োগকর্তারা ফিল্ড ইমপ্যাক্ট, রিপোর্টিং দক্ষতা এবং কমিউনিটি কাজ দেখতে চান। স্পষ্ট সংখ্যা (উপকারভোগী, সেশন, এলাকা) ব্যবহার করুন এবং ডোনার/স্থানীয় কমিউনিটির সাথে কাজের দক্ষতা দেখান।",
+    "include": [
+      "প্রজেক্ট/ফিল্ড রোল ও কাভার করা এলাকা",
+      "উপকারভোগী সংখ্যা ও সম্পন্ন কার্যক্রম",
+      "রিপোর্টিং, ডাটা কালেকশন ও MS Office/Kobo টুলস",
+      "কমিউনিটি মবিলাইজেশন ও ট্রেনিং সুবিধেশন",
+      "সামাজিক/উন্নয়ন কাজে প্রাসঙ্গিক শিক্ষা",
+      "সুপারভাইজার/এনজিও রেফারেন্স"
+    ],
+    "objective": "এনজিও ফিল্ড অফিসার হিসেবে কাজ করতে চাই, যেখানে আমার কমিউনিটি মবিলাইজেশন, ফিল্ড রিপোর্টিং ও প্রজেক্ট সাপোর্ট দক্ষতা উপকারভোগীদের জন্য পরিমাপযোগ্য প্রভাব নিশ্চিত করবে।",
+    "duties": [
+      "নির্ধারিত এলাকায় কমিউনিটি সদস্যদের সংগঠিত করে প্রকল্প কার্যক্রমে সহায়তা করেছি।",
+      "ফিল্ড ডাটা সংগ্রহ করে সুপারভাইজারের জন্য সাপ্তাহিক/মাসিক রিপোর্ট প্রস্তুত করেছি।",
+      "সচেতনতা/ট্রেনিং সেশন পরিচালনা করে উপস্থিতি ও ফলাফল ডকুমেন্ট করেছি।",
+      "প্রকল্পের লক্ষ্য পূরণে স্থানীয় স্টেকহোল্ডার ও উপকারভোগীদের সাথে সমন্বয় করেছি।"
+    ],
+    "structure": [
+      {
+        "label": "যোগাযোগ",
+        "detail": "ফোন, ইমেইল, লোকেশন এবং ফিল্ডওয়ার্ক/ভ্রমণের প্রস্তুতি।"
+      },
+      {
+        "label": "অবজেক্টিভ",
+        "detail": "কমিউনিটি ইমপ্যাক্টের সাথে যুক্ত সংক্ষিপ্ত এনজিও অবজেক্টিভ।"
+      },
+      {
+        "label": "অভিজ্ঞতা",
+        "detail": "ফিল্ড কার্যক্রম, উপকারভোগীর সংখ্যা, রিপোর্টিং ও টুলস।"
+      },
+      {
+        "label": "দক্ষতা",
+        "detail": "মবিলাইজেশন, রিপোর্টিং, Kobo/MS Office, যোগাযোগ।"
+      },
+      {
+        "label": "শিক্ষা ও রেফারেন্স",
+        "detail": "প্রাসঙ্গিক ডিগ্রি ও সুপারভাইজার রেফারেন্স।"
+      }
+    ],
+    "faqs": [
+      [
+        "বাংলাদেশে শক্তিশালী এনজিও CV কেমন হবে?",
+        "সংখ্যাসহ ফিল্ড ইমপ্যাক্ট, রিপোর্টিং দক্ষতা এবং কমিউনিটি/প্রজেক্ট অভিজ্ঞতা দেখান।"
+      ],
+      [
+        "ভলান্টিয়ার কাজ লিখব?",
+        "হ্যাঁ। এনজিও রোলের জন্য ভলান্টিয়ার/কমিউনিটি কাজ মূল্যবান।"
+      ],
+      [
+        "কোন ভাষায় CV দেব?",
+        "চাকরির পোস্ট অনুসরণ করুন। অনেক এনজিও ইংরেজি গ্রহণ করে; লোকাল রোলে বাংলা দরকার হতে পারে।"
+      ]
+    ]
+  }
+},
+{
+  "slug": "pharma-rep-cv",
+  "template": "modern",
+  "exampleSlug": "sales",
+  "guideSlug": "ats-keywords",
+  "sampleRole": {
+    "en": "Medical Promotion Officer",
+    "bn": "মেডিকেল প্রমোশন অফিসার"
+  },
+  "sampleCompany": {
+    "en": "Pharmaceutical Company, Dhaka",
+    "bn": "ফার্মাসিউটিক্যাল কোম্পানি, ঢাকা"
+  },
+  "sampleSkills": {
+    "en": [
+      "Doctor Detailing",
+      "Sales Target Achievement",
+      "Territory Management",
+      "Product Knowledge",
+      "MS Excel",
+      "Communication"
+    ],
+    "bn": [
+      "ডাক্তার ডিটেইলিং",
+      "সেলস টার্গেট অর্জন",
+      "টেরিটরি ম্যানেজমেন্ট",
+      "প্রোডাক্ট নলেজ",
+      "MS Excel",
+      "যোগাযোগ"
+    ]
+  },
+  "preload": {
+    "kind": "sample",
+    "tailor": true
+  },
+  "en": {
+    "seoTitle": "Pharma Rep CV Bangladesh — Free Medical Representative CV | QuickCV.cv",
+    "seoDescription": "Build a pharmaceutical sales/medical rep CV for Bangladesh with doctor coverage, sales targets and territory results. Free PDF.",
+    "title": "Pharma Rep CV (Bangladesh)",
+    "eyebrow": "Pharma rep CV guide",
+    "intro": "Pharma companies hire for target achievement, doctor relationships and territory discipline. Show your coverage, sales growth and product launch results with numbers.",
+    "include": [
+      "Territory and doctor/chemist coverage",
+      "Sales target vs achievement (%)",
+      "Product detailing and launch experience",
+      "CME/doctor meeting coordination",
+      "Reporting (DCR, MS Excel)",
+      "Science/pharmacy education"
+    ],
+    "objective": "To work as a medical promotion officer where my doctor detailing, territory management and consistent target achievement can grow prescriptions and sales.",
+    "duties": [
+      "Visited doctors and chemists daily to promote products and collect prescriptions feedback.",
+      "Achieved sales targets through planned territory coverage and follow-ups.",
+      "Organized doctor meetings/CME activities and maintained call reports.",
+      "Tracked competitor activity and shared market feedback with the team."
+    ],
+    "structure": [
+      {
+        "label": "Contact",
+        "detail": "Phone, email, location and driving license if relevant."
+      },
+      {
+        "label": "Objective",
+        "detail": "Sales + territory + relationship focus."
+      },
+      {
+        "label": "Experience",
+        "detail": "Target %, coverage, launches and territory results."
+      },
+      {
+        "label": "Skills",
+        "detail": "Detailing, negotiation, reporting, product knowledge."
+      },
+      {
+        "label": "Education",
+        "detail": "Pharmacy/science degree or relevant background."
+      }
+    ],
+    "faqs": [
+      [
+        "What should a pharma rep CV highlight?",
+        "Target achievement, doctor coverage, territory management and product knowledge."
+      ],
+      [
+        "Do I need a science degree?",
+        "It helps and is often preferred, but follow the job circular requirements."
+      ],
+      [
+        "How do I show sales impact?",
+        "Use percentages, territory size, number of doctors covered and growth numbers."
+      ]
+    ]
+  },
+  "bn": {
+    "seoTitle": "ফার্মা রিপ্রেজেন্টেটিভ CV বাংলাদেশ — ফ্রি মেডিকেল রিপ্রেজেন্টেটিভ CV | QuickCV.cv",
+    "seoDescription": "বাংলাদেশের ফার্মা সেলস/মেডিকেল রিপ্রেজেন্টেটিভ CV তৈরি করুন: ডাক্তার কভারেজ, সেলস টার্গেট ও টেরিটরি ফলাফলসহ। ফ্রি PDF।",
+    "title": "ফার্মা রিপ্রেজেন্টেটিভ CV (বাংলাদেশ)",
+    "eyebrow": "ফার্মা রিপ CV গাইড",
+    "intro": "ফার্মা কোম্পানি টার্গেট অর্জন, ডাক্তার সম্পর্ক এবং টেরিটরি ডিসিপ্লিন দেখে নিয়োগ দেয়। আপনার কভারেজ, সেলস গ্রোথ এবং প্রোডাক্ট লঞ্চের ফলাফল সংখ্যা দিয়ে দেখান।",
+    "include": [
+      "টেরিটরি ও ডাক্তার/কেমিস্ট কভারেজ",
+      "সেলস টার্গেট বনাম অর্জন (%)",
+      "প্রোডাক্ট ডিটেইলিং ও লঞ্চ অভিজ্ঞতা",
+      "CME/ডাক্তার মিটিং সমন্বয়",
+      "রিপোর্টিং (DCR, MS Excel)",
+      "সায়েন্স/ফার্মেসি শিক্ষা"
+    ],
+    "objective": "মেডিকেল প্রমোশন অফিসার হিসেবে কাজ করতে চাই, যেখানে আমার ডাক্তার ডিটেইলিং, টেরিটরি ম্যানেজমেন্ট এবং ধারাবাহিক টার্গেট অর্জন প্রেসক্রিপশন ও সেলস বৃদ্ধি করবে।",
+    "duties": [
+      "প্রোডাক্ট প্রচার ও প্রেসক্রিপশন ফিডব্যাক নিতে প্রতিদিন ডাক্তার ও কেমিস্ট ভিজিট করেছি।",
+      "পরিকল্পিত টেরিটরি কভারেজ ও ফলো-আপের মাধ্যমে সেলস টার্গেট অর্জন করেছি।",
+      "ডাক্তার মিটিং/CME কার্যক্রম আয়োজন এবং কল রিপোর্ট সংরক্ষণ করেছি।",
+      "প্রতিযোগীর কার্যক্রম ট্র্যাক করে টিমের সাথে মার্কেট ফিডব্যাক শেয়ার করেছি।"
+    ],
+    "structure": [
+      {
+        "label": "যোগাযোগ",
+        "detail": "ফোন, ইমেইল, লোকেশন এবং প্রাসঙ্গিক হলে ড্রাইভিং লাইসেন্স।"
+      },
+      {
+        "label": "অবজেক্টিভ",
+        "detail": "সেলস + টেরিটরি + সম্পর্কের উপর ফোকাস।"
+      },
+      {
+        "label": "অভিজ্ঞতা",
+        "detail": "টার্গেট %, কভারেজ, লঞ্চ ও টেরিটরি ফলাফল।"
+      },
+      {
+        "label": "দক্ষতা",
+        "detail": "ডিটেইলিং, নেগোসিয়েশন, রিপোর্টিং, প্রোডাক্ট নলেজ।"
+      },
+      {
+        "label": "শিক্ষা",
+        "detail": "ফার্মেসি/সায়েন্স ডিগ্রি বা প্রাসঙ্গিক ব্যাকগ্রাউন্ড।"
+      }
+    ],
+    "faqs": [
+      [
+        "ফার্মা রিপ CV-তে কী তুলে ধরব?",
+        "টার্গেট অর্জন, ডাক্তার কভারেজ, টেরিটরি ম্যানেজমেন্ট ও প্রোডাক্ট নলেজ।"
+      ],
+      [
+        "সায়েন্স ডিগ্রি লাগবে?",
+        "এটি সহায়ক এবং প্রায়ই পছন্দ করা হয়, তবে চাকরির সার্কুলার দেখুন।"
+      ],
+      [
+        "সেলস ইমপ্যাক্ট কীভাবে দেখাব?",
+        "শতাংশ, টেরিটরি সাইজ, কভার করা ডাক্তারের সংখ্যা ও গ্রোথের সংখ্যা ব্যবহার করুন।"
+      ]
+    ]
+  }
+},
+{
+  "slug": "hr-cv",
+  "template": "executive",
+  "exampleSlug": "administrator",
+  "guideSlug": "cv-summary",
+  "sampleRole": {
+    "en": "HR Officer",
+    "bn": "এইচআর অফিসার"
+  },
+  "sampleCompany": {
+    "en": "Manufacturing Company, Dhaka",
+    "bn": "ম্যানুফ্যাকচারিং কোম্পানি, ঢাকা"
+  },
+  "sampleSkills": {
+    "en": [
+      "Recruitment",
+      "Attendance & Payroll Support",
+      "Employee Relations",
+      "HR Records",
+      "MS Excel",
+      "Labor Law Basics"
+    ],
+    "bn": [
+      "রিক্রুটমেন্ট",
+      "অ্যাটেনডেন্স ও পেরোল সাপোর্ট",
+      "কর্মী সম্পর্ক",
+      "এইচআর রেকর্ড",
+      "MS Excel",
+      "শ্রম আইন বেসিক"
+    ]
+  },
+  "preload": {
+    "kind": "sample",
+    "tailor": true
+  },
+  "en": {
+    "seoTitle": "HR CV Bangladesh — Free HR Officer CV Format PDF | QuickCV.cv",
+    "seoDescription": "Make an HR CV for Bangladesh with recruitment, payroll support, attendance and employee relations experience. Free PDF.",
+    "title": "HR CV (Bangladesh)",
+    "eyebrow": "HR CV guide",
+    "intro": "An HR CV should show hiring support, employee record management and practical HR operations. Use numbers like hires, headcount supported and process improvements.",
+    "include": [
+      "Recruitment and onboarding support",
+      "Attendance, leave and payroll inputs",
+      "Employee files and HR documentation",
+      "Employee relations/grievance handling",
+      "HR software/MS Excel skills",
+      "BBA/MBA in HRM or relevant degree"
+    ],
+    "objective": "To work as an HR officer where my recruitment, HR operations and employee relations skills can support a compliant and productive workplace.",
+    "duties": [
+      "Supported recruitment by screening CVs, scheduling interviews and coordinating onboarding.",
+      "Maintained attendance, leave and personnel records for employees.",
+      "Prepared payroll inputs and HR letters with attention to accuracy.",
+      "Handled employee queries and supported a positive work environment."
+    ],
+    "structure": [
+      {
+        "label": "Contact",
+        "detail": "Professional email, phone, LinkedIn/location."
+      },
+      {
+        "label": "Objective",
+        "detail": "HR operations + people focus in 2-3 lines."
+      },
+      {
+        "label": "Experience",
+        "detail": "Hiring numbers, headcount, HR processes improved."
+      },
+      {
+        "label": "Skills",
+        "detail": "Recruitment, HRIS/Excel, labor law basics, communication."
+      },
+      {
+        "label": "Education",
+        "detail": "BBA/MBA HRM or related degree."
+      }
+    ],
+    "faqs": [
+      [
+        "What should an HR CV include?",
+        "Recruitment, HR operations, records/payroll support, and measurable outcomes."
+      ],
+      [
+        "Is HR experience required for entry-level HR jobs?",
+        "Internships, HR projects and office admin experience can help freshers."
+      ],
+      [
+        "Which format is best for HR CV?",
+        "A clean professional format with clear sections and metrics."
+      ]
+    ]
+  },
+  "bn": {
+    "seoTitle": "এইচআর CV বাংলাদেশ — ফ্রি HR অফিসার CV ফরম্যাট PDF | QuickCV.cv",
+    "seoDescription": "বাংলাদেশের জন্য HR CV তৈরি করুন: রিক্রুটমেন্ট, পেরোল সাপোর্ট, অ্যাটেনডেন্স ও কর্মী সম্পর্ক অভিজ্ঞতাসহ। ফ্রি PDF।",
+    "title": "এইচআর CV (বাংলাদেশ)",
+    "eyebrow": "HR CV গাইড",
+    "intro": "একটি HR CV-তে নিয়োগ সহায়তা, কর্মী রেকর্ড ব্যবস্থাপনা এবং বাস্তব HR অপারেশন দেখাতে হবে। নিয়োগ সংখ্যা, হেডকাউন্ট ও প্রসেস উন্নতির মতো সংখ্যা ব্যবহার করুন।",
+    "include": [
+      "রিক্রুটমেন্ট ও অনবোর্ডিং সাপোর্ট",
+      "অ্যাটেনডেন্স, ছুটি ও পেরোল ইনপুট",
+      "কর্মী ফাইল ও HR ডকুমেন্টেশন",
+      "কর্মী সম্পর্ক/অভিযোগ নিষ্পত্তি",
+      "HR সফটওয়্যার/MS Excel দক্ষতা",
+      "HRM-এ BBA/MBA বা প্রাসঙ্গিক ডিগ্রি"
+    ],
+    "objective": "HR অফিসার হিসেবে কাজ করতে চাই, যেখানে আমার রিক্রুটমেন্ট, HR অপারেশন ও কর্মী সম্পর্ক দক্ষতা একটি নিয়মমাফিক ও উৎপাদনশীল কর্মপরিবেশ নিশ্চিত করবে।",
+    "duties": [
+      "CV স্ক্রিনিং, ইন্টারভিউ শিডিউল ও অনবোর্ডিং সমন্বয় করে রিক্রুটমেন্টে সহায়তা করেছি।",
+      "কর্মীদের অ্যাটেনডেন্স, ছুটি ও পার্সোনেল রেকর্ড সংরক্ষণ করেছি।",
+      "নির্ভুলতার সাথে পেরোল ইনপুট ও HR চিঠি প্রস্তুত করেছি।",
+      "কর্মীদের প্রশ্নের সমাধান ও ইতিবাচক কর্মপরিবেশ বজায় রাখতে সহায়তা করেছি।"
+    ],
+    "structure": [
+      {
+        "label": "যোগাযোগ",
+        "detail": "পেশাদার ইমেইল, ফোন, LinkedIn/লোকেশন।"
+      },
+      {
+        "label": "অবজেক্টিভ",
+        "detail": "HR অপারেশন + পিপল ফোকাস ২-৩ লাইনে।"
+      },
+      {
+        "label": "অভিজ্ঞতা",
+        "detail": "নিয়োগ সংখ্যা, হেডকাউন্ট, উন্নত HR প্রসেস।"
+      },
+      {
+        "label": "দক্ষতা",
+        "detail": "রিক্রুটমেন্ট, HRIS/Excel, শ্রম আইন বেসিক, যোগাযোগ।"
+      },
+      {
+        "label": "শিক্ষা",
+        "detail": "BBA/MBA HRM বা সম্পর্কিত ডিগ্রি।"
+      }
+    ],
+    "faqs": [
+      [
+        "HR CV-তে কী থাকবে?",
+        "রিক্রুটমেন্ট, HR অপারেশন, রেকর্ড/পেরোল সাপোর্ট এবং পরিমাপযোগ্য ফলাফল।"
+      ],
+      [
+        "এন্ট্রি-লেভেল HR চাকরিতে অভিজ্ঞতা লাগবে?",
+        "ইন্টার্নশিপ, HR প্রজেক্ট ও অফিস অ্যাডমিন অভিজ্ঞতা ফ্রেশারদের সাহায্য করে।"
+      ],
+      [
+        "HR CV-র সেরা ফরম্যাট কোনটি?",
+        "পরিষ্কার পেশাদার ফরম্যাট যেখানে স্পষ্ট সেকশন ও মেট্রিক্স আছে।"
+      ]
+    ]
+  }
+},
+{
+  "slug": "graphic-designer-cv",
+  "template": "creative",
+  "exampleSlug": "designer",
+  "guideSlug": "ats-keywords",
+  "sampleRole": {
+    "en": "Graphic Designer",
+    "bn": "গ্রাফিক ডিজাইনার"
+  },
+  "sampleCompany": {
+    "en": "Creative Agency, Dhaka",
+    "bn": "ক্রিয়েটিভ এজেন্সি, ঢাকা"
+  },
+  "sampleSkills": {
+    "en": [
+      "Adobe Photoshop",
+      "Illustrator",
+      "Figma",
+      "Branding",
+      "Social Media Design",
+      "Typography"
+    ],
+    "bn": [
+      "Adobe Photoshop",
+      "Illustrator",
+      "Figma",
+      "ব্র্যান্ডিং",
+      "সোশ্যাল মিডিয়া ডিজাইন",
+      "টাইপোগ্রাফি"
+    ]
+  },
+  "preload": {
+    "kind": "sample",
+    "tailor": true
+  },
+  "en": {
+    "seoTitle": "Graphic Designer CV Bangladesh — Free Designer CV PDF | QuickCV.cv",
+    "seoDescription": "Create a graphic designer CV with portfolio, branding and social media design skills. Free PDF in English or Bangla.",
+    "title": "Graphic Designer CV (Bangladesh)",
+    "eyebrow": "Graphic designer CV guide",
+    "intro": "A graphic designer CV should balance creativity with clarity. Show your tools, portfolio link, and real outcomes like campaigns delivered, brands built or engagement improved.",
+    "include": [
+      "Portfolio link (Behance/Dribbble/website)",
+      "Design tools (Photoshop, Illustrator, Figma)",
+      "Branding, print and social media work",
+      "Campaign/project outcomes and client count",
+      "Typography and layout skills",
+      "Education/training in design"
+    ],
+    "objective": "To work as a graphic designer where my branding, visual design and creative problem-solving skills can produce clear and engaging designs for the target audience.",
+    "duties": [
+      "Designed social media posts, banners and brand materials for clients/campaigns.",
+      "Created logos and visual identities following brand guidelines.",
+      "Prepared print-ready files and collaborated with marketing teams.",
+      "Delivered design revisions quickly based on feedback and deadlines."
+    ],
+    "structure": [
+      {
+        "label": "Contact & portfolio",
+        "detail": "Phone, email, portfolio/Behance link."
+      },
+      {
+        "label": "Objective",
+        "detail": "Design specialty and value you bring."
+      },
+      {
+        "label": "Experience",
+        "detail": "Projects, brands, deliverables and results."
+      },
+      {
+        "label": "Skills",
+        "detail": "Tools, branding, typography, social/print."
+      },
+      {
+        "label": "Education",
+        "detail": "Design degree/certification and training."
+      }
+    ],
+    "faqs": [
+      [
+        "Should I include a portfolio link?",
+        "Yes. A portfolio link is one of the most important parts of a designer CV."
+      ],
+      [
+        "Which template works for designers?",
+        "Creative or Modern works well, but keep it readable and ATS-friendly."
+      ],
+      [
+        "What should I show in experience?",
+        "Projects delivered, brand work, tools used and measurable outcomes."
+      ]
+    ]
+  },
+  "bn": {
+    "seoTitle": "গ্রাফিক ডিজাইনার CV বাংলাদেশ — ফ্রি ডিজাইনার CV PDF | QuickCV.cv",
+    "seoDescription": "পোর্টফোলিও, ব্র্যান্ডিং ও সোশ্যাল মিডিয়া ডিজাইন স্কিলসহ গ্রাফিক ডিজাইনার CV তৈরি করুন। ফ্রি PDF।",
+    "title": "গ্রাফিক ডিজাইনার CV (বাংলাদেশ)",
+    "eyebrow": "গ্রাফিক ডিজাইনার CV গাইড",
+    "intro": "একটি গ্রাফিক ডিজাইনার CV-তে সৃজনশীলতার সাথে স্পষ্টতা থাকতে হবে। আপনার টুলস, পোর্টফোলিও লিঙ্ক এবং বাস্তব ফলাফল যেমন ক্যাম্পেইন, ব্র্যান্ডিং বা এনগেজমেন্ট দেখান।",
+    "include": [
+      "পোর্টফোলিও লিঙ্ক (Behance/Dribbble/ওয়েবসাইট)",
+      "ডিজাইন টুলস (Photoshop, Illustrator, Figma)",
+      "ব্র্যান্ডিং, প্রিন্ট ও সোশ্যাল মিডিয়া কাজ",
+      "ক্যাম্পেইন/প্রজেক্ট ফলাফল ও ক্লায়েন্ট সংখ্যা",
+      "টাইপোগ্রাফি ও লেআউট স্কিল",
+      "ডিজাইনে শিক্ষা/ট্রেনিং"
+    ],
+    "objective": "গ্রাফিক ডিজাইনার হিসেবে কাজ করতে চাই, যেখানে আমার ব্র্যান্ডিং, ভিজ্যুয়াল ডিজাইন ও সৃজনশীল সমস্যা সমাধানের দক্ষতা টার্গেট অডিয়েন্সের জন্য স্পষ্ট ও আকর্ষণীয় ডিজাইন তৈরি করবে।",
+    "duties": [
+      "ক্লায়েন্ট/ক্যাম্পেইনের জন্য সোশ্যাল মিডিয়া পোস্ট, ব্যানার ও ব্র্যান্ড ম্যাটেরিয়াল ডিজাইন করেছি।",
+      "ব্র্যান্ড গাইডলাইন অনুসরণ করে লোগো ও ভিজ্যুয়াল আইডেন্টিটি তৈরি করেছি।",
+      "প্রিন্ট-রেডি ফাইল প্রস্তুত এবং মার্কেটিং টিমের সাথে সমন্বয় করেছি।",
+      "ফিডব্যাক ও ডেডলাইন অনুযায়ী দ্রুত ডিজাইন রিভিশন ডেলিভারি করেছি।"
+    ],
+    "structure": [
+      {
+        "label": "যোগাযোগ ও পোর্টফোলিও",
+        "detail": "ফোন, ইমেইল, পোর্টফোলিও/Behance লিঙ্ক।"
+      },
+      {
+        "label": "অবজেক্টিভ",
+        "detail": "আপনার ডিজাইন স্পেশালিটি ও আপনি কী মূল্য দেন।"
+      },
+      {
+        "label": "অভিজ্ঞতা",
+        "detail": "প্রজেক্ট, ব্র্যান্ড, ডেলিভারেবল ও ফলাফল।"
+      },
+      {
+        "label": "দক্ষতা",
+        "detail": "টুলস, ব্র্যান্ডিং, টাইপোগ্রাফি, সোশ্যাল/প্রিন্ট।"
+      },
+      {
+        "label": "শিক্ষা",
+        "detail": "ডিজাইন ডিগ্রি/সার্টিফিকেশন ও ট্রেনিং।"
+      }
+    ],
+    "faqs": [
+      [
+        "পোর্টফোলিও লিঙ্ক দিতে হবে?",
+        "হ্যাঁ। ডিজাইনার CV-তে পোর্টফোলিও লিঙ্ক সবচেয়ে গুরুত্বপূর্ণ অংশগুলোর একটি।"
+      ],
+      [
+        "ডিজাইনারদের জন্য কোন টেমপ্লেট ভালো?",
+        "Creative বা Modern ভালো, তবে পড়া সহজ ও ATS-ফ্রেন্ডলি রাখুন।"
+      ],
+      [
+        "অভিজ্ঞতায় কী দেখাব?",
+        "ডেলিভার করা প্রজেক্ট, ব্র্যান্ড কাজ, ব্যবহৃত টুলস এবং পরিমাপযোগ্য ফলাফল।"
+      ]
+    ]
+  }
+},
+{
+  "slug": "digital-marketer-cv",
+  "template": "modern",
+  "exampleSlug": "marketing",
+  "guideSlug": "ats-keywords",
+  "sampleRole": {
+    "en": "Digital Marketing Executive",
+    "bn": "ডিজিটাল মার্কেটিং এক্সিকিউটিভ"
+  },
+  "sampleCompany": {
+    "en": "E-commerce Company, Dhaka",
+    "bn": "ই-কমার্স কোম্পানি, ঢাকা"
+  },
+  "sampleSkills": {
+    "en": [
+      "Facebook Ads",
+      "Google Ads",
+      "SEO",
+      "Google Analytics",
+      "Content Planning",
+      "Conversion Tracking"
+    ],
+    "bn": [
+      "Facebook Ads",
+      "Google Ads",
+      "SEO",
+      "Google Analytics",
+      "কনটেন্ট প্ল্যানিং",
+      "কনভার্সন ট্র্যাকিং"
+    ]
+  },
+  "preload": {
+    "kind": "sample",
+    "tailor": true
+  },
+  "en": {
+    "seoTitle": "Digital Marketer CV Bangladesh — Free Digital Marketing CV | QuickCV.cv",
+    "seoDescription": "Build a digital marketing CV with ads, SEO, analytics and campaign results. Free PDF in English or Bangla.",
+    "title": "Digital Marketer CV (Bangladesh)",
+    "eyebrow": "Digital marketer CV guide",
+    "intro": "Digital marketing CVs should be results-first: leads, ROAS, traffic, CPA and growth. List the channels and tools you used and back them with numbers.",
+    "include": [
+      "Channels managed (Meta, Google, SEO, email)",
+      "Ad budget and ROAS/CPA results",
+      "Traffic, leads or sales growth",
+      "Analytics and tracking tools",
+      "Content/landing page collaboration",
+      "Certifications (Google/Meta) if any"
+    ],
+    "objective": "To work as a digital marketer where my paid ads, SEO and analytics skills can drive measurable leads, sales and brand growth.",
+    "duties": [
+      "Planned and managed Meta/Google ad campaigns to generate leads and sales.",
+      "Optimized campaigns to improve ROAS/CPA and reduce wasted spend.",
+      "Tracked performance in Google Analytics and prepared weekly reports.",
+      "Collaborated on content and landing pages to improve conversion rates."
+    ],
+    "structure": [
+      {
+        "label": "Contact",
+        "detail": "Phone, email, portfolio/case study links."
+      },
+      {
+        "label": "Objective",
+        "detail": "Growth-focused objective with channels you specialize in."
+      },
+      {
+        "label": "Experience",
+        "detail": "Budget, ROAS/CPA, leads, traffic and growth metrics."
+      },
+      {
+        "label": "Skills",
+        "detail": "Ads, SEO, analytics, tracking, content tools."
+      },
+      {
+        "label": "Education/certs",
+        "detail": "Degree and relevant certifications."
+      }
+    ],
+    "faqs": [
+      [
+        "What metrics should a digital marketer CV show?",
+        "ROAS, CPA, leads, traffic growth, conversions and budget handled."
+      ],
+      [
+        "Do I need certifications?",
+        "Helpful but not required. Real campaign results matter more."
+      ],
+      [
+        "How long should a digital marketing CV be?",
+        "One page is best; use bullets and numbers."
+      ]
+    ]
+  },
+  "bn": {
+    "seoTitle": "ডিজিটাল মার্কেটার CV বাংলাদেশ — ফ্রি ডিজিটাল মার্কেটিং CV | QuickCV.cv",
+    "seoDescription": "অ্যাডস, SEO, অ্যানালিটিক্স ও ক্যাম্পেইন ফলাফলসহ ডিজিটাল মার্কেটিং CV তৈরি করুন। ফ্রি PDF।",
+    "title": "ডিজিটাল মার্কেটার CV (বাংলাদেশ)",
+    "eyebrow": "ডিজিটাল মার্কেটার CV গাইড",
+    "intro": "ডিজিটাল মার্কেটিং CV-তে ফলাফল আগে: লিড, ROAS, ট্রাফিক, CPA ও গ্রোথ। আপনি কোন চ্যানেল ও টুল ব্যবহার করেছেন তা লিখুন এবং সংখ্যা দিয়ে প্রমাণ করুন।",
+    "include": [
+      "ম্যানেজ করা চ্যানেল (Meta, Google, SEO, email)",
+      "অ্যাড বাজেট ও ROAS/CPA ফলাফল",
+      "ট্রাফিক, লিড বা সেলস গ্রোথ",
+      "অ্যানালিটিক্স ও ট্র্যাকিং টুলস",
+      "কনটেন্ট/ল্যান্ডিং পেজ সহযোগিতা",
+      "সার্টিফিকেশন (Google/Meta) থাকলে"
+    ],
+    "objective": "ডিজিটাল মার্কেটার হিসেবে কাজ করতে চাই, যেখানে আমার পেইড অ্যাডস, SEO ও অ্যানালিটিক্স দক্ষতা পরিমাপযোগ্য লিড, সেলস ও ব্র্যান্ড গ্রোথ আনবে।",
+    "duties": [
+      "লিড ও সেলস বাড়াতে Meta/Google অ্যাড ক্যাম্পেইন পরিকল্পনা ও পরিচালনা করেছি।",
+      "ROAS/CPA উন্নত করতে এবং অপচয় কমাতে ক্যাম্পেইন অপ্টিমাইজ করেছি।",
+      "Google Analytics-এ পারফরম্যান্স ট্র্যাক করে সাপ্তাহিক রিপোর্ট প্রস্তুত করেছি।",
+      "কনভার্সন রেট বাড়াতে কনটেন্ট ও ল্যান্ডিং পেজে সহযোগিতা করেছি।"
+    ],
+    "structure": [
+      {
+        "label": "যোগাযোগ",
+        "detail": "ফোন, ইমেইল, পোর্টফোলিও/কেস স্টাডি লিঙ্ক।"
+      },
+      {
+        "label": "অবজেক্টিভ",
+        "detail": "আপনি যে চ্যানেলে দক্ষ তা উল্লেখ করে গ্রোথ-ফোকাসড অবজেক্টিভ।"
+      },
+      {
+        "label": "অভিজ্ঞতা",
+        "detail": "বাজেট, ROAS/CPA, লিড, ট্রাফিক ও গ্রোথ মেট্রিক্স।"
+      },
+      {
+        "label": "দক্ষতা",
+        "detail": "অ্যাডস, SEO, অ্যানালিটিক্স, ট্র্যাকিং, কনটেন্ট টুলস।"
+      },
+      {
+        "label": "শিক্ষা/সার্টিফিকেট",
+        "detail": "ডিগ্রি ও প্রাসঙ্গিক সার্টিফিকেশন।"
+      }
+    ],
+    "faqs": [
+      [
+        "ডিজিটাল মার্কেটার CV-তে কোন মেট্রিক্স দেখাব?",
+        "ROAS, CPA, লিড, ট্রাফিক গ্রোথ, কনভার্সন এবং হ্যান্ডেল করা বাজেট।"
+      ],
+      [
+        "সার্টিফিকেশন লাগবে?",
+        "সহায়ক কিন্তু বাধ্যতামূলক নয়। বাস্তব ক্যাম্পেইন ফলাফল বেশি গুরুত্বপূর্ণ।"
+      ],
+      [
+        "ডিজিটাল মার্কেটিং CV কত লম্বা হবে?",
+        "এক পৃষ্ঠা সেরা; বুলেট ও সংখ্যা ব্যবহার করুন।"
+      ]
+    ]
+  }
+},
+{
+  "slug": "electrician-cv",
+  "template": "traditional",
+  "exampleSlug": "electrician",
+  "guideSlug": "cv-summary",
+  "sampleRole": {
+    "en": "Electrician",
+    "bn": "ইলেকট্রিশিয়ান"
+  },
+  "sampleCompany": {
+    "en": "Construction & Maintenance Co.",
+    "bn": "কনস্ট্রাকশন ও মেইনটেন্যান্স কোম্পানি"
+  },
+  "sampleSkills": {
+    "en": [
+      "Electrical Wiring",
+      "Fault Finding",
+      "Safety Compliance",
+      "Installation & Repair",
+      "Motor/Panel Basics",
+      "Tools Handling"
+    ],
+    "bn": [
+      "ইলেকট্রিক্যাল ওয়্যারিং",
+      "ফল্ট ফাইন্ডিং",
+      "সেফটি কমপ্লায়েন্স",
+      "ইনস্টলেশন ও মেরামত",
+      "মোটর/প্যানেল বেসিক",
+      "টুলস হ্যান্ডলিং"
+    ]
+  },
+  "preload": {
+    "kind": "sample",
+    "tailor": true
+  },
+  "en": {
+    "seoTitle": "Electrician CV Bangladesh — Free Electrician CV Format PDF | QuickCV.cv",
+    "seoDescription": "Make an electrician CV for Bangladesh with wiring, installation, maintenance and safety skills. Free PDF in English or Bangla.",
+    "title": "Electrician CV (Bangladesh)",
+    "eyebrow": "Electrician CV guide",
+    "intro": "An electrician CV should prove hands-on skill and safety. List the electrical systems you worked on, your certifications/training, and your safety record.",
+    "include": [
+      "Types of electrical work (wiring, installation, repair)",
+      "Residential/commercial/industrial experience",
+      "Tools and equipment handled",
+      "Safety practices and certifications",
+      "Apprenticeship/training",
+      "References"
+    ],
+    "objective": "To work as an electrician where my wiring, troubleshooting and safety-focused skills can deliver reliable electrical installation and maintenance.",
+    "duties": [
+      "Installed and repaired wiring, switches, lights and electrical fittings.",
+      "Diagnosed electrical faults and completed repairs safely and on time.",
+      "Followed safety procedures and used proper tools/PPE.",
+      "Assisted with load testing and routine maintenance work."
+    ],
+    "structure": [
+      {
+        "label": "Contact",
+        "detail": "Phone, location, availability and license/cert if any."
+      },
+      {
+        "label": "Objective",
+        "detail": "Practical skill + safety + reliability."
+      },
+      {
+        "label": "Experience",
+        "detail": "Sites/projects, systems handled, responsibilities."
+      },
+      {
+        "label": "Skills",
+        "detail": "Wiring, troubleshooting, panels/motors, safety."
+      },
+      {
+        "label": "Training & references",
+        "detail": "Trade course/apprenticeship and references."
+      }
+    ],
+    "faqs": [
+      [
+        "What should an electrician CV include?",
+        "Hands-on work types, tools, safety practices and training/certificates."
+      ],
+      [
+        "Do I need a certificate?",
+        "Trade training/certification helps a lot; include any formal training."
+      ],
+      [
+        "Should I list projects?",
+        "Yes. Mention sites, installations or maintenance work you handled."
+      ]
+    ]
+  },
+  "bn": {
+    "seoTitle": "ইলেকট্রিশিয়ান CV বাংলাদেশ — ফ্রি ইলেকট্রিশিয়ান CV ফরম্যাট PDF | QuickCV.cv",
+    "seoDescription": "বাংলাদেশের জন্য ইলেকট্রিশিয়ান CV তৈরি করুন: ওয়্যারিং, ইনস্টলেশন, মেইনটেন্যান্স ও সেফটি স্কিলসহ। ফ্রি PDF।",
+    "title": "ইলেকট্রিশিয়ান CV (বাংলাদেশ)",
+    "eyebrow": "ইলেকট্রিশিয়ান CV গাইড",
+    "intro": "ইলেকট্রিশিয়ান CV-তে হাতেকলমে দক্ষতা ও নিরাপত্তা প্রমাণ করতে হবে। আপনি কোন ইলেকট্রিক্যাল সিস্টেমে কাজ করেছেন, সার্টিফিকেট/ট্রেনিং এবং সেফটি রেকর্ড লিখুন।",
+    "include": [
+      "ইলেকট্রিক্যাল কাজের ধরন (ওয়্যারিং, ইনস্টলেশন, মেরামত)",
+      "আবাসিক/বাণিজ্যিক/শিল্প অভিজ্ঞতা",
+      "ব্যবহৃত টুলস ও সরঞ্জাম",
+      "সেফটি অনুশীলন ও সার্টিফিকেশন",
+      "অ্যাপ্রেন্টিসশিপ/ট্রেনিং",
+      "রেফারেন্স"
+    ],
+    "objective": "ইলেকট্রিশিয়ান হিসেবে কাজ করতে চাই, যেখানে আমার ওয়্যারিং, ট্রাবলশুটিং ও নিরাপত্তা-কেন্দ্রিক দক্ষতা নির্ভরযোগ্য ইলেকট্রিক্যাল ইনস্টলেশন ও মেইনটেন্যান্স নিশ্চিত করবে।",
+    "duties": [
+      "ওয়্যারিং, সুইচ, লাইট ও ইলেকট্রিক্যাল ফিটিং ইনস্টল ও মেরামত করেছি।",
+      "ইলেকট্রিক্যাল ফল্ট নির্ণয় করে নিরাপদে ও সময়মতো মেরামত সম্পন্ন করেছি।",
+      "সেফটি পদ্ধতি অনুসরণ করে সঠিক টুলস/PPE ব্যবহার করেছি।",
+      "লোড টেস্টিং ও নিয়মিত মেইনটেন্যান্স কাজে সহায়তা করেছি।"
+    ],
+    "structure": [
+      {
+        "label": "যোগাযোগ",
+        "detail": "ফোন, লোকেশন, disponibilité এবং লাইসেন্স/সার্টিফিকেট থাকলে।"
+      },
+      {
+        "label": "অবজেক্টিভ",
+        "detail": "প্র্যাকটিক্যাল স্কিল + সেফটি + নির্ভরযোগ্যতা।"
+      },
+      {
+        "label": "অভিজ্ঞতা",
+        "detail": "সাইট/প্রজেক্ট, হ্যান্ডেল করা সিস্টেম, দায়িত্ব।"
+      },
+      {
+        "label": "দক্ষতা",
+        "detail": "ওয়্যারিং, ট্রাবলশুটিং, প্যানেল/মোটর, সেফটি।"
+      },
+      {
+        "label": "ট্রেনিং ও রেফারেন্স",
+        "detail": "ট্রেড কোর্স/অ্যাপ্রেন্টিসশিপ ও রেফারেন্স।"
+      }
+    ],
+    "faqs": [
+      [
+        "ইলেকট্রিশিয়ান CV-তে কী থাকবে?",
+        "হাতেকলমে কাজের ধরন, টুলস, সেফটি অনুশীলন এবং ট্রেনিং/সার্টিফিকেট।"
+      ],
+      [
+        "সার্টিফিকেট দরকার?",
+        "ট্রেড ট্রেনিং/সার্টিফিকেশন খুব সহায়ক; যেকোনো ফরমাল ট্রেনিং দিন।"
+      ],
+      [
+        "প্রজেক্ট লিখব?",
+        "হ্যাঁ। আপনি যেসব সাইট, ইনস্টলেশন বা মেইনটেন্যান্স কাজ করেছেন তা উল্লেখ করুন।"
+      ]
+    ]
+  }
+},
+{
+  "slug": "call-center-cv",
+  "template": "modern",
+  "exampleSlug": "customer-service",
+  "guideSlug": "ats-keywords",
+  "sampleRole": {
+    "en": "Call Center Executive",
+    "bn": "কল সেন্টার এক্সিকিউটিভ"
+  },
+  "sampleCompany": {
+    "en": "BPO Services Ltd, Dhaka",
+    "bn": "বিপিও সার্ভিসেস লিমিটেড, ঢাকা"
+  },
+  "sampleSkills": {
+    "en": [
+      "Inbound/Outbound Calls",
+      "Customer Support",
+      "CRM",
+      "Complaint Handling",
+      "English & Bangla Communication",
+      "Typing"
+    ],
+    "bn": [
+      "ইনবাউন্ড/আউটবাউন্ড কল",
+      "কাস্টমার সাপোর্ট",
+      "CRM",
+      "কমপ্লেইন হ্যান্ডলিং",
+      "ইংরেজি ও বাংলা যোগাযোগ",
+      "টাইপিং"
+    ]
+  },
+  "preload": {
+    "kind": "sample",
+    "tailor": true
+  },
+  "en": {
+    "seoTitle": "Call Center CV Bangladesh — Free Call Center Agent CV | QuickCV.cv",
+    "seoDescription": "Create a call center CV for Bangladesh with call handling, customer support, CRM and communication skills. Free PDF.",
+    "title": "Call Center CV (Bangladesh)",
+    "eyebrow": "Call center CV guide",
+    "intro": "Call center CVs should highlight communication, call volume handling, customer satisfaction and problem resolution. Mention languages, CRM tools and your performance metrics.",
+    "include": [
+      "Inbound/outbound call handling volume",
+      "Customer satisfaction or resolution rate",
+      "CRM/ticketing tools used",
+      "Languages (Bangla/English) and tone",
+      "Complaint/escalation handling",
+      "Shift flexibility and typing skills"
+    ],
+    "objective": "To work as a call center executive where my communication skills, customer support experience and calm problem-solving can improve customer satisfaction.",
+    "duties": [
+      "Handled inbound/outbound customer calls and provided accurate information.",
+      "Resolved customer issues and escalated complex cases when needed.",
+      "Updated CRM/tickets with clear notes and follow-up actions.",
+      "Met daily call quality and response-time targets."
+    ],
+    "structure": [
+      {
+        "label": "Contact",
+        "detail": "Phone, email, location and language skills."
+      },
+      {
+        "label": "Objective",
+        "detail": "Customer support + communication focus."
+      },
+      {
+        "label": "Experience",
+        "detail": "Call volume, CSAT/resolution, tools used."
+      },
+      {
+        "label": "Skills",
+        "detail": "CRM, communication, typing, conflict handling."
+      },
+      {
+        "label": "Education",
+        "detail": "HSC/degree and any customer service training."
+      }
+    ],
+    "faqs": [
+      [
+        "What should a call center CV include?",
+        "Call volume, communication skills, CRM tools, languages and performance metrics."
+      ],
+      [
+        "Is English required?",
+        "Many roles prefer good English; mention your Bangla/English level clearly."
+      ],
+      [
+        "How do I show performance?",
+        "Use numbers like calls/day, CSAT, first-call resolution or response time."
+      ]
+    ]
+  },
+  "bn": {
+    "seoTitle": "কল সেন্টার CV বাংলাদেশ — ফ্রি কল সেন্টার এজেন্ট CV | QuickCV.cv",
+    "seoDescription": "বাংলাদেশের জন্য কল সেন্টার CV তৈরি করুন: কল হ্যান্ডলিং, কাস্টমার সাপোর্ট, CRM ও যোগাযোগ দক্ষতাসহ। ফ্রি PDF।",
+    "title": "কল সেন্টার CV (বাংলাদেশ)",
+    "eyebrow": "কল সেন্টার CV গাইড",
+    "intro": "কল সেন্টার CV-তে যোগাযোগ দক্ষতা, কল ভলিউম হ্যান্ডলিং, কাস্টমার স্যাটিসফ্যাকশন এবং সমস্যা সমাধান তুলে ধরতে হবে। ভাষা, CRM টুলস ও পারফরম্যান্স মেট্রিক্স উল্লেখ করুন।",
+    "include": [
+      "ইনবাউন্ড/আউটবাউন্ড কল হ্যান্ডলিং ভলিউম",
+      "কাস্টমার স্যাটিসফ্যাকশন বা রেজোলিউশন রেট",
+      "ব্যবহৃত CRM/টিকেটিং টুলস",
+      "ভাষা (বাংলা/ইংরেজি) ও টোন",
+      "কমপ্লেইন/এসকেলেশন হ্যান্ডলিং",
+      "শিফট ফ্লেক্সিবিলিটি ও টাইপিং স্কিল"
+    ],
+    "objective": "কল সেন্টার এক্সিকিউটিভ হিসেবে কাজ করতে চাই, যেখানে আমার যোগাযোগ দক্ষতা, কাস্টমার সাপোর্ট অভিজ্ঞতা এবং শান্ত সমস্যা সমাধানের ক্ষমতা গ্রাহক সন্তুষ্টি বাড়াবে।",
+    "duties": [
+      "ইনবাউন্ড/আউটবাউন্ড কাস্টমার কল হ্যান্ডল করে সঠিক তথ্য দিয়েছি।",
+      "গ্রাহকের সমস্যা সমাধান করেছি এবং প্রয়োজনে জটিল কেস এসকেলেট করেছি।",
+      "স্পষ্ট নোট ও ফলো-আপ অ্যাকশনসহ CRM/টিকেট আপডেট করেছি।",
+      "দৈনিক কল কোয়ালিটি ও রেসপন্স-টাইম টার্গেট পূরণ করেছি।"
+    ],
+    "structure": [
+      {
+        "label": "যোগাযোগ",
+        "detail": "ফোন, ইমেইল, লোকেশন ও ভাষার দক্ষতা।"
+      },
+      {
+        "label": "অবজেক্টিভ",
+        "detail": "কাস্টমার সাপোর্ট + যোগাযোগ ফোকাস।"
+      },
+      {
+        "label": "অভিজ্ঞতা",
+        "detail": "কল ভলিউম, CSAT/রেজোলিউশন, ব্যবহৃত টুলস।"
+      },
+      {
+        "label": "দক্ষতা",
+        "detail": "CRM, যোগাযোগ, টাইপিং, কনফ্লিক্ট হ্যান্ডলিং।"
+      },
+      {
+        "label": "শিক্ষা",
+        "detail": "HSC/ডিগ্রি এবং কাস্টমার সার্ভিস ট্রেনিং।"
+      }
+    ],
+    "faqs": [
+      [
+        "কল সেন্টার CV-তে কী থাকবে?",
+        "কল ভলিউম, যোগাযোগ দক্ষতা, CRM টুলস, ভাষা এবং পারফরম্যান্স মেট্রিক্স।"
+      ],
+      [
+        "ইংরেজি কি লাগবে?",
+        "অনেক রোলে ভালো ইংরেজি পছন্দ করা হয়; আপনার বাংলা/ইংরেজি লেভেল স্পষ্টভাবে লিখুন।"
+      ],
+      [
+        "পারফরম্যান্স কীভাবে দেখাব?",
+        "কল/দিন, CSAT, ফার্স্ট-কল রেজোলিউশন বা রেসপন্স টাইমের মতো সংখ্যা ব্যবহার করুন।"
+      ]
+    ]
+  }
+},
+{
+  "slug": "admin-cv",
+  "template": "professional",
+  "exampleSlug": "administrator",
+  "guideSlug": "ats-keywords",
+  "sampleRole": {
+    "en": "Admin Officer",
+    "bn": "অ্যাডমিন অফিসার"
+  },
+  "sampleCompany": {
+    "en": "Corporate Office, Dhaka",
+    "bn": "কর্পোরেট অফিস, ঢাকা"
+  },
+  "sampleSkills": {
+    "en": [
+      "Office Administration",
+      "Documentation",
+      "MS Office",
+      "Coordination",
+      "Vendor Management",
+      "Record Keeping"
+    ],
+    "bn": [
+      "অফিস প্রশাসন",
+      "ডকুমেন্টেশন",
+      "MS Office",
+      "সমন্বয়",
+      "ভেন্ডর ম্যানেজমেন্ট",
+      "রেকর্ড কিপিং"
+    ]
+  },
+  "preload": {
+    "kind": "sample",
+    "tailor": true
+  },
+  "en": {
+    "seoTitle": "Admin Officer CV Bangladesh — Free Admin CV Format PDF | QuickCV.cv",
+    "seoDescription": "Build an admin officer CV for Bangladesh with office management, coordination, documentation and MS Office skills. Free PDF.",
+    "title": "Admin Officer CV (Bangladesh)",
+    "eyebrow": "Admin officer CV guide",
+    "intro": "An admin CV should show organization, coordination and reliable office support. Highlight documentation, scheduling, vendor handling and the systems you kept running smoothly.",
+    "include": [
+      "Office coordination and scheduling",
+      "Documentation and record keeping",
+      "Vendor/purchase support",
+      "MS Office and email communication",
+      "Front desk/visitor handling (if any)",
+      "Administrative process improvements"
+    ],
+    "objective": "To work as an admin officer where my office coordination, documentation and organizational skills can support smooth daily operations.",
+    "duties": [
+      "Coordinated office schedules, meetings and administrative support tasks.",
+      "Maintained files, records and correspondence with accuracy.",
+      "Supported procurement/vendor communication and tracked supplies.",
+      "Prepared basic reports and handled office documentation on time."
+    ],
+    "structure": [
+      {
+        "label": "Contact",
+        "detail": "Phone, email, location."
+      },
+      {
+        "label": "Objective",
+        "detail": "Administration and organization focus."
+      },
+      {
+        "label": "Experience",
+        "detail": "Office scope, systems handled, improvements."
+      },
+      {
+        "label": "Skills",
+        "detail": "MS Office, coordination, documentation, communication."
+      },
+      {
+        "label": "Education",
+        "detail": "Bachelor/HSC and admin/computer training."
+      }
+    ],
+    "faqs": [
+      [
+        "What skills matter for an admin CV?",
+        "Organization, MS Office, communication, documentation and coordination."
+      ],
+      [
+        "Should I include software tools?",
+        "Yes. Mention MS Office, email, ERP or any office tools you use."
+      ],
+      [
+        "How can I make admin experience stand out?",
+        "Show process improvements, volume handled, and reliability (on-time reports, organized records)."
+      ]
+    ]
+  },
+  "bn": {
+    "seoTitle": "অ্যাডমিন অফিসার CV বাংলাদেশ — ফ্রি অ্যাডমিন CV ফরম্যাট PDF | QuickCV.cv",
+    "seoDescription": "বাংলাদেশের জন্য অ্যাডমিন অফিসার CV তৈরি করুন: অফিস ম্যানেজমেন্ট, সমন্বয়, ডকুমেন্টেশন ও MS Office স্কিলসহ। ফ্রি PDF।",
+    "title": "অ্যাডমিন অফিসার CV (বাংলাদেশ)",
+    "eyebrow": "অ্যাডমিন অফিসার CV গাইড",
+    "intro": "একটি অ্যাডমিন CV-তে সংগঠিত কাজ, সমন্বয় এবং নির্ভরযোগ্য অফিস সাপোর্ট দেখাতে হবে। ডকুমেন্টেশন, শিডিউলিং, ভেন্ডর হ্যান্ডলিং এবং আপনি যেসব সিস্টেম ঠিক রেখেছেন তা তুলে ধরুন।",
+    "include": [
+      "অফিস সমন্বয় ও শিডিউলিং",
+      "ডকুমেন্টেশন ও রেকর্ড কিপিং",
+      "ভেন্ডর/পারচেজ সাপোর্ট",
+      "MS Office ও ইমেইল যোগাযোগ",
+      "ফ্রন্ট ডেস্ক/ভিজিটর হ্যান্ডলিং (থাকলে)",
+      "অ্যাডমিন প্রসেস উন্নতি"
+    ],
+    "objective": "অ্যাডমিন অফিসার হিসেবে কাজ করতে চাই, যেখানে আমার অফিস সমন্বয়, ডকুমেন্টেশন ও সাংগঠনিক দক্ষতা দৈনন্দিন কার্যক্রম সুচারুভাবে চালাতে সহায়তা করবে।",
+    "duties": [
+      "অফিস শিডিউল, মিটিং ও অ্যাডমিনিস্ট্রেটিভ সাপোর্ট কাজ সমন্বয় করেছি।",
+      "ফাইল, রেকর্ড ও চিঠিপত্র নির্ভুলভাবে সংরক্ষণ করেছি।",
+      "প্রকিউরমেন্ট/ভেন্ডর যোগাযোগে সহায়তা এবং সাপ্লাই ট্র্যাক করেছি।",
+      "বেসিক রিপোর্ট প্রস্তুত এবং অফিস ডকুমেন্টেশন সময়মতো হ্যান্ডেল করেছি।"
+    ],
+    "structure": [
+      {
+        "label": "যোগাযোগ",
+        "detail": "ফোন, ইমেইল, লোকেশন।"
+      },
+      {
+        "label": "অবজেক্টিভ",
+        "detail": "অ্যাডমিনিস্ট্রেশন ও সংগঠনের উপর ফোকাস।"
+      },
+      {
+        "label": "অভিজ্ঞতা",
+        "detail": "অফিসের পরিধি, হ্যান্ডেল করা সিস্টেম, উন্নতি।"
+      },
+      {
+        "label": "দক্ষতা",
+        "detail": "MS Office, সমন্বয়, ডকুমেন্টেশন, যোগাযোগ।"
+      },
+      {
+        "label": "শিক্ষা",
+        "detail": "ব্যাচেলর/HSC এবং অ্যাডমিন/কম্পিউটার ট্রেনিং।"
+      }
+    ],
+    "faqs": [
+      [
+        "অ্যাডমিন CV-তে কোন স্কিল গুরুত্বপূর্ণ?",
+        "সংগঠিত কাজ, MS Office, যোগাযোগ, ডকুমেন্টেশন ও সমন্বয়।"
+      ],
+      [
+        "সফটওয়্যার টুলস লিখব?",
+        "হ্যাঁ। MS Office, ইমেইল, ERP বা ব্যবহৃত যেকোনো অফিস টুল উল্লেখ করুন।"
+      ],
+      [
+        "অ্যাডমিন অভিজ্ঞতাকে কীভাবে আলাদা করে দেখাব?",
+        "প্রসেস উন্নতি, হ্যান্ডেল করা ভলিউম এবং নির্ভরযোগ্যতা (সময়মতো রিপোর্ট, সংগঠিত রেকর্ড) দেখান।"
+      ]
+    ]
+  }
+},
 ];
 
 export function getJobPack(slug: string): JobPack | undefined {
