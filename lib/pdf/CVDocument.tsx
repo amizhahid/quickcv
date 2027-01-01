@@ -349,8 +349,8 @@ function EducationBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data:
             <T roles={roles} st={s.entryTitle}>{e.school}</T>
             <T roles={roles} st={s.entryDate}>{dateRange(e.start, e.end)}</T>
           </View>
-          {[e.degree, e.field].filter(Boolean).length > 0 ? (
-            <T roles={roles} st={s.entryMeta}>{[e.degree, e.field].filter(Boolean).join(", ")}</T>
+          {[e.degree, e.field, e.result].filter(Boolean).length > 0 ? (
+            <T roles={roles} st={s.entryMeta}>{[e.degree, e.field, e.result].filter(Boolean).join(", ")}</T>
           ) : null}
           <Bullets s={s} roles={roles} text={e.description} />
         </View>
@@ -413,6 +413,28 @@ function LanguagesBlock({ s, roles, data, light = false }: { s: Styles; roles: F
           <View key={i} style={s.langItem}>
             <Text style={light ? s.bulletDotLight : s.bulletDot}>•</Text>
             <T roles={roles} st={light ? s.langTextLight : s.langText}>{lang}</T>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+function ReferencesBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data: CVData }) {
+  const refs = (data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email);
+  if (refs.length === 0) return null;
+  const labels = cvLabels(data.language);
+  return (
+    <View style={s.section}>
+      <SectionTitle s={s} roles={roles}>{labels.references}</SectionTitle>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 5 }}>
+        {refs.map((r, i) => (
+          <View key={r.id} style={{ width: "50%", paddingRight: i % 2 === 0 ? 12 : 0, marginBottom: 6 }}>
+            {r.name ? <T roles={roles} st={s.entryTitle}>{r.name}</T> : null}
+            {r.designation ? <T roles={roles} st={s.entryMeta}>{r.designation}</T> : null}
+            {r.organization ? <T roles={roles} st={s.entryMeta}>{r.organization}</T> : null}
+            {r.phone ? <T roles={roles} st={s.entryMeta}>{r.phone}</T> : null}
+            {r.email ? <T roles={roles} st={s.entryMeta}>{r.email}</T> : null}
           </View>
         ))}
       </View>
@@ -490,6 +512,7 @@ export default function CVDocument({ data }: { data: CVData }) {
             <ExperienceBlock s={s} roles={roles} data={data} />
             <EducationBlock s={s} roles={roles} data={data} />
             <ProjectsBlock s={s} roles={roles} data={data} />
+            <ReferencesBlock s={s} roles={roles} data={data} />
           </View>
         </Page>
       </Document>
@@ -518,6 +541,7 @@ export default function CVDocument({ data }: { data: CVData }) {
           <ExperienceBlock s={s} roles={roles} data={data} />
           <EducationBlock s={s} roles={roles} data={data} />
           <ProjectsBlock s={s} roles={roles} data={data} />
+          <ReferencesBlock s={s} roles={roles} data={data} />
           <View style={s.twoCol}>
             <View style={s.twoColLeft}>
               <SkillsBlock s={s} roles={roles} data={data} />
@@ -563,6 +587,7 @@ export default function CVDocument({ data }: { data: CVData }) {
           <ExperienceBlock s={s} roles={roles} data={data} />
           <EducationBlock s={s} roles={roles} data={data} />
           <ProjectsBlock s={s} roles={roles} data={data} />
+          <ReferencesBlock s={s} roles={roles} data={data} />
           <View style={s.twoCol}>
             <View style={s.twoColLeft}>
               <SkillsBlock s={s} roles={roles} data={data} />
@@ -601,6 +626,7 @@ export default function CVDocument({ data }: { data: CVData }) {
             <ExperienceBlock s={s} roles={roles} data={data} />
             <EducationBlock s={s} roles={roles} data={data} />
             <ProjectsBlock s={s} roles={roles} data={data} />
+            <ReferencesBlock s={s} roles={roles} data={data} />
             <View style={s.twoCol}>
               <View style={s.twoColLeft}>
                 <SkillsBlock s={s} roles={roles} data={data} />
@@ -646,6 +672,7 @@ export default function CVDocument({ data }: { data: CVData }) {
           <ExperienceBlock s={s} roles={roles} data={data} />
           <EducationBlock s={s} roles={roles} data={data} />
           <ProjectsBlock s={s} roles={roles} data={data} />
+          <ReferencesBlock s={s} roles={roles} data={data} />
           {data.skills.length > 0 ? (
             <Text style={s.compactInline}>
               <T roles={roles} st={s.compactInlineStrong}>{`${labels.skills}: `}</T>
@@ -658,6 +685,418 @@ export default function CVDocument({ data }: { data: CVData }) {
               <T roles={roles} st={s.compactInline}>{data.languages.join(" · ")}</T>
             </Text>
           ) : null}
+        </Page>
+      </Document>
+    );
+  }
+
+  if (data.template === "bd-classic") {
+    const bd = data.bd || { fatherName:"",motherName:"",dateOfBirth:"",nationality:"",religion:"",maritalStatus:"",presentAddress:"",permanentAddress:"",nid:"",bloodGroup:"" };
+    const personalRows: [string, string][] = ([
+      [labels.fatherName, bd.fatherName],
+      [labels.motherName, bd.motherName],
+      [labels.dateOfBirth, bd.dateOfBirth],
+      [labels.nationality, bd.nationality],
+      [labels.religion, bd.religion],
+      [labels.maritalStatus, bd.maritalStatus],
+      [labels.presentAddress, bd.presentAddress],
+      [labels.permanentAddress, bd.permanentAddress],
+      [labels.nid, bd.nid],
+      [labels.bloodGroup, bd.bloodGroup],
+    ] as [string, string][]).filter(([,v]) => Boolean(v && String(v).trim()));
+    const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
+    const objective = (data.summary || data.careerObjective || "").trim();
+    const decl = (data.declaration || (data.language === "bn" ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")).trim();
+    const row = { flexDirection:"row" as const };
+    const contacts = contactItems(data).map((c) => c.label).join("  ·  ");
+    const serifBody = { fontFamily: "Times-Roman", fontSize: 10, lineHeight: 1.5, color: BODY };
+    return (
+      <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
+        <Page size="A4" style={{ paddingTop: 28, paddingBottom: 28, paddingLeft: 30, paddingRight: 30, backgroundColor: "#ffffff" }}>
+          <View style={{ flexDirection:"row", justifyContent:"space-between", alignItems:"flex-start", borderBottomWidth:2, borderBottomColor: accent, paddingBottom:10 }}>
+            <View style={{ width: 72 }} />
+            <View style={{ flex:1, alignItems:"center" }}>
+              <T roles={roles} st={{ fontFamily:"Times-Bold", fontSize:23, lineHeight:1.2, color: INK, textAlign:"center" }}>{name}</T>
+              {data.title.trim() ? <T roles={roles} st={{ fontFamily:"Times-Bold", fontSize:10, letterSpacing:1.4, textTransform:"uppercase", color: accent, marginTop:3, textAlign:"center" }}>{data.title}</T> : null}
+              {contacts ? <T roles={roles} st={{ fontSize:9, lineHeight:1.5, color: MUTED, marginTop:6, textAlign:"center" }}>{contacts}</T> : null}
+            </View>
+            <View style={{ width: 72, alignItems:"flex-end" }}>
+              {photo ? <PdfImage src={photo} style={{ width:72, height:84, borderWidth:0.5, borderColor:"#cbd5e1" }} cache /> : null}
+            </View>
+          </View>
+
+          {objective ? (
+            <View style={{ marginTop: 14 }}>
+              <SectionTitle s={s} roles={roles}>{labels.careerObjective}</SectionTitle>
+              <T roles={roles} st={{ ...serifBody, marginTop:6 }}>{objective}</T>
+            </View>
+          ) : null}
+
+          {personalRows.length > 0 ? (
+            <View style={{ marginTop: 14 }}>
+              <SectionTitle s={s} roles={roles}>{labels.personalDetails}</SectionTitle>
+              <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                {personalRows.map(([k,v], idx) => (
+                  <View key={k} style={{ ...row, borderTopWidth: idx===0?0:0.5, borderTopColor:"#cbd5e1" }}>
+                    <View style={{ width:"34%", paddingHorizontal:4, paddingVertical:3, borderRightWidth:0.5, borderRightColor:"#cbd5e1", backgroundColor:"#f8fafc" }}>
+                      <T roles={roles} st={{ fontSize:9, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{k}</T>
+                    </View>
+                    <View style={{ flex:1, paddingHorizontal:4, paddingVertical:3 }}>
+                      <T roles={roles} st={{ fontSize:9.5, fontFamily:"Times-Roman", color:"#334155" }}>{v}</T>
+                    </View>
+                  </View>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
+          {eduRows.length > 0 ? (
+            <View style={{ marginTop: 14 }}>
+              <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
+              <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                <View style={{ ...row, backgroundColor:"#f8fafc" }}>
+                  {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
+                    <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                      <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                    </View>
+                  ))}
+                </View>
+                {eduRows.map((e) => (
+                  <View key={e.id} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                    {[
+                      e.exam || e.degree || "",
+                      e.board || e.school || "",
+                      e.group || e.field || "",
+                      e.year || e.end || e.start || "",
+                      e.result || "",
+                    ].map((v, i) => (
+                      <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                        <T roles={roles} st={{ fontSize:9, fontFamily:"Times-Roman", color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                      </View>
+                    ))}
+                  </View>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
+          <ExperienceBlock s={s} roles={roles} data={data} />
+          <ProjectsBlock s={s} roles={roles} data={data} />
+
+          {data.skills.length > 0 ? (
+            <View style={{ marginTop: 14 }}>
+              <SectionTitle s={s} roles={roles}>{labels.skills}</SectionTitle>
+              <T roles={roles} st={{ ...serifBody, marginTop:6 }}>{data.skills.join(" • ")}</T>
+            </View>
+          ) : null}
+
+          {data.languages.length > 0 ? (
+            <View style={{ marginTop: 14 }}>
+              <SectionTitle s={s} roles={roles}>{labels.languages}</SectionTitle>
+              <T roles={roles} st={{ ...serifBody, marginTop:6 }}>{data.languages.join(" • ")}</T>
+            </View>
+          ) : null}
+
+          <ReferencesBlock s={s} roles={roles} data={data} />
+
+          <View style={{ marginTop: 16 }} wrap={false}>
+            <SectionTitle s={s} roles={roles}>{labels.declaration}</SectionTitle>
+            <T roles={roles} st={{ ...serifBody, marginTop:6 }}>{decl}</T>
+            <View style={{ marginTop: 28, flexDirection:"row", justifyContent:"space-between", alignItems:"flex-end" }}>
+              <View>
+                <T roles={roles} st={{ fontSize:9, color: MUTED }}>{labels.signature}</T>
+                <View style={{ width:120, borderBottomWidth:0.5, borderBottomColor:"#64748b", marginTop:22 }} />
+                <T roles={roles} st={{ fontSize:10, fontFamily:"Times-Bold", color: INK, marginTop:3 }}>{name}</T>
+              </View>
+              <T roles={roles} st={{ fontSize:9, color: MUTED }}>{data.language === "bn" ? "তারিখ: ____/____/________" : "Date: ____/____/________"}</T>
+            </View>
+          </View>
+        </Page>
+      </Document>
+    );
+  }
+
+  if (data.template === "bd-modern") {
+    const bd = data.bd || { fatherName:"",motherName:"",dateOfBirth:"",nationality:"",religion:"",maritalStatus:"",presentAddress:"",permanentAddress:"",nid:"",bloodGroup:"" };
+    const personalRows: [string, string][] = ([
+      [labels.fatherName, bd.fatherName],
+      [labels.motherName, bd.motherName],
+      [labels.dateOfBirth, bd.dateOfBirth],
+      [labels.nationality, bd.nationality],
+      [labels.religion, bd.religion],
+      [labels.maritalStatus, bd.maritalStatus],
+      [labels.presentAddress, bd.presentAddress],
+      [labels.permanentAddress, bd.permanentAddress],
+      [labels.nid, bd.nid],
+      [labels.bloodGroup, bd.bloodGroup],
+    ] as [string, string][]).filter(([,v]) => Boolean(v && String(v).trim()));
+    const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
+    const refs = (data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email);
+    const objective = (data.summary || data.careerObjective || "").trim();
+    const decl = (data.declaration || (data.language === "bn" ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")).trim();
+    const row = { flexDirection:"row" as const };
+    const contacts = contactItems(data).map((c) => c.label).join("  ·  ");
+    return (
+      <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
+        <Page size="A4" style={{ paddingTop: 0, paddingBottom: 20, paddingLeft: 0, paddingRight: 0, backgroundColor: "#ffffff" }}>
+          <View style={{ backgroundColor: accent, paddingTop:16, paddingBottom:16, paddingLeft:20, paddingRight:20, flexDirection:"row", alignItems:"center" }}>
+            {photo ? <PdfImage src={photo} style={{ width:64, height:64, borderRadius:32, borderWidth:2, borderColor:"#ffffff99" }} cache /> : null}
+            <View style={{ flex:1, marginLeft: photo ? 14 : 0 }}>
+              <T roles={roles} st={{ fontFamily:"Helvetica-Bold", fontSize:21, lineHeight:1.2, color:"#ffffff" }}>{name}</T>
+              {data.title.trim() ? <T roles={roles} st={{ fontFamily:"Helvetica-Bold", fontSize:9.5, letterSpacing:1.2, textTransform:"uppercase", color:"#f1f5f9", marginTop:3 }}>{data.title}</T> : null}
+              {contacts ? <T roles={roles} st={{ fontSize:9, lineHeight:1.5, color:"#e2e8f0", marginTop:5 }}>{contacts}</T> : null}
+            </View>
+          </View>
+
+          <View style={{ flexDirection:"row", paddingLeft:20, paddingRight:20, paddingTop:14 }}>
+            <View style={{ flex:1, paddingRight:14 }}>
+              {objective ? (
+                <View>
+                  <SectionTitle s={s} roles={roles}>{labels.careerObjective}</SectionTitle>
+                  <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{objective}</T>
+                </View>
+              ) : null}
+
+              {eduRows.length > 0 ? (
+                <View style={{ marginTop: 14 }}>
+                  <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
+                  <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                    <View style={{ ...row, backgroundColor:"#f8fafc" }}>
+                      {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
+                        <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                          <T roles={roles} st={{ fontSize:8.5, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                        </View>
+                      ))}
+                    </View>
+                    {eduRows.map((e) => (
+                      <View key={e.id} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                        {[
+                          e.exam || e.degree || "",
+                          e.board || e.school || "",
+                          e.group || e.field || "",
+                          e.year || e.end || e.start || "",
+                          e.result || "",
+                        ].map((v, i) => (
+                          <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                            <T roles={roles} st={{ fontSize:8.5, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                          </View>
+                        ))}
+                      </View>
+                    ))}
+                  </View>
+                </View>
+              ) : null}
+
+              <ExperienceBlock s={s} roles={roles} data={data} />
+              <ProjectsBlock s={s} roles={roles} data={data} />
+            </View>
+
+            <View style={{ width: 152 }}>
+              {personalRows.length > 0 ? (
+                <View>
+                  <SectionTitle s={s} roles={roles}>{labels.personalDetails}</SectionTitle>
+                  <View style={{ marginTop:6 }}>
+                    {personalRows.map(([k,v]) => (
+                      <View key={k} style={{ borderBottomWidth:0.5, borderBottomColor:"#e2e8f0", paddingBottom:4, marginBottom:5 }}>
+                        <T roles={roles} st={{ fontSize:8, fontFamily:"Helvetica-Bold", color: MUTED }}>{k}</T>
+                        <T roles={roles} st={{ fontSize:9, color:"#334155", marginTop:1, lineHeight:1.35 }}>{v}</T>
+                      </View>
+                    ))}
+                  </View>
+                </View>
+              ) : null}
+              <View style={{ marginTop: 6 }}>
+                <SkillsBlock s={s} roles={roles} data={data} />
+              </View>
+              <View style={{ marginTop: 10 }}>
+                <LanguagesBlock s={s} roles={roles} data={data} />
+              </View>
+              {refs.length > 0 ? (
+                <View style={{ marginTop: 10 }}>
+                  <SectionTitle s={s} roles={roles}>{labels.references}</SectionTitle>
+                  <View style={{ marginTop:5 }}>
+                    {refs.map((r) => (
+                      <View key={r.id} style={{ marginBottom:7 }}>
+                        {r.name ? <T roles={roles} st={s.entryTitle}>{r.name}</T> : null}
+                        {r.designation ? <T roles={roles} st={s.entryMeta}>{r.designation}</T> : null}
+                        {r.organization ? <T roles={roles} st={s.entryMeta}>{r.organization}</T> : null}
+                        {r.phone ? <T roles={roles} st={s.entryMeta}>{r.phone}</T> : null}
+                        {r.email ? <T roles={roles} st={s.entryMeta}>{r.email}</T> : null}
+                      </View>
+                    ))}
+                  </View>
+                </View>
+              ) : null}
+            </View>
+          </View>
+
+          <View style={{ marginTop: 16, paddingLeft:20, paddingRight:20 }} wrap={false}>
+            <SectionTitle s={s} roles={roles}>{labels.declaration}</SectionTitle>
+            <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{decl}</T>
+            <View style={{ marginTop: 28, flexDirection:"row", justifyContent:"space-between", alignItems:"flex-end" }}>
+              <View>
+                <T roles={roles} st={{ fontSize:9, color: MUTED }}>{labels.signature}</T>
+                <View style={{ width:120, borderBottomWidth:0.5, borderBottomColor:"#64748b", marginTop:22 }} />
+                <T roles={roles} st={{ fontSize:9.5, fontFamily:"Helvetica-Bold", color: INK, marginTop:3 }}>{name}</T>
+              </View>
+              <T roles={roles} st={{ fontSize:9, color: MUTED }}>{data.language === "bn" ? "তারিখ: ____/____/________" : "Date: ____/____/________"}</T>
+            </View>
+          </View>
+        </Page>
+      </Document>
+    );
+  }
+
+  if (data.template === "asia-biodata") {
+    const bd = data.bd || { fatherName:"",motherName:"",dateOfBirth:"",nationality:"",religion:"",maritalStatus:"",presentAddress:"",permanentAddress:"",nid:"",bloodGroup:"" };
+    const isBn = data.language === "bn";
+    const personalRows: [string, string][] = ([
+      [labels.name, name],
+      [labels.fatherName, bd.fatherName],
+      [labels.motherName, bd.motherName],
+      [labels.dateOfBirth, bd.dateOfBirth],
+      [labels.nationality, bd.nationality],
+      [labels.religion, bd.religion],
+      [labels.maritalStatus, bd.maritalStatus],
+      [labels.presentAddress, bd.presentAddress],
+      [labels.permanentAddress, bd.permanentAddress],
+      [labels.nid, bd.nid],
+      [labels.bloodGroup, bd.bloodGroup],
+      [isBn ? "ইমেইল" : "Email", data.email],
+      [isBn ? "ফোন" : "Phone", data.phone],
+      [isBn ? "ঠিকানা" : "Location", data.location],
+      [isBn ? "ওয়েবসাইট" : "Website", data.website],
+    ] as [string, string][]).filter(([,v]) => Boolean(v && String(v).trim()));
+    const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
+    const expItems = data.experience.filter((e) => e.role || e.company);
+    const objective = (data.summary || data.careerObjective || "").trim();
+    const decl = (data.declaration || (isBn ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")).trim();
+    const row = { flexDirection:"row" as const };
+    return (
+      <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
+        <Page size="A4" style={{ paddingTop: 28, paddingBottom: 28, paddingLeft: 30, paddingRight: 30, backgroundColor: "#ffffff" }}>
+          <View style={{ flexDirection:"row", justifyContent:"space-between", alignItems:"flex-start" }}>
+            <View style={{ flex:1, borderWidth:1.5, borderColor: accent, paddingTop:8, paddingBottom:8, paddingLeft:10, paddingRight:10, alignItems:"center", marginRight: 12 }}>
+              <T roles={roles} st={{ fontFamily:"Helvetica-Bold", fontSize:22, lineHeight:1.2, color: INK, textAlign:"center" }}>{name}</T>
+              {data.title.trim() ? <T roles={roles} st={{ fontFamily:"Helvetica-Bold", fontSize:10, letterSpacing:1.4, textTransform:"uppercase", color: accent, marginTop:3, textAlign:"center" }}>{data.title}</T> : null}
+            </View>
+            {photo ? <PdfImage src={photo} style={{ width:72, height:72, borderWidth:0.5, borderColor:"#cbd5e1" }} cache /> : null}
+          </View>
+
+          {objective ? (
+            <View style={{ marginTop: 14 }}>
+              <SectionTitle s={s} roles={roles}>{labels.careerObjective}</SectionTitle>
+              <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{objective}</T>
+            </View>
+          ) : null}
+
+          {personalRows.length > 0 ? (
+            <View style={{ marginTop: 14 }}>
+              <SectionTitle s={s} roles={roles}>{labels.personalDetails}</SectionTitle>
+              <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                {personalRows.map(([k,v], idx) => (
+                  <View key={k} style={{ ...row, borderTopWidth: idx===0?0:0.5, borderTopColor:"#cbd5e1" }}>
+                    <View style={{ width:"34%", paddingHorizontal:4, paddingVertical:3, borderRightWidth:0.5, borderRightColor:"#cbd5e1", backgroundColor:"#f8fafc" }}>
+                      <T roles={roles} st={{ fontSize:9, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{k}</T>
+                    </View>
+                    <View style={{ flex:1, paddingHorizontal:4, paddingVertical:3 }}>
+                      <T roles={roles} st={{ fontSize:9, color:"#334155" }}>{v}</T>
+                    </View>
+                  </View>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
+          {eduRows.length > 0 ? (
+            <View style={{ marginTop: 14 }}>
+              <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
+              <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                <View style={{ ...row, backgroundColor:"#f8fafc" }}>
+                  {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
+                    <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                      <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                    </View>
+                  ))}
+                </View>
+                {eduRows.map((e) => (
+                  <View key={e.id} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                    {[
+                      e.exam || e.degree || "",
+                      e.board || e.school || "",
+                      e.group || e.field || "",
+                      e.year || e.end || e.start || "",
+                      e.result || "",
+                    ].map((v, i) => (
+                      <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                        <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                      </View>
+                    ))}
+                  </View>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
+          {expItems.length > 0 ? (
+            <View style={{ marginTop: 14 }}>
+              <SectionTitle s={s} roles={roles}>{labels.experience}</SectionTitle>
+              <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                <View style={{ ...row, backgroundColor:"#f8fafc" }}>
+                  {[isBn ? "পদ" : "Role", labels.organization, isBn ? "মেয়াদ" : "Period", isBn ? "বিবরণ" : "Details"].map((h, i) => (
+                    <View key={h} style={{ flex: [1,1.2,0.8,1.7][i], paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===3?0:0.5, borderRightColor:"#cbd5e1" }}>
+                      <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                    </View>
+                  ))}
+                </View>
+                {expItems.map((e) => (
+                  <View key={e.id} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                    {[
+                      e.role || "",
+                      e.company || "",
+                      dateRange(e.start, e.end, e.current, labels.present),
+                      e.description.split("\n").map((l) => l.trim()).filter(Boolean).join(" • "),
+                    ].map((v, i) => (
+                      <View key={i} style={{ flex: [1,1.2,0.8,1.7][i], paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===3?0:0.5, borderRightColor:"#cbd5e1" }}>
+                        <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                      </View>
+                    ))}
+                  </View>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
+          <ProjectsBlock s={s} roles={roles} data={data} />
+
+          {data.skills.length > 0 ? (
+            <View style={{ marginTop: 14 }}>
+              <SectionTitle s={s} roles={roles}>{labels.skills}</SectionTitle>
+              <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{data.skills.join(" • ")}</T>
+            </View>
+          ) : null}
+
+          {data.languages.length > 0 ? (
+            <View style={{ marginTop: 14 }}>
+              <SectionTitle s={s} roles={roles}>{labels.languages}</SectionTitle>
+              <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{data.languages.join(" • ")}</T>
+            </View>
+          ) : null}
+
+          <ReferencesBlock s={s} roles={roles} data={data} />
+
+          <View style={{ marginTop: 16 }} wrap={false}>
+            <SectionTitle s={s} roles={roles}>{labels.declaration}</SectionTitle>
+            <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{decl}</T>
+            <View style={{ marginTop: 28, flexDirection:"row", justifyContent:"space-between", alignItems:"flex-end" }}>
+              <View>
+                <T roles={roles} st={{ fontSize:9, color: MUTED }}>{labels.signature}</T>
+                <View style={{ width:120, borderBottomWidth:0.5, borderBottomColor:"#64748b", marginTop:22 }} />
+                <T roles={roles} st={{ fontSize:9.5, fontFamily:"Helvetica-Bold", color: INK, marginTop:3 }}>{name}</T>
+              </View>
+              <T roles={roles} st={{ fontSize:9, color: MUTED }}>{isBn ? "তারিখ: ____/____/________" : "Date: ____/____/________"}</T>
+            </View>
+          </View>
         </Page>
       </Document>
     );
@@ -679,7 +1118,7 @@ export default function CVDocument({ data }: { data: CVData }) {
     ] as [string, string][]).filter(([,v]) => Boolean(v && String(v).trim()));
     const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
     const refs = (data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email);
-    const objective = (data.careerObjective || data.summary || "").trim();
+    const objective = (data.summary || data.careerObjective || "").trim();
     const decl = (data.declaration || (data.language === "bn" ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")).trim();
     const row = { flexDirection:"row" as const };
     const contacts = contactItems(data).map((c) => c.label).join("  ·  ");
@@ -738,7 +1177,7 @@ export default function CVDocument({ data }: { data: CVData }) {
                       e.board || e.school || "",
                       e.group || e.field || "",
                       e.year || e.end || e.start || "",
-                      e.result || e.description || "",
+                      e.result || "",
                     ].map((v, i) => (
                       <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
                         <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
@@ -819,6 +1258,7 @@ export default function CVDocument({ data }: { data: CVData }) {
         <ExperienceBlock s={s} roles={roles} data={data} />
         <EducationBlock s={s} roles={roles} data={data} />
         <ProjectsBlock s={s} roles={roles} data={data} />
+        <ReferencesBlock s={s} roles={roles} data={data} />
         <View style={s.twoCol}>
           <View style={s.twoColLeft}>
             <SkillsBlock s={s} roles={roles} data={data} />
