@@ -305,6 +305,157 @@ export default function CVPreview({ data, printArea = false, language }: { data:
     );
   }
 
+  /* ---------- BD GOVT / BANK ---------- */
+  if (data.template === "bd-govt") {
+    const bd = data.bd || { fatherName:"",motherName:"",dateOfBirth:"",nationality:"",religion:"",maritalStatus:"",presentAddress:"",permanentAddress:"",nid:"",bloodGroup:"" };
+    const personalRows: [string, string][] = ([
+      [labels.fatherName, bd.fatherName],
+      [labels.motherName, bd.motherName],
+      [labels.dateOfBirth, bd.dateOfBirth],
+      [labels.nationality, bd.nationality],
+      [labels.religion, bd.religion],
+      [labels.maritalStatus, bd.maritalStatus],
+      [labels.presentAddress, bd.presentAddress],
+      [labels.permanentAddress, bd.permanentAddress],
+      [labels.nid, bd.nid],
+      [labels.bloodGroup, bd.bloodGroup],
+    ] as [string, string][]).filter(([,v]) => Boolean(v && v.trim()));
+    const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
+    const refs = (data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email);
+    const objective = (data.careerObjective || data.summary || "").trim();
+    const decl = (data.declaration || (language === "bn" ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")).trim();
+    const th = "border border-slate-300 bg-slate-50 px-2 py-1.5 text-[10.5px] font-bold text-slate-800";
+    const td = "border border-slate-300 px-2 py-1.5 text-[10.5px] text-slate-700 align-top";
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+        <header className="flex items-start justify-between gap-4 border-b-2 pb-4" style={{ borderColor: accent }}>
+          <div className="min-w-0 flex-1">
+            <p className="text-[24px] font-bold leading-tight text-slate-900">{name}</p>
+            {data.title && <p className={`mt-1 text-[12px] font-semibold ${trackCls(data.title, "tracking-wider")}`} style={{ color: accent }}>{data.title}</p>}
+            {contact && <p className="mt-2 text-[11px] leading-relaxed text-slate-600">{contact}</p>}
+          </div>
+          <Photo src={photo} className="h-24 w-24 rounded-md border border-slate-200" />
+        </header>
+
+        <div className="mt-5 space-y-5">
+          {objective && (
+            <section>
+              <SectionTitle accent={accent}>{labels.careerObjective}</SectionTitle>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{objective}</p>
+            </section>
+          )}
+
+          {personalRows.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.personalDetails}</SectionTitle>
+              <table className="mt-2 w-full border-collapse">
+                <tbody>
+                  {personalRows.map(([k,v]) => (
+                    <tr key={k}>
+                      <td className={`${td} w-[34%] font-semibold text-slate-800`}>{k}</td>
+                      <td className={td}>{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+
+          {eduRows.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.education}</SectionTitle>
+              <table className="mt-2 w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th className={th}>{labels.exam}</th>
+                    <th className={th}>{labels.board}</th>
+                    <th className={th}>{labels.group}</th>
+                    <th className={th}>{labels.year}</th>
+                    <th className={th}>{labels.result}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {eduRows.map((e) => (
+                    <tr key={e.id}>
+                      <td className={td}>{e.exam || e.degree || ""}</td>
+                      <td className={td}>{e.board || e.school || ""}</td>
+                      <td className={td}>{e.group || e.field || ""}</td>
+                      <td className={td}>{e.year || e.end || e.start || ""}</td>
+                      <td className={td}>{e.result || e.description || ""}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+
+          {hasExp && (
+            <section>
+              <SectionTitle accent={accent}>{labels.experience}</SectionTitle>
+              <div className="mt-2 space-y-3">
+                {data.experience.filter((e) => e.role || e.company).map((e) => (
+                  <div key={e.id}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                      <p className="text-[12.5px] font-bold text-slate-900">{e.role || "Role"}{e.company ? <span className="font-normal text-slate-600"> — {e.company}</span> : null}</p>
+                      <p className="text-[10.5px] text-slate-500">{dateRange(e.start, e.end, e.current, labels.present)}</p>
+                    </div>
+                    <Bullets text={e.description} />
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {projectsBlock()}
+
+          {data.skills.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.skills}</SectionTitle>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.skills.join(" • ")}</p>
+            </section>
+          )}
+
+          {data.languages.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.languages}</SectionTitle>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.languages.join(" • ")}</p>
+            </section>
+          )}
+
+          {refs.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.references}</SectionTitle>
+              <div className="mt-2 grid gap-4 sm:grid-cols-2">
+                {refs.map((r) => (
+                  <div key={r.id} className="text-[11px] leading-relaxed text-slate-700">
+                    {r.name && <p className="font-bold text-slate-900">{r.name}</p>}
+                    {r.designation && <p>{r.designation}</p>}
+                    {r.organization && <p>{r.organization}</p>}
+                    {r.phone && <p>{r.phone}</p>}
+                    {r.email && <p>{r.email}</p>}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section>
+            <SectionTitle accent={accent}>{labels.declaration}</SectionTitle>
+            <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{decl}</p>
+            <div className="mt-10 flex items-end justify-between gap-6">
+              <div>
+                <p className="text-[10.5px] text-slate-500">{labels.signature}</p>
+                <div className="mt-8 h-px w-40 bg-slate-400" />
+                <p className="mt-1 text-[11px] font-semibold text-slate-800">{name}</p>
+              </div>
+              <p className="text-[10.5px] text-slate-600">{language === "bn" ? "তারিখ: ____/____/________" : "Date: ____/____/________"}</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    );
+  }
+
   /* ---------- PROFESSIONAL (default) ---------- */
   return (
     <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>

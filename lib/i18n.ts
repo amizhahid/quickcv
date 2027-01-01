@@ -512,11 +512,11 @@ export function uiStrings(lang: UiLang): UiStrings {
 }
 
 const CV_LABELS: Record<CvLanguage, Record<string, string>> = {
-  en: { profile: "Profile", experience: "Experience", education: "Education", projects: "Projects", skills: "Skills", languages: "Languages", contact: "Contact", present: "Present" },
-  pt: { profile: "Perfil", experience: "Experiência", education: "Educação", projects: "Projetos", skills: "Competências", languages: "Idiomas", contact: "Contacto", present: "Atual" },
-  es: { profile: "Perfil", experience: "Experiencia", education: "Educación", projects: "Proyectos", skills: "Habilidades", languages: "Idiomas", contact: "Contacto", present: "Actual" },
-  fr: { profile: "Profil", experience: "Expérience", education: "Formation", projects: "Projets", skills: "Compétences", languages: "Langues", contact: "Contact", present: "Présent" },
-  bn: { profile: "প্রোফাইল", experience: "অভিজ্ঞতা", education: "শিক্ষা", projects: "প্রকল্প", skills: "দক্ষতা", languages: "ভাষা", contact: "যোগাযোগ", present: "বর্তমান" },
+  en: { profile: "Profile", experience: "Experience", education: "Education", projects: "Projects", skills: "Skills", languages: "Languages", contact: "Contact", present: "Present", careerObjective:"Career Objective", personalDetails:"Personal Details", declaration:"Declaration", signature:"Signature", references:"References", fatherName:"Father's Name", motherName:"Mother's Name", dateOfBirth:"Date of Birth", nationality:"Nationality", religion:"Religion", maritalStatus:"Marital Status", presentAddress:"Present Address", permanentAddress:"Permanent Address", nid:"National ID (NID)", bloodGroup:"Blood Group", exam:"Exam", board:"Board/University", group:"Group/Subject", year:"Year", result:"Result", name:"Name", designation:"Designation", organization:"Organization" },
+  pt: { profile: "Perfil", experience: "Experiência", education: "Educação", projects: "Projetos", skills: "Competências", languages: "Idiomas", contact: "Contacto", present: "Atual", careerObjective:"Objetivo Profissional", personalDetails:"Dados Pessoais", declaration:"Declaração", signature:"Assinatura", references:"Referências", fatherName:"Nome do Pai", motherName:"Nome da Mãe", dateOfBirth:"Data de Nascimento", nationality:"Nacionalidade", religion:"Religião", maritalStatus:"Estado Civil", presentAddress:"Morada Atual", permanentAddress:"Morada Permanente", nid:"Documento de Identidade", bloodGroup:"Grupo Sanguíneo", exam:"Exame", board:"Conselho/Universidade", group:"Grupo/Disciplina", year:"Ano", result:"Resultado", name:"Nome", designation:"Cargo", organization:"Organização" },
+  es: { profile: "Perfil", experience: "Experiencia", education: "Educación", projects: "Proyectos", skills: "Habilidades", languages: "Idiomas", contact: "Contacto", present: "Actual", careerObjective:"Objetivo Profesional", personalDetails:"Datos Personales", declaration:"Declaración", signature:"Firma", references:"Referencias", fatherName:"Nombre del Padre", motherName:"Nombre de la Madre", dateOfBirth:"Fecha de Nacimiento", nationality:"Nacionalidad", religion:"Religión", maritalStatus:"Estado Civil", presentAddress:"Dirección Actual", permanentAddress:"Dirección Permanente", nid:"Documento de Identidad", bloodGroup:"Grupo Sanguíneo", exam:"Examen", board:"Junta/Universidad", group:"Grupo/Asignatura", year:"Año", result:"Resultado", name:"Nombre", designation:"Cargo", organization:"Organización" },
+  fr: { profile: "Profil", experience: "Expérience", education: "Formation", projects: "Projets", skills: "Compétences", languages: "Langues", contact: "Contact", present: "Présent", careerObjective:"Objectif Professionnel", personalDetails:"Informations Personnelles", declaration:"Déclaration", signature:"Signature", references:"Références", fatherName:"Nom du Père", motherName:"Nom de la Mère", dateOfBirth:"Date de Naissance", nationality:"Nationalité", religion:"Religion", maritalStatus:"État Civil", presentAddress:"Adresse Actuelle", permanentAddress:"Adresse Permanente", nid:"Carte d'Identité Nationale", bloodGroup:"Groupe Sanguin", exam:"Examen", board:"Conseil/Université", group:"Groupe/Matière", year:"Année", result:"Résultat", name:"Nom", designation:"Fonction", organization:"Organisation" },
+  bn: { profile: "প্রোফাইল", experience: "অভিজ্ঞতা", education: "শিক্ষা", projects: "প্রকল্প", skills: "দক্ষতা", languages: "ভাষা", contact: "যোগাযোগ", present: "বর্তমান", careerObjective:"ক্যারিয়ার উদ্দেশ্য", personalDetails:"ব্যক্তিগত তথ্য", declaration:"ঘোষণা", signature:"স্বাক্ষর", references:"রেফারেন্স", fatherName:"পিতার নাম", motherName:"মাতার নাম", dateOfBirth:"জন্ম তারিখ", nationality:"জাতীয়তা", religion:"ধর্ম", maritalStatus:"বৈবাহিক অবস্থা", presentAddress:"বর্তমান ঠিকানা", permanentAddress:"স্থায়ী ঠিকানা", nid:"জাতীয় পরিচয়পত্র (NID)", bloodGroup:"রক্তের গ্রুপ", exam:"পরীক্ষা", board:"বোর্ড/বিশ্ববিদ্যালয়", group:"বিভাগ/বিষয়", year:"সাল", result:"ফলাফল", name:"নাম", designation:"পদবি", organization:"প্রতিষ্ঠান" },
 };
 
 export type CvLabels = {
@@ -528,6 +528,29 @@ export type CvLabels = {
   languages: string;
   contact: string;
   present: string;
+  careerObjective: string;
+  personalDetails: string;
+  declaration: string;
+  signature: string;
+  references: string;
+  fatherName: string;
+  motherName: string;
+  dateOfBirth: string;
+  nationality: string;
+  religion: string;
+  maritalStatus: string;
+  presentAddress: string;
+  permanentAddress: string;
+  nid: string;
+  bloodGroup: string;
+  exam: string;
+  board: string;
+  group: string;
+  year: string;
+  result: string;
+  name: string;
+  designation: string;
+  organization: string;
 };
 
 export function cvLabels(lang: CvLanguage | undefined): CvLabels {
@@ -541,6 +564,29 @@ export function cvLabels(lang: CvLanguage | undefined): CvLabels {
     languages: l.languages,
     contact: l.contact,
     present: l.present,
+    careerObjective: l.careerObjective,
+    personalDetails: l.personalDetails,
+    declaration: l.declaration,
+    signature: l.signature,
+    references: l.references,
+    fatherName: l.fatherName,
+    motherName: l.motherName,
+    dateOfBirth: l.dateOfBirth,
+    nationality: l.nationality,
+    religion: l.religion,
+    maritalStatus: l.maritalStatus,
+    presentAddress: l.presentAddress,
+    permanentAddress: l.permanentAddress,
+    nid: l.nid,
+    bloodGroup: l.bloodGroup,
+    exam: l.exam,
+    board: l.board,
+    group: l.group,
+    year: l.year,
+    result: l.result,
+    name: l.name,
+    designation: l.designation,
+    organization: l.organization,
   };
 }
 
@@ -855,7 +901,7 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
   en: {
     eyebrow: "Free CV templates",
     title: "CV templates for every job — download free as PDF",
-    intro: "Six templates, ten accent colours and an optional photo. Every template generates a clean one-page A4 PDF — no signup, no watermark. Switch anytime; your words stay the same.",
+    intro: "Seven templates, ten accent colours and an optional photo. Every template generates a clean one-page A4 PDF — no signup, no watermark. Switch anytime; your words stay the same.",
     useTemplate: "Use this template",
     viewDetails: "View details",
     popularStyles: "Popular styles",
@@ -871,12 +917,13 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
       executive: { name: "Executive", description: "Serif elegance with fine rules and generous spacing. Boardroom-ready.", bestFor: ["Managers & senior roles", "Finance & law", "Senior leadership"] },
       creative: { name: "Creative", description: "Bold coloured header band. Great for design, marketing and portfolios.", bestFor: ["Design & portfolios", "Marketing & social media", "Media & content"] },
       compact: { name: "Compact", description: "Dense single-column layout that fits more on one page. Fully ATS-safe text.", bestFor: ["ATS applications", "Long work histories", "One-page constraints"] },
+      "bd-govt": { name: "BD Govt / Bank", description: "Bangladesh government and bank CV format with personal details, education table, declaration and signature.", bestFor: ["Bangladesh government jobs", "Bank applications", "NGO / formal CVs"] },
     },
   },
   pt: {
     eyebrow: "Modelos de CV gratuitos",
     title: "Modelos de CV para todas as profissões — descarregue grátis em PDF",
-    intro: "Seis modelos, dez cores de destaque e uma fotografia opcional. Cada modelo cria um PDF A4 de uma página, sem registo nem marca de água. Mude quando quiser; o texto mantém-se.",
+    intro: "Sete modelos, dez cores de destaque e uma fotografia opcional. Cada modelo cria um PDF A4 de uma página, sem registo nem marca de água. Mude quando quiser; o texto mantém-se.",
     useTemplate: "Usar este modelo",
     viewDetails: "Ver detalhes",
     popularStyles: "Estilos populares",
@@ -892,12 +939,13 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
       executive: { name: "Executivo", description: "Elegância serifada, linhas finas e espaçamento generoso. Pronto para cargos de direção.", bestFor: ["Gestores e cargos sénior", "Finanças e direito", "Liderança sénior"] },
       creative: { name: "Criativo", description: "Faixa de cabeçalho com cor forte. Ideal para design, marketing e portefólios.", bestFor: ["Design e portefólios", "Marketing e redes sociais", "Media e conteúdos"] },
       compact: { name: "Compacto", description: "Estrutura densa de coluna única que permite incluir mais informação numa página. Texto totalmente compatível com ATS.", bestFor: ["Candidaturas com ATS", "Percursos profissionais longos", "Limite de uma página"] },
+      "bd-govt": { name: "BD Governo / Banco", description: "Formato de CV para governo e bancos de Bangladesh com dados pessoais, tabela de formação, declaração e assinatura.", bestFor: ["Empregos públicos em Bangladesh", "Candidaturas bancárias", "ONG / CV formal"] },
     },
   },
   es: {
     eyebrow: "Plantillas de CV gratis",
     title: "Plantillas de CV para cualquier empleo — descarga gratis en PDF",
-    intro: "Seis plantillas, diez colores de acento y una foto opcional. Cada plantilla genera un PDF A4 limpio de una página, sin registro ni marca de agua. Cambia cuando quieras; tu texto se mantiene.",
+    intro: "Siete plantillas, diez colores de acento y una foto opcional. Cada plantilla genera un PDF A4 limpio de una página, sin registro ni marca de agua. Cambia cuando quieras; tu texto se mantiene.",
     useTemplate: "Usar esta plantilla",
     viewDetails: "Ver detalles",
     popularStyles: "Estilos populares",
@@ -913,12 +961,13 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
       executive: { name: "Ejecutivo", description: "Elegancia serif, líneas finas y espacios amplios. Lista para puestos directivos.", bestFor: ["Gerentes y puestos sénior", "Finanzas y derecho", "Alta dirección"] },
       creative: { name: "Creativo", description: "Franja superior de color intenso. Ideal para diseño, marketing y portafolios.", bestFor: ["Diseño y portafolios", "Marketing y redes sociales", "Medios y contenido"] },
       compact: { name: "Compacto", description: "Diseño denso de una columna que permite incluir más en una página. Texto totalmente compatible con ATS.", bestFor: ["Solicitudes con ATS", "Trayectorias laborales largas", "Límite de una página"] },
+      "bd-govt": { name: "BD Gobierno / Banco", description: "Formato de CV para gobierno y bancos de Bangladesh con datos personales, tabla de estudios, declaración y firma.", bestFor: ["Empleos públicos en Bangladesh", "Solicitudes bancarias", "ONG / CV formal"] },
     },
   },
   fr: {
     eyebrow: "Modèles de CV gratuits",
     title: "Des modèles de CV pour chaque métier — téléchargez gratuitement en PDF",
-    intro: "Six modèles, dix couleurs d’accent et une photo facultative. Chaque modèle produit un PDF A4 d’une page, sans inscription ni filigrane. Changez à tout moment ; votre texte reste identique.",
+    intro: "Sept modèles, dix couleurs d’accent et une photo facultative. Chaque modèle produit un PDF A4 d’une page, sans inscription ni filigrane. Changez à tout moment ; votre texte reste identique.",
     useTemplate: "Utiliser ce modèle",
     viewDetails: "Voir les détails",
     popularStyles: "Styles populaires",
@@ -934,12 +983,13 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
       executive: { name: "Exécutif", description: "Élégance des caractères serif, lignes fines et espacement généreux. Adapté aux postes de direction.", bestFor: ["Managers et postes seniors", "Finance et droit", "Direction générale"] },
       creative: { name: "Créatif", description: "Bandeau supérieur fortement coloré. Idéal pour le design, le marketing et les portfolios.", bestFor: ["Design et portfolios", "Marketing et réseaux sociaux", "Médias et contenu"] },
       compact: { name: "Compact", description: "Mise en page dense sur une colonne pour intégrer davantage de contenu sur une page. Texte entièrement compatible ATS.", bestFor: ["Candidatures avec ATS", "Parcours professionnels longs", "Contrainte d’une page"] },
+      "bd-govt": { name: "BD Gouvernement / Banque", description: "Format de CV Bangladesh pour le public et les banques avec informations personnelles, tableau d'études, déclaration et signature.", bestFor: ["Emplois publics au Bangladesh", "Candidatures bancaires", "ONG / CV formel"] },
     },
   },
   bn: {
     eyebrow: "বিনামূল্যের CV টেমপ্লেট",
     title: "সব ধরনের চাকরির জন্য CV টেমপ্লেট — বিনামূল্যে PDF ডাউনলোড করুন",
-    intro: "ছয়টি টেমপ্লেট, দশটি অ্যাকসেন্ট রং এবং ঐচ্ছিক ছবি। প্রতিটি টেমপ্লেট থেকে পরিষ্কার এক-পৃষ্ঠার A4 PDF তৈরি হয়—সাইন-আপ বা ওয়াটারমার্ক নেই। যেকোনো সময় বদলান; আপনার লেখা একই থাকবে।",
+    intro: "সাতটি টেমপ্লেট, দশটি অ্যাকসেন্ট রং এবং ঐচ্ছিক ছবি। প্রতিটি টেমপ্লেট থেকে পরিষ্কার এক-পৃষ্ঠার A4 PDF তৈরি হয়—সাইন-আপ বা ওয়াটারমার্ক নেই। যেকোনো সময় বদলান; আপনার লেখা একই থাকবে।",
     useTemplate: "এই টেমপ্লেট ব্যবহার করুন",
     viewDetails: "বিস্তারিত দেখুন",
     popularStyles: "জনপ্রিয় স্টাইল",
@@ -955,6 +1005,7 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
       executive: { name: "এক্সিকিউটিভ", description: "সেরিফ ফন্টের আভিজাত্য, সূক্ষ্ম রেখা ও পর্যাপ্ত ফাঁকা জায়গা। উচ্চপদস্থ পদের জন্য উপযোগী।", bestFor: ["ব্যবস্থাপক ও সিনিয়র পদ", "অর্থ ও আইন", "জ্যেষ্ঠ নেতৃত্ব"] },
       creative: { name: "সৃজনশীল", description: "গাঢ় রঙের হেডার ব্যান্ড। ডিজাইন, মার্কেটিং ও পোর্টফোলিওর জন্য দারুণ।", bestFor: ["ডিজাইন ও পোর্টফোলিও", "মার্কেটিং ও সামাজিক মাধ্যম", "মিডিয়া ও কনটেন্ট"] },
       compact: { name: "কমপ্যাক্ট", description: "ঘন এক-কলামের লেআউট, যাতে এক পৃষ্ঠায় বেশি তথ্য রাখা যায়। সম্পূর্ণ ATS-বান্ধব টেক্সট।", bestFor: ["ATS আবেদন", "দীর্ঘ কর্ম-অভিজ্ঞতা", "এক পৃষ্ঠার সীমা"] },
+      "bd-govt": { name: "বিডি সরকারি / ব্যাংক", description: "বাংলাদেশ সরকারি ও ব্যাংক চাকরির CV ফরম্যাট—ব্যক্তিগত তথ্য, শিক্ষার সারণি, ঘোষণা ও স্বাক্ষরসহ।", bestFor: ["বাংলাদেশ সরকারি চাকরি", "ব্যাংক আবেদন", "এনজিও / আনুষ্ঠানিক CV"] },
     },
   },
 };
