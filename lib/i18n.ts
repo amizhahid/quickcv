@@ -37,6 +37,9 @@ export interface UiStrings {
   linkCopied: string;
   downloadPdf: string;
   preparingPdf: string;
+  downloadWord: string;
+  preparingWord: string;
+  photoResizerLink: string;
   complete: string;
   templateColour: string;
   templatesIntl: string;
@@ -130,6 +133,9 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     linkCopied: "Link copied!",
     downloadPdf: "Download PDF",
     preparingPdf: "Preparing PDF…",
+    downloadWord: "Word",
+    preparingWord: "Preparing Word…",
+    photoResizerLink: "Need a passport-size photo? Open Photo Resizer →",
     complete: "complete",
     templateColour: "Template & colour",
     templatesIntl: "International",
@@ -213,6 +219,9 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     linkCopied: "Link copiado!",
     downloadPdf: "Descarregar PDF",
     preparingPdf: "A gerar PDF…",
+    downloadWord: "Word",
+    preparingWord: "A preparar Word…",
+    photoResizerLink: "Precisa de uma fotografia tipo passe? Abra o Photo Resizer →",
     complete: "concluído",
     templateColour: "Modelo e cor",
     templatesIntl: "Internacional",
@@ -296,6 +305,9 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     linkCopied: "Enlace copiado",
     downloadPdf: "Descargar PDF",
     preparingPdf: "Preparando PDF…",
+    downloadWord: "Word",
+    preparingWord: "Preparando Word…",
+    photoResizerLink: "¿Necesitas una foto tamaño carné? Abre Photo Resizer →",
     complete: "completo",
     templateColour: "Plantilla y color",
     templatesIntl: "Internacional",
@@ -379,6 +391,9 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     linkCopied: "Lien copié !",
     downloadPdf: "Télécharger le PDF",
     preparingPdf: "Préparation du PDF…",
+    downloadWord: "Word",
+    preparingWord: "Préparation du Word…",
+    photoResizerLink: "Besoin d’une photo d’identité ? Ouvrir Photo Resizer →",
     complete: "terminé",
     templateColour: "Modèle et couleur",
     templatesIntl: "International",
@@ -462,6 +477,9 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     linkCopied: "লিংক কপি হয়েছে!",
     downloadPdf: "PDF ডাউনলোড করুন",
     preparingPdf: "PDF তৈরি হচ্ছে…",
+    downloadWord: "Word",
+    preparingWord: "Word তৈরি হচ্ছে…",
+    photoResizerLink: "পাসপোর্ট সাইজের ছবি দরকার? Photo Resizer খুলুন →",
     complete: "সম্পূর্ণ",
     templateColour: "টেমপ্লেট ও রঙ",
     templatesIntl: "আন্তর্জাতিক",
@@ -1955,3 +1973,322 @@ export const COMMON_LANGUAGE_CHIPS: Record<UiLang, { label: string; value: strin
 };
 
 export const BUILDER_STRINGS = {"en":{"autoSaveNote":"Your draft auto-saves in this browser. Use Sample to refill the example, Clear to start blank.","startJob":"Start from a job","startJobHint":"Load a tailored example for your role, then make it yours — title, summary, skills and bullets included.","chooseJob":"Choose a job…","loadExample":"Load example","interfaceCv":"Interface language · CV headings","withFree":"With a free account, save this CV online and share a clean link like ","guestShare":"Guests can still use Share/Download below without an account.","publicLink":"Public link","publicHint":"Anyone with the short link can view this CV. Untick to keep it private (only you, signed in, can open it).","saveCloud":"Save to cloud","updateCloud":"Update cloud copy","savingCloud":"Saving…","shortCopied":"Short link copied!","copyShort":"Copy short link","signInCreate":"Sign in / create a free account","enableCloud":"to enable cloud saving.","signedInAs":"Signed in as","openDashboard":"open your Dashboard","manageSaved":"to manage all saved CVs.","cloudUnavailable":"Cloud accounts are being connected — the builder works fully as a guest meanwhile.","saved":"Saved","savedAtLabel":"Saved","timeLocale":"en-US","builderTitle":"CV Builder","savedPdf":"PDF downloads as a clean A4 file","pdfGenerated":"Your PDF is generated as a clean A4 file — one page for a typical CV, with a second page only if the content doesn't fit.","printFallback":"Opening the print dialog instead — choose “Save as PDF”, A4, margins: None.","photoType":"Please choose an image file (JPG or PNG).","photoSize":"That image is too large — please choose one under 12 MB.","photoRead":"Could not read that photo — please try a JPG or PNG.","copySharePrompt":"Copy your QuickCV share link:","copyShortPrompt":"Copy your short link:","cloudSetup":"Cloud accounts are being set up — guest Share/Download work meanwhile.","signInFirst":"Sign in first to save to the cloud (free account, top right).","alreadyTaken":"That short link is already taken by another user — change the slug and try again.","saveError":"Could not save to the cloud.","skillsComma":"(separated by commas)","atsTitle":"ATS Match","atsIntro":"Paste a job description and we’ll score how well your CV matches it — keywords, sections and specific fixes. Nothing leaves your browser.","atsPlaceholder":"Paste the job advert here…","atsEmpty":"Add a few sentences from the job advert to see your match score. Longer adverts give a more accurate result.","resumeScore":"Resume Score","scoreTip":"Tip: paste a job advert into “ATS Match” for keyword-level fixes.","completeness":"CV completeness","uploadedPhoto":"Uploaded CV photo","nameJob":"Name + job title","emailPhone":"Valid email + phone","summary80":"Summary (80+ characters)","experienceEntry":"Valid experience entry","quantified":"Achievements mention a number","sixSkills":"6+ skills listed","educationAdded":"Education added","accentNames":["Navy","Emerald","Violet","Rose","Teal","Slate","Royal blue","Burgundy","Forest","Bronze"],"sections":["Contact information","Experience evidence","Relevant keywords","Professional summary","Education section"],"tips":["Email and phone are present.","Add a professional email and phone number.","Several experience bullets show outcomes or measurable evidence.","Describe what you did and the result; include truthful numbers where possible.","Use terms from the advert only where they accurately describe your experience.","A readable summary is present.","Add a concise summary tailored to this role.","An education section is present.","Add an education or qualifications section if relevant.","Tailor your examples to the employer's actual requirements.","Consider adding these terms only if accurate:"],"menuLabel":"Menu","menuDocument":"Document","menuSettings":"Settings","builderMenu":"Builder menu","closeBuilderMenu":"Close menu","builderMenuHint":"Choose an action","dangerZone":"Danger zone","themeLightLabel":"Light mode","themeDarkLabel":"Dark mode","themeSettings":"Appearance","languagesPlaceholder":"Portuguese (Native), English (Fluent)","languagesHintShort":"Tap a chip below or type to show suggestions.","menuNavigation":"Menu","toolbarActions":"Document actions","clearAction":"Clear CV"},"pt":{"autoSaveNote":"O seu rascunho é guardado automaticamente neste navegador. Use Amostra para repor o exemplo ou Limpar para começar de novo.","startJob":"Comece por uma profissão","startJobHint":"Carregue um exemplo adaptado à sua função e personalize-o — título, resumo, competências e resultados.","chooseJob":"Escolha uma profissão…","loadExample":"Carregar exemplo","interfaceCv":"Idioma da interface · títulos do CV","withFree":"Com uma conta gratuita, guarde este CV online e partilhe um link simples como ","guestShare":"Sem conta, também pode partilhar e descarregar o CV abaixo.","publicLink":"Link público","publicHint":"Qualquer pessoa com o link curto pode ver este CV. Desmarque para o manter privado (só você, com sessão iniciada, poderá abri-lo).","saveCloud":"Guardar na nuvem","updateCloud":"Atualizar cópia na nuvem","savingCloud":"A guardar…","shortCopied":"Link curto copiado!","copyShort":"Copiar link curto","signInCreate":"Entrar / criar conta gratuita","enableCloud":"para ativar a gravação na nuvem.","signedInAs":"Sessão iniciada como","openDashboard":"abrir o seu painel","manageSaved":"para gerir todos os CV guardados.","cloudUnavailable":"As contas cloud estão a ser ligadas — entretanto, pode usar o criador como convidado.","saved":"Guardado","savedAtLabel":"Guardado","timeLocale":"pt-PT","builderTitle":"Criador de CV","savedPdf":"O PDF é descarregado num formato A4 limpo","pdfGenerated":"O PDF é gerado em A4 limpo — uma página para um CV típico e uma segunda apenas se o conteúdo não couber.","printFallback":"A abrir a janela de impressão — escolha “Guardar como PDF”, A4 e margens: Nenhuma.","photoType":"Escolha uma imagem (JPG ou PNG).","photoSize":"A imagem é demasiado grande — escolha uma com menos de 12 MB.","photoRead":"Não foi possível ler a fotografia — tente um ficheiro JPG ou PNG.","copySharePrompt":"Copie o link de partilha do QuickCV:","copyShortPrompt":"Copie o seu link curto:","cloudSetup":"As contas cloud estão a ser configuradas — entretanto, a partilha e o download funcionam como convidado.","signInFirst":"Entre primeiro para guardar na nuvem (conta gratuita, no canto superior direito).","alreadyTaken":"Este link curto já pertence a outro utilizador — altere o endereço e tente novamente.","saveError":"Não foi possível guardar na nuvem.","skillsComma":"(separadas por vírgulas)","atsTitle":"Compatibilidade ATS","atsIntro":"Cole uma descrição de emprego para avaliar a correspondência do CV — palavras-chave, secções e melhorias específicas. Nada sai do seu navegador.","atsPlaceholder":"Cole aqui a oferta de emprego…","atsEmpty":"Adicione algumas frases da oferta para ver a correspondência. Anúncios mais completos dão resultados mais precisos.","resumeScore":"Pontuação do CV","scoreTip":"Dica: cole uma oferta em “Compatibilidade ATS” para obter sugestões de palavras-chave.","completeness":"Completude do CV","uploadedPhoto":"Fotografia do CV carregada","nameJob":"Nome e cargo","emailPhone":"E-mail e telefone válidos","summary80":"Resumo (80+ caracteres)","experienceEntry":"Experiência válida","quantified":"Conquistas com números","sixSkills":"6 ou mais competências","educationAdded":"Formação adicionada","accentNames":["Azul-marinho","Esmeralda","Violeta","Rosa","Verde-azulado","Ardósia","Azul-real","Bordô","Verde-floresta","Bronze"],"sections":["Informações de contacto","Experiência profissional","Palavras-chave relevantes","Resumo profissional","Formação"],"tips":["E-mail e telefone presentes.","Adicione um e-mail profissional e um número de telefone.","Vários pontos da experiência mostram resultados mensuráveis.","Descreva o que fez e o resultado; inclua números verdadeiros sempre que possível.","Use termos da oferta apenas quando descrevem corretamente a sua experiência.","O resumo é claro e legível.","Adicione um resumo breve e adaptado à função.","A secção de formação está presente.","Adicione formação ou qualificações, se forem relevantes.","Adapte os exemplos aos requisitos reais do empregador.","Considere estes termos apenas se forem verdadeiros:"],"menuLabel":"Menu","menuDocument":"Documento","menuSettings":"Definições","builderMenu":"Menu do editor","closeBuilderMenu":"Fechar menu","builderMenuHint":"Escolha uma ação","dangerZone":"Zona de perigo","themeLightLabel":"Modo claro","themeDarkLabel":"Modo escuro","themeSettings":"Aparência","languagesPlaceholder":"Português (nativo), Inglês (fluente)","languagesHintShort":"Toque numa etiqueta abaixo ou escreva para ver sugestões.","menuNavigation":"Menu","toolbarActions":"Ações do documento","clearAction":"Limpar CV"},"es":{"autoSaveNote":"Tu borrador se guarda automáticamente en este navegador. Usa Muestra para restaurar el ejemplo o Borrar para empezar de nuevo.","startJob":"Empieza por un puesto","startJobHint":"Carga un ejemplo adaptado a tu profesión y hazlo tuyo: título, resumen, habilidades y logros.","chooseJob":"Elige un puesto…","loadExample":"Cargar ejemplo","interfaceCv":"Idioma de la interfaz · títulos del CV","withFree":"Con una cuenta gratuita, guarda este CV en línea y comparte un enlace sencillo como ","guestShare":"También puedes compartir y descargar el CV sin una cuenta.","publicLink":"Enlace público","publicHint":"Cualquiera que tenga el enlace corto puede ver este CV. Desmárcalo para mantenerlo privado (solo tú, con sesión iniciada, podrás abrirlo).","saveCloud":"Guardar en la nube","updateCloud":"Actualizar copia en la nube","savingCloud":"Guardando…","shortCopied":"¡Enlace corto copiado!","copyShort":"Copiar enlace corto","signInCreate":"Iniciar sesión / crear cuenta gratis","enableCloud":"para activar el guardado en la nube.","signedInAs":"Sesión iniciada como","openDashboard":"abrir tu panel","manageSaved":"para gestionar todos tus CV.","cloudUnavailable":"Estamos conectando las cuentas en la nube; mientras tanto, puedes usar el creador como invitado.","saved":"Guardado","savedAtLabel":"Guardado","timeLocale":"es-ES","builderTitle":"Creador de CV","savedPdf":"El PDF se descarga como un archivo A4 limpio","pdfGenerated":"El PDF se genera en A4 limpio: una página para un CV habitual y una segunda solo si el contenido no cabe.","printFallback":"Abriendo el diálogo de impresión: elige «Guardar como PDF», A4 y márgenes: ninguno.","photoType":"Elige una imagen (JPG o PNG).","photoSize":"La imagen es demasiado grande; elige una de menos de 12 MB.","photoRead":"No se pudo leer la foto; prueba con un archivo JPG o PNG.","copySharePrompt":"Copia tu enlace para compartir de QuickCV:","copyShortPrompt":"Copia tu enlace corto:","cloudSetup":"Estamos configurando las cuentas en la nube; mientras tanto, compartir y descargar funciona como invitado.","signInFirst":"Inicia sesión para guardar en la nube (cuenta gratis, arriba a la derecha).","alreadyTaken":"Ese enlace corto ya pertenece a otro usuario; cambia el identificador e inténtalo de nuevo.","saveError":"No se pudo guardar en la nube.","skillsComma":"(separadas por comas)","atsTitle":"Coincidencia ATS","atsIntro":"Pega una descripción del empleo para evaluar cuánto coincide tu CV: palabras clave, secciones y mejoras concretas. Nada sale de tu navegador.","atsPlaceholder":"Pega aquí la oferta de empleo…","atsEmpty":"Añade unas frases de la oferta para ver la coincidencia. Los anuncios más completos dan resultados más precisos.","resumeScore":"Puntuación del CV","scoreTip":"Consejo: pega una oferta en «Coincidencia ATS» para obtener mejoras de palabras clave.","completeness":"Completitud del CV","uploadedPhoto":"Foto del CV cargada","nameJob":"Nombre y puesto","emailPhone":"Correo y teléfono válidos","summary80":"Resumen (80+ caracteres)","experienceEntry":"Experiencia válida","quantified":"Logros con cifras","sixSkills":"6 o más habilidades","educationAdded":"Formación añadida","accentNames":["Azul marino","Esmeralda","Violeta","Rosa","Verde azulado","Pizarra","Azul real","Burdeos","Verde bosque","Bronce"],"sections":["Información de contacto","Evidencia de experiencia","Palabras clave relevantes","Resumen profesional","Formación"],"tips":["El correo y el teléfono están presentes.","Añade un correo profesional y un teléfono.","Varios puntos de experiencia muestran resultados o datos medibles.","Describe lo que hiciste y el resultado; incluye cifras reales cuando puedas.","Usa términos del anuncio solo si describen tu experiencia con precisión.","Hay un resumen legible.","Añade un resumen breve adaptado al puesto.","Hay una sección de formación.","Añade estudios o cualificaciones si son relevantes.","Adapta tus ejemplos a los requisitos reales de la empresa.","Considera añadir estos términos solo si son ciertos:"],"menuLabel":"Menú","menuDocument":"Documento","menuSettings":"Ajustes","builderMenu":"Menú del editor","closeBuilderMenu":"Cerrar menú","builderMenuHint":"Elige una acción","dangerZone":"Zona de peligro","themeLightLabel":"Modo claro","themeDarkLabel":"Modo oscuro","themeSettings":"Apariencia","languagesPlaceholder":"Portugués (nativo), Inglés (fluido)","languagesHintShort":"Toca una etiqueta abajo o escribe para ver sugerencias.","menuNavigation":"Menú","toolbarActions":"Acciones del documento","clearAction":"Borrar CV"},"fr":{"autoSaveNote":"Votre brouillon est enregistré automatiquement dans ce navigateur. Utilisez Exemple pour le rétablir ou Effacer pour repartir de zéro.","startJob":"Commencer par un métier","startJobHint":"Chargez un exemple adapté à votre poste, puis personnalisez-le : titre, résumé, compétences et résultats.","chooseJob":"Choisir un métier…","loadExample":"Charger l’exemple","interfaceCv":"Langue de l’interface · titres du CV","withFree":"Avec un compte gratuit, enregistrez ce CV en ligne et partagez un lien simple comme ","guestShare":"Vous pouvez aussi partager et télécharger le CV sans compte.","publicLink":"Lien public","publicHint":"Toute personne ayant le lien court peut consulter ce CV. Décochez pour le garder privé (vous seul, connecté, pourrez l’ouvrir).","saveCloud":"Enregistrer dans le cloud","updateCloud":"Mettre à jour la copie cloud","savingCloud":"Enregistrement…","shortCopied":"Lien court copié !","copyShort":"Copier le lien court","signInCreate":"Se connecter / créer un compte gratuit","enableCloud":"pour activer l’enregistrement cloud.","signedInAs":"Connecté en tant que","openDashboard":"ouvrir votre tableau de bord","manageSaved":"pour gérer tous vos CV.","cloudUnavailable":"Les comptes cloud sont en cours de configuration ; en attendant, l’éditeur fonctionne en mode invité.","saved":"Enregistré","savedAtLabel":"Enregistré","timeLocale":"fr-FR","builderTitle":"Créateur de CV","savedPdf":"Le PDF est téléchargé dans un format A4 propre","pdfGenerated":"Le PDF est généré en A4 : une page pour un CV classique, une deuxième uniquement si le contenu ne tient pas.","printFallback":"Ouverture de la boîte d’impression : choisissez « Enregistrer au format PDF », A4, marges : aucune.","photoType":"Choisissez une image (JPG ou PNG).","photoSize":"Image trop volumineuse — choisissez un fichier de moins de 12 Mo.","photoRead":"Impossible de lire cette photo — essayez un fichier JPG ou PNG.","copySharePrompt":"Copiez votre lien de partage QuickCV :","copyShortPrompt":"Copiez votre lien court :","cloudSetup":"Les comptes cloud sont en cours de configuration ; le partage et le téléchargement restent accessibles en invité.","signInFirst":"Connectez-vous pour enregistrer dans le cloud (compte gratuit, en haut à droite).","alreadyTaken":"Ce lien court est déjà utilisé par un autre compte — modifiez-le et réessayez.","saveError":"Impossible d’enregistrer dans le cloud.","skillsComma":"(séparées par des virgules)","atsTitle":"Correspondance ATS","atsIntro":"Collez une offre d’emploi pour évaluer la correspondance de votre CV : mots-clés, rubriques et corrections concrètes. Rien ne quitte votre navigateur.","atsPlaceholder":"Collez l’offre d’emploi ici…","atsEmpty":"Ajoutez quelques phrases de l’offre pour afficher le score. Une annonce détaillée donne une comparaison plus précise.","resumeScore":"Score du CV","scoreTip":"Conseil : collez une offre dans « Correspondance ATS » pour obtenir des pistes sur les mots-clés.","completeness":"CV complété","uploadedPhoto":"Photo du CV importée","nameJob":"Nom et poste","emailPhone":"E-mail et téléphone valides","summary80":"Résumé (80 caractères ou plus)","experienceEntry":"Expérience renseignée","quantified":"Réalisations chiffrées","sixSkills":"6 compétences ou plus","educationAdded":"Formation ajoutée","accentNames":["Bleu marine","Émeraude","Violet","Rose","Sarcelle","Ardoise","Bleu roi","Bordeaux","Vert forêt","Bronze"],"sections":["Coordonnées","Preuves d’expérience","Mots-clés pertinents","Résumé professionnel","Formation"],"tips":["E-mail et téléphone présents.","Ajoutez un e-mail professionnel et un numéro de téléphone.","Plusieurs points d’expérience présentent des résultats mesurables.","Décrivez vos actions et leurs résultats ; ajoutez des chiffres exacts si possible.","Utilisez les termes de l’offre uniquement s’ils décrivent réellement votre expérience.","Un résumé lisible est présent.","Ajoutez un résumé concis adapté au poste.","Une rubrique formation est présente.","Ajoutez vos études ou qualifications si elles sont pertinentes.","Adaptez vos exemples aux exigences réelles de l’employeur.","N’ajoutez ces termes que s’ils sont exacts :"],"menuLabel":"Menu","menuDocument":"Document","menuSettings":"Paramètres","builderMenu":"Menu de l’éditeur","closeBuilderMenu":"Fermer le menu","builderMenuHint":"Choisissez une action","dangerZone":"Zone dangereuse","themeLightLabel":"Mode clair","themeDarkLabel":"Mode sombre","themeSettings":"Apparence","languagesPlaceholder":"Portugais (natif), Anglais (courant)","languagesHintShort":"Touchez une étiquette ci-dessous ou saisissez pour suggérer.","menuNavigation":"Menu","toolbarActions":"Actions du document","clearAction":"Effacer le CV"},"bn":{"autoSaveNote":"আপনার খসড়া এই ব্রাউজারে স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়। নমুনা দিয়ে উদাহরণ ফিরিয়ে আনুন বা মুছে নতুন করে শুরু করুন।","startJob":"পেশা বেছে শুরু করুন","startJobHint":"আপনার পদের উপযোগী নমুনা নিন, তারপর নিজের মতো সাজান—পদবি, সারসংক্ষেপ, দক্ষতা ও অর্জনসহ।","chooseJob":"পেশা বেছে নিন…","loadExample":"নমুনা লোড করুন","interfaceCv":"ইন্টারফেসের ভাষা · CV শিরোনাম","withFree":"বিনামূল্যের অ্যাকাউন্টে CV অনলাইনে সংরক্ষণ করে সহজ লিংক শেয়ার করতে পারবেন, যেমন ","guestShare":"অ্যাকাউন্ট ছাড়াও নিচে শেয়ার ও ডাউনলোড ব্যবহার করতে পারবেন।","publicLink":"পাবলিক লিংক","publicHint":"শর্ট লিংক থাকা যে কেউ এই CV দেখতে পারবেন। ব্যক্তিগত রাখতে টিক তুলে দিন (শুধু সাইন ইন করা আপনি খুলতে পারবেন)।","saveCloud":"ক্লাউডে সংরক্ষণ","updateCloud":"ক্লাউড কপি হালনাগাদ","savingCloud":"সংরক্ষণ হচ্ছে…","shortCopied":"শর্ট লিংক কপি হয়েছে!","copyShort":"শর্ট লিংক কপি","signInCreate":"সাইন ইন / বিনামূল্যে অ্যাকাউন্ট তৈরি","enableCloud":"ক্লাউডে সংরক্ষণ চালু করতে।","signedInAs":"সাইন ইন করা আছে","openDashboard":"ড্যাশবোর্ড খুলুন","manageSaved":"সব সংরক্ষিত CV পরিচালনা করতে।","cloudUnavailable":"ক্লাউড অ্যাকাউন্ট সংযোগ করা হচ্ছে—এদিকে অতিথি হিসেবেও বিল্ডার ব্যবহার করতে পারবেন।","saved":"সংরক্ষিত","savedAtLabel":"সংরক্ষিত","timeLocale":"bn-BD","builderTitle":"CV তৈরি করুন","savedPdf":"PDF পরিষ্কার A4 ফাইল হিসেবে ডাউনলোড হবে","pdfGenerated":"PDF পরিষ্কার A4 ফরম্যাটে তৈরি হয়—সাধারণ CV এক পৃষ্ঠায়, কনটেন্ট না ধরলে দ্বিতীয় পৃষ্ঠা হবে।","printFallback":"প্রিন্ট ডায়ালগ খুলছে—“Save as PDF”, A4 এবং margins: None নির্বাচন করুন।","photoType":"JPG বা PNG ছবি নির্বাচন করুন।","photoSize":"ছবিটি অনেক বড়—১২ MB-এর কম আকারের ছবি নিন।","photoRead":"ছবিটি পড়া যায়নি—JPG বা PNG দিয়ে চেষ্টা করুন।","copySharePrompt":"আপনার QuickCV শেয়ার লিংক কপি করুন:","copyShortPrompt":"আপনার শর্ট লিংক কপি করুন:","cloudSetup":"ক্লাউড অ্যাকাউন্ট সেটআপ হচ্ছে—এদিকে অতিথি হিসেবেও শেয়ার ও ডাউনলোড করা যাবে।","signInFirst":"ক্লাউডে সংরক্ষণ করতে আগে সাইন ইন করুন (উপরে ডানদিকে বিনামূল্যের অ্যাকাউন্ট)।","alreadyTaken":"এই শর্ট লিংকটি অন্য ব্যবহারকারী নিয়েছেন—নাম বদলে আবার চেষ্টা করুন।","saveError":"ক্লাউডে সংরক্ষণ করা যায়নি।","skillsComma":"(কমা দিয়ে আলাদা করুন)","atsTitle":"ATS মিল","atsIntro":"চাকরির বিবরণ পেস্ট করে দেখুন আপনার CV কতটা মেলে—কীওয়ার্ড, বিভাগ ও নির্দিষ্ট সংশোধনের পরামর্শসহ। কিছুই ব্রাউজারের বাইরে যায় না।","atsPlaceholder":"চাকরির বিজ্ঞপ্তি এখানে পেস্ট করুন…","atsEmpty":"মিলের স্কোর দেখতে বিজ্ঞপ্তির কয়েকটি বাক্য যোগ করুন। বিস্তারিত বিজ্ঞপ্তিতে ফল আরও নির্ভুল হবে।","resumeScore":"CV-এর মানের স্কোর","scoreTip":"পরামর্শ: কীওয়ার্ডভিত্তিক সংশোধনের জন্য “ATS মিল”-এ চাকরির বিজ্ঞপ্তি পেস্ট করুন।","completeness":"CV সম্পূর্ণতা","uploadedPhoto":"আপলোড করা CV ছবি","nameJob":"নাম ও পদের শিরোনাম","emailPhone":"সঠিক ইমেইল ও ফোন","summary80":"সারসংক্ষেপ (৮০+ অক্ষর)","experienceEntry":"সঠিক কাজের অভিজ্ঞতা","quantified":"সংখ্যাযুক্ত অর্জন","sixSkills":"৬টি বা বেশি দক্ষতা","educationAdded":"শিক্ষাগত তথ্য যোগ করা","accentNames":["নেভি","এমেরাল্ড","ভায়োলেট","রোজ","টিল","স্লেট","রয়্যাল ব্লু","বারগান্ডি","ফরেস্ট","ব্রোঞ্জ"],"sections":["যোগাযোগের তথ্য","কাজের অভিজ্ঞতার প্রমাণ","প্রাসঙ্গিক কীওয়ার্ড","পেশাগত সারসংক্ষেপ","শিক্ষা বিভাগ"],"tips":["ইমেইল ও ফোন নম্বর আছে।","পেশাগত ইমেইল ও ফোন নম্বর যোগ করুন।","অভিজ্ঞতার কয়েকটি পয়েন্টে ফলাফল বা পরিমাপযোগ্য তথ্য আছে।","কী করেছেন ও ফল কী হয়েছে লিখুন; সম্ভব হলে সত্য সংখ্যা দিন।","বিজ্ঞপ্তির শব্দ কেবল নিজের অভিজ্ঞতার সঙ্গে মিললে ব্যবহার করুন।","পাঠযোগ্য সারসংক্ষেপ আছে।","এই পদের উপযোগী সংক্ষিপ্ত সারসংক্ষেপ যোগ করুন।","শিক্ষা বিভাগ আছে।","প্রাসঙ্গিক হলে শিক্ষা বা যোগ্যতার বিভাগ যোগ করুন।","নিয়োগকর্তার প্রকৃত চাহিদা অনুযায়ী উদাহরণ সাজান।","সত্য হলে এই শব্দগুলো যোগ করার কথা ভাবুন:"],"menuLabel":"মেনু","menuDocument":"নথি","menuSettings":"সেটিংস","builderMenu":"এডিটর মেনু","closeBuilderMenu":"মেনু বন্ধ করুন","builderMenuHint":"একটি কাজ বেছে নিন","dangerZone":"বিপজ্জনক এলাকা","themeLightLabel":"লাইট মোড","themeDarkLabel":"ডার্ক মোড","themeSettings":"চেহারা","languagesPlaceholder":"পর্তুগিজ (মাতৃভাষা), ইংরেজি (সাবলীল)","languagesHintShort":"নিচের ট্যাগে ট্যাপ করুন অথবা পরামর্শের জন্য লিখুন।","menuNavigation":"মেনু","toolbarActions":"নথির কাজ","clearAction":"CV মুছুন"}} as const;
+
+export interface PhotoResizerStrings {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  privacy: string;
+  upload: string;
+  changePhoto: string;
+  uploadHint: string;
+  errors: { type: string; read: string };
+  presetLabel: string;
+  presets: {
+    photo: { label: string; hint: string };
+    signature: { label: string; hint: string };
+    passport: { label: string; hint: string };
+    custom: { label: string; hint: string };
+  };
+  cropHint: string;
+  zoom: string;
+  width: string;
+  height: string;
+  maxKb: string;
+  maxKbHint: string;
+  format: string;
+  jpg: string;
+  png: string;
+  download: string;
+  processing: string;
+  resultTitle: string;
+  dimensions: string;
+  fileSize: string;
+  quality: string;
+  underLimit: string;
+  overLimit: string;
+  overLimitPng: string;
+  noLimit: string;
+  emptyPreview: string;
+  howTitle: string;
+  howSteps: [string, string][];
+  faqTitle: string;
+  faqs: [string, string][];
+  ctaTitle: string;
+  ctaBody: string;
+  ctaButton: string;
+}
+
+export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
+  en: {
+    eyebrow: "Free tool · browser only",
+    title: "Photo Resizer",
+    intro: "Crop, resize and compress a photo or signature to exact pixel sizes and KB limits — ready for job, exam and passport applications. Runs entirely in your browser; nothing is uploaded.",
+    privacy: "Your image is processed locally in your browser and never leaves your device.",
+    upload: "Choose photo or signature",
+    changePhoto: "Choose another image",
+    uploadHint: "JPG, PNG or WebP. Drag inside the preview to reposition; use the zoom slider to crop.",
+    errors: { type: "Please choose an image file (JPG, PNG or WebP).", read: "Could not read that image — please try another file." },
+    presetLabel: "Preset",
+    presets: {
+      photo: { label: "Photo", hint: "300×300 px · ≤100 KB" },
+      signature: { label: "Signature", hint: "300×80 px · ≤60 KB" },
+      passport: { label: "Passport", hint: "413×531 px" },
+      custom: { label: "Custom", hint: "Your size + KB limit" },
+    },
+    cropHint: "Drag the image to adjust the crop, or use the zoom slider.",
+    zoom: "Zoom",
+    width: "Width (px)",
+    height: "Height (px)",
+    maxKb: "Max size (KB)",
+    maxKbHint: "Leave blank for no limit. JPG quality is lowered automatically to fit.",
+    format: "Format",
+    jpg: "JPG",
+    png: "PNG",
+    download: "Download",
+    processing: "Preparing…",
+    resultTitle: "Result",
+    dimensions: "Dimensions",
+    fileSize: "File size",
+    quality: "JPG quality",
+    underLimit: "Within the {kb} KB limit",
+    overLimit: "Over the {kb} KB limit — try JPG or a simpler crop",
+    overLimitPng: "PNG is larger than {kb} KB — switch to JPG to fit the limit",
+    noLimit: "No size limit",
+    emptyPreview: "Choose an image to start.",
+    howTitle: "How it works",
+    howSteps: [
+      ["1. Pick a preset", "Photo 300×300 (≤100 KB), Signature 300×80 (≤60 KB) or Passport 413×531 — or enter a custom width, height and KB limit."],
+      ["2. Crop and zoom", "Drag the image inside the frame and zoom until the face or signature fits. The output is always the exact pixel size of the preset."],
+      ["3. Download", "JPG quality adjusts automatically until the file fits the KB limit. Download JPG or PNG."],
+    ],
+    faqTitle: "FAQ",
+    faqs: [
+      ["Is my photo uploaded to a server?", "No. The resizer runs entirely in your browser with the canvas API. Your image never leaves your device."],
+      ["What does the Photo preset produce?", "An exact 300×300 px JPG under 100 KB, suitable for most online application forms."],
+      ["What about the signature preset?", "A 300×80 px JPG under 60 KB, the common signature size for Bangladesh government and bank job portals."],
+      ["Can I resize to a custom size?", "Yes. Choose Custom, enter width and height in pixels and an optional maximum KB."],
+      ["Is it free?", "Yes, free with no signup and no watermark."],
+    ],
+    ctaTitle: "Need a CV to go with it?",
+    ctaBody: "Build a free CV in QuickCV, attach your resized photo and download a clean PDF or Word file.",
+    ctaButton: "Build my free CV",
+  },
+  pt: {
+    eyebrow: "Ferramenta gratuita · só no navegador",
+    title: "Photo Resizer",
+    intro: "Recorte, redimensione e comprima uma fotografia ou assinatura para tamanhos exatos em pixels e limites em KB — pronta para candidaturas, exames e passaportes. Funciona totalmente no navegador; nada é enviado.",
+    privacy: "A sua imagem é processada localmente no navegador e nunca sai do seu dispositivo.",
+    upload: "Escolher fotografia ou assinatura",
+    changePhoto: "Escolher outra imagem",
+    uploadHint: "JPG, PNG ou WebP. Arraste na pré-visualização para reposicionar; use o cursor de zoom para recortar.",
+    errors: { type: "Escolha um ficheiro de imagem (JPG, PNG ou WebP).", read: "Não foi possível ler a imagem — tente outro ficheiro." },
+    presetLabel: "Predefinição",
+    presets: {
+      photo: { label: "Fotografia", hint: "300×300 px · ≤100 KB" },
+      signature: { label: "Assinatura", hint: "300×80 px · ≤60 KB" },
+      passport: { label: "Passaporte", hint: "413×531 px" },
+      custom: { label: "Personalizado", hint: "O seu tamanho + limite KB" },
+    },
+    cropHint: "Arraste a imagem para ajustar o recorte ou use o cursor de zoom.",
+    zoom: "Zoom",
+    width: "Largura (px)",
+    height: "Altura (px)",
+    maxKb: "Tamanho máx. (KB)",
+    maxKbHint: "Deixe em branco sem limite. A qualidade JPG é reduzida automaticamente para caber.",
+    format: "Formato",
+    jpg: "JPG",
+    png: "PNG",
+    download: "Descarregar",
+    processing: "A preparar…",
+    resultTitle: "Resultado",
+    dimensions: "Dimensões",
+    fileSize: "Tamanho do ficheiro",
+    quality: "Qualidade JPG",
+    underLimit: "Dentro do limite de {kb} KB",
+    overLimit: "Acima do limite de {kb} KB — tente JPG ou um recorte mais simples",
+    overLimitPng: "O PNG é maior que {kb} KB — mude para JPG para caber no limite",
+    noLimit: "Sem limite de tamanho",
+    emptyPreview: "Escolha uma imagem para começar.",
+    howTitle: "Como funciona",
+    howSteps: [
+      ["1. Escolha uma predefinição", "Fotografia 300×300 (≤100 KB), Assinatura 300×80 (≤60 KB) ou Passaporte 413×531 — ou introduza largura, altura e limite KB personalizados."],
+      ["2. Recorte e zoom", "Arraste a imagem dentro da moldura e amplie até o rosto ou assinatura caber. O resultado tem sempre o tamanho exato em pixels da predefinição."],
+      ["3. Descarregue", "A qualidade JPG ajusta-se automaticamente até o ficheiro caber no limite KB. Descarregue JPG ou PNG."],
+    ],
+    faqTitle: "Perguntas frequentes",
+    faqs: [
+      ["A minha fotografia é enviada para um servidor?", "Não. O redimensionador funciona inteiramente no navegador com a API canvas. A sua imagem nunca sai do dispositivo."],
+      ["O que produz a predefinição Fotografia?", "Um JPG exato de 300×300 px com menos de 100 KB, adequado à maioria dos formulários online."],
+      ["E a predefinição Assinatura?", "Um JPG de 300×80 px com menos de 60 KB, o tamanho comum de assinatura em portais de emprego de Bangladesh e bancos."],
+      ["Posso redimensionar para um tamanho personalizado?", "Sim. Escolha Personalizado, introduza largura e altura em pixels e um máximo de KB opcional."],
+      ["É gratuito?", "Sim, gratuito, sem registo e sem marca de água."],
+    ],
+    ctaTitle: "Precisa de um CV a acompanhar?",
+    ctaBody: "Crie um CV gratuito no QuickCV, anexe a sua fotografia redimensionada e descarregue um PDF ou Word limpo.",
+    ctaButton: "Criar o meu CV grátis",
+  },
+  es: {
+    eyebrow: "Herramienta gratis · solo en el navegador",
+    title: "Photo Resizer",
+    intro: "Recorta, redimensiona y comprime una foto o firma a tamaños exactos en píxeles y límites en KB — lista para solicitudes de empleo, exámenes y pasaporte. Funciona íntegramente en tu navegador; no se sube nada.",
+    privacy: "Tu imagen se procesa localmente en tu navegador y nunca sale de tu dispositivo.",
+    upload: "Elegir foto o firma",
+    changePhoto: "Elegir otra imagen",
+    uploadHint: "JPG, PNG o WebP. Arrastra dentro de la vista previa para recolocar; usa el control de zoom para recortar.",
+    errors: { type: "Elige un archivo de imagen (JPG, PNG o WebP).", read: "No se pudo leer la imagen; prueba con otro archivo." },
+    presetLabel: "Preajuste",
+    presets: {
+      photo: { label: "Foto", hint: "300×300 px · ≤100 KB" },
+      signature: { label: "Firma", hint: "300×80 px · ≤60 KB" },
+      passport: { label: "Pasaporte", hint: "413×531 px" },
+      custom: { label: "Personalizado", hint: "Tu tamaño + límite KB" },
+    },
+    cropHint: "Arrastra la imagen para ajustar el recorte o usa el control de zoom.",
+    zoom: "Zoom",
+    width: "Ancho (px)",
+    height: "Alto (px)",
+    maxKb: "Tamaño máx. (KB)",
+    maxKbHint: "Déjalo vacío sin límite. La calidad JPG se reduce automáticamente para ajustarse.",
+    format: "Formato",
+    jpg: "JPG",
+    png: "PNG",
+    download: "Descargar",
+    processing: "Preparando…",
+    resultTitle: "Resultado",
+    dimensions: "Dimensiones",
+    fileSize: "Tamaño del archivo",
+    quality: "Calidad JPG",
+    underLimit: "Dentro del límite de {kb} KB",
+    overLimit: "Supera el límite de {kb} KB: prueba JPG o un recorte más simple",
+    overLimitPng: "El PNG es mayor que {kb} KB: cambia a JPG para cumplir el límite",
+    noLimit: "Sin límite de tamaño",
+    emptyPreview: "Elige una imagen para empezar.",
+    howTitle: "Cómo funciona",
+    howSteps: [
+      ["1. Elige un preajuste", "Foto 300×300 (≤100 KB), Firma 300×80 (≤60 KB) o Pasaporte 413×531 — o introduce ancho, alto y límite KB personalizados."],
+      ["2. Recorta y amplía", "Arrastra la imagen dentro del marco y amplía hasta que quepa la cara o la firma. El resultado siempre tiene el tamaño exacto en píxeles del preajuste."],
+      ["3. Descarga", "La calidad JPG se ajusta automáticamente hasta que el archivo cabe en el límite KB. Descarga JPG o PNG."],
+    ],
+    faqTitle: "Preguntas frecuentes",
+    faqs: [
+      ["¿Se sube mi foto a un servidor?", "No. El redimensionador funciona íntegramente en tu navegador con la API canvas. Tu imagen nunca sale de tu dispositivo."],
+      ["¿Qué produce el preajuste Foto?", "Un JPG exacto de 300×300 px por debajo de 100 KB, válido para la mayoría de formularios online."],
+      ["¿Y el preajuste Firma?", "Un JPG de 300×80 px por debajo de 60 KB, el tamaño habitual de firma en portales de empleo de Bangladés y bancos."],
+      ["¿Puedo usar un tamaño personalizado?", "Sí. Elige Personalizado, introduce ancho y alto en píxeles y un máximo de KB opcional."],
+      ["¿Es gratis?", "Sí, gratis, sin registro y sin marca de agua."],
+    ],
+    ctaTitle: "¿Necesitas también un CV?",
+    ctaBody: "Crea un CV gratis en QuickCV, añade tu foto redimensionada y descarga un PDF o Word limpio.",
+    ctaButton: "Crear mi CV gratis",
+  },
+  fr: {
+    eyebrow: "Outil gratuit · uniquement dans le navigateur",
+    title: "Photo Resizer",
+    intro: "Recadrez, redimensionnez et compressez une photo ou une signature aux dimensions exactes en pixels et à la limite en Ko — prête pour les candidatures, examens et passeports. Tout se passe dans votre navigateur ; rien n’est envoyé.",
+    privacy: "Votre image est traitée localement dans votre navigateur et ne quitte jamais votre appareil.",
+    upload: "Choisir une photo ou une signature",
+    changePhoto: "Choisir une autre image",
+    uploadHint: "JPG, PNG ou WebP. Glissez dans l’aperçu pour repositionner ; utilisez le curseur de zoom pour recadrer.",
+    errors: { type: "Choisissez un fichier image (JPG, PNG ou WebP).", read: "Impossible de lire cette image — essayez un autre fichier." },
+    presetLabel: "Préréglage",
+    presets: {
+      photo: { label: "Photo", hint: "300×300 px · ≤100 Ko" },
+      signature: { label: "Signature", hint: "300×80 px · ≤60 Ko" },
+      passport: { label: "Passeport", hint: "413×531 px" },
+      custom: { label: "Personnalisé", hint: "Votre taille + limite Ko" },
+    },
+    cropHint: "Glissez l’image pour ajuster le recadrage ou utilisez le curseur de zoom.",
+    zoom: "Zoom",
+    width: "Largeur (px)",
+    height: "Hauteur (px)",
+    maxKb: "Taille max (Ko)",
+    maxKbHint: "Laissez vide pour aucune limite. La qualité JPG baisse automatiquement pour tenir dans la limite.",
+    format: "Format",
+    jpg: "JPG",
+    png: "PNG",
+    download: "Télécharger",
+    processing: "Préparation…",
+    resultTitle: "Résultat",
+    dimensions: "Dimensions",
+    fileSize: "Taille du fichier",
+    quality: "Qualité JPG",
+    underLimit: "Dans la limite de {kb} Ko",
+    overLimit: "Au-delà de {kb} Ko — essayez JPG ou un recadrage plus simple",
+    overLimitPng: "Le PNG dépasse {kb} Ko — passez en JPG pour respecter la limite",
+    noLimit: "Aucune limite de taille",
+    emptyPreview: "Choisissez une image pour commencer.",
+    howTitle: "Comment ça marche",
+    howSteps: [
+      ["1. Choisissez un préréglage", "Photo 300×300 (≤100 Ko), Signature 300×80 (≤60 Ko) ou Passeport 413×531 — ou saisissez largeur, hauteur et limite Ko personnalisées."],
+      ["2. Recadrez et zoomez", "Glissez l’image dans le cadre et zoomez jusqu’à ce que le visage ou la signature tienne. Le résultat a toujours la taille exacte en pixels du préréglage."],
+      ["3. Téléchargez", "La qualité JPG s’ajuste automatiquement jusqu’à ce que le fichier tienne dans la limite Ko. Téléchargez en JPG ou PNG."],
+    ],
+    faqTitle: "FAQ",
+    faqs: [
+      ["Ma photo est-elle envoyée à un serveur ?", "Non. L’outil fonctionne entièrement dans votre navigateur avec l’API canvas. Votre image ne quitte jamais votre appareil."],
+      ["Que produit le préréglage Photo ?", "Un JPG exact de 300×300 px sous 100 Ko, adapté à la plupart des formulaires en ligne."],
+      ["Et le préréglage Signature ?", "Un JPG de 300×80 px sous 60 Ko, taille courante des signatures sur les portails d’emploi du Bangladesh et des banques."],
+      ["Puis-je utiliser une taille personnalisée ?", "Oui. Choisissez Personnalisé, saisissez largeur et hauteur en pixels et un maximum de Ko facultatif."],
+      ["Est-ce gratuit ?", "Oui, gratuit, sans inscription ni filigrane."],
+    ],
+    ctaTitle: "Besoin d’un CV avec ça ?",
+    ctaBody: "Créez un CV gratuit sur QuickCV, ajoutez votre photo redimensionnée et téléchargez un PDF ou Word propre.",
+    ctaButton: "Créer mon CV gratuit",
+  },
+  bn: {
+    eyebrow: "ফ্রি টুল · শুধু ব্রাউজারে",
+    title: "Photo Resizer",
+    intro: "চাকরি, পরীক্ষা ও পাসপোর্ট আবেদনের জন্য ছবি বা স্বাক্ষরকে সঠিক পিক্সেল ও KB সীমায় ক্রপ, রিসাইজ ও কম্প্রেস করুন। পুরোটাই আপনার ব্রাউজারে চলে; কিছুই আপলোড হয় না।",
+    privacy: "আপনার ছবি ব্রাউজারেই প্রক্রিয়া হয়, ডিভাইস থেকে কোথাও যায় না।",
+    upload: "ছবি বা স্বাক্ষর বেছে নিন",
+    changePhoto: "অন্য ছবি বেছে নিন",
+    uploadHint: "JPG, PNG বা WebP। প্রিভিউতে ড্র্যাগ করে সরান; জুম স্লাইডার দিয়ে ক্রপ করুন।",
+    errors: { type: "একটি ছবি ফাইল বেছে নিন (JPG, PNG বা WebP)।", read: "ছবিটি পড়া যায়নি—অন্য ফাইল দিয়ে চেষ্টা করুন।" },
+    presetLabel: "প্রিসেট",
+    presets: {
+      photo: { label: "ছবি", hint: "300×300 px · ≤100 KB" },
+      signature: { label: "স্বাক্ষর", hint: "300×80 px · ≤60 KB" },
+      passport: { label: "পাসপোর্ট", hint: "413×531 px" },
+      custom: { label: "কাস্টম", hint: "নিজের সাইজ + KB সীমা" },
+    },
+    cropHint: "ছবিটি ড্র্যাগ করে ক্রপ ঠিক করুন, অথবা জুম স্লাইডার ব্যবহার করুন।",
+    zoom: "জুম",
+    width: "প্রস্থ (px)",
+    height: "উচ্চতা (px)",
+    maxKb: "সর্বোচ্চ সাইজ (KB)",
+    maxKbHint: "সীমা না চাইলে ফাঁকা রাখুন। সীমায় আনতে JPG কোয়ালিটি নিজে থেকেই কমবে।",
+    format: "ফরম্যাট",
+    jpg: "JPG",
+    png: "PNG",
+    download: "ডাউনলোড",
+    processing: "তৈরি হচ্ছে…",
+    resultTitle: "ফলাফল",
+    dimensions: "মাপ",
+    fileSize: "ফাইলের আকার",
+    quality: "JPG কোয়ালিটি",
+    underLimit: "{kb} KB সীমার মধ্যে",
+    overLimit: "{kb} KB সীমার বেশি—JPG বা সহজ ক্রপ দিয়ে চেষ্টা করুন",
+    overLimitPng: "PNG {kb} KB-এর চেয়ে বড়—সীমায় আনতে JPG নিন",
+    noLimit: "কোনো সাইজ সীমা নেই",
+    emptyPreview: "শুরু করতে একটি ছবি বেছে নিন।",
+    howTitle: "কীভাবে কাজ করে",
+    howSteps: [
+      ["1. প্রিসেট বেছে নিন", "ছবি 300×300 (≤100 KB), স্বাক্ষর 300×80 (≤60 KB) বা পাসপোর্ট 413×531 — অথবা নিজের প্রস্থ, উচ্চতা ও KB সীমা লিখুন।"],
+      ["2. ক্রপ ও জুম করুন", "ছবিটি ফ্রেমের ভেতরে ড্র্যাগ করুন এবং জুম করুন যতক্ষণ মুখ বা স্বাক্ষর ঠিকভাবে বসে। আউটপুট সবসময় প্রিসেটের সঠিক পিক্সেল মাপের হয়।"],
+      ["3. ডাউনলোড করুন", "ফাইল KB সীমায় না আসা পর্যন্ত JPG কোয়ালিটি নিজে থেকেই কমে। JPG বা PNG ডাউনলোড করুন।"],
+    ],
+    faqTitle: "সাধারণ প্রশ্ন",
+    faqs: [
+      ["আমার ছবি কি সার্ভারে আপলোড হয়?", "না। রিসাইজারটি ব্রাউজারের canvas API দিয়ে চলে। আপনার ছবি ডিভাইস থেকে কোথাও যায় না।"],
+      ["ছবি প্রিসেট কী তৈরি করে?", "সঠিক 300×300 px JPG, 100 KB-এর কম — অধিকাংশ অনলাইন আবেদন ফর্মের জন্য উপযুক্ত।"],
+      ["স্বাক্ষর প্রিসেট?", "300×80 px JPG, 60 KB-এর কম — বাংলাদেশ সরকারি ও ব্যাংক চাকরির পোর্টালে প্রচলিত মাপ।"],
+      ["কাস্টম সাইজ করা যাবে?", "হ্যাঁ। কাস্টম বেছে নিয়ে প্রস্থ-উচ্চতা পিক্সেলে ও ঐচ্ছিক সর্বোচ্চ KB দিন।"],
+      ["এটি কি ফ্রি?", "হ্যাঁ, ফ্রি—সাইন-আপ বা ওয়াটারমার্ক ছাড়াই।"],
+    ],
+    ctaTitle: "এর সাথে একটি CV দরকার?",
+    ctaBody: "QuickCV-তে ফ্রি CV বানান, রিসাইজ করা ছবি বসান এবং পরিষ্কার PDF বা Word ডাউনলোড করুন।",
+    ctaButton: "আমার ফ্রি CV তৈরি করুন",
+  },
+};
+

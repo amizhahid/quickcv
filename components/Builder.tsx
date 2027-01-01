@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Camera, Check, Download, Eraser, Link2, Plus, Save, Sparkles, Trash2, X,
+  Camera, Check, Download, Eraser, FileText, Link2, Plus, Save, Sparkles, Trash2, X,
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
 import SiteHeader from "@/components/SiteHeader";
@@ -73,6 +73,7 @@ export default function Builder() {
   const [showBd, setShowBd] = useState(false);
   const [tplCatManual, setTplCatManual] = useState<TemplateCategory | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [docxBusy, setDocxBusy] = useState(false);
   const [pdfMsg, setPdfMsg] = useState("");
   const [photoMsg, setPhotoMsg] = useState("");
   const [validationAttempted, setValidationAttempted] = useState(false);
@@ -472,6 +473,19 @@ export default function Builder() {
     }
   }
 
+  async function downloadWord() {
+    if (docxBusy) return;
+    setDocxBusy(true);
+    try {
+      const { downloadCVDocx } = await import("@/lib/docx");
+      await downloadCVDocx({ ...data, language: lang });
+    } catch {
+      window.alert(b.saveError);
+    } finally {
+      setDocxBusy(false);
+    }
+  }
+
   const bulletLines = data.experience.flatMap((e) => e.description.split("\n").map((line) => line.trim()).filter(Boolean));
   const quantified = bulletLines.filter((line) => /[\d০-৯]/.test(line)).length;
   const scoreChecks = [
@@ -512,6 +526,9 @@ export default function Builder() {
         <div className="mx-auto flex w-full max-w-[1600px] flex-nowrap items-center gap-2 px-3 py-2 sm:px-4">
           <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 truncate rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60">
             <Download size={16} className="shrink-0" /> <span className="truncate">{pdfBusy ? t.preparingPdf : t.downloadPdf}</span>
+          </button>
+          <button onClick={() => void downloadWord()} disabled={docxBusy} aria-label={docxBusy ? t.preparingWord : t.downloadWord} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+            <FileText size={16} className="shrink-0" /> <span className="truncate">{docxBusy ? t.preparingWord : t.downloadWord}</span>
           </button>
           <button onClick={(e) => { shareButtonRef.current = e.currentTarget; share(); }} aria-label={copied ? t.copiedShare : t.copyShareLink} className={`inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 truncate rounded-xl px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900"}`}>
             {copied ? <Check size={16} className="shrink-0" /> : <Link2 size={16} className="shrink-0" />} <span className="truncate">{copied ? t.linkCopied : t.share}</span>
@@ -720,6 +737,7 @@ export default function Builder() {
                       )}
                     </div>
                     <p className="mt-2 max-w-sm text-xs leading-relaxed text-slate-400">{t.photoHint}</p>
+                    <Link href="/photo-resizer" className="mt-1 inline-block text-xs font-semibold text-indigo-600 hover:text-indigo-500">{t.photoResizerLink}</Link>
                     {photoMsg && <p className="mt-1 text-xs font-medium text-rose-600">{photoMsg}</p>}
                   </div>
                 </div>
