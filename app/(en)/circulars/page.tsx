@@ -65,6 +65,7 @@ export default async function CircularsPage() {
           the official source before applying, then make your CV free — no signup.
         </p>
 
+        <div className="mt-4 flex flex-wrap gap-2">{[["BCS CV","/bcs-cv"],["Bank CV","/bank-job-cv"],["Govt CV","/govt-job-cv"],["Teacher CV","/primary-teacher-cv"],["Photo & signature","/photo-resizer"]].map(([l,h])=><Link key={h} href={h} className="inline-flex min-h-[40px] items-center rounded-full bg-indigo-50 px-4 text-sm font-semibold text-indigo-700">{l}</Link>)}</div>
         {circulars.length === 0 ? (
           <div className="qc-card mt-6 px-5 py-7 text-center sm:px-8">
             <Newspaper className="mx-auto text-indigo-500" size={28} />
@@ -87,9 +88,9 @@ export default async function CircularsPage() {
         ) : (
           <div className="mt-6 space-y-3">
             {circulars.map((c) => {
-              const expired = Boolean(c.deadline && c.deadline < today);
+              const expired = Boolean(c.deadline && c.deadline < today); const daysLeft = c.deadline ? Math.ceil((Date.parse(c.deadline)-Date.parse(today))/86400000) : null;
               return (
-                <article key={c.id} className="qc-card px-4 py-4 sm:px-5">
+                <article key={c.id} className={`qc-card px-4 py-4 sm:px-5 ${expired?"opacity-60":""}`}>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-indigo-700">
                       {CATEGORY_LABEL[c.category]}
@@ -97,10 +98,10 @@ export default async function CircularsPage() {
                     {c.deadline && (
                       <span className={`inline-flex items-center gap-1 text-xs font-semibold ${expired ? "text-rose-600" : "text-slate-500"}`}>
                         <CalendarClock size={13} /> Deadline {c.deadline}
-                        {expired ? " (closed)" : ""}
+                        {expired ? " (closed)" : daysLeft===0 ? " (today!)" : daysLeft!==null && daysLeft<=7 ? ` (${daysLeft} days left)` : ""}
                       </span>
                     )}
-                    {c.vacancy && <span className="text-xs font-semibold text-slate-500">{c.vacancy}</span>}
+                    {c.vacancy && <span className="text-xs font-semibold text-slate-500">{/^\d+$/.test(c.vacancy.trim()) ? `${c.vacancy} posts` : c.vacancy}</span>}
                   </div>
                   <h2 className="mt-2 text-lg font-bold text-slate-900">{c.title}</h2>
                   {c.organization && <p className="text-sm text-slate-500">{c.organization}</p>}
@@ -109,16 +110,16 @@ export default async function CircularsPage() {
                   )}
                   <div className="mt-3 flex flex-wrap gap-2">
                     {c.apply_url && (
-                      <a href={c.apply_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+                      <a href={c.apply_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
                         Apply <ExternalLink size={14} />
                       </a>
                     )}
                     {c.source_url && (
-                      <a href={c.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">
+                      <a href={c.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">
                         Official circular <ExternalLink size={14} />
                       </a>
                     )}
-                    <Link href={CATEGORY_CV[c.category]} className="inline-flex min-h-[40px] items-center rounded-lg bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700">
+                    <Link href={CATEGORY_CV[c.category]} className="inline-flex min-h-[44px] items-center rounded-lg bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700">
                       Make CV for this job
                     </Link>
                   </div>

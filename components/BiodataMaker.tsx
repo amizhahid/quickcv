@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Download, Heart } from "lucide-react";
 
 type Lang = "bn" | "en";
@@ -20,6 +20,8 @@ const FIELDS: { key: string; bn: string; en: string; ph?: string }[] = [
   { key: "blood", bn: "রক্তের গ্রুপ", en: "Blood group", ph: "B+" },
   { key: "hobby", bn: "শখ", en: "Hobbies" },
   { key: "partner", bn: "প্রত্যাশিত জীবনসঙ্গী", en: "Expected life partner" },
+  { key: "marital", bn: "বৈবাহিক অবস্থা", en: "Marital status", ph: "Unmarried" },
+  { key: "income", bn: "মাসিক আয়", en: "Monthly income" },
   { key: "phone", bn: "যোগাযোগ (মোবাইল)", en: "Contact (mobile)" },
 ];
 
@@ -28,51 +30,51 @@ export default function BiodataMaker() {
   const [style, setStyle] = useState<Style>("classic");
   const [photo, setPhoto] = useState("");
   const [v, setV] = useState<Record<string, string>>({});
-  const printRef = useRef<HTMLDivElement>(null);
+  useEffect(()=>{try{const d=localStorage.getItem("qc-biodata");if(d)setV(JSON.parse(d))}catch{}},[]);
+  useEffect(()=>{try{localStorage.setItem("qc-biodata",JSON.stringify(v))}catch{}},[v]);
   const filled = useMemo(() => FIELDS.filter((f) => v[f.key]?.trim()), [v]);
   const title = lang === "bn" ? "বায়োডাটা" : "Biodata";
 
   function download() {
-    const html = printRef.current?.outerHTML ?? "";
-    const w = window.open("", "_blank");
-    if (!w) return;
-    w.document.write(`<!doctype html><html><head><title>${title}</title><style>body{font-family:Georgia,serif;margin:40px;color:#1e293b}table{width:100%;border-collapse:collapse}td{padding:8px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top}td:first-child{font-weight:700;width:38%}img{width:130px;height:160px;object-fit:cover;border:1px solid #cbd5e1}h1{text-align:center}button{display:none}</style></head><body>${html}<script>window.onload=()=>window.print()<\/script></body></html>`);
+    const esc=(x:string)=>x.replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
+    const rows=(filled.length?filled:FIELDS.slice(0,6)).map((f)=>`<tr><td>${esc(lang==="bn"?f.bn:f.en)}</td><td>${esc(v[f.key]||"—")}</td></tr>`).join("");
+    const w=window.open("","_blank"); if(!w) return;
+    w.document.write(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4;margin:18mm}body{font-family:Georgia,'Noto Serif Bengali',serif;color:#1e293b}h1{text-align:center;color:${style==="classic"?"#9a3412":"#047857"}}.wrap{display:flex;gap:24px}table{flex:1;border-collapse:collapse}td{padding:9px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top}td:first-child{font-weight:700;width:38%}img{width:130px;height:160px;object-fit:cover;border:1px solid #cbd5e1}p{text-align:center;color:#94a3b8;font-size:12px}</style></head><body><h1>${title}</h1><div class="wrap"><table>${rows}</table>${photo?`<img src="${photo}" alt="">`:""}</div><p>Made free with QuickCV.cv</p><script>window.onload=()=>window.print()<\/script></body></html>`);
     w.document.close();
   }
-
-  const accent = style === "classic" ? "#9a3412" : "#4f46e5";
+  const accent = style === "classic" ? "#9a3412" : "#047857";
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="qc-card px-5 py-5">
         <div className="flex flex-wrap gap-2">
           {([["bn", "বাংলা"], ["en", "English"]] as const).map(([id, label]) => (
             <button key={id} onClick={() => setLang(id)} aria-pressed={lang === id}
-              className={`min-h-[40px] rounded-xl border px-4 text-sm font-semibold ${lang === id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600"}`}>{label}</button>
+              className={`min-h-[44px] rounded-xl border px-4 text-sm font-semibold ${lang === id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600"}`}>{label}</button>
           ))}
           {([["classic", lang === "bn" ? "ক্লাসিক বাংলা" : "Classic Bangla"], ["modern", lang === "bn" ? "মডার্ন" : "Modern"]] as const).map(([id, label]) => (
             <button key={id} onClick={() => setStyle(id)} aria-pressed={style === id}
-              className={`min-h-[40px] rounded-xl border px-4 text-sm font-semibold ${style === id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600"}`}>{label}</button>
+              className={`min-h-[44px] rounded-xl border px-4 text-sm font-semibold ${style === id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600"}`}>{label}</button>
           ))}
         </div>
         <label className="mt-4 block text-xs font-semibold uppercase tracking-wide text-slate-500">{lang === "bn" ? "ছবি (ঐচ্ছিক)" : "Photo (optional)"}
           <input type="file" accept="image/*" className="mt-1.5 block w-full text-sm"
-            onChange={(e) => { const f = e.target.files?.[0]; if (f) setPhoto(URL.createObjectURL(f)); }} />
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) {const r=new FileReader();r.onload=()=>setPhoto(String(r.result));r.readAsDataURL(f)}; }} />
         </label>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {FIELDS.map((f) => (
             <label key={f.key} className="block text-xs font-semibold uppercase tracking-wide text-slate-500">{lang === "bn" ? f.bn : f.en}
               <input value={v[f.key] ?? ""} placeholder={f.ph ?? ""} onChange={(e) => setV({ ...v, [f.key]: e.target.value })}
-                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-slate-200 px-3 text-sm normal-case tracking-normal text-slate-800 outline-none focus:border-indigo-400" />
+                className="mt-1.5 min-h-[44px] text-base sm:text-sm w-full rounded-xl border border-slate-200 px-3 text-sm normal-case tracking-normal text-slate-800 outline-none focus:border-indigo-400" />
             </label>
           ))}
         </div>
         <button onClick={download} className="mt-5 inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-indigo-600 px-6 font-semibold text-white hover:bg-indigo-500">
           <Download size={17} /> {lang === "bn" ? "PDF ডাউনলোড / প্রিন্ট" : "Download PDF / Print"}
-        </button>
+        </button> <button onClick={()=>{setV({});setPhoto("")}} className="mt-5 inline-flex min-h-[46px] items-center rounded-xl border border-slate-200 px-5 font-semibold text-slate-600">{lang==="bn"?"মুছে ফেলুন":"Clear"}</button>
         <p className="mt-2 text-xs text-slate-500">{lang === "bn" ? "সব তথ্য আপনার ব্রাউজারেই থাকে, কোথাও আপলোড হয় না।" : "Everything stays in your browser — nothing is uploaded."}</p>
       </div>
 
-      <div ref={printRef} className="qc-card px-6 py-6" style={style === "classic" ? { borderTop: `6px double ${accent}` } : { borderTop: `6px solid ${accent}` }}>
+      <div className="qc-card qc-cv-paper bg-white text-slate-800 px-6 py-6" style={style === "classic" ? { borderTop: `6px double ${accent}` } : { borderTop: `6px solid ${accent}` }}>
         <h2 className="flex items-center justify-center gap-2 text-center text-2xl font-extrabold" style={{ color: accent }}>
           <Heart size={20} /> {title}
         </h2>

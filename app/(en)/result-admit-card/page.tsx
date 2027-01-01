@@ -44,7 +44,7 @@ export default function ResultAdmitCardPage() {
       <h1 className="qc-heading mt-1.5 text-[26px] leading-tight sm:text-4xl">Job result &amp; admit card — official links</h1>
       <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
         Download your admit card and check results only from official portals below — they are always free.
-        Applying for a new circular? <Link href="/circulars" className="font-semibold text-indigo-600">See running circulars</Link> and <Link href="/govt-job-cv" className="font-semibold text-indigo-600">make your CV free</Link>.
+        অ্যাডমিট কার্ড ও রেজাল্ট শুধু অফিসিয়াল ওয়েবসাইট থেকে নিন — সম্পূর্ণ ফ্রি। Applying for a new circular? <Link href="/circulars" className="font-semibold text-indigo-600">See running circulars</Link> and <Link href="/govt-job-cv" className="font-semibold text-indigo-600">make your CV free</Link>.
       </p>
       {SECTIONS.map((s) => (
         <section key={s.title} className="mt-8">
