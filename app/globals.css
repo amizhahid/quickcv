@@ -289,3 +289,15 @@ html.dark .bg-gradient-to-br.from-emerald-100{--tw-gradient-from:#173528 var(--t
 html.dark .via-amber-50{--tw-gradient-via:#2c2a18 var(--tw-gradient-via-position)}
 html.dark .to-teal-50{--tw-gradient-to:#123332 var(--tw-gradient-to-position)}
 html.dark .bg-gradient-to-t.from-white{--tw-gradient-from:#0c1712 var(--tw-gradient-from-position)}
+
+/* Phase A design tokens (approved plan 2027-01-02): single source, light+dark */
+:root{--qc-bg:#f4f7f5;--qc-surface:#ffffff;--qc-surface2:#eaf2ee;--qc-ink:#12211b;--qc-muted:#52665d;--qc-line:#d7e3dc;--qc-green:#047857;--qc-green-deep:#064e3b;--qc-green-soft:#d9efe5;--qc-amber:#f59e0b;--qc-amber-ink:#7c4a03;--qc-amber-soft:#fef0d3;--qc-radius:16px;--qc-radius-btn:12px;--qc-shadow:0 18px 44px rgba(6,78,59,.13);--qc-primary:var(--qc-green);--qc-primary-dark:var(--qc-green-deep);--qc-primary-soft:var(--qc-green-soft);--qc-border:var(--qc-line);--qc-canvas:var(--qc-bg)}
+html.dark{--qc-bg:#0b1511;--qc-surface:#121d18;--qc-surface2:#18261f;--qc-ink:#edf5f0;--qc-muted:#a9bcb1;--qc-line:#263a31;--qc-green:#2fbf8f;--qc-green-deep:#0b3d2d;--qc-green-soft:#14352a;--qc-amber-soft:#3a2b0d;--qc-amber-ink:#ffcf7d;--qc-shadow:0 18px 44px rgba(0,0,0,.45);--qc-primary:#059669;--qc-canvas:var(--qc-bg);--qc-border:var(--qc-line)}
+.qc-button-primary,.qc-button-secondary{min-height:48px;border-radius:var(--qc-radius-btn)}
+.qc-trust-chip{display:inline-flex;align-items:center;gap:6px;background:var(--qc-surface);border:1px solid var(--qc-line);border-radius:999px;padding:7px 13px;font-size:.85rem;font-weight:600;color:var(--qc-ink)}
+.qc-circ-strip{background:var(--qc-green-deep);color:#eafff5;border-radius:var(--qc-radius);padding:22px;display:grid;gap:16px}
+@media(min-width:768px){.qc-circ-strip{grid-template-columns:1fr auto;align-items:center}}
+.qc-circ-chip{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.qc-circ-chip b{color:#fbbf24}
+.qc-btn-amber{display:inline-flex;min-height:48px;align-items:center;background:var(--qc-amber);color:#231600;border-radius:var(--qc-radius-btn);padding:12px 20px;font-weight:700;white-space:nowrap}
+.qc-site-header nav a,.qc-site-header nav button{min-height:48px;display:inline-flex;align-items:center}

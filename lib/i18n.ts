@@ -779,7 +779,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Começar o CV",
     examplesLink: "Exemplos de CV por profissão",
     guidesLink: "Guias de CV",
-    stats: ["16 modelos", "20 exemplos de CV", "PDF grátis em A4", "Sem marca de água"],
+    stats: ["16 modelos", "50+ exemplos de CV", "PDF grátis em A4", "Sem marca de água"],
   },
   es: {
     navHow: "Cómo funciona",
@@ -830,7 +830,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Empezar mi CV",
     examplesLink: "Ejemplos de CV por trabajo",
     guidesLink: "Guías de CV",
-    stats: ["16 plantillas", "20 ejemplos de CV", "PDF gratuito en A4", "Sin marca de agua"],
+    stats: ["16 plantillas", "50+ ejemplos de CV", "PDF gratuito en A4", "Sin marca de agua"],
   },
   fr: {
     navHow: "Comment ça marche",
@@ -881,7 +881,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Commencer mon CV",
     examplesLink: "Exemples de CV par métier",
     guidesLink: "Guides de CV",
-    stats: ["16 modèles", "20 exemples de CV", "PDF gratuit en A4", "Sans filigrane"],
+    stats: ["16 modèles", "50+ exemples de CV", "PDF gratuit en A4", "Sans filigrane"],
   },
   bn: {
     navHow: "কীভাবে কাজ করে",
@@ -932,7 +932,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "আমার CV শুরু করুন",
     examplesLink: "পেশা অনুযায়ী CV উদাহরণ",
     guidesLink: "CV গাইড",
-    stats: ["12টি টেমপ্লেট", "20টি চাকরির উদাহরণ", "বিনামূল্যে A4 PDF", "কোনো ওয়াটারমার্ক নেই"],
+    stats: ["16টি টেমপ্লেট", "50+ চাকরির উদাহরণ", "বিনামূল্যে A4 PDF", "কোনো ওয়াটারমার্ক নেই"],
   },
 };
 
