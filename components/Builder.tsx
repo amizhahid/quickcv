@@ -43,6 +43,13 @@ export default function Builder() {
   const [skillsInput, setSkillsInput] = useState("");
   const [undoData, setUndoData] = useState<CVData | null>(null);
   const [undoMessage, setUndoMessage] = useState("");
+  const [confirmAction, setConfirmAction] = useState<"sample" | "clear" | null>(null);
+  useEffect(() => {
+    if (!confirmAction) return;
+    function onKey(e: KeyboardEvent) { if (e.key === "Escape") setConfirmAction(null); }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [confirmAction]);
   const [loaded, setLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -211,9 +218,11 @@ export default function Builder() {
     setUndoMessage("");
   }
 
-  function clearDraft() {
-    if (!window.confirm(t.confirmClear)) return;
+  function executeClearDraft() {
     replaceDraft({ ...emptyCV(), language: lang }, t.clearSuccess);
+  }
+  function executeLoadSample() {
+    replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded);
   }
 
   function updateItem<K extends "experience" | "education" | "projects">(key: K, id: string, patch: Partial<CVData[K][number]>) {
@@ -447,11 +456,11 @@ export default function Builder() {
           </button>
         </div>
         <div className="mx-auto flex w-full max-w-[1600px] flex-nowrap items-center gap-2 px-3 pb-2 sm:px-4">
-          <button onClick={() => { if (window.confirm(t.confirmSample)) replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded); }} className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+          <button onClick={() => setConfirmAction("sample")} className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
             <Sparkles size={15} className="shrink-0" /> <span className="truncate">{t.sample}</span>
           </button>
           <span aria-hidden="true" className="h-6 w-px shrink-0 bg-slate-200 dark:bg-slate-700" />
-          <button onClick={clearDraft} aria-label={`${b.clearAction}. ${t.confirmClear}`} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-200">
+          <button onClick={() => setConfirmAction("clear")} aria-label={b.clearAction} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-200">
             <Eraser size={15} className="shrink-0" /> <span className="truncate">{t.clear}</span>
           </button>
         </div>
@@ -476,7 +485,7 @@ export default function Builder() {
                 aria-label={b.chooseJob}
                 value={presetSlug}
                 onChange={(e) => setPresetSlug(e.target.value)}
-                className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-base text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
+                className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 pr-9 text-base text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
               >
                 <option value="">{BUILDER_STRINGS[lang].chooseJob}</option>
                 {JOB_EXAMPLES.map((ex) => (
@@ -496,7 +505,7 @@ export default function Builder() {
           {/* Template + accent */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.templateColour}</h2>
-            <div className="mt-3 flex items-center gap-3">
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <label htmlFor="uiLang" className="text-sm font-medium text-slate-600">{t.language}</label>
               <select
                 id="uiLang"
@@ -506,13 +515,13 @@ export default function Builder() {
                   setLang(next);
                   set({ language: next });
                 }}
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+                className="min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 pr-8 text-sm font-medium text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
               >
                 {UI_LANGUAGES.map((l) => (
                   <option key={l.id} value={l.id}>{l.label}</option>
                 ))}
               </select>
-              <span className="text-xs text-slate-400">{BUILDER_STRINGS[lang].interfaceCv}</span>
+              <span className="min-w-0 text-xs text-slate-400">{BUILDER_STRINGS[lang].interfaceCv}</span>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {TEMPLATES.map((tpl) => (
@@ -640,7 +649,7 @@ export default function Builder() {
             <h2 className="font-bold text-slate-900">{t.cloudTitle}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
               {BUILDER_STRINGS[lang].withFree}
-              <span className="font-mono font-semibold text-indigo-600">quickcv.cv/c/{effectiveSlug}</span>.{" "}
+              <span className="break-all font-mono font-semibold text-indigo-600">quickcv.cv/c/{effectiveSlug}</span>.{" "}
               {BUILDER_STRINGS[lang].guestShare}
             </p>
             <label className={labelCls} htmlFor="cloudSlug">{t.shortLinkSlug}</label>
@@ -934,14 +943,14 @@ export default function Builder() {
               </div>
               <div>
                 <label className={labelCls} htmlFor="languages">{t.languages}</label>
-                <input id="languages" list="common-languages" className={`${inputCls} languages-combobox`} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder={b.languagesPlaceholder} aria-describedby="languages-hint" />
+                <input id="languages" list="common-languages" className={`${inputCls} languages-combobox min-w-0`} value={data.languages.join(", ")} onChange={(e) => set({ languages: parseList(e.target.value) })} placeholder={b.languagesPlaceholder} aria-describedby="languages-hint" />
                 <datalist id="common-languages">
                   {COMMON_LANGUAGE_CHIPS[lang].map((item) => (
                     <option key={item.value} value={item.value} />
                   ))}
                 </datalist>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  <span id="languages-hint" className="text-xs text-slate-500 dark:text-slate-300">{b.languagesHintShort}</span>
+                  <span id="languages-hint" className="w-full text-xs text-slate-500 dark:text-slate-300">{b.languagesHintShort}</span>
                   {COMMON_LANGUAGE_CHIPS[lang].map((item) => (
                     <button
                       key={item.value}
@@ -1050,6 +1059,17 @@ export default function Builder() {
               <button type="button" onClick={() => void copyShareLink()} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">{copied ? t.linkCopied : t.copyShare}</button>
             </div>
           </section>
+        </div>
+      )}
+      {confirmAction && (
+        <div role="dialog" aria-modal="true" aria-label={confirmAction === "clear" ? b.clearAction : t.sample} className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 p-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl dark:bg-slate-800">
+            <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-100">{confirmAction === "clear" ? t.confirmClear : t.confirmSample}</p>
+            <div className="mt-4 flex flex-wrap justify-end gap-2">
+              <button type="button" onClick={() => setConfirmAction(null)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 dark:border-slate-600 dark:text-slate-100">{t.cancel}</button>
+              <button type="button" autoFocus onClick={() => { const action = confirmAction; setConfirmAction(null); if (action === "clear") executeClearDraft(); else executeLoadSample(); }} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white ${confirmAction === "clear" ? "bg-rose-600 hover:bg-rose-700" : "bg-slate-900 hover:bg-slate-800"}`}>{confirmAction === "clear" ? b.clearAction : t.sample}</button>
+            </div>
+          </div>
         </div>
       )}
       {undoData && (
