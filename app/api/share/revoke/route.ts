@@ -29,10 +29,11 @@ export async function POST(request: Request) {
   if (request.headers.get("content-type")?.toLowerCase().split(";")[0] !== "application/json") {
     return Response.json({ error: "Content-Type must be application/json." }, { status: 415 });
   }
-  let body: any;
+  let body: unknown;
   try { body = await readBoundedJson(request); } catch { return Response.json({ error: "Invalid request." }, { status: 400 }); }
-  const id = typeof body?.id === "string" ? body.id.trim() : "";
-  const revokeToken = typeof body?.revokeToken === "string" ? body.revokeToken : "";
+  const raw = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
+  const id = typeof raw.id === "string" ? raw.id.trim() : "";
+  const revokeToken = typeof raw.revokeToken === "string" ? raw.revokeToken : "";
   if (!isValidGuestShareId(id) || !revokeToken || revokeToken.length > 200) {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }

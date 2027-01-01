@@ -122,6 +122,7 @@ function ShareViewer() {
   const { t, lang } = useLanguage();
   const c = COPY[lang] ?? COPY.en;
 
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (!guestId) return;
     let cancelled = false;
@@ -140,6 +141,7 @@ function ShareViewer() {
       .catch(() => { if (!cancelled) setGuest({ kind: "error" }); });
     return () => { cancelled = true; };
   }, [guestId]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const data: CVData | null = guestId ? (guest.kind === "ok" ? guest.data ?? null : null) : hashData;
   const loading = guestId && guest.kind === "loading";

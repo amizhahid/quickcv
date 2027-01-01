@@ -48,17 +48,18 @@ export async function POST(request: Request) {
   if (request.headers.get("content-type")?.toLowerCase().split(";")[0] !== "application/json") {
     return Response.json({ error: "Content-Type must be application/json." }, { status: 415 });
   }
-  let body: any;
+  let body: unknown;
   try { body = await readBoundedJson(request); } catch (error) {
     const tooLarge = error instanceof Error && error.message === "BODY_TOO_LARGE";
     return Response.json({ error: tooLarge ? "Request is too large." : "Invalid request." }, { status: tooLarge ? 413 : 400 });
   }
 
-  const expiresInDays = body?.expiresInDays ?? null;
+  const raw = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
+  const expiresInDays = raw.expiresInDays ?? null;
   if (!isAllowedExpiryDays(expiresInDays)) {
     return Response.json({ error: "Invalid expiry." }, { status: 400 });
   }
-  const payload = sanitizeCVData(body?.data);
+  const payload = sanitizeCVData(raw.data);
   const safePayload = { ...payload, photo: "" }; // photo excluded from guest links
   const revokeToken = createRevokeToken();
   const expiresAt = computeExpiresAt(expiresInDays === null || expiresInDays === undefined ? null : (Number(expiresInDays) as 7 | 30 | 90));

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
-  Camera, Check, Copy, Download, Eraser, FileText, Link2, Plus, Save, Sparkles, Trash2, Upload, X,
+  Camera, Check, Download, Eraser, FileText, Link2, Plus, Save, Sparkles, Trash2, Upload, X,
 } from "lucide-react";
 import QRCode from "react-qr-code";
 import CVPreview from "@/components/CVPreview";
