@@ -16,6 +16,7 @@ import {
   listCirculars,
   saveSiteSettings,
   updateCircular,
+  verifyAdmin,
   type Circular,
   type CircularCategory,
   type CircularInput,
@@ -67,8 +68,14 @@ export default function AdminPage() {
     }
   }, []);
 
+  const [serverVerified, setServerVerified] = useState(false);
   useEffect(() => {
-    if (isAdmin) void load();
+    if (!isAdmin) return;
+    // UI email check is not security: /api/admin re-verifies the JWT,
+    // allowlist, rate limit and session age server-side on every call.
+    verifyAdmin()
+      .then(() => { setServerVerified(true); void load(); })
+      .catch((e) => setError(errText(e)));
   }, [isAdmin, load]);
 
   async function submitCircular() {
@@ -184,7 +191,12 @@ export default function AdminPage() {
   return shell(
     <>
       <p className="mt-1.5 text-sm text-slate-600">
-        Signed in as {user.email} ·{" "}
+        Signed in as {user.email}{serverVerified ? " (server-verified)" : ""} · Admin sessions
+        expire 24h after sign-in; sign out when done.{" "}
+        <button onClick={() => void signOut()} className="font-medium text-indigo-600 hover:underline">
+          Sign out
+        </button>{" "}
+        ·{" "}
         <Link href="/circulars" className="font-medium text-indigo-600 hover:underline">
           View public circulars page
         </Link>

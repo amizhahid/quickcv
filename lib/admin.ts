@@ -1,8 +1,9 @@
 import { supabase } from "@/lib/supabase";
 
-/** Emails allowed into /admin. Must match is_quickcv_admin() in
- * supabase/migration-circulars.sql — RLS is the real enforcement,
- * this list only gates the UI. */
+/** UI gate only. Real enforcement is server-side: /api/admin verifies the
+ * Supabase JWT, checks the ADMIN_EMAILS env allowlist, rate-limits, and
+ * writes with the caller's JWT so Postgres RLS (is_quickcv_admin()) is the
+ * final check. Keep this list in sync for correct UI, not for security. */
 export const ADMIN_EMAILS = ["zhahid.zuman@gmail.com", "admin@quickcv.cv"];
 
 export function isAdminEmail(email: string | null | undefined): boolean {
@@ -52,75 +53,64 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   features: {},
 };
 
-function requireClient() {
-  if (!supabase) throw new Error("Supabase is not configured (env vars missing).");
-  return supabase;
+/** True when the error looks like a migration has not been run yet. */
+export function isMissingTableError(error: unknown): boolean {
+  const msg = error instanceof Error ? error.message : "";
+  return /relation .* does not exist|Could not find the table|42P01|PGRST205/i.test(msg);
 }
 
-/** True when the error looks like the migration has not been run yet. */
-export function isMissingTableError(error: unknown): boolean {
-  const e = error as { code?: string; message?: string } | null;
-  return Boolean(
-    e &&
-      (e.code === "42P01" ||
-        e.code === "PGRST205" ||
-        /relation .* does not exist|Could not find the table/i.test(e.message ?? "")),
-  );
+async function adminFetch(init?: RequestInit): Promise<Record<string, unknown>> {
+  if (!supabase) throw new Error("Supabase is not configured (env vars missing).");
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) throw new Error("Session expired. Sign in again.");
+  const res = await fetch("/api/admin", {
+    ...init,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      ...(init?.body ? { "Content-Type": "application/json" } : {}),
+    },
+    cache: "no-store",
+  });
+  const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!res.ok) throw new Error(typeof payload.error === "string" ? payload.error : `Admin API error (${res.status}).`);
+  return payload;
+}
+
+function post(body: Record<string, unknown>): Promise<Record<string, unknown>> {
+  return adminFetch({ method: "POST", body: JSON.stringify(body) });
+}
+
+/** Server-verified admin check (JWT + allowlist + session age). */
+export async function verifyAdmin(): Promise<string> {
+  const payload = await adminFetch();
+  return String(payload.email ?? "");
 }
 
 export async function listCirculars(): Promise<Circular[]> {
-  const db = requireClient();
-  const { data, error } = await db
-    .from("circulars")
-    .select("*")
-    .order("deadline", { ascending: true, nullsFirst: false })
-    .order("created_at", { ascending: false });
-  if (error) throw error;
-  return (data ?? []) as Circular[];
+  const payload = await adminFetch();
+  return (payload.circulars ?? []) as Circular[];
 }
 
 export async function createCircular(input: CircularInput): Promise<Circular> {
-  const db = requireClient();
-  const { data, error } = await db.from("circulars").insert(input).select().single();
-  if (error) throw error;
-  return data as Circular;
+  const payload = await post({ action: "create_circular", input });
+  return payload.circular as Circular;
 }
 
 export async function updateCircular(id: string, input: CircularInput): Promise<Circular> {
-  const db = requireClient();
-  const { data, error } = await db
-    .from("circulars")
-    .update({ ...input, updated_at: new Date().toISOString() })
-    .eq("id", id)
-    .select()
-    .single();
-  if (error) throw error;
-  return data as Circular;
+  const payload = await post({ action: "update_circular", id, input });
+  return payload.circular as Circular;
 }
 
 export async function deleteCircular(id: string): Promise<void> {
-  const db = requireClient();
-  const { error } = await db.from("circulars").delete().eq("id", id);
-  if (error) throw error;
+  await post({ action: "delete_circular", id });
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {
-  const db = requireClient();
-  const { data, error } = await db
-    .from("site_settings")
-    .select("banner_enabled,banner_text,banner_url,features")
-    .eq("id", 1)
-    .maybeSingle();
-  if (error) throw error;
-  return { ...DEFAULT_SETTINGS, ...(data ?? {}) } as SiteSettings;
+  const payload = await adminFetch();
+  return { ...DEFAULT_SETTINGS, ...((payload.settings ?? {}) as Partial<SiteSettings>) };
 }
 
 export async function saveSiteSettings(settings: SiteSettings): Promise<void> {
-  const db = requireClient();
-  const { error } = await db.from("site_settings").upsert({
-    id: 1,
-    ...settings,
-    updated_at: new Date().toISOString(),
-  });
-  if (error) throw error;
+  await post({ action: "save_settings", settings });
 }
