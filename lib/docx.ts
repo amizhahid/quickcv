@@ -43,7 +43,6 @@ function para(text: string, opts: { bold?: boolean; color?: string; size?: numbe
         italics: opts.italics,
         color: opts.color ?? BODY,
         size: opts.size ?? 20,
-        font: opts.font ?? "Arial",
       }),
     ],
   });
@@ -72,7 +71,7 @@ const TABLE_BORDERS = {
   insideVertical: { style: BorderStyle.SINGLE, size: 4, color: BORDER },
 };
 
-function cell(text: string, opts: { bold?: boolean; width?: number; shade?: string; font?: string } = {}): TableCell {
+function cell(text: string, opts: { bold?: boolean; width?: number; shade?: string } = {}): TableCell {
   return new TableCell({
     width: opts.width ? { size: opts.width, type: WidthType.PERCENTAGE } : undefined,
     shading: opts.shade ? { fill: opts.shade } : undefined,
@@ -81,35 +80,35 @@ function cell(text: string, opts: { bold?: boolean; width?: number; shade?: stri
     children: [
       new Paragraph({
         spacing: { after: 0 },
-        children: [new TextRun({ text, bold: opts.bold, size: 18, color: opts.bold ? INK : BODY, font: opts.font ?? "Arial" })],
+        children: [new TextRun({ text, bold: opts.bold, size: 18, color: opts.bold ? INK : BODY })],
       }),
     ],
   });
 }
 
-function keyValueTable(rows: [string, string][], font = "Arial"): Table {
+function keyValueTable(rows: [string, string][]): Table {
   return new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
     borders: TABLE_BORDERS,
     rows: rows.map(
       ([k, v]) =>
         new TableRow({
-          children: [cell(k, { bold: true, width: 34, shade: HEAD_BG, font }), cell(v, { width: 66, font })],
+          children: [cell(k, { bold: true, width: 34, shade: HEAD_BG }), cell(v, { width: 66 })],
         }),
     ),
   });
 }
 
-function educationTable(headers: string[], rows: string[][], font = "Arial"): Table {
+function educationTable(headers: string[], rows: string[][]): Table {
   return new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
     borders: TABLE_BORDERS,
     rows: [
       new TableRow({
         tableHeader: true,
-        children: headers.map((h) => cell(h, { bold: true, shade: HEAD_BG, font })),
+        children: headers.map((h) => cell(h, { bold: true, shade: HEAD_BG })),
       }),
-      ...rows.map((r) => new TableRow({ children: r.map((v) => cell(v, { font })) })),
+      ...rows.map((r) => new TableRow({ children: r.map((v) => cell(v)) })),
     ],
   });
 }
@@ -143,7 +142,7 @@ export function buildCvDocx(data: CVData): Document {
     new Paragraph({
       alignment: AlignmentType.CENTER,
       spacing: { after: 60 },
-      children: [new TextRun({ text: name, bold: true, size: sz(44), color: INK, font })],
+      children: [new TextRun({ text: name, bold: true, size: 44, color: INK })],
     }),
   );
   if (data.title.trim()) {
@@ -151,7 +150,7 @@ export function buildCvDocx(data: CVData): Document {
       new Paragraph({
         alignment: AlignmentType.CENTER,
         spacing: { after: 60 },
-        children: [new TextRun({ text: data.title.trim().toUpperCase(), bold: true, size: sz(22), color: accent, font })],
+        children: [new TextRun({ text: data.title.trim().toUpperCase(), bold: true, size: 22, color: accent })],
       }),
     );
   }
@@ -160,20 +159,23 @@ export function buildCvDocx(data: CVData): Document {
       new Paragraph({
         alignment: AlignmentType.CENTER,
         spacing: { after: 160 },
-        children: [new TextRun({ text: contact, size: sz(19), color: GREY, font })],
+        children: [new TextRun({ text: contact, size: 19, color: GREY })],
       }),
     );
   }
 
-  // Summary / objective
   const summary = (data.summary || data.careerObjective || "").trim();
-  if (summary) {
-    children.push(heading(bd ? labels.careerObjective : labels.profile, accent, font, sz));
-    children.push(para(summary, { font }));
-  }
+  const order = (data.sectionOrder && data.sectionOrder.length ? data.sectionOrder : ["summary", "experience", "education", "projects", "skills", "languages", "references", "bd"]) as string[];
+  const hidden = new Set<string>((data.hiddenSections || []) as string[]);
+  const customById = new Map((data.customSections || []).map((s) => [s.id, s]));
 
-  // Personal details table (BD / Asia templates)
-  if (bd) {
+  const pushSummary = () => {
+    if (!summary) return;
+    children.push(heading(bd ? labels.careerObjective : labels.profile, accent, font, sz));
+    children.push(para(summary));
+  };
+  const pushBd = () => {
+    if (!bd) return;
     const b = data.bd;
     const rows: [string, string][] = [
       [labels.fatherName, b.fatherName],
@@ -186,116 +188,90 @@ export function buildCvDocx(data: CVData): Document {
       [labels.permanentAddress, b.permanentAddress],
       [labels.nid, b.nid],
       [labels.bloodGroup, b.bloodGroup],
-    ].filter(([, v]) => Boolean(v && v.trim())) as [string, string][];
+    ].filter(([, v]) => Boolean(v && String(v).trim())) as [string, string][];
     if (rows.length) {
       children.push(heading(labels.personalDetails, accent, font, sz));
-      children.push(keyValueTable(rows, font));
+      children.push(keyValueTable(rows));
     }
-  }
-
-  // Education
-  const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
-  if (eduRows.length) {
+  };
+  const pushEducation = () => {
+    const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
+    if (!eduRows.length) return;
     children.push(heading(labels.education, accent, font, sz));
     if (bd) {
-      children.push(
-        educationTable(
-          [labels.exam, labels.board, labels.group, labels.year, labels.result],
-          eduRows.map((e) => [
-            e.exam || e.degree || "",
-            e.board || e.school || "",
-            e.group || e.field || "",
-            e.year || e.end || e.start || "",
-            e.result || "",
-          ]),
-          font,
-        ),
-      );
-      children.push(para("", { spacingAfter: 20, font }));
+      children.push(educationTable([labels.exam, labels.board, labels.group, labels.year, labels.result], eduRows.map((e) => [e.exam || e.degree || "", e.board || e.school || "", e.group || e.field || "", e.year || e.end || e.start || "", e.result || ""])));
+      children.push(para("", { spacingAfter: 20 }));
     } else {
       for (const e of eduRows) {
-        children.push(
-          para(e.school || e.degree || e.board || "", { bold: true, color: INK, size: sz(21), font }),
-          para([e.degree, e.field, e.result, dateRange(e.start, e.end)].filter(Boolean).join("  ·  "), { color: GREY, size: sz(18), font }),
-        );
+        children.push(para(e.school || e.degree || e.board || "", { bold: true, color: INK, size: 21 }));
+        children.push(para([e.degree, e.field, e.result, dateRange(e.start, e.end)].filter(Boolean).join("  ·  "), { color: GREY, size: 18 }));
         for (const line of bulletLines(e.description)) children.push(bullet(line, font, sz));
       }
     }
-  }
-
-  // Experience
-  const expItems = data.experience.filter((e) => e.role || e.company);
-  if (expItems.length) {
+  };
+  const pushExperience = () => {
+    const expItems = data.experience.filter((e) => e.role || e.company);
+    if (!expItems.length) return;
     children.push(heading(labels.experience, accent, font, sz));
     for (const e of expItems) {
-      children.push(
-        new Paragraph({
-          spacing: { before: 100, after: 20 },
-          children: [
-            new TextRun({ text: e.role || "Role", bold: true, size: sz(21), color: INK, font }),
-            ...(e.company ? [new TextRun({ text: ` — ${e.company}`, size: sz(20), color: BODY, font })] : []),
-            ...(dateRange(e.start, e.end, e.current, labels.present)
-              ? [new TextRun({ text: `   (${dateRange(e.start, e.end, e.current, labels.present)})`, size: sz(18), color: GREY, font })]
-              : []),
-          ],
-        }),
-      );
+      children.push(new Paragraph({ spacing: { before: 100, after: 20 }, children: [new TextRun({ text: e.role || "Role", bold: true, size: 21, color: INK }), ...(e.company ? [new TextRun({ text: ` — ${e.company}`, size: 20, color: BODY })] : []), ...(dateRange(e.start, e.end, e.current, labels.present) ? [new TextRun({ text: `   (${dateRange(e.start, e.end, e.current, labels.present)})`, size: 18, color: GREY })] : [])] }));
       for (const line of bulletLines(e.description)) children.push(bullet(line, font, sz));
     }
-  }
-
-  // Projects
-  const projects = data.projects.filter((p) => p.name);
-  if (projects.length) {
+  };
+  const pushProjects = () => {
+    const projects = data.projects.filter((p) => p.name);
+    if (!projects.length) return;
     children.push(heading(labels.projects, accent, font, sz));
     for (const p of projects) {
-      children.push(
-        new Paragraph({
-          spacing: { before: 80, after: 20 },
-          children: [
-            new TextRun({ text: p.name, bold: true, size: sz(21), color: INK, font }),
-            ...(p.link ? [new TextRun({ text: `  ${p.link}`, size: sz(18), color: accent, font })] : []),
-          ],
-        }),
-      );
+      children.push(new Paragraph({ spacing: { before: 80, after: 20 }, children: [new TextRun({ text: p.name, bold: true, size: 21, color: INK }), ...(p.link ? [new TextRun({ text: `  ${p.link}`, size: 18, color: accent })] : [])] }));
       for (const line of bulletLines(p.description)) children.push(bullet(line, font, sz));
     }
-  }
-
-  // Skills & languages
-  if (data.skills.length) {
-    children.push(heading(labels.skills, accent, font, sz));
-    children.push(para(data.skills.join(" • "), { font }));
-  }
-  if (data.languages.length) {
-    children.push(heading(labels.languages, accent, font, sz));
-    children.push(para(data.languages.join(" • "), { font }));
-  }
-
-  // References
-  const refs = (data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email);
-  if (refs.length) {
+  };
+  const pushSkills = () => { if (!data.skills.length) return; children.push(heading(labels.skills, accent, font, sz)); children.push(para(data.skills.join(" • "))); };
+  const pushLanguages = () => { if (!data.languages.length) return; children.push(heading(labels.languages, accent, font, sz)); children.push(para(data.languages.join(" • "))); };
+  const pushReferences = () => {
+    const refs = (data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email);
+    if (!refs.length) return;
     children.push(heading(labels.references, accent, font, sz));
     for (const r of refs) {
-      children.push(
-        new Paragraph({
-          spacing: { before: 80, after: 20 },
-          children: [new TextRun({ text: r.name || "", bold: true, size: sz(20), color: INK, font })],
-        }),
-      );
+      children.push(new Paragraph({ spacing: { before: 80, after: 20 }, children: [new TextRun({ text: r.name || "", bold: true, size: 20, color: INK })] }));
       const lines = [r.designation, r.organization, r.phone, r.email].filter(Boolean);
-      if (lines.length) children.push(para(lines.join("  ·  "), { size: sz(19), font }));
+      if (lines.length) children.push(para(lines.join("  ·  "), { size: 19 }));
     }
+  };
+  const pushCustom = (id: string) => {
+    const section = customById.get(id);
+    if (!section) return;
+    const entries = (section.entries || []).filter((e) => e.title || e.subtitle || e.date || e.description);
+    if (!entries.length && !section.title.trim()) return;
+    children.push(heading(section.title.trim() || "Custom Section", accent));
+    for (const e of entries) {
+      children.push(new Paragraph({ spacing: { before: 80, after: 20 }, children: [new TextRun({ text: e.title || "", bold: true, size: 21, color: INK }), ...(e.subtitle ? [new TextRun({ text: ` — ${e.subtitle}`, size: 20, color: BODY })] : []), ...(e.date ? [new TextRun({ text: `   (${e.date})`, size: 18, color: GREY })] : [])] }));
+      for (const line of bulletLines(e.description || "")) children.push(bullet(line, font, sz));
+    }
+  };
+
+  for (const id of order) {
+    if (hidden.has(id)) continue;
+    if (id === "summary") pushSummary();
+    else if (id === "bd") pushBd();
+    else if (id === "education") pushEducation();
+    else if (id === "experience") pushExperience();
+    else if (id === "projects") pushProjects();
+    else if (id === "skills") pushSkills();
+    else if (id === "languages") pushLanguages();
+    else if (id === "references") pushReferences();
+    else if (id.startsWith("custom:")) pushCustom(id.slice("custom:".length));
   }
 
   // Declaration + signature (BD templates, or when the user filled a declaration)
   const declText = (data.declaration || (bd ? (isBn ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.") : "")).trim();
-  if (bd || declText) {
+  if ((bd || declText) && !hidden.has("bd")) {
     children.push(heading(labels.declaration, accent, font, sz));
-    children.push(para(declText, { font }));
-    children.push(para("", { spacingAfter: 220, font }));
-    children.push(para(`${labels.signature}: ${name}`, { bold: true, color: INK, font }));
-    children.push(para(isBn ? "তারিখ: ____/____/________" : "Date: ____/____/________", { color: GREY, size: sz(18), font }));
+    children.push(para(declText));
+    children.push(para("", { spacingAfter: 220 }));
+    children.push(para(`${labels.signature}: ${name}`, { bold: true, color: INK }));
+    children.push(para(isBn ? "তারিখ: ____/____/________" : "Date: ____/____/________", { color: GREY, size: 18 }));
   }
 
   return new Document({

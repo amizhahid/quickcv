@@ -91,6 +91,29 @@ export default function CVPreview({ data, printArea = false, language }: { data:
     : '"Noto Sans Bengali", ui-sans-serif, system-ui, -apple-system, sans-serif';
   const fontScale = data.fontSize === "s" ? 0.94 : data.fontSize === "l" ? 1.06 : 1;
   const fontStyle = { fontFamily, fontSize: `${fontScale * 100}%` } as const;
+  const order = (data.sectionOrder && data.sectionOrder.length ? data.sectionOrder : ["summary", "experience", "education", "projects", "skills", "languages", "references", "bd"]) as string[];
+  const hidden = new Set<string>((data.hiddenSections || []) as string[]);
+  const customById = new Map((data.customSections || []).map((s) => [s.id, s]));
+  const customBlock = (id: string) => {
+    const section = customById.get(id);
+    if (!section) return null;
+    const entries = (section.entries || []).filter((e) => e.title || e.subtitle || e.date || e.description);
+    if (!entries.length && !section.title.trim()) return null;
+    return (
+      <section key={`custom-${id}`}>
+        <SectionTitle accent={accent} bold={bold}>{section.title.trim() || "Section"}</SectionTitle>
+        <div className="mt-3 space-y-4">
+          {entries.map((e) => (
+            <div key={e.id}>
+              <EntryHead title={e.title || "—"} date={e.date} />
+              {e.subtitle && <p className="text-[12px] font-semibold" style={{ color: accent }}>{e.subtitle}</p>}
+              <Bullets text={e.description || ""} accent={accent} />
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  };
 
   const experienceBlock = (light?: boolean) =>
     hasExp && (
@@ -1120,15 +1143,18 @@ export default function CVPreview({ data, printArea = false, language }: { data:
         {contact && <p className="mt-2 text-[11.5px] text-slate-500">{contact}</p>}
       </header>
       <div className="mt-6 space-y-6">
-        {profileBlock(true)}
-        {experienceBlock()}
-        {educationBlock()}
-        {projectsBlock()}
-        {referencesBlock()}
-        <div className="grid grid-cols-2 gap-6">
-          {skillsBlock()}
-          {languagesBlock()}
-        </div>
+        {order.map((id) => {
+          if (hidden.has(id)) return null;
+          if (id === "summary") return <div key={id}>{profileBlock(true)}</div>;
+          if (id === "experience") return <div key={id}>{experienceBlock()}</div>;
+          if (id === "education") return <div key={id}>{educationBlock()}</div>;
+          if (id === "projects") return <div key={id}>{projectsBlock()}</div>;
+          if (id === "skills") return <div key={id}>{skillsBlock()}</div>;
+          if (id === "languages") return <div key={id}>{languagesBlock()}</div>;
+          if (id === "references") return <div key={id}>{referencesBlock()}</div>;
+          if (id.startsWith("custom:")) return customBlock(id.slice("custom:".length));
+          return null;
+        })}
       </div>
     </div>
   );

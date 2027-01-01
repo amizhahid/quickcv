@@ -19,7 +19,7 @@ export default function SiteFooter() {
     <div className="mx-auto mt-8 max-w-6xl border-t border-slate-100 px-4 pt-6">
       <h2 className="font-bold text-slate-900">{t.cvByJob}</h2>
       <nav aria-label={t.cvByJob} className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3 lg:grid-cols-5">
-        {JOB_PACKS.map((p) => <Link key={p.slug} href={localizedHref(`/${p.slug}`)}>{JOB_PACK_STRINGS[lang].jobs[p.slug as keyof (typeof JOB_PACK_STRINGS)["en"]["jobs"]]}</Link>)}
+        {JOB_PACKS.map((p) => <Link key={p.slug} href={localizedHref(`/${p.slug}`)}>{(JOB_PACK_STRINGS[lang].jobs as Record<string,string>)[p.slug]}</Link>)}
       </nav>
     </div>
   </footer>;

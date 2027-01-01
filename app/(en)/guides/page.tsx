@@ -17,14 +17,14 @@ export default function GuidesPage() {
         <h1 className="mx-auto mt-2 max-w-2xl text-center text-3xl font-bold leading-tight sm:text-4xl">{t.title}</h1>
         <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">{t.intro}</p>
         <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
-          {GUIDES.map((g) => (
+          {GUIDES.map((g) => { const card = cards[g.slug as keyof typeof cards] ?? { title: g.title, description: g.description, minutes: String(g.minutes ?? 4), readTimeLabel: lang === 'bn' ? 'মিনিট পড়তে' : 'min read' }; return (
             <article key={g.slug} className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_6px_22px_rgba(25,39,75,.045)] transition hover:-translate-y-1 hover:shadow-lg">
-              <h2 className="text-lg font-bold leading-snug">{cards[g.slug as keyof typeof cards].title}</h2>
-              <p className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-400"><Clock size={12} /> {`${cards[g.slug as keyof typeof cards].minutes} ${cards[g.slug as keyof typeof cards].readTimeLabel}`}</p>
-              <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-slate-600">{cards[g.slug as keyof typeof cards].description}</p>
+              <h2 className="text-lg font-bold leading-snug">{card.title}</h2>
+              <p className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-400"><Clock size={12} /> {`${card.minutes} ${card.readTimeLabel}`}</p>
+              <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-slate-600">{card.description}</p>
               <Link href={localizedHref(`/guides/${g.slug}`)} className="mt-5 inline-flex min-h-[40px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">{t.read} <ArrowRight size={15} /></Link>
             </article>
-          ))}
+          ); })}
         </div>
         <div className="mt-14 rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white">
           <h2 className="text-2xl font-bold sm:text-3xl">{t.ctaTitle}</h2>
