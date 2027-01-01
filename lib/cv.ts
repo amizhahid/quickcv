@@ -1,4 +1,4 @@
-export const TEMPLATE_IDS = ["professional", "modern", "minimal", "executive", "creative", "compact", "bd-govt"] as const;
+export const TEMPLATE_IDS = ["professional", "modern", "minimal", "executive", "creative", "compact", "bd-govt", "bd-classic", "bd-modern", "asia-biodata"] as const;
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
 
 export const CV_LANGUAGES = ["en", "pt", "es", "fr", "bn"] as const;
@@ -127,7 +127,7 @@ export function sanitizeCVData(value: unknown): CVData {
     fullName: safeText(raw.fullName, 120), title: safeText(raw.title, 160),
     email: safeText(raw.email, 160), phone: safeText(raw.phone, 60),
     location: safeText(raw.location, 160), website: safeText(raw.website, 240),
-    summary: safeText(raw.summary, 4000),
+    summary: safeText(raw.summary, 4000) || safeText(raw.careerObjective, 2000), // BD migration: objective may live only in careerObjective
     skills: safeTextList(raw.skills, 60, 100), languages: safeTextList(raw.languages, 30, 100),
     experience: items(raw.experience).map((e, i) => ({
       id: safeText(e.id, 80) || `exp-${i + 1}`, role: safeText(e.role, 160),
@@ -201,6 +201,7 @@ export const ACCENTS = [
 
 export const TEMPLATES: {
   id: TemplateId;
+  category: "international" | "bd-asia";
   name: string;
   blurb: string;
   bestFor: string[];
@@ -208,6 +209,7 @@ export const TEMPLATES: {
 }[] = [
   {
     id: "professional",
+    category: "international",
     name: "Professional",
     blurb: "Classic, centered header. Safe for any industry and ATS-friendly.",
     bestFor: ["Corporate roles", "Finance & administration", "First CVs"],
@@ -216,6 +218,7 @@ export const TEMPLATES: {
   },
   {
     id: "modern",
+    category: "international",
     name: "Modern",
     blurb: "Coloured sidebar layout. Bold, contemporary, great for tech & marketing.",
     bestFor: ["Tech & startups", "Marketing", "Designers"],
@@ -224,6 +227,7 @@ export const TEMPLATES: {
   },
   {
     id: "minimal",
+    category: "international",
     name: "Minimal",
     blurb: "Lots of whitespace, clean typography. Understated and elegant.",
     bestFor: ["Experienced professionals", "Academia", "Consultants"],
@@ -232,6 +236,7 @@ export const TEMPLATES: {
   },
   {
     id: "executive",
+    category: "international",
     name: "Executive",
     blurb: "Serif elegance with fine rules and generous spacing. Boardroom-ready.",
     bestFor: ["Managers & senior roles", "Finance & law", "Senior leadership"],
@@ -240,6 +245,7 @@ export const TEMPLATES: {
   },
   {
     id: "creative",
+    category: "international",
     name: "Creative",
     blurb: "Bold coloured header band. Great for design, marketing and portfolios.",
     bestFor: ["Design & portfolios", "Marketing & social media", "Media & content"],
@@ -248,6 +254,7 @@ export const TEMPLATES: {
   },
   {
     id: "compact",
+    category: "international",
     name: "Compact",
     blurb: "Dense single-column layout that fits more on one page. Fully ATS-safe text.",
     bestFor: ["ATS applications", "Long work histories", "One‑page constraints"],
@@ -256,13 +263,52 @@ export const TEMPLATES: {
   },
   {
     id: "bd-govt",
+    category: "bd-asia",
     name: "BD Govt / Bank",
     blurb: "Bangladesh government and bank CV format with personal details, education table, declaration and signature.",
     bestFor: ["Bangladesh government jobs", "Bank applications", "NGO / formal CVs"],
     seoDescription:
       "A free Bangladesh government CV format template with personal details, education table, declaration and references. Download a clean A4 PDF in English or Bangla.",
   },
+  {
+    id: "bd-classic",
+    category: "bd-asia",
+    name: "BD Classic",
+    blurb: "Traditional Bangladeshi biodata style with serif headings, photo top-right, personal details and education tables, declaration and signature.",
+    bestFor: ["Bangladesh government jobs", "Bank applications", "Formal biodata CVs"],
+    seoDescription:
+      "A free traditional Bangladesh biodata CV template with serif headings, personal details and education tables, declaration and signature. Download a clean A4 PDF in English or Bangla.",
+  },
+  {
+    id: "bd-modern",
+    category: "bd-asia",
+    name: "BD Modern",
+    blurb: "Bangladeshi CV format with an accent photo header band, sidebar personal details and a clean education table.",
+    bestFor: ["Bank and corporate jobs in Bangladesh", "Modern BD applications", "NGO / formal CVs"],
+    seoDescription:
+      "A free modern Bangladesh CV template with photo header band, sidebar details and education table. Download a clean A4 PDF in English or Bangla.",
+  },
+  {
+    id: "asia-biodata",
+    category: "bd-asia",
+    name: "Asia Biodata",
+    blurb: "Table-heavy biodata format used across Bangladesh, India and Pakistan for government and private applications.",
+    bestFor: ["South Asian government applications", "Biodata requests", "Formal table formats"],
+    seoDescription:
+      "A free Asia biodata CV template with table-heavy personal details and education sections for Bangladesh, India and Pakistan applications. Download an A4 PDF in English or Bangla.",
+  },
 ];
+
+export type TemplateCategory = "international" | "bd-asia";
+
+export function templateCategory(id: TemplateId): TemplateCategory {
+  return id === "bd-govt" || id === "bd-classic" || id === "bd-modern" || id === "asia-biodata" ? "bd-asia" : "international";
+}
+
+/** Bangladeshi/Asian formats share the BD fields, education table and declaration. */
+export function isBDTemplate(id: TemplateId): boolean {
+  return templateCategory(id) === "bd-asia";
+}
 
 export function uid(): string {
   return Math.random().toString(36).slice(2, 9);
@@ -375,6 +421,263 @@ export const sampleCV: CVData = {
   declaration: "",
   references: [],
   bd: { fatherName: "", motherName: "", dateOfBirth: "", nationality: "", religion: "", maritalStatus: "", presentAddress: "", permanentAddress: "", nid: "", bloodGroup: "" },
+};
+
+/** Bangladeshi sample person (BD Govt format) — used when the UI is Bangla or a BD template is selected. */
+export const sampleBDEN: CVData = {
+  "fullName": "Md. Rahim Uddin",
+  "title": "Assistant Officer (General)",
+  "email": "rahim.uddin@email.com",
+  "phone": "+880 1712-345678",
+  "location": "Dhaka, Bangladesh",
+  "website": "",
+  "summary": "To build a career in a reputed government/bank organization where I can apply my finance knowledge, integrity, and dedication to public service.",
+  "skills": [
+    "MS Office",
+    "Banking Operations",
+    "Customer Service",
+    "Report Writing",
+    "Cash Handling",
+    "Computer Literacy"
+  ],
+  "languages": [
+    "Bengali (Native)",
+    "English (Fluent)"
+  ],
+  "experience": [
+    {
+      "id": "e1",
+      "role": "Junior Officer",
+      "company": "Sonali Bank PLC",
+      "start": "2021",
+      "end": "",
+      "current": true,
+      "description": "Handled 2000+ customer transactions and account opening\nPrepared daily branch reports with 98% accuracy"
+    }
+  ],
+  "education": [
+    {
+      "id": "ed1",
+      "exam": "MBA",
+      "board": "University of Dhaka",
+      "group": "Finance",
+      "year": "2020",
+      "result": "CGPA 3.65/4.00",
+      "school": "University of Dhaka",
+      "degree": "MBA",
+      "field": "Finance",
+      "start": "2018",
+      "end": "2020",
+      "description": "CGPA 3.65/4.00"
+    },
+    {
+      "id": "ed2",
+      "exam": "BBA",
+      "board": "University of Dhaka",
+      "group": "Finance",
+      "year": "2018",
+      "result": "CGPA 3.50/4.00",
+      "school": "University of Dhaka",
+      "degree": "BBA",
+      "field": "Finance",
+      "start": "2014",
+      "end": "2018",
+      "description": "CGPA 3.50/4.00"
+    },
+    {
+      "id": "ed3",
+      "exam": "HSC",
+      "board": "Dhaka Board",
+      "group": "Business Studies",
+      "year": "2014",
+      "result": "GPA 5.00/5.00",
+      "school": "Dhaka College",
+      "degree": "HSC",
+      "field": "Business Studies",
+      "start": "2012",
+      "end": "2014",
+      "description": "GPA 5.00/5.00"
+    },
+    {
+      "id": "ed4",
+      "exam": "SSC",
+      "board": "Dhaka Board",
+      "group": "Business Studies",
+      "year": "2012",
+      "result": "GPA 5.00/5.00",
+      "school": "Motijheel Govt. Boys' High School",
+      "degree": "SSC",
+      "field": "Business Studies",
+      "start": "2010",
+      "end": "2012",
+      "description": "GPA 5.00/5.00"
+    }
+  ],
+  "projects": [],
+  "template": "bd-govt",
+  "accent": "#1e3a5f",
+  "photo": "",
+  "language": "en",
+  "careerObjective": "To build a career in a reputed government/bank organization where I can apply my finance knowledge, integrity, and dedication to public service.",
+  "declaration": "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.",
+  "references": [
+    {
+      "id": "r1",
+      "name": "Dr. Kamal Hossain",
+      "designation": "Professor",
+      "organization": "University of Dhaka",
+      "phone": "+880 1811-000000",
+      "email": "kamal@example.com"
+    },
+    {
+      "id": "r2",
+      "name": "Mr. Anisur Rahman",
+      "designation": "Branch Manager",
+      "organization": "Sonali Bank PLC",
+      "phone": "+880 1911-000000",
+      "email": "anisur@example.com"
+    }
+  ],
+  "bd": {
+    "fatherName": "Md. Abdul Karim",
+    "motherName": "Mrs. Ayesha Begum",
+    "dateOfBirth": "01 Jan 1997",
+    "nationality": "Bangladeshi",
+    "religion": "Islam",
+    "maritalStatus": "Unmarried",
+    "presentAddress": "House 12, Road 5, Mirpur, Dhaka-1216",
+    "permanentAddress": "Vill: Shibpur, P.O: Shibpur, Dist: Narsingdi",
+    "nid": "",
+    "bloodGroup": "B+"
+  }
+};
+
+export const sampleBDBN: CVData = {
+  "fullName": "মোঃ রহিম উদ্দিন",
+  "title": "সহকারী কর্মকর্তা (সাধারণ)",
+  "email": "rahim.uddin@email.com",
+  "phone": "+880 1712-345678",
+  "location": "ঢাকা, বাংলাদেশ",
+  "website": "",
+  "summary": "একটি সুনামধন্য সরকারি/ব্যাংক প্রতিষ্ঠানে আর্থিক জ্ঞান, সততা ও নিষ্ঠার সাথে জনসেবায় নিয়োজিত হয়ে ক্যারিয়ার গড়তে চাই।",
+  "skills": [
+    "এমএস অফিস",
+    "ব্যাংকিং কার্যক্রম",
+    "গ্রাহক সেবা",
+    "প্রতিবেদন লেখা",
+    "ক্যাশ হ্যান্ডলিং",
+    "কম্পিউটার দক্ষতা"
+  ],
+  "languages": [
+    "বাংলা (মাতৃভাষা)",
+    "ইংরেজি (সাবলীল)"
+  ],
+  "experience": [
+    {
+      "id": "e1",
+      "role": "জুনিয়র কর্মকর্তা",
+      "company": "সোনালী ব্যাংক পিএলসি",
+      "start": "২০২১",
+      "end": "",
+      "current": true,
+      "description": "২০০০+ গ্রাহকের লেনদেন ও হিসাব খোলা পরিচালনা করেছি\n৯৮% নির্ভুলতায় দৈনিক শাখা প্রতিবেদন প্রস্তুত করেছি"
+    }
+  ],
+  "education": [
+    {
+      "id": "ed1",
+      "exam": "এমবিএ",
+      "board": "ঢাকা বিশ্ববিদ্যালয়",
+      "group": "ফিন্যান্স",
+      "year": "২০২০",
+      "result": "সিজিপিএ ৩.৬৫/৪.০০",
+      "school": "ঢাকা বিশ্ববিদ্যালয়",
+      "degree": "এমবিএ",
+      "field": "ফিন্যান্স",
+      "start": "২০১৮",
+      "end": "২০২০",
+      "description": "সিজিপিএ ৩.৬৫/৪.০০"
+    },
+    {
+      "id": "ed2",
+      "exam": "বিবিএ",
+      "board": "ঢাকা বিশ্ববিদ্যালয়",
+      "group": "ফিন্যান্স",
+      "year": "২০১৮",
+      "result": "সিজিপিএ ৩.৫০/৪.০০",
+      "school": "ঢাকা বিশ্ববিদ্যালয়",
+      "degree": "বিবিএ",
+      "field": "ফিন্যান্স",
+      "start": "২০১৪",
+      "end": "২০১৮",
+      "description": "সিজিপিএ ৩.৫০/৪.০০"
+    },
+    {
+      "id": "ed3",
+      "exam": "এইচএসসি",
+      "board": "ঢাকা বোর্ড",
+      "group": "ব্যবসায় শিক্ষা",
+      "year": "২০১৪",
+      "result": "জিপিএ ৫.০০/৫.০০",
+      "school": "ঢাকা কলেজ",
+      "degree": "এইচএসসি",
+      "field": "ব্যবসায় শিক্ষা",
+      "start": "২০১২",
+      "end": "২০১৪",
+      "description": "জিপিএ ৫.০০/৫.০০"
+    },
+    {
+      "id": "ed4",
+      "exam": "এসএসসি",
+      "board": "ঢাকা বোর্ড",
+      "group": "ব্যবসায় শিক্ষা",
+      "year": "২০১২",
+      "result": "জিপিএ ৫.০০/৫.০০",
+      "school": "মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়",
+      "degree": "এসএসসি",
+      "field": "ব্যবসায় শিক্ষা",
+      "start": "২০১০",
+      "end": "২০১২",
+      "description": "জিপিএ ৫.০০/৫.০০"
+    }
+  ],
+  "projects": [],
+  "template": "bd-govt",
+  "accent": "#1e3a5f",
+  "photo": "",
+  "language": "bn",
+  "careerObjective": "একটি সুনামধন্য সরকারি/ব্যাংক প্রতিষ্ঠানে আর্থিক জ্ঞান, সততা ও নিষ্ঠার সাথে জনসেবায় নিয়োজিত হয়ে ক্যারিয়ার গড়তে চাই।",
+  "declaration": "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।",
+  "references": [
+    {
+      "id": "r1",
+      "name": "ড. কামাল হোসেন",
+      "designation": "অধ্যাপক",
+      "organization": "ঢাকা বিশ্ববিদ্যালয়",
+      "phone": "+৮৮০ ১৮১১-০০০০০০",
+      "email": "kamal@example.com"
+    },
+    {
+      "id": "r2",
+      "name": "জনাব আনিসুর রহমান",
+      "designation": "শাখা ব্যবস্থাপক",
+      "organization": "সোনালী ব্যাংক পিএলসি",
+      "phone": "+৮৮০ ১৯১১-০০০০০০",
+      "email": "anisur@example.com"
+    }
+  ],
+  "bd": {
+    "fatherName": "মোঃ আব্দুল করিম",
+    "motherName": "মোসাঃ আয়েশা বেগম",
+    "dateOfBirth": "০১ জানুয়ারি ১৯৯৭",
+    "nationality": "বাংলাদেশী",
+    "religion": "ইসলাম",
+    "maritalStatus": "অবিবাহিত",
+    "presentAddress": "বাড়ি ১২, রোড ৫, মিরপুর, ঢাকা-১২১৬",
+    "permanentAddress": "গ্রাম: শিবপুর, ডাকঘর: শিবপুর, জেলা: নরসিংদী",
+    "nid": "",
+    "bloodGroup": "বি+"
+  }
 };
 
 /**

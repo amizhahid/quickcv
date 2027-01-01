@@ -61,6 +61,12 @@ export default function GovtCvFormatBangladeshPage() {
             View template
           </Link>
         </div>
+        <p className="mt-4 text-sm text-slate-600">
+          More Bangladeshi / Asian formats:{" "}
+          <Link href="/templates/bd-classic" className="font-semibold text-indigo-600 hover:text-indigo-500">BD Classic</Link> ·{" "}
+          <Link href="/templates/bd-modern" className="font-semibold text-indigo-600 hover:text-indigo-500">BD Modern</Link> ·{" "}
+          <Link href="/templates/asia-biodata" className="font-semibold text-indigo-600 hover:text-indigo-500">Asia Biodata</Link>
+        </p>
 
         <section className="mt-12">
           <h2 className="text-2xl font-bold">What to include</h2>

@@ -92,7 +92,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                 <p className={`text-[11px] ${light ? "text-white/70" : "text-slate-500"}`}>{dateRange(e.start, e.end, false, labels.present)}</p>
               </div>
               <p className={`text-[12px] ${light ? "text-white/85" : "text-slate-600"}`}>
-                {[e.degree, e.field].filter(Boolean).join(", ")}
+                {[e.degree, e.field, e.result].filter(Boolean).join(", ")}
               </p>
               <Bullets text={e.description} light={light} />
             </div>
@@ -118,6 +118,27 @@ export default function CVPreview({ data, printArea = false, language }: { data:
         </div>
       </section>
     );
+
+  const referencesBlock = (light?: boolean) => {
+    const refs = (data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email);
+    if (!refs.length) return null;
+    return (
+      <section>
+        <SectionTitle accent={accent} light={light}>{labels.references}</SectionTitle>
+        <div className="mt-2 grid gap-4 sm:grid-cols-2">
+          {refs.map((r) => (
+            <div key={r.id} className={`text-[11px] leading-relaxed ${light ? "text-white/85" : "text-slate-700"}`}>
+              {r.name && <p className={`font-bold ${light ? "text-white" : "text-slate-900"}`}>{r.name}</p>}
+              {r.designation && <p>{r.designation}</p>}
+              {r.organization && <p className="break-words">{r.organization}</p>}
+              {r.phone && <p className="break-words">{r.phone}</p>}
+              {r.email && <p className="break-all">{r.email}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  };
 
   const skillsBlock = (light?: boolean) =>
     data.skills.length > 0 && (
@@ -189,6 +210,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           {experienceBlock()}
           {educationBlock()}
           {projectsBlock()}
+          {referencesBlock()}
         </div>
       </div>
     );
@@ -211,6 +233,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           {experienceBlock()}
           {educationBlock()}
           {projectsBlock()}
+          {referencesBlock()}
           <div className="grid grid-cols-2 gap-6">
             {skillsBlock()}
             {languagesBlock()}
@@ -238,6 +261,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           {experienceBlock()}
           {educationBlock()}
           {projectsBlock()}
+          {referencesBlock()}
           <div className="grid grid-cols-2 gap-6">
             {skillsBlock()}
             {languagesBlock()}
@@ -264,6 +288,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           {experienceBlock()}
           {educationBlock()}
           {projectsBlock()}
+          {referencesBlock()}
           <div className="grid grid-cols-2 gap-6">
             {skillsBlock()}
             {languagesBlock()}
@@ -290,6 +315,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           {experienceBlock()}
           {educationBlock()}
           {projectsBlock()}
+          {referencesBlock()}
           {data.skills.length > 0 && (
             <p className="text-[12px] leading-relaxed text-slate-700">
               <strong className="font-bold text-slate-900">{labels.skills}:</strong> {data.skills.join(" · ")}
@@ -300,6 +326,379 @@ export default function CVPreview({ data, printArea = false, language }: { data:
               <strong className="font-bold text-slate-900">{labels.languages}:</strong> {data.languages.join(" · ")}
             </p>
           )}
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- BD CLASSIC (serif biodata) ---------- */
+  if (data.template === "bd-classic") {
+    const bd = data.bd || { fatherName:"",motherName:"",dateOfBirth:"",nationality:"",religion:"",maritalStatus:"",presentAddress:"",permanentAddress:"",nid:"",bloodGroup:"" };
+    const personalRows: [string, string][] = ([
+      [labels.fatherName, bd.fatherName],
+      [labels.motherName, bd.motherName],
+      [labels.dateOfBirth, bd.dateOfBirth],
+      [labels.nationality, bd.nationality],
+      [labels.religion, bd.religion],
+      [labels.maritalStatus, bd.maritalStatus],
+      [labels.presentAddress, bd.presentAddress],
+      [labels.permanentAddress, bd.permanentAddress],
+      [labels.nid, bd.nid],
+      [labels.bloodGroup, bd.bloodGroup],
+    ] as [string, string][]).filter(([,v]) => Boolean(v && v.trim()));
+    const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
+    const objective = (data.summary || data.careerObjective || "").trim();
+    const isBn = (language ?? data.language) === "bn";
+    const decl = (data.declaration || (isBn ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")).trim();
+    const th = "border border-slate-300 bg-slate-50 px-2 py-1.5 text-[10.5px] font-bold text-slate-800";
+    const td = "border border-slate-300 px-2 py-1.5 text-[10.5px] text-slate-700 align-top";
+    const serifCls = isBn ? "qc-bengali-serif" : "font-serif";
+    return (
+      <div id={printId} className={`min-h-[297mm] bg-white qc-cv-paper p-9 text-left shadow-xl [print-color-adjust:exact] ${serifCls}`} style={{ width: "210mm" }}>
+        <header className="relative border-b-[3px] pb-4 text-center" style={{ borderColor: accent }}>
+          <p className="text-[26px] font-bold leading-tight text-slate-900">{name}</p>
+          {data.title && <p className={`mt-1 text-[12px] font-semibold ${trackCls(data.title, "tracking-widest")}`} style={{ color: accent }}>{data.title}</p>}
+          {contact && <p className="mt-2 text-[11px] text-slate-600">{contact}</p>}
+          <div className="absolute right-0 top-0">
+            <Photo src={photo} className="h-24 w-20 border border-slate-300" />
+          </div>
+        </header>
+        <div className="mt-5 space-y-5">
+          {objective && (
+            <section>
+              <SectionTitle accent={accent}>{labels.careerObjective}</SectionTitle>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-700">{objective}</p>
+            </section>
+          )}
+          {personalRows.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.personalDetails}</SectionTitle>
+              <table className="mt-2 w-full border-collapse">
+                <tbody>
+                  {personalRows.map(([k,v]) => (
+                    <tr key={k}>
+                      <td className={`${td} w-[34%] font-semibold text-slate-800`}>{k}</td>
+                      <td className={td}>{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+          {eduRows.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.education}</SectionTitle>
+              <table className="mt-2 w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th className={th}>{labels.exam}</th>
+                    <th className={th}>{labels.board}</th>
+                    <th className={th}>{labels.group}</th>
+                    <th className={th}>{labels.year}</th>
+                    <th className={th}>{labels.result}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {eduRows.map((e) => (
+                    <tr key={e.id}>
+                      <td className={td}>{e.exam || e.degree || ""}</td>
+                      <td className={td}>{e.board || e.school || ""}</td>
+                      <td className={td}>{e.group || e.field || ""}</td>
+                      <td className={td}>{e.year || e.end || e.start || ""}</td>
+                      <td className={td}>{e.result || ""}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+          {experienceBlock()}
+          {projectsBlock()}
+          {data.skills.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.skills}</SectionTitle>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.skills.join(" • ")}</p>
+            </section>
+          )}
+          {data.languages.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.languages}</SectionTitle>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.languages.join(" • ")}</p>
+            </section>
+          )}
+          {referencesBlock()}
+          <section>
+            <SectionTitle accent={accent}>{labels.declaration}</SectionTitle>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-slate-700">{decl}</p>
+            <div className="mt-10 flex items-end justify-between gap-6">
+              <div>
+                <p className="text-[10.5px] text-slate-500">{labels.signature}</p>
+                <div className="mt-8 h-px w-40 bg-slate-400" />
+                <p className="mt-1 text-[11px] font-semibold text-slate-800">{name}</p>
+              </div>
+              <p className="text-[10.5px] text-slate-600">{isBn ? "তারিখ: ____/____/________" : "Date: ____/____/________"}</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- BD MODERN (accent band + sidebar) ---------- */
+  if (data.template === "bd-modern") {
+    const bd = data.bd || { fatherName:"",motherName:"",dateOfBirth:"",nationality:"",religion:"",maritalStatus:"",presentAddress:"",permanentAddress:"",nid:"",bloodGroup:"" };
+    const personalRows: [string, string][] = ([
+      [labels.fatherName, bd.fatherName],
+      [labels.motherName, bd.motherName],
+      [labels.dateOfBirth, bd.dateOfBirth],
+      [labels.nationality, bd.nationality],
+      [labels.religion, bd.religion],
+      [labels.maritalStatus, bd.maritalStatus],
+      [labels.presentAddress, bd.presentAddress],
+      [labels.permanentAddress, bd.permanentAddress],
+      [labels.nid, bd.nid],
+      [labels.bloodGroup, bd.bloodGroup],
+    ] as [string, string][]).filter(([,v]) => Boolean(v && v.trim()));
+    const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
+    const objective = (data.summary || data.careerObjective || "").trim();
+    const isBn = (language ?? data.language) === "bn";
+    const decl = (data.declaration || (isBn ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")).trim();
+    const th = "border border-slate-300 bg-slate-50 px-2 py-1.5 text-[10.5px] font-bold text-slate-800";
+    const td = "border border-slate-300 px-2 py-1.5 text-[10.5px] text-slate-700 align-top";
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+        <header className="flex items-center gap-5 p-7 text-white" style={{ backgroundColor: accent }}>
+          <Photo src={photo} className="h-24 w-24 rounded-full border-4 border-white/60" />
+          <div className="min-w-0">
+            <p className="text-[25px] font-bold leading-tight">{name}</p>
+            {data.title && <p className={`mt-1 text-[12px] font-semibold text-white/85 ${trackCls(data.title, "tracking-wider")}`}>{data.title}</p>}
+            {contact && <p className="mt-2 text-[11px] leading-relaxed text-white/85">{contact}</p>}
+          </div>
+        </header>
+        <div className="grid grid-cols-[1fr_215px] gap-6 p-7">
+          <div className="min-w-0 space-y-5">
+            {objective && (
+              <section>
+                <SectionTitle accent={accent}>{labels.careerObjective}</SectionTitle>
+                <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{objective}</p>
+              </section>
+            )}
+            {eduRows.length > 0 && (
+              <section>
+                <SectionTitle accent={accent}>{labels.education}</SectionTitle>
+                <table className="mt-2 w-full border-collapse">
+                  <thead>
+                    <tr>
+                      <th className={th}>{labels.exam}</th>
+                      <th className={th}>{labels.board}</th>
+                      <th className={th}>{labels.group}</th>
+                      <th className={th}>{labels.year}</th>
+                      <th className={th}>{labels.result}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {eduRows.map((e) => (
+                      <tr key={e.id}>
+                        <td className={td}>{e.exam || e.degree || ""}</td>
+                        <td className={td}>{e.board || e.school || ""}</td>
+                        <td className={td}>{e.group || e.field || ""}</td>
+                        <td className={td}>{e.year || e.end || e.start || ""}</td>
+                        <td className={td}>{e.result || ""}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+            )}
+            {experienceBlock()}
+            {projectsBlock()}
+          </div>
+          <aside className="min-w-0 space-y-5">
+            {personalRows.length > 0 && (
+              <section>
+                <SectionTitle accent={accent}>{labels.personalDetails}</SectionTitle>
+                <dl className="mt-2 space-y-2">
+                  {personalRows.map(([k,v]) => (
+                    <div key={k} className="border-b border-slate-200 pb-1.5">
+                      <dt className="text-[9.5px] font-bold uppercase tracking-wide text-slate-500">{k}</dt>
+                      <dd className="mt-0.5 text-[11px] leading-snug text-slate-700">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+            {skillsBlock()}
+            {languagesBlock()}
+            {(data.references || []).some((r) => r.name || r.designation || r.organization || r.phone || r.email) && (
+              <section>
+                <SectionTitle accent={accent}>{labels.references}</SectionTitle>
+                <div className="mt-2 space-y-3">
+                  {(data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email).map((r) => (
+                    <div key={r.id} className="text-[11px] leading-relaxed text-slate-700">
+                      {r.name && <p className="font-bold text-slate-900">{r.name}</p>}
+                      {r.designation && <p>{r.designation}</p>}
+                      {r.organization && <p className="break-words">{r.organization}</p>}
+                      {r.phone && <p className="break-words">{r.phone}</p>}
+                      {r.email && <p className="break-all">{r.email}</p>}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </aside>
+        </div>
+        <section className="px-7 pb-7">
+          <SectionTitle accent={accent}>{labels.declaration}</SectionTitle>
+          <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{decl}</p>
+          <div className="mt-10 flex items-end justify-between gap-6">
+            <div>
+              <p className="text-[10.5px] text-slate-500">{labels.signature}</p>
+              <div className="mt-8 h-px w-40 bg-slate-400" />
+              <p className="mt-1 text-[11px] font-semibold text-slate-800">{name}</p>
+            </div>
+            <p className="text-[10.5px] text-slate-600">{isBn ? "তারিখ: ____/____/________" : "Date: ____/____/________"}</p>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  /* ---------- ASIA BIODATA (table-heavy) ---------- */
+  if (data.template === "asia-biodata") {
+    const bd = data.bd || { fatherName:"",motherName:"",dateOfBirth:"",nationality:"",religion:"",maritalStatus:"",presentAddress:"",permanentAddress:"",nid:"",bloodGroup:"" };
+    const isBn = (language ?? data.language) === "bn";
+    const personalRows: [string, string][] = ([
+      [labels.name, name],
+      [labels.fatherName, bd.fatherName],
+      [labels.motherName, bd.motherName],
+      [labels.dateOfBirth, bd.dateOfBirth],
+      [labels.nationality, bd.nationality],
+      [labels.religion, bd.religion],
+      [labels.maritalStatus, bd.maritalStatus],
+      [labels.presentAddress, bd.presentAddress],
+      [labels.permanentAddress, bd.permanentAddress],
+      [labels.nid, bd.nid],
+      [labels.bloodGroup, bd.bloodGroup],
+      [isBn ? "ইমেইল" : "Email", data.email],
+      [isBn ? "ফোন" : "Phone", data.phone],
+      [isBn ? "ঠিকানা" : "Location", data.location],
+      [isBn ? "ওয়েবসাইট" : "Website", data.website],
+    ] as [string, string][]).filter(([,v]) => Boolean(v && v.trim()));
+    const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
+    const objective = (data.summary || data.careerObjective || "").trim();
+    const decl = (data.declaration || (isBn ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")).trim();
+    const th = "border border-slate-300 bg-slate-50 px-2 py-1.5 text-[10.5px] font-bold text-slate-800";
+    const td = "border border-slate-300 px-2 py-1.5 text-[10.5px] text-slate-700 align-top";
+    const expItems = data.experience.filter((e) => e.role || e.company);
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+        <header className="flex items-start justify-between gap-4">
+          <div className="min-w-0 flex-1 border-2 px-4 py-3 text-center" style={{ borderColor: accent }}>
+            <p className="text-[24px] font-bold leading-tight text-slate-900">{name}</p>
+            {data.title && <p className={`mt-1 text-[12px] font-semibold ${trackCls(data.title, "tracking-wider")}`} style={{ color: accent }}>{data.title}</p>}
+          </div>
+          <Photo src={photo} className="h-24 w-24 shrink-0 rounded-none border border-slate-300" />
+        </header>
+        <div className="mt-5 space-y-5">
+          {objective && (
+            <section>
+              <SectionTitle accent={accent}>{labels.careerObjective}</SectionTitle>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{objective}</p>
+            </section>
+          )}
+          {personalRows.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.personalDetails}</SectionTitle>
+              <table className="mt-2 w-full border-collapse">
+                <tbody>
+                  {personalRows.map(([k,v]) => (
+                    <tr key={k}>
+                      <td className={`${td} w-[34%] font-semibold text-slate-800`}>{k}</td>
+                      <td className={td}>{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+          {eduRows.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.education}</SectionTitle>
+              <table className="mt-2 w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th className={th}>{labels.exam}</th>
+                    <th className={th}>{labels.board}</th>
+                    <th className={th}>{labels.group}</th>
+                    <th className={th}>{labels.year}</th>
+                    <th className={th}>{labels.result}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {eduRows.map((e) => (
+                    <tr key={e.id}>
+                      <td className={td}>{e.exam || e.degree || ""}</td>
+                      <td className={td}>{e.board || e.school || ""}</td>
+                      <td className={td}>{e.group || e.field || ""}</td>
+                      <td className={td}>{e.year || e.end || e.start || ""}</td>
+                      <td className={td}>{e.result || ""}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+          {expItems.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.experience}</SectionTitle>
+              <table className="mt-2 w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th className={th}>{isBn ? "পদ" : "Role"}</th>
+                    <th className={th}>{labels.organization}</th>
+                    <th className={th}>{isBn ? "মেয়াদ" : "Period"}</th>
+                    <th className={th}>{isBn ? "বিবরণ" : "Details"}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {expItems.map((e) => (
+                    <tr key={e.id}>
+                      <td className={td}>{e.role || ""}</td>
+                      <td className={td}>{e.company || ""}</td>
+                      <td className={td}>{dateRange(e.start, e.end, e.current, labels.present)}</td>
+                      <td className={td}>{e.description.split("\n").map((l) => l.trim()).filter(Boolean).join(" • ")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+          {projectsBlock()}
+          {data.skills.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.skills}</SectionTitle>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.skills.join(" • ")}</p>
+            </section>
+          )}
+          {data.languages.length > 0 && (
+            <section>
+              <SectionTitle accent={accent}>{labels.languages}</SectionTitle>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.languages.join(" • ")}</p>
+            </section>
+          )}
+          {referencesBlock()}
+          <section>
+            <SectionTitle accent={accent}>{labels.declaration}</SectionTitle>
+            <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{decl}</p>
+            <div className="mt-10 flex items-end justify-between gap-6">
+              <div>
+                <p className="text-[10.5px] text-slate-500">{labels.signature}</p>
+                <div className="mt-8 h-px w-40 bg-slate-400" />
+                <p className="mt-1 text-[11px] font-semibold text-slate-800">{name}</p>
+              </div>
+              <p className="text-[10.5px] text-slate-600">{isBn ? "তারিখ: ____/____/________" : "Date: ____/____/________"}</p>
+            </div>
+          </section>
         </div>
       </div>
     );
@@ -322,7 +721,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
     ] as [string, string][]).filter(([,v]) => Boolean(v && v.trim()));
     const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
     const refs = (data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email);
-    const objective = (data.careerObjective || data.summary || "").trim();
+    const objective = (data.summary || data.careerObjective || "").trim();
     const decl = (data.declaration || (language === "bn" ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")).trim();
     const th = "border border-slate-300 bg-slate-50 px-2 py-1.5 text-[10.5px] font-bold text-slate-800";
     const td = "border border-slate-300 px-2 py-1.5 text-[10.5px] text-slate-700 align-top";
@@ -430,9 +829,9 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                   <div key={r.id} className="text-[11px] leading-relaxed text-slate-700">
                     {r.name && <p className="font-bold text-slate-900">{r.name}</p>}
                     {r.designation && <p>{r.designation}</p>}
-                    {r.organization && <p>{r.organization}</p>}
-                    {r.phone && <p>{r.phone}</p>}
-                    {r.email && <p>{r.email}</p>}
+                    {r.organization && <p className="break-words">{r.organization}</p>}
+                    {r.phone && <p className="break-words">{r.phone}</p>}
+                    {r.email && <p className="break-all">{r.email}</p>}
                   </div>
                 ))}
               </div>
@@ -470,6 +869,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
         {experienceBlock()}
         {educationBlock()}
         {projectsBlock()}
+        {referencesBlock()}
         <div className="grid grid-cols-2 gap-6">
           {skillsBlock()}
           {languagesBlock()}
