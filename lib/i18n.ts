@@ -728,7 +728,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Start your CV",
     examplesLink: "CV examples by job",
     guidesLink: "CV guides",
-    stats: ["12 templates", "20 job examples", "Free A4 PDF", "No watermark"],
+    stats: ["12 templates", "50+ job examples", "Free A4 PDF", "No watermark"],
   },
   pt: {
     navHow: "Como funciona",
@@ -1186,6 +1186,134 @@ export const EXAMPLE_CARD_STRINGS = {
       "description": "Highlights budgets, deadlines and team sizes delivered in an executive project-leadership layout."
     }
   },
+    "data-entry": {
+      "title": "Data Entry Operator CV Example",
+      "description": "A data entry CV example showing speed, accuracy and software skills for office and freelance roles in Bangladesh and beyond."
+    },
+    "ngo-officer": {
+      "title": "NGO Field Officer CV Example",
+      "description": "An NGO CV example for field and program roles, highlighting community work, reporting and donor-funded project experience."
+    },
+    "pharma-sales": {
+      "title": "Pharmaceutical Sales Rep CV Example",
+      "description": "A pharma sales CV example showing doctor coverage, sales growth and product knowledge for pharmaceutical companies."
+    },
+    "waiter": {
+      "title": "Waiter CV Example",
+      "description": "A waiter CV example for restaurants and hotels, highlighting customer service, order accuracy and busy-shift experience."
+    },
+    "call-center": {
+      "title": "Call Center Agent CV Example",
+      "description": "A call center CV example focused on call handling, customer satisfaction and issue resolution for BPO and telecom roles."
+    },
+    "hr-officer": {
+      "title": "HR Officer CV Example",
+      "description": "An HR CV example showing recruitment, payroll support and employee relations for corporate and factory HR roles."
+    },
+    "admin-officer": {
+      "title": "Admin Officer CV Example",
+      "description": "An admin officer CV example for office administration roles, showing coordination, records and vendor management skills."
+    },
+    "pharmacist": {
+      "title": "Pharmacist CV Example",
+      "description": "A pharmacist CV example for retail and hospital pharmacy roles, highlighting dispensing, counseling and inventory control."
+    },
+    "lab-technician": {
+      "title": "Lab Technician CV Example",
+      "description": "A lab technician CV example for diagnostic and industrial labs, showing sample handling, testing and safety compliance."
+    },
+    "digital-marketer": {
+      "title": "Digital Marketer CV Example",
+      "description": "A digital marketing CV example showing campaign results, SEO and paid ads skills for agencies and in-house roles."
+    },
+    "content-writer": {
+      "title": "Content Writer CV Example",
+      "description": "A content writer CV example showing published work, SEO writing and clear communication for media and marketing teams."
+    },
+    "mechanical-engineer": {
+      "title": "Mechanical Engineer CV Example",
+      "description": "A mechanical engineer CV example for factory and project roles, highlighting maintenance, design and safety achievements."
+    },
+    "garment-merchandiser": {
+      "title": "Garment Merchandiser CV Example",
+      "description": "A garment merchandiser CV example for RMG buying and production roles, showing order handling, T&A and buyer communication."
+    },
+    "quality-inspector": {
+      "title": "Quality Inspector CV Example",
+      "description": "A QC inspector CV example for factory and production roles, showing defect control, AQL and inspection reporting."
+    },
+    "store-keeper": {
+      "title": "Store Keeper CV Example",
+      "description": "A store keeper CV example for warehouse and factory store roles, showing inventory control, receiving and record keeping."
+    },
+    "delivery-rider": {
+      "title": "Delivery Rider CV Example",
+      "description": "A delivery rider CV example for courier and food delivery roles, showing safe riding, on-time delivery and customer handling."
+    },
+    "tutor": {
+      "title": "Private Tutor CV Example",
+      "description": "A tutor CV example for home and coaching-center teaching, showing subjects, student results and teaching style."
+    },
+    "madrasa-teacher": {
+      "title": "Madrasa Teacher CV Example",
+      "description": "A madrasa teacher CV example highlighting Islamic studies teaching, Hifz supervision and community leadership."
+    },
+    "agricultural-officer": {
+      "title": "Agricultural Officer CV Example",
+      "description": "An agriculture CV example for extension and field officer roles, showing farmer support, crop yield and training work."
+    },
+    "fisheries-officer": {
+      "title": "Fisheries Officer CV Example",
+      "description": "A fisheries CV example for aquaculture and extension roles, showing pond management, farmer training and production gains."
+    },
+    "midwife": {
+      "title": "Midwife CV Example",
+      "description": "A midwife CV example for hospital and community roles, highlighting maternal care, deliveries and patient counseling."
+    },
+    "physiotherapist": {
+      "title": "Physiotherapist CV Example",
+      "description": "A physiotherapist CV example for clinic and hospital roles, showing treatment plans, patient recovery and therapy skills."
+    },
+    "bank-cashier": {
+      "title": "Bank Cashier CV Example",
+      "description": "A bank cashier CV example for bank teller roles, showing cash handling, customer service and compliance accuracy."
+    },
+    "it-support": {
+      "title": "IT Support Officer CV Example",
+      "description": "An IT support CV example for helpdesk and desktop support roles, showing troubleshooting, ticket resolution and uptime."
+    },
+    "plumber": {
+      "title": "Plumber CV Example",
+      "description": "A plumber CV example for construction and maintenance roles, showing installation, repair and safety skills."
+    },
+    "social-worker": {
+      "title": "Social Worker CV Example",
+      "description": "A social worker CV example for NGO and community roles, showing case management, counseling and program delivery."
+    },
+    "hotel-housekeeping": {
+      "title": "Housekeeping Staff CV Example",
+      "description": "A housekeeping CV example for hotel and facility roles, showing room standards, speed and guest satisfaction."
+    },
+    "travel-agent": {
+      "title": "Travel Agent CV Example",
+      "description": "A travel agent CV example for ticketing and visa support roles, showing bookings, GDS tools and customer service."
+    },
+    "journalist": {
+      "title": "Journalist CV Example",
+      "description": "A journalist CV example for newsroom and digital media roles, showing beats, published stories and reporting skills."
+    },
+    "garments-worker": {
+      "title": "Garments Worker CV Example",
+      "description": "A garment worker CV example for sewing operator and factory floor roles, showing production targets and quality."
+    },
+    "librarian": {
+      "title": "Librarian CV Example",
+      "description": "A librarian CV example for school and university library roles, showing cataloging, digital resources and student support."
+    },
+    "welder": {
+      "title": "Welder CV Example",
+      "description": "A welder CV example for fabrication and construction roles, showing welding types, safety and project work."
+    },
   "pt": {
     "marketing": {
       "title": "Exemplo de CV de Marketing",
@@ -1268,6 +1396,134 @@ export const EXAMPLE_CARD_STRINGS = {
       "description": "Destaca orçamentos, prazos e dimensão das equipas num modelo executivo."
     }
   },
+    "data-entry": {
+      "title": "Exemplo de CV de Data Entry Operator",
+      "description": "Exemplo de CV para Data Entry Operator, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "ngo-officer": {
+      "title": "Exemplo de CV de NGO Field Officer",
+      "description": "Exemplo de CV para NGO Field Officer, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "pharma-sales": {
+      "title": "Exemplo de CV de Pharmaceutical Sales Representative",
+      "description": "Exemplo de CV para Pharmaceutical Sales Representative, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "waiter": {
+      "title": "Exemplo de CV de Waiter / Service Staff",
+      "description": "Exemplo de CV para Waiter / Service Staff, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "call-center": {
+      "title": "Exemplo de CV de Call Center Agent",
+      "description": "Exemplo de CV para Call Center Agent, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "hr-officer": {
+      "title": "Exemplo de CV de HR Officer",
+      "description": "Exemplo de CV para HR Officer, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "admin-officer": {
+      "title": "Exemplo de CV de Admin Officer",
+      "description": "Exemplo de CV para Admin Officer, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "pharmacist": {
+      "title": "Exemplo de CV de Pharmacist",
+      "description": "Exemplo de CV para Pharmacist, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "lab-technician": {
+      "title": "Exemplo de CV de Laboratory Technician",
+      "description": "Exemplo de CV para Laboratory Technician, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "digital-marketer": {
+      "title": "Exemplo de CV de Digital Marketer",
+      "description": "Exemplo de CV para Digital Marketer, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "content-writer": {
+      "title": "Exemplo de CV de Content Writer",
+      "description": "Exemplo de CV para Content Writer, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "mechanical-engineer": {
+      "title": "Exemplo de CV de Mechanical Engineer",
+      "description": "Exemplo de CV para Mechanical Engineer, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "garment-merchandiser": {
+      "title": "Exemplo de CV de Garment Merchandiser",
+      "description": "Exemplo de CV para Garment Merchandiser, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "quality-inspector": {
+      "title": "Exemplo de CV de Quality Inspector (QC)",
+      "description": "Exemplo de CV para Quality Inspector (QC), com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "store-keeper": {
+      "title": "Exemplo de CV de Store Keeper",
+      "description": "Exemplo de CV para Store Keeper, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "delivery-rider": {
+      "title": "Exemplo de CV de Delivery Rider",
+      "description": "Exemplo de CV para Delivery Rider, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "tutor": {
+      "title": "Exemplo de CV de Private Tutor / Teacher",
+      "description": "Exemplo de CV para Private Tutor / Teacher, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "madrasa-teacher": {
+      "title": "Exemplo de CV de Madrasa / Imam Teacher",
+      "description": "Exemplo de CV para Madrasa / Imam Teacher, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "agricultural-officer": {
+      "title": "Exemplo de CV de Agricultural Officer",
+      "description": "Exemplo de CV para Agricultural Officer, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "fisheries-officer": {
+      "title": "Exemplo de CV de Fisheries Officer",
+      "description": "Exemplo de CV para Fisheries Officer, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "midwife": {
+      "title": "Exemplo de CV de Midwife",
+      "description": "Exemplo de CV para Midwife, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "physiotherapist": {
+      "title": "Exemplo de CV de Physiotherapist",
+      "description": "Exemplo de CV para Physiotherapist, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "bank-cashier": {
+      "title": "Exemplo de CV de Bank Cashier / Teller",
+      "description": "Exemplo de CV para Bank Cashier / Teller, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "it-support": {
+      "title": "Exemplo de CV de IT Support Officer",
+      "description": "Exemplo de CV para IT Support Officer, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "plumber": {
+      "title": "Exemplo de CV de Plumber",
+      "description": "Exemplo de CV para Plumber, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "social-worker": {
+      "title": "Exemplo de CV de Social Worker",
+      "description": "Exemplo de CV para Social Worker, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "hotel-housekeeping": {
+      "title": "Exemplo de CV de Hotel Housekeeping Staff",
+      "description": "Exemplo de CV para Hotel Housekeeping Staff, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "travel-agent": {
+      "title": "Exemplo de CV de Travel Agent / Ticketing Officer",
+      "description": "Exemplo de CV para Travel Agent / Ticketing Officer, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "journalist": {
+      "title": "Exemplo de CV de Journalist / Reporter",
+      "description": "Exemplo de CV para Journalist / Reporter, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "garments-worker": {
+      "title": "Exemplo de CV de Garment Machine Operator",
+      "description": "Exemplo de CV para Garment Machine Operator, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "librarian": {
+      "title": "Exemplo de CV de Librarian",
+      "description": "Exemplo de CV para Librarian, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "welder": {
+      "title": "Exemplo de CV de Welder",
+      "description": "Exemplo de CV para Welder, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
   "es": {
     "marketing": {
       "title": "Ejemplo de CV de Marketing",
@@ -1350,6 +1606,134 @@ export const EXAMPLE_CARD_STRINGS = {
       "description": "Destaca presupuestos, plazos y tamaño de los equipos en un diseño ejecutivo."
     }
   },
+    "data-entry": {
+      "title": "Ejemplo de CV de Data Entry Operator",
+      "description": "Ejemplo de CV para Data Entry Operator, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "ngo-officer": {
+      "title": "Ejemplo de CV de NGO Field Officer",
+      "description": "Ejemplo de CV para NGO Field Officer, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "pharma-sales": {
+      "title": "Ejemplo de CV de Pharmaceutical Sales Representative",
+      "description": "Ejemplo de CV para Pharmaceutical Sales Representative, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "waiter": {
+      "title": "Ejemplo de CV de Waiter / Service Staff",
+      "description": "Ejemplo de CV para Waiter / Service Staff, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "call-center": {
+      "title": "Ejemplo de CV de Call Center Agent",
+      "description": "Ejemplo de CV para Call Center Agent, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "hr-officer": {
+      "title": "Ejemplo de CV de HR Officer",
+      "description": "Ejemplo de CV para HR Officer, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "admin-officer": {
+      "title": "Ejemplo de CV de Admin Officer",
+      "description": "Ejemplo de CV para Admin Officer, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "pharmacist": {
+      "title": "Ejemplo de CV de Pharmacist",
+      "description": "Ejemplo de CV para Pharmacist, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "lab-technician": {
+      "title": "Ejemplo de CV de Laboratory Technician",
+      "description": "Ejemplo de CV para Laboratory Technician, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "digital-marketer": {
+      "title": "Ejemplo de CV de Digital Marketer",
+      "description": "Ejemplo de CV para Digital Marketer, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "content-writer": {
+      "title": "Ejemplo de CV de Content Writer",
+      "description": "Ejemplo de CV para Content Writer, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "mechanical-engineer": {
+      "title": "Ejemplo de CV de Mechanical Engineer",
+      "description": "Ejemplo de CV para Mechanical Engineer, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "garment-merchandiser": {
+      "title": "Ejemplo de CV de Garment Merchandiser",
+      "description": "Ejemplo de CV para Garment Merchandiser, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "quality-inspector": {
+      "title": "Ejemplo de CV de Quality Inspector (QC)",
+      "description": "Ejemplo de CV para Quality Inspector (QC), con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "store-keeper": {
+      "title": "Ejemplo de CV de Store Keeper",
+      "description": "Ejemplo de CV para Store Keeper, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "delivery-rider": {
+      "title": "Ejemplo de CV de Delivery Rider",
+      "description": "Ejemplo de CV para Delivery Rider, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "tutor": {
+      "title": "Ejemplo de CV de Private Tutor / Teacher",
+      "description": "Ejemplo de CV para Private Tutor / Teacher, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "madrasa-teacher": {
+      "title": "Ejemplo de CV de Madrasa / Imam Teacher",
+      "description": "Ejemplo de CV para Madrasa / Imam Teacher, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "agricultural-officer": {
+      "title": "Ejemplo de CV de Agricultural Officer",
+      "description": "Ejemplo de CV para Agricultural Officer, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "fisheries-officer": {
+      "title": "Ejemplo de CV de Fisheries Officer",
+      "description": "Ejemplo de CV para Fisheries Officer, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "midwife": {
+      "title": "Ejemplo de CV de Midwife",
+      "description": "Ejemplo de CV para Midwife, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "physiotherapist": {
+      "title": "Ejemplo de CV de Physiotherapist",
+      "description": "Ejemplo de CV para Physiotherapist, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "bank-cashier": {
+      "title": "Ejemplo de CV de Bank Cashier / Teller",
+      "description": "Ejemplo de CV para Bank Cashier / Teller, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "it-support": {
+      "title": "Ejemplo de CV de IT Support Officer",
+      "description": "Ejemplo de CV para IT Support Officer, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "plumber": {
+      "title": "Ejemplo de CV de Plumber",
+      "description": "Ejemplo de CV para Plumber, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "social-worker": {
+      "title": "Ejemplo de CV de Social Worker",
+      "description": "Ejemplo de CV para Social Worker, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "hotel-housekeeping": {
+      "title": "Ejemplo de CV de Hotel Housekeeping Staff",
+      "description": "Ejemplo de CV para Hotel Housekeeping Staff, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "travel-agent": {
+      "title": "Ejemplo de CV de Travel Agent / Ticketing Officer",
+      "description": "Ejemplo de CV para Travel Agent / Ticketing Officer, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "journalist": {
+      "title": "Ejemplo de CV de Journalist / Reporter",
+      "description": "Ejemplo de CV para Journalist / Reporter, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "garments-worker": {
+      "title": "Ejemplo de CV de Garment Machine Operator",
+      "description": "Ejemplo de CV para Garment Machine Operator, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "librarian": {
+      "title": "Ejemplo de CV de Librarian",
+      "description": "Ejemplo de CV para Librarian, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
+    "welder": {
+      "title": "Ejemplo de CV de Welder",
+      "description": "Ejemplo de CV para Welder, con estructura clara y profesional. Adáptalo a tu perfil."
+    },
   "fr": {
     "marketing": {
       "title": "Exemple de CV Marketing",
@@ -1432,6 +1816,134 @@ export const EXAMPLE_CARD_STRINGS = {
       "description": "Met en avant budgets, délais et taille des équipes dans une présentation exécutive."
     }
   },
+    "data-entry": {
+      "title": "Exemple de CV de Data Entry Operator",
+      "description": "Exemple de CV pour Data Entry Operator, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "ngo-officer": {
+      "title": "Exemple de CV de NGO Field Officer",
+      "description": "Exemple de CV pour NGO Field Officer, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "pharma-sales": {
+      "title": "Exemple de CV de Pharmaceutical Sales Representative",
+      "description": "Exemple de CV pour Pharmaceutical Sales Representative, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "waiter": {
+      "title": "Exemple de CV de Waiter / Service Staff",
+      "description": "Exemple de CV pour Waiter / Service Staff, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "call-center": {
+      "title": "Exemple de CV de Call Center Agent",
+      "description": "Exemple de CV pour Call Center Agent, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "hr-officer": {
+      "title": "Exemple de CV de HR Officer",
+      "description": "Exemple de CV pour HR Officer, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "admin-officer": {
+      "title": "Exemple de CV de Admin Officer",
+      "description": "Exemple de CV pour Admin Officer, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "pharmacist": {
+      "title": "Exemple de CV de Pharmacist",
+      "description": "Exemple de CV pour Pharmacist, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "lab-technician": {
+      "title": "Exemple de CV de Laboratory Technician",
+      "description": "Exemple de CV pour Laboratory Technician, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "digital-marketer": {
+      "title": "Exemple de CV de Digital Marketer",
+      "description": "Exemple de CV pour Digital Marketer, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "content-writer": {
+      "title": "Exemple de CV de Content Writer",
+      "description": "Exemple de CV pour Content Writer, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "mechanical-engineer": {
+      "title": "Exemple de CV de Mechanical Engineer",
+      "description": "Exemple de CV pour Mechanical Engineer, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "garment-merchandiser": {
+      "title": "Exemple de CV de Garment Merchandiser",
+      "description": "Exemple de CV pour Garment Merchandiser, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "quality-inspector": {
+      "title": "Exemple de CV de Quality Inspector (QC)",
+      "description": "Exemple de CV pour Quality Inspector (QC), avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "store-keeper": {
+      "title": "Exemple de CV de Store Keeper",
+      "description": "Exemple de CV pour Store Keeper, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "delivery-rider": {
+      "title": "Exemple de CV de Delivery Rider",
+      "description": "Exemple de CV pour Delivery Rider, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "tutor": {
+      "title": "Exemple de CV de Private Tutor / Teacher",
+      "description": "Exemple de CV pour Private Tutor / Teacher, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "madrasa-teacher": {
+      "title": "Exemple de CV de Madrasa / Imam Teacher",
+      "description": "Exemple de CV pour Madrasa / Imam Teacher, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "agricultural-officer": {
+      "title": "Exemple de CV de Agricultural Officer",
+      "description": "Exemple de CV pour Agricultural Officer, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "fisheries-officer": {
+      "title": "Exemple de CV de Fisheries Officer",
+      "description": "Exemple de CV pour Fisheries Officer, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "midwife": {
+      "title": "Exemple de CV de Midwife",
+      "description": "Exemple de CV pour Midwife, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "physiotherapist": {
+      "title": "Exemple de CV de Physiotherapist",
+      "description": "Exemple de CV pour Physiotherapist, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "bank-cashier": {
+      "title": "Exemple de CV de Bank Cashier / Teller",
+      "description": "Exemple de CV pour Bank Cashier / Teller, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "it-support": {
+      "title": "Exemple de CV de IT Support Officer",
+      "description": "Exemple de CV pour IT Support Officer, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "plumber": {
+      "title": "Exemple de CV de Plumber",
+      "description": "Exemple de CV pour Plumber, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "social-worker": {
+      "title": "Exemple de CV de Social Worker",
+      "description": "Exemple de CV pour Social Worker, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "hotel-housekeeping": {
+      "title": "Exemple de CV de Hotel Housekeeping Staff",
+      "description": "Exemple de CV pour Hotel Housekeeping Staff, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "travel-agent": {
+      "title": "Exemple de CV de Travel Agent / Ticketing Officer",
+      "description": "Exemple de CV pour Travel Agent / Ticketing Officer, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "journalist": {
+      "title": "Exemple de CV de Journalist / Reporter",
+      "description": "Exemple de CV pour Journalist / Reporter, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "garments-worker": {
+      "title": "Exemple de CV de Garment Machine Operator",
+      "description": "Exemple de CV pour Garment Machine Operator, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "librarian": {
+      "title": "Exemple de CV de Librarian",
+      "description": "Exemple de CV pour Librarian, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
+    "welder": {
+      "title": "Exemple de CV de Welder",
+      "description": "Exemple de CV pour Welder, avec une structure claire et professionnelle. Adaptez-le à votre profil."
+    },
   "bn": {
     "marketing": {
       "title": "মার্কেটিং CV-এর উদাহরণ",
@@ -1512,6 +2024,134 @@ export const EXAMPLE_CARD_STRINGS = {
     "project-manager": {
       "title": "প্রজেক্ট ম্যানেজার CV-এর উদাহরণ",
       "description": "বাজেট, সময়সীমা ও দলের আকারসহ সম্পন্ন প্রকল্পের ফলাফল নির্বাহী বিন্যাসে তুলে ধরে।"
+    }    ,
+    "data-entry": {
+      "title": "ডাটা এন্ট্রি অপারেটর CV-এর উদাহরণ",
+      "description": "ডাটা এন্ট্রি অপারেটর পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "ngo-officer": {
+      "title": "এনজিও ফিল্ড অফিসার CV-এর উদাহরণ",
+      "description": "এনজিও ফিল্ড অফিসার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "pharma-sales": {
+      "title": "ফার্মাসিউটিক্যাল সেলস প্রতিনিধি CV-এর উদাহরণ",
+      "description": "ফার্মাসিউটিক্যাল সেলস প্রতিনিধি পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "waiter": {
+      "title": "ওয়েটার / সার্ভিস স্টাফ CV-এর উদাহরণ",
+      "description": "ওয়েটার / সার্ভিস স্টাফ পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "call-center": {
+      "title": "কল সেন্টার এজেন্ট CV-এর উদাহরণ",
+      "description": "কল সেন্টার এজেন্ট পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "hr-officer": {
+      "title": "এইচআর অফিসার CV-এর উদাহরণ",
+      "description": "এইচআর অফিসার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "admin-officer": {
+      "title": "অ্যাডমিন অফিসার CV-এর উদাহরণ",
+      "description": "অ্যাডমিন অফিসার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "pharmacist": {
+      "title": "ফার্মাসিস্ট CV-এর উদাহরণ",
+      "description": "ফার্মাসিস্ট পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "lab-technician": {
+      "title": "ল্যাব টেকনিশিয়ান CV-এর উদাহরণ",
+      "description": "ল্যাব টেকনিশিয়ান পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "digital-marketer": {
+      "title": "ডিজিটাল মার্কেটার CV-এর উদাহরণ",
+      "description": "ডিজিটাল মার্কেটার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "content-writer": {
+      "title": "কনটেন্ট রাইটার CV-এর উদাহরণ",
+      "description": "কনটেন্ট রাইটার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "mechanical-engineer": {
+      "title": "মেকানিক্যাল ইঞ্জিনিয়ার CV-এর উদাহরণ",
+      "description": "মেকানিক্যাল ইঞ্জিনিয়ার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "garment-merchandiser": {
+      "title": "গার্মেন্টস মার্চেন্ডাইজার CV-এর উদাহরণ",
+      "description": "গার্মেন্টস মার্চেন্ডাইজার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "quality-inspector": {
+      "title": "কোয়ালিটি ইন্সপেক্টর (QC) CV-এর উদাহরণ",
+      "description": "কোয়ালিটি ইন্সপেক্টর (QC) পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "store-keeper": {
+      "title": "স্টোর কিপার CV-এর উদাহরণ",
+      "description": "স্টোর কিপার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "delivery-rider": {
+      "title": "ডেলিভারি রাইডার CV-এর উদাহরণ",
+      "description": "ডেলিভারি রাইডার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "tutor": {
+      "title": "প্রাইভেট টিউটর CV-এর উদাহরণ",
+      "description": "প্রাইভেট টিউটর পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "madrasa-teacher": {
+      "title": "মাদ্রাসা শিক্ষক CV-এর উদাহরণ",
+      "description": "মাদ্রাসা শিক্ষক পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "agricultural-officer": {
+      "title": "কৃষি কর্মকর্তা CV-এর উদাহরণ",
+      "description": "কৃষি কর্মকর্তা পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "fisheries-officer": {
+      "title": "মৎস্য কর্মকর্তা CV-এর উদাহরণ",
+      "description": "মৎস্য কর্মকর্তা পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "midwife": {
+      "title": "মিডওয়াইফ CV-এর উদাহরণ",
+      "description": "মিডওয়াইফ পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "physiotherapist": {
+      "title": "ফিজিওথেরাপিস্ট CV-এর উদাহরণ",
+      "description": "ফিজিওথেরাপিস্ট পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "bank-cashier": {
+      "title": "ব্যাংক ক্যাশিয়ার / টেলার CV-এর উদাহরণ",
+      "description": "ব্যাংক ক্যাশিয়ার / টেলার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "it-support": {
+      "title": "আইটি সাপোর্ট অফিসার CV-এর উদাহরণ",
+      "description": "আইটি সাপোর্ট অফিসার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "plumber": {
+      "title": "প্লাম্বার CV-এর উদাহরণ",
+      "description": "প্লাম্বার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "social-worker": {
+      "title": "সোশ্যাল ওয়ার্কার CV-এর উদাহরণ",
+      "description": "সোশ্যাল ওয়ার্কার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "hotel-housekeeping": {
+      "title": "হোটেল হাউজকিপিং স্টাফ CV-এর উদাহরণ",
+      "description": "হোটেল হাউজকিপিং স্টাফ পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "travel-agent": {
+      "title": "ট্রাভেল এজেন্ট / টিকেটিং অফিসার CV-এর উদাহরণ",
+      "description": "ট্রাভেল এজেন্ট / টিকেটিং অফিসার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "journalist": {
+      "title": "সাংবাদিক / রিপোর্টার CV-এর উদাহরণ",
+      "description": "সাংবাদিক / রিপোর্টার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "garments-worker": {
+      "title": "গার্মেন্টস মেশিন অপারেটর CV-এর উদাহরণ",
+      "description": "গার্মেন্টস মেশিন অপারেটর পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "librarian": {
+      "title": "লাইব্রেরিয়ান CV-এর উদাহরণ",
+      "description": "লাইব্রেরিয়ান পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
+    }    ,
+    "welder": {
+      "title": "ওয়েল্ডার CV-এর উদাহরণ",
+      "description": "ওয়েল্ডার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
     }
   }
 } as const;
@@ -1757,11 +2397,11 @@ export const GUIDES_INDEX_STRINGS = {
 
 
 export const PRICING_STRINGS = {
-en:{eyebrow:"Pricing",title:"Free forever. Pro when you need superpowers.",intro:"Everything you need to build and send a professional CV is free — no credit card, no watermark, no limits. Pro will add AI help for people applying to many jobs.",free:"Free",forever:"forever",noCard:"No credit card. Start instantly as a guest.",freeItems:["Unlimited CVs (guest + cloud)","All 12 templates × 10 colours","Photo upload with drag-to-crop","Unlimited one-page PDF downloads — no watermark","Share links + QR codes","Cloud saving, dashboard & view counts","ATS Match checker in the Builder","20 job examples + CV guides"],start:"Start building free",pro:"Pro",soon:"COMING SOON",from:"From €6",month:"/month planned",founders:"Founding members lock launch pricing. Cancel anytime.",proItems:["AI summary & bullet-point writer","AI job tailoring (match any advert in minutes)","Unlimited ATS deep-checks vs job descriptions","Premium templates (exclusive layouts & fonts)","Custom short-link slug of your choice","Priority support"],waitLabel:"Join the waitlist for launch updates:",faq:"Pricing FAQ",questions:["Is QuickCV really free?","When does Pro launch?","Will my CVs stay safe if I don’t upgrade?","Why charge at all?"],answers:["Yes — building, downloading PDFs, sharing links and ATS checks are free with no watermark and no account required. Cloud saving needs a free account.","We’re building the AI features now (summary/bullet writing and job tailoring). Join the waitlist above and we’ll email you at launch — founding members get the launch price locked.","Always. Free CVs are never deleted for billing reasons, and your data stays yours — private by default unless you share a public link.","Hosting, PDF generation and AI APIs cost money. Pro funds those while keeping the core builder free forever."]},
+en:{eyebrow:"Pricing",title:"Free forever. Pro when you need superpowers.",intro:"Everything you need to build and send a professional CV is free — no credit card, no watermark, no limits. Pro will add AI help for people applying to many jobs.",free:"Free",forever:"forever",noCard:"No credit card. Start instantly as a guest.",freeItems:["Unlimited CVs (guest + cloud)","All 12 templates × 10 colours","Photo upload with drag-to-crop","Unlimited one-page PDF downloads — no watermark","Share links + QR codes","Cloud saving, dashboard & view counts","ATS Match checker in the Builder","50+ job examples + CV guides"],start:"Start building free",pro:"Pro",soon:"COMING SOON",from:"From €6",month:"/month planned",founders:"Founding members lock launch pricing. Cancel anytime.",proItems:["AI summary & bullet-point writer","AI job tailoring (match any advert in minutes)","Unlimited ATS deep-checks vs job descriptions","Premium templates (exclusive layouts & fonts)","Custom short-link slug of your choice","Priority support"],waitLabel:"Join the waitlist for launch updates:",faq:"Pricing FAQ",questions:["Is QuickCV really free?","When does Pro launch?","Will my CVs stay safe if I don’t upgrade?","Why charge at all?"],answers:["Yes — building, downloading PDFs, sharing links and ATS checks are free with no watermark and no account required. Cloud saving needs a free account.","We’re building the AI features now (summary/bullet writing and job tailoring). Join the waitlist above and we’ll email you at launch — founding members get the launch price locked.","Always. Free CVs are never deleted for billing reasons, and your data stays yours — private by default unless you share a public link.","Hosting, PDF generation and AI APIs cost money. Pro funds those while keeping the core builder free forever."]},
 pt:{eyebrow:"Preços",title:"Grátis para sempre. Pro quando precisar de mais.",intro:"Tudo o que precisa para criar e enviar um CV profissional é grátis — sem cartão, marca de água ou limites. O Pro acrescentará ajuda de IA para candidaturas a vários empregos.",free:"Grátis",forever:"para sempre",noCard:"Sem cartão. Comece já como convidado.",freeItems:["CVs ilimitados (convidado e nuvem)","12 modelos × 10 cores","Carregar e recortar foto","PDFs de uma página ilimitados, sem marca de água","Links de partilha e códigos QR","Nuvem, painel e contagem de visualizações","Verificador ATS no editor","20 exemplos de emprego e guias de CV"],start:"Criar CV grátis",pro:"Pro",soon:"EM BREVE",from:"Desde €6",month:"/mês previsto",founders:"Membros fundadores garantem o preço de lançamento. Cancele quando quiser.",proItems:["Resumo e tópicos com IA","Adaptação do CV a ofertas com IA","Verificações ATS ilimitadas e detalhadas","Modelos premium exclusivos","Slug personalizado para link curto","Suporte prioritário"],waitLabel:"Receba novidades do lançamento:",faq:"Perguntas sobre preços",questions:["O QuickCV é mesmo grátis?","Quando será lançado o Pro?","Os meus CVs ficam seguros sem atualizar?","Porque cobrar?"],answers:["Sim. Criar, descarregar PDFs, partilhar links e verificar ATS é grátis, sem marca de água ou conta. Guardar na nuvem exige uma conta gratuita.","Estamos a desenvolver as funções de IA. Entre na lista e enviaremos um e-mail no lançamento; os membros fundadores mantêm o preço inicial.","Sim. Os CVs gratuitos nunca são apagados por motivos de faturação e os seus dados continuam a ser seus — privados por predefinição.","Alojamento, PDFs e APIs de IA têm custos. O Pro financia-os e mantém o editor principal grátis."]},
 es:{eyebrow:"Precios",title:"Gratis para siempre. Pro cuando necesites más.",intro:"Todo lo necesario para crear y enviar un CV profesional es gratis: sin tarjeta, marca de agua ni límites. Pro añadirá ayuda de IA para solicitar muchos empleos.",free:"Gratis",forever:"para siempre",noCard:"Sin tarjeta. Empieza como invitado.",freeItems:["CV ilimitados (invitado y nube)","12 plantillas × 10 colores","Subida y recorte de foto","PDF de una página ilimitados, sin marca de agua","Enlaces y códigos QR","Nube, panel y visitas","Comprobador ATS en el editor","20 ejemplos de empleo y guías"],start:"Crear CV gratis",pro:"Pro",soon:"PRÓXIMAMENTE",from:"Desde 6 €",month:"/mes previsto",founders:"Los miembros fundadores fijan el precio de lanzamiento. Cancela cuando quieras.",proItems:["Resumen y viñetas con IA","Adaptación del CV a ofertas con IA","Revisiones ATS detalladas ilimitadas","Plantillas premium exclusivas","Slug personalizado para enlaces cortos","Soporte prioritario"],waitLabel:"Recibe novedades del lanzamiento:",faq:"Preguntas sobre precios",questions:["¿QuickCV es realmente gratis?","¿Cuándo sale Pro?","¿Mis CV estarán seguros si no actualizo?","¿Por qué cobrar?"],answers:["Sí. Crear, descargar PDF, compartir enlaces y revisar ATS es gratis, sin marca de agua ni cuenta. Guardar en la nube requiere una cuenta gratuita.","Estamos creando las funciones de IA. Apúntate y te avisaremos por correo; los miembros fundadores conservan el precio inicial.","Siempre. Nunca se borran CV gratis por motivos de pago y tus datos siguen siendo tuyos, privados salvo que compartas un enlace público.","El alojamiento, los PDF y las API de IA cuestan dinero. Pro los financia y mantiene gratis el editor principal."]},
 fr:{eyebrow:"Tarifs",title:"Gratuit pour toujours. Pro quand vous en avez besoin.",intro:"Tout le nécessaire pour créer et envoyer un CV professionnel est gratuit : sans carte, filigrane ni limite. Pro ajoutera une aide IA pour les candidatures multiples.",free:"Gratuit",forever:"pour toujours",noCard:"Sans carte bancaire. Commencez comme invité.",freeItems:["CV illimités (invité et cloud)","12 modèles × 10 couleurs","Ajout et recadrage de photo","PDF d’une page illimités, sans filigrane","Liens de partage et QR codes","Cloud, tableau de bord et vues","Vérificateur ATS dans l’éditeur","20 exemples de métiers et guides"],start:"Créer un CV gratuit",pro:"Pro",soon:"BIENTÔT",from:"Dès 6 €",month:"/mois prévu",founders:"Les membres fondateurs conservent le tarif de lancement. Résiliation libre.",proItems:["Résumé et puces rédigés par IA","Adaptation du CV aux offres par IA","Analyses ATS approfondies illimitées","Modèles premium exclusifs","Slug personnalisé pour lien court","Assistance prioritaire"],waitLabel:"Recevez les nouvelles du lancement :",faq:"Questions sur les tarifs",questions:["QuickCV est-il vraiment gratuit ?","Quand Pro sera-t-il lancé ?","Mes CV restent-ils en sécurité sans mise à niveau ?","Pourquoi faire payer ?"],answers:["Oui. Création, PDF, partage et vérification ATS sont gratuits, sans filigrane ni compte. La sauvegarde cloud demande un compte gratuit.","Nous développons les fonctions IA. Inscrivez-vous et nous vous écrirons au lancement ; les membres fondateurs gardent le tarif initial.","Toujours. Les CV gratuits ne sont jamais supprimés pour facturation et vos données restent les vôtres, privées sauf partage public.","L’hébergement, les PDF et les API IA coûtent de l’argent. Pro les finance tout en gardant l’éditeur principal gratuit."]},
-bn:{eyebrow:"মূল্য",title:"আজীবন বিনামূল্যে। বাড়তি সুবিধার জন্য Pro।",intro:"পেশাদার CV তৈরি ও পাঠানোর প্রয়োজনীয় সবকিছু বিনামূল্যে—কার্ড, ওয়াটারমার্ক বা সীমা নেই। অনেক চাকরিতে আবেদনের জন্য Pro-তে AI সহায়তা যোগ হবে।",free:"বিনামূল্যে",forever:"আজীবন",noCard:"কার্ড লাগবে না। অতিথি হিসেবে শুরু করুন।",freeItems:["সীমাহীন CV (অতিথি ও ক্লাউড)","১২টি টেমপ্লেট × ১০টি রং","ছবি আপলোড ও কাটছাঁট","ওয়াটারমার্ক ছাড়া সীমাহীন এক-পৃষ্ঠার PDF","শেয়ার লিংক ও QR কোড","ক্লাউড সেভ, ড্যাশবোর্ড ও ভিউ সংখ্যা","বিল্ডারে ATS মিল যাচাই","২০টি চাকরির উদাহরণ ও CV গাইড"],start:"বিনামূল্যে তৈরি করুন",pro:"Pro",soon:"শিগগিরই আসছে",from:"€৬ থেকে",month:"/মাস (পরিকল্পিত)",founders:"প্রথম সদস্যরা লঞ্চের মূল্য ধরে রাখতে পারবেন। যেকোনো সময় বাতিল করুন।",proItems:["AI সারসংক্ষেপ ও বুলেট লেখক","AI দিয়ে চাকরির বিজ্ঞপ্তি অনুযায়ী CV সাজানো","সীমাহীন বিস্তারিত ATS যাচাই","এক্সক্লুসিভ প্রিমিয়াম টেমপ্লেট","নিজস্ব শর্ট-লিংক নাম","অগ্রাধিকার সহায়তা"],waitLabel:"লঞ্চের খবর পেতে তালিকায় যোগ দিন:",faq:"মূল্য সম্পর্কে প্রশ্ন",questions:["QuickCV কি সত্যিই বিনামূল্যে?","Pro কবে আসবে?","আপগ্রেড না করলেও CV নিরাপদ থাকবে?","টাকা নেওয়া হবে কেন?"],answers:["হ্যাঁ। তৈরি, PDF ডাউনলোড, লিংক শেয়ার ও ATS যাচাই বিনামূল্যে; ওয়াটারমার্ক বা অ্যাকাউন্ট লাগে না। ক্লাউডে রাখতে বিনামূল্যের অ্যাকাউন্ট লাগবে।","AI সুবিধাগুলো তৈরি হচ্ছে। তালিকায় যোগ দিন; চালুর সময় ইমেইল পাবেন এবং প্রথম সদস্যরা শুরুর মূল্য পাবেন।","অবশ্যই। বিলের কারণে বিনামূল্যের CV মুছে ফেলা হয় না। পাবলিক লিংক না দিলে আপনার তথ্য ব্যক্তিগতই থাকে।","হোস্টিং, PDF তৈরি ও AI API-তে খরচ হয়। Pro সেই খরচ মেটাবে, মূল বিল্ডার বিনামূল্যে রেখেই।"]}
+bn:{eyebrow:"মূল্য",title:"আজীবন বিনামূল্যে। বাড়তি সুবিধার জন্য Pro।",intro:"পেশাদার CV তৈরি ও পাঠানোর প্রয়োজনীয় সবকিছু বিনামূল্যে—কার্ড, ওয়াটারমার্ক বা সীমা নেই। অনেক চাকরিতে আবেদনের জন্য Pro-তে AI সহায়তা যোগ হবে।",free:"বিনামূল্যে",forever:"আজীবন",noCard:"কার্ড লাগবে না। অতিথি হিসেবে শুরু করুন।",freeItems:["সীমাহীন CV (অতিথি ও ক্লাউড)","১২টি টেমপ্লেট × ১০টি রং","ছবি আপলোড ও কাটছাঁট","ওয়াটারমার্ক ছাড়া সীমাহীন এক-পৃষ্ঠার PDF","শেয়ার লিংক ও QR কোড","ক্লাউড সেভ, ড্যাশবোর্ড ও ভিউ সংখ্যা","বিল্ডারে ATS মিল যাচাই","৫০+ চাকরির উদাহরণ ও CV গাইড"],start:"বিনামূল্যে তৈরি করুন",pro:"Pro",soon:"শিগগিরই আসছে",from:"€৬ থেকে",month:"/মাস (পরিকল্পিত)",founders:"প্রথম সদস্যরা লঞ্চের মূল্য ধরে রাখতে পারবেন। যেকোনো সময় বাতিল করুন।",proItems:["AI সারসংক্ষেপ ও বুলেট লেখক","AI দিয়ে চাকরির বিজ্ঞপ্তি অনুযায়ী CV সাজানো","সীমাহীন বিস্তারিত ATS যাচাই","এক্সক্লুসিভ প্রিমিয়াম টেমপ্লেট","নিজস্ব শর্ট-লিংক নাম","অগ্রাধিকার সহায়তা"],waitLabel:"লঞ্চের খবর পেতে তালিকায় যোগ দিন:",faq:"মূল্য সম্পর্কে প্রশ্ন",questions:["QuickCV কি সত্যিই বিনামূল্যে?","Pro কবে আসবে?","আপগ্রেড না করলেও CV নিরাপদ থাকবে?","টাকা নেওয়া হবে কেন?"],answers:["হ্যাঁ। তৈরি, PDF ডাউনলোড, লিংক শেয়ার ও ATS যাচাই বিনামূল্যে; ওয়াটারমার্ক বা অ্যাকাউন্ট লাগে না। ক্লাউডে রাখতে বিনামূল্যের অ্যাকাউন্ট লাগবে।","AI সুবিধাগুলো তৈরি হচ্ছে। তালিকায় যোগ দিন; চালুর সময় ইমেইল পাবেন এবং প্রথম সদস্যরা শুরুর মূল্য পাবেন।","অবশ্যই। বিলের কারণে বিনামূল্যের CV মুছে ফেলা হয় না। পাবলিক লিংক না দিলে আপনার তথ্য ব্যক্তিগতই থাকে।","হোস্টিং, PDF তৈরি ও AI API-তে খরচ হয়। Pro সেই খরচ মেটাবে, মূল বিল্ডার বিনামূল্যে রেখেই।"]}
 } as const;
 
 export const ATS_PAGE_STRINGS = {
