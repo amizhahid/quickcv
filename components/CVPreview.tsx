@@ -86,9 +86,8 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   const name = data.fullName || "Your Name";
   const trackCls = (text: string, tracking: string) => (containsBengali(text) ? "" : `uppercase ${tracking}`);
   const bold = data.template === "bold";
-  const order = (data.sectionOrder && data.sectionOrder.length ? data.sectionOrder : ["summary","experience","education","projects","skills","languages","references","bd"]) as string[];
-  const hidden = new Set(data.hiddenSections || []);
-  const show = (id: string) => !hidden.has(id as any);
+  const order = (data.sectionOrder && data.sectionOrder.length ? data.sectionOrder : ["summary", "experience", "education", "projects", "skills", "languages", "references", "bd"]) as string[];
+  const hidden = new Set<string>((data.hiddenSections || []) as string[]);
   const customById = new Map((data.customSections || []).map((s) => [s.id, s]));
   const customBlock = (id: string) => {
     const section = customById.get(id);
@@ -1030,7 +1029,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
       </header>
       <div className="mt-6 space-y-6">
         {order.map((id) => {
-          if (hidden.has(id as any)) return null;
+          if (hidden.has(id)) return null;
           if (id === "summary") return <div key={id}>{profileBlock(true)}</div>;
           if (id === "experience") return <div key={id}>{experienceBlock()}</div>;
           if (id === "education") return <div key={id}>{educationBlock()}</div>;

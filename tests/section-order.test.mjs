@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DEFAULT_SECTION_ORDER, emptyCV, sanitizeCVData } from "../lib/cv.ts";
+import { DEFAULT_SECTION_ORDER, sanitizeCVData } from "../lib/cv.ts";
 
 test("sanitizeCVData adds default sectionOrder/hidden/custom for old drafts", () => {
   const old = { fullName: "Ana", template: "professional", accent: "#1e3a5f", language: "en" };

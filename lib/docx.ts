@@ -271,7 +271,7 @@ export function buildCvDocx(data: CVData): Document {
     children.push(para(isBn ? "তারিখ: ____/____/________" : "Date: ____/____/________", { color: GREY, size: 18 }));
   }
 
-  return new Document({  return new Document({
+  return new Document({
     creator: "QuickCV.cv",
     title: `${name} — CV`,
     description: "Created with QuickCV.cv",
