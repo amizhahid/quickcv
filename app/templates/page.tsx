@@ -26,14 +26,17 @@ export default function TemplatesPage() {
         <h1 className="mx-auto mt-2 max-w-2xl text-center text-3xl font-bold leading-tight sm:text-4xl">{t.title}</h1>
         <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">{t.intro}</p>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {TEMPLATES.map((tpl) => {
+        {(["international", "bd-asia"] as const).map((cat) => (
+        <section key={cat} className="mt-12 first:mt-10">
+          <h2 className="text-xl font-bold text-slate-900">{cat === "international" ? t.tplCatIntl : t.tplCatBdAsia}</h2>
+          <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {TEMPLATES.filter((tpl) => tpl.category === cat).map((tpl) => {
             const translated = t.templates[tpl.id];
             return (
               <article key={tpl.id} className="flex flex-col overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(25,39,75,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-xl">
                 <ScaledPreview data={{ ...sampleCV, template: tpl.id }} heightClass="h-[240px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
                 <div className="flex flex-1 flex-col p-5">
-                  <h2 className="text-lg font-bold">{translated.name}</h2>
+                  <h3 className="text-lg font-bold">{translated.name}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600">{translated.description}</p>
                   <ul className="mt-3 space-y-1">
                     {translated.bestFor.map((item) => (
@@ -52,7 +55,9 @@ export default function TemplatesPage() {
               </article>
             );
           })}
-        </div>
+          </div>
+        </section>
+        ))}
 
         <section className="mt-16">
           <h2 className="text-center text-2xl font-bold">{t.popularStyles}</h2>

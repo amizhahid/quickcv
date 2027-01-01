@@ -16,11 +16,11 @@ import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
 import { analyzeCVData } from "@/lib/ats";
 import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
-import { UI_LANGUAGES, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, detectUiLang, type UiLang } from "@/lib/i18n";
+import { UI_LANGUAGES, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, cvLabels, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
   ACCENTS, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
-  emptyProject, emptyReference, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
-  type CVData, type TemplateId,
+  emptyProject, emptyReference, encodeCV, isBDTemplate, isTemplateId, sampleBDEN, sampleBDBN, sampleCV, sanitizeCVData, templateCategory, uid,
+  type CVData, type TemplateCategory, type TemplateId,
 } from "@/lib/cv";
 
 const GUEST_STORAGE_KEY = "quickcv:guest-draft:v2";
@@ -71,6 +71,7 @@ export default function Builder() {
   const [cloudBusy, setCloudBusy] = useState(false);
   const [cloudCopied, setCloudCopied] = useState(false);
   const [showBd, setShowBd] = useState(false);
+  const [tplCatManual, setTplCatManual] = useState<TemplateCategory | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfMsg, setPdfMsg] = useState("");
   const [photoMsg, setPhotoMsg] = useState("");
@@ -222,7 +223,10 @@ export default function Builder() {
     replaceDraft({ ...emptyCV(), language: lang }, t.clearSuccess);
   }
   function executeLoadSample() {
-    replaceDraft({ ...sampleCV, language: lang }, t.sampleLoaded);
+    const useBD = lang === "bn" || isBDTemplate(data.template);
+    const base = useBD ? (lang === "bn" ? sampleBDBN : sampleBDEN) : sampleCV;
+    setTplCatManual(templateCategory(base.template));
+    replaceDraft({ ...base, language: lang }, t.sampleLoaded);
   }
 
   function updateItem<K extends "experience" | "education" | "projects">(key: K, id: string, patch: Partial<CVData[K][number]>) {
@@ -424,7 +428,7 @@ export default function Builder() {
     { label: b.experienceEntry, ok: data.experience.some((e) => e.role.trim() && e.company.trim() && e.description.trim() && (!e.start.trim() || e.current || !e.end.trim() || Number(e.end) >= Number(e.start))), href: "#experience-section" },
     { label: b.quantified, ok: bulletLines.length > 0 && quantified / bulletLines.length >= 0.4, href: "#experience-section" },
     { label: b.sixSkills, ok: data.skills.length >= 6, href: "#skills" },
-    { label: b.educationAdded, ok: data.education.some((e) => e.school.trim()), href: "#education-section" },
+    { label: b.educationAdded, ok: data.education.some((e) => e.school.trim() || (e.board || "").trim() || e.degree.trim() || (e.exam || "").trim()), href: "#education-section" },
   ];
   const score = Math.round(scoreChecks.filter((item) => item.ok).length / scoreChecks.length * 100);
 
@@ -434,6 +438,10 @@ export default function Builder() {
   );
 
   const savedLabel = savedAt ? new Date(savedAt).toLocaleTimeString(b.timeLocale, { hour: "2-digit", minute: "2-digit" }) : null;
+  const cvl = cvLabels(lang);
+  const bdTpl = isBDTemplate(data.template);
+  const tplCat = tplCatManual ?? templateCategory(data.template);
+  const defaultDecl = lang === "bn" ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.";
 
   return (
     <div className="qc-page qc-builder print:min-h-0">
@@ -523,12 +531,19 @@ export default function Builder() {
               </select>
               <span className="min-w-0 text-xs text-slate-400">{BUILDER_STRINGS[lang].interfaceCv}</span>
             </div>
+            <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label={t.templateColour}>
+              {(["international", "bd-asia"] as const).map((cat) => (
+                <button key={cat} type="button" role="tab" aria-selected={tplCat === cat} onClick={() => setTplCatManual(cat)} className={`min-h-[40px] rounded-full px-4 py-2 text-sm font-semibold transition ${tplCat === cat ? "bg-indigo-600 text-white" : "border border-slate-200 text-slate-600 hover:border-slate-300"}`}>
+                  {cat === "international" ? t.templatesIntl : t.templatesBdAsia}
+                </button>
+              ))}
+            </div>
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {TEMPLATES.map((tpl) => (
+              {TEMPLATES.filter((tpl) => tpl.category === tplCat).map((tpl) => (
                 <button
                   key={tpl.id}
                   title={templateStrings[tpl.id].description}
-                  onClick={() => set({ template: tpl.id })}
+                  onClick={() => { set({ template: tpl.id }); setTplCatManual(tpl.category); }}
                   className={`rounded-xl border px-2 py-2.5 text-sm font-semibold transition ${data.template === tpl.id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}
                 >
                   {templateStrings[tpl.id].name}
@@ -549,168 +564,6 @@ export default function Builder() {
             </div>
           </section>
 
-
-          {/* BD Govt / Bank details */}
-          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <h2 className="font-bold text-slate-900">{lang === "bn" ? "বিডি সরকারি / ব্যাংক CV (ঐচ্ছিক)" : "BD Govt / Bank details (optional)"}</h2>
-                <p className="mt-1 text-xs text-slate-500">{lang === "bn" ? "সরকারি/ব্যাংক ফরম্যাটের অতিরিক্ত তথ্য। সব ঘর ঐচ্ছিক।" : "Extra fields for Bangladesh government/bank format. All optional."}</p>
-              </div>
-              {data.template !== "bd-govt" && <button type="button" onClick={() => setShowBd((v)=>!v)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600">{showBd ? (lang==="bn"?"লুকান":"Hide") : (lang==="bn"?"দেখান":"Show")}</button>}
-            </div>
-
-            {(data.template === "bd-govt" || showBd) && (
-            <div className="mt-4 space-y-4">
-              <div>
-                <label className={labelCls}>{lang === "bn" ? "ক্যারিয়ার উদ্দেশ্য" : "Career objective"}</label>
-                <textarea rows={3} className={inputCls} value={data.careerObjective} onChange={(e)=>set({careerObjective:e.target.value})} placeholder={lang==="bn"?"একটি সরকারি/ব্যাংক পদে নিজের দক্ষতা কাজে লাগাতে চাই...":"To build a career in a government/bank role where I can use my skills..."} />
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                {([
-                  ["fatherName", lang==="bn"?"পিতার নাম":"Father's name"],
-                  ["motherName", lang==="bn"?"মাতার নাম":"Mother's name"],
-                  ["dateOfBirth", lang==="bn"?"জন্ম তারিখ":"Date of birth"],
-                  ["nationality", lang==="bn"?"জাতীয়তা":"Nationality"],
-                  ["religion", lang==="bn"?"ধর্ম":"Religion"],
-                  ["maritalStatus", lang==="bn"?"বৈবাহিক অবস্থা":"Marital status"],
-                  ["nid", lang==="bn"?"জাতীয় পরিচয়পত্র (NID)":"National ID (NID)"],
-                  ["bloodGroup", lang==="bn"?"রক্তের গ্রুপ":"Blood group"],
-                ] as const).map(([key,label]) => (
-                  <div key={key}>
-                    <label className={labelCls}>{label}{key==="nid"? <span className="ml-1 normal-case tracking-normal text-slate-400">({lang==="bn"?"শুধু সার্কুলার চাইলে":"only if asked"})</span>:null}</label>
-                    <input className={inputCls} value={data.bd[key]} onChange={(e)=>set({bd:{...data.bd,[key]:e.target.value}})} />
-                  </div>
-                ))}
-              </div>
-              <div>
-                <label className={labelCls}>{lang==="bn"?"বর্তমান ঠিকানা":"Present address"}</label>
-                <textarea rows={2} className={inputCls} value={data.bd.presentAddress} onChange={(e)=>set({bd:{...data.bd,presentAddress:e.target.value}})} />
-              </div>
-              <div>
-                <label className={labelCls}>{lang==="bn"?"স্থায়ী ঠিকানা":"Permanent address"}</label>
-                <textarea rows={2} className={inputCls} value={data.bd.permanentAddress} onChange={(e)=>set({bd:{...data.bd,permanentAddress:e.target.value}})} />
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-slate-900">{lang==="bn"?"শিক্ষা সারণি (BD ফরম্যাট)":"Education table (BD format)"}</h3>
-                  <button type="button" onClick={()=>setData((d)=>({...d,education:[...d.education,{...emptyEducation(uid()), exam:"", board:"", group:"", year:"", result:""}]}))} className="text-xs font-semibold text-indigo-600">+ {lang==="bn"?"সারি যোগ":"Add row"}</button>
-                </div>
-                <p className="mt-1 text-xs text-slate-500">{lang==="bn"?"পরীক্ষা / বোর্ড / বিভাগ / সাল / ফলাফল (SSC, HSC, অনার্স, মাস্টার্স)।":"Exam / Board / Group / Year / Result (SSC, HSC, Honours, Masters)."}</p>
-                <div className="mt-3 space-y-3">
-                  {data.education.map((e,i) => (
-                    <div key={e.id} className={repeatableCardCls}>
-                      <div className={repeatableGridCls}>
-                        <div><label className={labelCls}>{lang==="bn"?"পরীক্ষা":"Exam"}</label><input className={inputCls} value={e.exam||""} onChange={(ev)=>updateItem("education",e.id,{exam:ev.target.value, degree:ev.target.value})} placeholder={i===0?"SSC":i===1?"HSC":i===2?"Honours":""} /></div>
-                        <div><label className={labelCls}>{lang==="bn"?"বোর্ড/বিশ্ববিদ্যালয়":"Board/University"}</label><input className={inputCls} value={e.board||e.school||""} onChange={(ev)=>updateItem("education",e.id,{board:ev.target.value, school:ev.target.value})} /></div>
-                        <div><label className={labelCls}>{lang==="bn"?"বিভাগ/বিষয়":"Group/Subject"}</label><input className={inputCls} value={e.group||e.field||""} onChange={(ev)=>updateItem("education",e.id,{group:ev.target.value, field:ev.target.value})} /></div>
-                        <div><label className={labelCls}>{lang==="bn"?"সাল":"Year"}</label><input className={inputCls} value={e.year||e.end||""} onChange={(ev)=>updateItem("education",e.id,{year:ev.target.value, end:ev.target.value})} /></div>
-                        <div className="sm:col-span-2"><label className={labelCls}>{lang==="bn"?"ফলাফল":"Result"}</label><input className={inputCls} value={e.result||e.description||""} onChange={(ev)=>updateItem("education",e.id,{result:ev.target.value, description:ev.target.value})} placeholder={lang==="bn"?"GPA 5.00 / ১ম শ্রেণি":"GPA 5.00 / 1st Class"} /></div>
-                      </div>
-                      {data.education.length > 1 && <button type="button" onClick={()=>removeItem("education",e.id)} className="mt-2 text-sm font-medium text-rose-600">{t.remove}</button>}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className={labelCls}>{lang==="bn"?"ঘোষণা (সম্পাদনাযোগ্য)":"Declaration (editable)"}</label>
-                <textarea rows={3} className={inputCls} value={data.declaration} onChange={(e)=>set({declaration:e.target.value})} placeholder={lang==="bn"?"আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।":"I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief."} />
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-slate-900">{lang==="bn"?"রেফারেন্স (২ জন)":"References (2)"}</h3>
-                  <button type="button" onClick={()=>setData((d)=>({...d,references:[...d.references, emptyReference(uid())]}))} className="text-xs font-semibold text-indigo-600">+ {lang==="bn"?"যোগ করুন":"Add"}</button>
-                </div>
-                <div className="mt-3 space-y-3">
-                  {(data.references||[]).map((r) => (
-                    <div key={r.id} className={repeatableCardCls}>
-                      <div className={repeatableGridCls}>
-                        <div><label className={labelCls}>{lang==="bn"?"নাম":"Name"}</label><input className={inputCls} value={r.name} onChange={(e)=>setData((d)=>({...d,references:d.references.map((x)=>x.id===r.id?{...x,name:e.target.value}:x)}))} /></div>
-                        <div><label className={labelCls}>{lang==="bn"?"পদবি":"Designation"}</label><input className={inputCls} value={r.designation} onChange={(e)=>setData((d)=>({...d,references:d.references.map((x)=>x.id===r.id?{...x,designation:e.target.value}:x)}))} /></div>
-                        <div><label className={labelCls}>{lang==="bn"?"প্রতিষ্ঠান":"Organization"}</label><input className={inputCls} value={r.organization} onChange={(e)=>setData((d)=>({...d,references:d.references.map((x)=>x.id===r.id?{...x,organization:e.target.value}:x)}))} /></div>
-                        <div><label className={labelCls}>{lang==="bn"?"ফোন":"Phone"}</label><input className={inputCls} value={r.phone} onChange={(e)=>setData((d)=>({...d,references:d.references.map((x)=>x.id===r.id?{...x,phone:e.target.value}:x)}))} /></div>
-                        <div><label className={labelCls}>{lang==="bn"?"ইমেইল":"Email"}</label><input className={inputCls} value={r.email} onChange={(e)=>setData((d)=>({...d,references:d.references.map((x)=>x.id===r.id?{...x,email:e.target.value}:x)}))} /></div>
-                      </div>
-                      <button type="button" onClick={()=>setData((d)=>({...d,references:d.references.filter((x)=>x.id!==r.id)}))} className="mt-2 text-sm font-medium text-rose-600">{t.remove}</button>
-                    </div>
-                  ))}
-                  {(data.references||[]).length===0 && <p className="text-xs text-slate-500">{lang==="bn"?"কোনো রেফারেন্স যোগ করা হয়নি।":"No references added."}</p>}
-                </div>
-              </div>
-            </div>
-            )}
-          </section>
-          {/* Cloud save */}
-          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
-            <h2 className="font-bold text-slate-900">{t.cloudTitle}</h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500">
-              {BUILDER_STRINGS[lang].withFree}
-              <span className="break-all font-mono font-semibold text-indigo-600">quickcv.cv/c/{effectiveSlug}</span>.{" "}
-              {BUILDER_STRINGS[lang].guestShare}
-            </p>
-            <label className={labelCls} htmlFor="cloudSlug">{t.shortLinkSlug}</label>
-            <div className="flex items-center gap-2">
-              <span className="shrink-0 font-mono text-sm text-slate-400">/c/</span>
-              <input
-                id="cloudSlug"
-                className={inputCls}
-                value={slugInput}
-                onChange={(e) => { setSlugInput(e.target.value); setSavedSlug(""); }}
-                placeholder={effectiveSlug}
-              />
-            </div>
-            <label className="mt-3 flex items-start gap-2 text-sm text-slate-600">
-              <input
-                type="checkbox"
-                checked={isPublic}
-                onChange={(e) => setIsPublic(e.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0 accent-indigo-600"
-              />
-              <span>
-                <strong className="font-semibold text-slate-800">{BUILDER_STRINGS[lang].publicLink}</strong> — {BUILDER_STRINGS[lang].publicHint}
-              </span>
-            </label>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button
-                onClick={() => void saveCloud()}
-                disabled={cloudBusy}
-                className="flex items-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60"
-              >
-                <Save size={15} /> {cloudBusy ? b.savingCloud : savedSlug ? b.updateCloud : b.saveCloud}
-              </button>
-              {savedSlug && (
-                <button onClick={() => void copyCloudLink()} className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white ${cloudCopied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
-                  {cloudCopied ? <Check size={15} /> : <Link2 size={15} />} {cloudCopied ? b.shortCopied : b.copyShort}
-                </button>
-              )}
-            </div>
-            {savedSlug && <QrCard path={`/c/${savedSlug}`} title={`quickcv.cv/c/${savedSlug}`} />}
-            {cloudMsg && (
-              <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-medium ${cloudMsg.startsWith("Saved") || cloudMsg.startsWith("Updated") || cloudMsg.startsWith("Guardado") || cloudMsg.startsWith("Atualizado") || cloudMsg.startsWith("Mis à jour") || cloudMsg.startsWith("সংরক্ষিত") || cloudMsg.startsWith("হালনাগাদ") ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`}>
-                {cloudMsg}
-              </p>
-            )}
-            {isSupabaseConfigured && !user && (
-              <p className="mt-3 text-sm text-slate-600">
-                <Link href="/login" className="font-semibold text-indigo-600 hover:text-indigo-500">{BUILDER_STRINGS[lang].signInCreate}</Link>{" "}
-                {BUILDER_STRINGS[lang].enableCloud}
-              </p>
-            )}
-            {user && (
-              <p className="mt-3 text-sm text-slate-600">
-                {BUILDER_STRINGS[lang].signedInAs} <span className="font-medium text-slate-800">{user.email}</span> —{" "}
-                <Link href="/dashboard" className="font-semibold text-indigo-600 hover:text-indigo-500">{BUILDER_STRINGS[lang].openDashboard}</Link>{" "}
-                {BUILDER_STRINGS[lang].manageSaved}
-              </p>
-            )}
-            {!isSupabaseConfigured && (
-              <p className="mt-3 text-sm text-slate-500">{BUILDER_STRINGS[lang].cloudUnavailable}</p>
-            )}
-          </section>
 
           {/* Personal */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
@@ -840,13 +693,62 @@ export default function Builder() {
                 <label className={labelCls} htmlFor="website">{t.website}</label>
                 <input id="website" className={inputCls} value={data.website} onChange={(e) => set({ website: e.target.value })} placeholder={lang === "bn" ? "linkedin.com/in/আপনি" : "linkedin.com/in/you"} />
               </div>
-              <div className="sm:col-span-2">
-                <label className={labelCls} htmlFor="summary">{t.summary}</label>
-                <textarea id="summary" rows={4} className={inputCls} value={data.summary} onChange={(e) => set({ summary: e.target.value })} placeholder={lang === "bn" ? "২–৪ বাক্যে নিজের পরিচয়, অভিজ্ঞতা ও প্রধান দক্ষতা লিখুন…" : lang === "pt" ? "2–4 frases: quem é, a sua experiência e principais pontos fortes…" : lang === "es" ? "2–4 frases: quién eres, tu experiencia y tus principales fortalezas…" : lang === "fr" ? "2 à 4 phrases : profil, expérience et principaux atouts…" : "2–4 sentences: who you are, your experience, and your biggest strengths…"} />
-              </div>
             </div>
           </section>
 
+          {/* Summary / career objective (one field) */}
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+            <h2 className="font-bold text-slate-900">{bdTpl ? cvl.careerObjective : cvl.profile}</h2>
+            <textarea id="summary" aria-label={bdTpl ? cvl.careerObjective : cvl.profile} rows={4} className={`${inputCls} mt-3`} value={data.summary || data.careerObjective || ""} onChange={(e) => set({ summary: e.target.value, careerObjective: e.target.value })} placeholder={lang === "bn" ? "২–৪ বাক্যে নিজের পরিচয়, অভিজ্ঞতা ও প্রধান দক্ষতা লিখুন…" : lang === "pt" ? "2–4 frases: quem é, a sua experiência e principais pontos fortes…" : lang === "es" ? "2–4 frases: quién eres, tu experiencia y tus principales fortalezas…" : lang === "fr" ? "2 à 4 phrases : profil, expérience et principaux atouts…" : "2–4 sentences: who you are, your experience, and your biggest strengths…"} />
+          </section>
+
+          {/* BD Govt / Bank details */}
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h2 className="font-bold text-slate-900">{lang === "bn" ? "বিডি / এশিয়া অতিরিক্ত তথ্য (ঐচ্ছিক)" : "BD / Asia extra details (optional)"}</h2>
+                <p className="mt-1 text-xs text-slate-500">{lang === "bn" ? "সরকারি/ব্যাংক ফরম্যাটের অতিরিক্ত তথ্য। সব ঘর ঐচ্ছিক।" : "Extra fields for Bangladesh government/bank format. All optional."}</p>
+              </div>
+              {!bdTpl && <button type="button" onClick={() => setShowBd((v)=>!v)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600">{showBd ? (lang==="bn"?"লুকান":"Hide") : (lang==="bn"?"দেখান":"Show")}</button>}
+            </div>
+
+            {(bdTpl || showBd) && (
+            <div className="mt-4 space-y-4">
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                {([
+                  ["fatherName", cvl.fatherName],
+                  ["motherName", cvl.motherName],
+                  ["dateOfBirth", cvl.dateOfBirth],
+                  ["nationality", cvl.nationality],
+                  ["religion", cvl.religion],
+                  ["maritalStatus", cvl.maritalStatus],
+                  ["nid", cvl.nid],
+                  ["bloodGroup", cvl.bloodGroup],
+                ] as const).map(([key,label]) => (
+                  <div key={key}>
+                    <label className={labelCls}>{label}{key==="nid"? <span className="ml-1 normal-case tracking-normal text-slate-400">({lang==="bn"?"শুধু সার্কুলার চাইলে":"only if asked"})</span>:null}</label>
+                    <input className={inputCls} value={data.bd[key]} onChange={(e)=>set({bd:{...data.bd,[key]:e.target.value}})} />
+                  </div>
+                ))}
+              </div>
+              <div>
+                <label className={labelCls}>{cvl.presentAddress}</label>
+                <textarea rows={2} className={inputCls} value={data.bd.presentAddress} onChange={(e)=>set({bd:{...data.bd,presentAddress:e.target.value}})} />
+              </div>
+              <div>
+                <label className={labelCls}>{cvl.permanentAddress}</label>
+                <textarea rows={2} className={inputCls} value={data.bd.permanentAddress} onChange={(e)=>set({bd:{...data.bd,permanentAddress:e.target.value}})} />
+              </div>
+
+              <div>
+                <label className={labelCls}>{cvl.declaration}{lang==="bn" ? " (সম্পাদনাযোগ্য)" : " (editable)"}</label>
+                <textarea rows={3} className={inputCls} value={data.declaration || defaultDecl} onChange={(e)=>set({declaration:e.target.value})} />
+              </div>
+
+            </div>
+            )}
+          </section>
           {/* Experience */}
           <section id="experience-section" className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <div className="flex items-center justify-between">
@@ -872,6 +774,7 @@ export default function Builder() {
                     {t.currentJob}
                   </label>
                   <label className={`${labelCls} mt-2`} htmlFor={`exp-description-${e.id}`}>{t.experienceDetails}</label><textarea id={`exp-description-${e.id}`} rows={3} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("experience", e.id, { description: ev.target.value })} placeholder={lang === "bn" ? "প্রতি লাইনে একটি অর্জন…\nবিক্রয় ৩০% বাড়িয়েছি" : lang === "pt" ? "Principais resultados, um por linha…\nAumentei as vendas em 30%" : lang === "es" ? "Logros clave, uno por línea…\nAumenté las ventas un 30%" : lang === "fr" ? "Réalisations clés, une par ligne…\nHausse des ventes de 30 %" : "Key achievements, one per line…\nGrew sales by 30%"} />
+                  <p className="mt-1 text-xs text-slate-500">{t.expNumberHint}</p>
                   <button onClick={() => removeItem("experience", e.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
                     <Trash2 size={14} /> {t.remove}
                   </button>
@@ -889,7 +792,18 @@ export default function Builder() {
               </button>
             </div>
             <div className="mt-4 space-y-4">
-              {data.education.map((e) => (
+              {data.education.map((e, i) => bdTpl ? (
+                <div key={e.id} className={repeatableCardCls}>
+                  <div className={repeatableGridCls}>
+                    <div><label className={labelCls} htmlFor={`edu-exam-${e.id}`}>{cvl.exam}</label><input id={`edu-exam-${e.id}`} className={inputCls} value={e.exam || e.degree || ""} onChange={(ev) => updateItem("education", e.id, { exam: ev.target.value, degree: ev.target.value })} placeholder={i === 0 ? "SSC" : i === 1 ? "HSC" : i === 2 ? "Honours" : ""} /></div>
+                    <div><label className={labelCls} htmlFor={`edu-board-${e.id}`}>{cvl.board}</label><input id={`edu-board-${e.id}`} className={inputCls} value={e.board || e.school || ""} onChange={(ev) => updateItem("education", e.id, { board: ev.target.value, school: ev.target.value })} /></div>
+                    <div><label className={labelCls} htmlFor={`edu-group-${e.id}`}>{cvl.group}</label><input id={`edu-group-${e.id}`} className={inputCls} value={e.group || e.field || ""} onChange={(ev) => updateItem("education", e.id, { group: ev.target.value, field: ev.target.value })} /></div>
+                    <div><label className={labelCls} htmlFor={`edu-year-${e.id}`}>{cvl.year}</label><input id={`edu-year-${e.id}`} className={inputCls} value={e.year || e.end || e.start || ""} onChange={(ev) => updateItem("education", e.id, { year: ev.target.value, end: ev.target.value })} /></div>
+                    <div className="sm:col-span-2"><label className={labelCls} htmlFor={`edu-result-${e.id}`}>{cvl.result}</label><input id={`edu-result-${e.id}`} className={inputCls} value={e.result || ""} onChange={(ev) => updateItem("education", e.id, { result: ev.target.value })} placeholder={lang === "bn" ? "GPA 5.00 / ১ম শ্রেণি" : "GPA 5.00 / 1st Class"} /></div>
+                  </div>
+                  {data.education.length > 1 && <button type="button" onClick={() => removeItem("education", e.id)} className="mt-2 text-sm font-medium text-rose-600">{t.remove}</button>}
+                </div>
+              ) : (
                 <div key={e.id} className={repeatableCardCls}>
                   <div className={repeatableGridCls}>
                     <div><label className={labelCls} htmlFor={`edu-school-${e.id}`}>{t.schoolOrUniversity}</label><input id={`edu-school-${e.id}`} className={inputCls} value={e.school} onChange={(ev) => updateItem("education", e.id, { school: ev.target.value })} placeholder={t.schoolOrUniversity} /></div>
@@ -969,6 +883,29 @@ export default function Builder() {
             </p>
           </section>
 
+          {/* References (all templates, optional) */}
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-bold text-slate-900">{cvl.references}</h2>
+              <button type="button" onClick={() => setData((d) => ({ ...d, references: [...d.references, emptyReference(uid())] }))} className="text-xs font-semibold text-indigo-600">+ {t.add}</button>
+            </div>
+            <div className="mt-3 space-y-3">
+              {(data.references || []).map((r) => (
+                <div key={r.id} className={repeatableCardCls}>
+                  <div className={repeatableGridCls}>
+                    <div><label className={labelCls}>{cvl.name}</label><input className={inputCls} value={r.name} onChange={(e) => setData((d) => ({ ...d, references: d.references.map((x) => x.id === r.id ? { ...x, name: e.target.value } : x) }))} /></div>
+                    <div><label className={labelCls}>{cvl.designation}</label><input className={inputCls} value={r.designation} onChange={(e) => setData((d) => ({ ...d, references: d.references.map((x) => x.id === r.id ? { ...x, designation: e.target.value } : x) }))} /></div>
+                    <div><label className={labelCls}>{cvl.organization}</label><input className={inputCls} value={r.organization} onChange={(e) => setData((d) => ({ ...d, references: d.references.map((x) => x.id === r.id ? { ...x, organization: e.target.value } : x) }))} /></div>
+                    <div><label className={labelCls}>{t.phone}</label><input className={inputCls} value={r.phone} onChange={(e) => setData((d) => ({ ...d, references: d.references.map((x) => x.id === r.id ? { ...x, phone: e.target.value } : x) }))} /></div>
+                    <div><label className={labelCls}>{t.email}</label><input className={inputCls} value={r.email} onChange={(e) => setData((d) => ({ ...d, references: d.references.map((x) => x.id === r.id ? { ...x, email: e.target.value } : x) }))} /></div>
+                  </div>
+                  <button type="button" onClick={() => setData((d) => ({ ...d, references: d.references.filter((x) => x.id !== r.id) }))} className="mt-2 text-sm font-medium text-rose-600">{t.remove}</button>
+                </div>
+              ))}
+              {(data.references || []).length === 0 && <p className="text-xs text-slate-500">{lang === "bn" ? "কোনো রেফারেন্স যোগ করা হয়নি।" : "No references added."}</p>}
+            </div>
+          </section>
+
           {/* ATS Match */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{BUILDER_STRINGS[lang].atsTitle}</h2>
@@ -993,6 +930,67 @@ export default function Builder() {
               </p>
             )}
           </section>
+          {/* Cloud save */}
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+            <h2 className="font-bold text-slate-900">{t.cloudTitle}</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              {BUILDER_STRINGS[lang].withFree}
+              <span className="break-all font-mono font-semibold text-indigo-600">quickcv.cv/c/{effectiveSlug}</span>.{" "}
+              {BUILDER_STRINGS[lang].guestShare}
+            </p>
+            <label className={labelCls} htmlFor="cloudSlug">{t.shortLinkSlug}</label>
+            <div className="flex items-center gap-2">
+              <span className="shrink-0 font-mono text-sm text-slate-400">/c/</span>
+              <input
+                id="cloudSlug"
+                className={inputCls}
+                value={slugInput}
+                onChange={(e) => { setSlugInput(e.target.value); setSavedSlug(""); }}
+                placeholder={effectiveSlug}
+              />
+            </div>
+            <label className="mt-3 flex items-start gap-2 text-sm text-slate-600">
+              <input
+                type="checkbox"
+                checked={isPublic}
+                onChange={(e) => setIsPublic(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-indigo-600"
+              />
+              <span>
+                <strong className="font-semibold text-slate-800">{BUILDER_STRINGS[lang].publicLink}</strong> — {BUILDER_STRINGS[lang].publicHint}
+              </span>
+            </label>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {savedSlug && (
+                <button onClick={() => void copyCloudLink()} className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white ${cloudCopied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800"}`}>
+                  {cloudCopied ? <Check size={15} /> : <Link2 size={15} />} {cloudCopied ? b.shortCopied : b.copyShort}
+                </button>
+              )}
+            </div>
+            {savedSlug && <QrCard path={`/c/${savedSlug}`} title={`quickcv.cv/c/${savedSlug}`} />}
+            {cloudMsg && (
+              <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-medium ${cloudMsg.startsWith("Saved") || cloudMsg.startsWith("Updated") || cloudMsg.startsWith("Guardado") || cloudMsg.startsWith("Atualizado") || cloudMsg.startsWith("Mis à jour") || cloudMsg.startsWith("সংরক্ষিত") || cloudMsg.startsWith("হালনাগাদ") ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`}>
+                {cloudMsg}
+              </p>
+            )}
+            {isSupabaseConfigured && !user && (
+              <p className="mt-3 text-sm text-slate-600">
+                <Link href="/login" className="font-semibold text-indigo-600 hover:text-indigo-500">{BUILDER_STRINGS[lang].signInCreate}</Link>{" "}
+                {BUILDER_STRINGS[lang].enableCloud}
+              </p>
+            )}
+            {user && (
+              <p className="mt-3 text-sm text-slate-600">
+                {BUILDER_STRINGS[lang].signedInAs} <span className="font-medium text-slate-800">{user.email}</span> —{" "}
+                <Link href="/dashboard" className="font-semibold text-indigo-600 hover:text-indigo-500">{BUILDER_STRINGS[lang].openDashboard}</Link>{" "}
+                {BUILDER_STRINGS[lang].manageSaved}
+              </p>
+            )}
+            {!isSupabaseConfigured && (
+              <p className="mt-3 text-sm text-slate-500">{BUILDER_STRINGS[lang].cloudUnavailable}</p>
+            )}
+          </section>
+
         </div>
 
         {/* ---------- PREVIEW ---------- */}
@@ -1005,11 +1003,6 @@ export default function Builder() {
             <div className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.36] min-[400px]:scale-[0.42] sm:scale-[0.68] lg:scale-[0.75] xl:scale-[0.92] 2xl:scale-100">
               <CVPreview data={data} language={lang} />
             </div>
-          </div>
-          <div className="print:hidden mx-auto mt-6 flex max-w-md flex-wrap justify-center gap-2">
-            <button onClick={share} className="flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
-              <Link2 size={16} /> {copied ? t.copiedShare : t.copyShareLink}
-            </button>
           </div>
           <p className="print:hidden mx-auto mt-3 max-w-md text-center text-xs text-slate-400">
             {pdfMsg || b.pdfGenerated}
