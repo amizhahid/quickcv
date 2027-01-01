@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
-  Camera, Check, Download, Eraser, FileText, Link2, Plus, Save, Sparkles, Trash2, Upload, X,
+  Camera, Check, ChevronDown, ChevronUp, Download, Eraser, Eye, EyeOff, FileText, GripVertical, Link2, Plus, Save, Sparkles, Trash2, Upload, X,
 } from "lucide-react";
 import QRCode from "react-qr-code";
 import CVPreview from "@/components/CVPreview";
@@ -24,9 +24,9 @@ import { UI_LANGUAGES, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRI
 import type { ImportedCvData, ImportFieldKey } from "@/lib/cv-import";
 import type { AiWriteMode } from "@/lib/ai-writer";
 import {
-  ACCENTS, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
+  ACCENTS, DEFAULT_SECTION_ORDER, TEMPLATES, emptyCV, emptyCustomSection, emptyCustomSectionEntry, emptyEducation, emptyExperience,
   emptyProject, emptyReference, encodeCV, isBDTemplate, isTemplateId, sampleBDEN, sampleBDBN, sampleCV, sanitizeCVData, templateCategory, uid,
-  type CVData, type TemplateCategory, type TemplateId,
+  type CVData, type CustomSection, type SectionId, type TemplateCategory, type TemplateId,
 } from "@/lib/cv";
 
 const CvImportDialog = dynamic(() => import("@/components/CvImportDialog"), { ssr: false });
@@ -56,6 +56,14 @@ const SHARE_UI: Record<UiLang, {
   bn: { expiryLabel: "লিংকের মেয়াদ", never: "কখনও না", days7: "৭ দিন", days30: "৩০ দিন", days90: "৯০ দিন", create: "শেয়ার লিংক তৈরি করুন", creating: "তৈরি হচ্ছে…", revoke: "লিংক বাতিল করুন", revoking: "বাতিল হচ্ছে…", revoked: "লিংক বাতিল হয়েছে", downloadQr: "QR ডাউনলোড (PNG)", qrLabel: "এই লিংকের QR কোড", expiresOn: "মেয়াদ শেষ:", noExpiry: "মেয়াদ নেই", active: "সক্রিয় লিংক", createHint: "মেয়াদ বেছে নিয়ে একটি নিরাপদ শেয়ার লিংক তৈরি করুন। পরে এই ব্রাউজার থেকে বাতিল করতে পারবেন।", revokedHint: "এই লিংকটি আর কাজ করবে না। আবার শেয়ার করতে নতুন লিংক তৈরি করুন।", legacyHint: "ক্লাউড শেয়ারিং কনফিগার করা নেই, তাই এটি URL-এ এনকোড করা পুরোনো লিংক। এর মেয়াদ শেষ বা বাতিল করা যাবে না।", copied: "লিংক কপি হয়েছে", copy: "লিংক কপি করুন" },
 };
 
+
+const SECTIONS_UI: Record<UiLang, { title: string; hint: string; show: string; hide: string; up: string; down: string; addCustom: string; customTitle: string; customTitlePh: string; remove: string; entryTitle: string; entrySubtitle: string; entryDate: string; entryDesc: string; addEntry: string; names: Record<string,string> }> = {
+  en: { title:"Sections", hint:"Reorder, hide, or add your own section.", show:"Show", hide:"Hide", up:"Move up", down:"Move down", addCustom:"Add custom section", customTitle:"Section title", customTitlePh:"e.g. Certifications", remove:"Remove", entryTitle:"Title", entrySubtitle:"Subtitle / organization", entryDate:"Date / period", entryDesc:"Description (one bullet per line)", addEntry:"Add entry", names:{summary:"Summary",experience:"Experience",education:"Education",projects:"Projects",skills:"Skills",languages:"Languages",references:"References",bd:"Personal details (BD)"} },
+  pt: { title:"Secções", hint:"Reordene, oculte ou adicione a sua própria secção.", show:"Mostrar", hide:"Ocultar", up:"Subir", down:"Descer", addCustom:"Adicionar secção personalizada", customTitle:"Título da secção", customTitlePh:"ex.: Certificações", remove:"Remover", entryTitle:"Título", entrySubtitle:"Subtítulo / organização", entryDate:"Data / período", entryDesc:"Descrição (um ponto por linha)", addEntry:"Adicionar item", names:{summary:"Resumo",experience:"Experiência",education:"Formação",projects:"Projetos",skills:"Competências",languages:"Idiomas",references:"Referências",bd:"Dados pessoais (BD)"} },
+  es: { title:"Secciones", hint:"Reordena, oculta o añade tu propia sección.", show:"Mostrar", hide:"Ocultar", up:"Subir", down:"Bajar", addCustom:"Añadir sección personalizada", customTitle:"Título de la sección", customTitlePh:"ej.: Certificaciones", remove:"Eliminar", entryTitle:"Título", entrySubtitle:"Subtítulo / organización", entryDate:"Fecha / período", entryDesc:"Descripción (un punto por línea)", addEntry:"Añadir elemento", names:{summary:"Resumen",experience:"Experiencia",education:"Educación",projects:"Proyectos",skills:"Habilidades",languages:"Idiomas",references:"Referencias",bd:"Datos personales (BD)"} },
+  fr: { title:"Sections", hint:"Réorganisez, masquez ou ajoutez votre propre section.", show:"Afficher", hide:"Masquer", up:"Monter", down:"Descendre", addCustom:"Ajouter une section personnalisée", customTitle:"Titre de la section", customTitlePh:"ex. : Certifications", remove:"Supprimer", entryTitle:"Titre", entrySubtitle:"Sous-titre / organisation", entryDate:"Date / période", entryDesc:"Description (une puce par ligne)", addEntry:"Ajouter une entrée", names:{summary:"Résumé",experience:"Expérience",education:"Formation",projects:"Projets",skills:"Compétences",languages:"Langues",references:"Références",bd:"Détails personnels (BD)"} },
+  bn: { title:"সেকশন", hint:"সেকশন সাজান, লুকান বা নিজের সেকশন যোগ করুন।", show:"দেখান", hide:"লুকান", up:"উপরে", down:"নিচে", addCustom:"কাস্টম সেকশন যোগ করুন", customTitle:"সেকশনের শিরোনাম", customTitlePh:"যেমন: সার্টিফিকেট", remove:"মুছুন", entryTitle:"শিরোনাম", entrySubtitle:"উপশিরোনাম / প্রতিষ্ঠান", entryDate:"তারিখ / সময়কাল", entryDesc:"বিবরণ (প্রতি লাইনে একটি বুলেট)", addEntry:"এন্ট্রি যোগ করুন", names:{summary:"সারসংক্ষেপ",experience:"কাজের অভিজ্ঞতা",education:"শিক্ষা",projects:"প্রজেক্ট",skills:"দক্ষতা",languages:"ভাষা",references:"রেফারেন্স",bd:"ব্যক্তিগত তথ্য (BD)"} },
+};
 function parseList(text: string): string[] {
   return text.split(/[,;\n]/).map((s) => s.trim()).filter(Boolean);
 }
@@ -470,6 +478,62 @@ export default function Builder() {
     endCrop();
   }
 
+
+  const sectionOrder = (data.sectionOrder && data.sectionOrder.length ? data.sectionOrder : DEFAULT_SECTION_ORDER) as SectionId[];
+  const hiddenSections = new Set(data.hiddenSections || []);
+  function moveSection(id: SectionId, dir: -1 | 1) {
+    const idx = sectionOrder.indexOf(id);
+    if (idx < 0) return;
+    const next = idx + dir;
+    if (next < 0 || next >= sectionOrder.length) return;
+    const arr = [...sectionOrder];
+    const [item] = arr.splice(idx, 1);
+    arr.splice(next, 0, item);
+    set({ sectionOrder: arr });
+  }
+  function toggleSectionHidden(id: SectionId) {
+    const next = new Set(hiddenSections);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    set({ hiddenSections: Array.from(next) });
+  }
+  function onSectionDragStart(e: React.DragEvent, id: SectionId) { e.dataTransfer.setData("text/plain", id); e.dataTransfer.effectAllowed = "move"; }
+  function onSectionDrop(e: React.DragEvent, target: SectionId) {
+    e.preventDefault();
+    const source = e.dataTransfer.getData("text/plain") as SectionId;
+    if (!source || source === target) return;
+    const arr = [...sectionOrder];
+    const from = arr.indexOf(source); const to = arr.indexOf(target);
+    if (from < 0 || to < 0) return;
+    arr.splice(from, 1); arr.splice(to, 0, source);
+    set({ sectionOrder: arr });
+  }
+  function addCustomSection() {
+    const cs = emptyCustomSection();
+    set({ customSections: [...(data.customSections || []), cs], sectionOrder: [...sectionOrder, `custom:${cs.id}` as SectionId] });
+  }
+  function updateCustomSection(id: string, patch: Partial<CustomSection>) {
+    set({ customSections: (data.customSections || []).map((s) => s.id === id ? { ...s, ...patch } : s) });
+  }
+  function removeCustomSection(id: string) {
+    const key = `custom:${id}` as SectionId;
+    set({ customSections: (data.customSections || []).filter((s) => s.id !== id), sectionOrder: sectionOrder.filter((x) => x !== key), hiddenSections: (data.hiddenSections || []).filter((x) => x !== key) });
+  }
+  function updateCustomEntry(sectionId: string, entryId: string, patch: Partial<CustomSection["entries"][number]>) {
+    set({ customSections: (data.customSections || []).map((s) => s.id === sectionId ? { ...s, entries: s.entries.map((en) => en.id === entryId ? { ...en, ...patch } : en) } : s) });
+  }
+  function addCustomEntry(sectionId: string) {
+    set({ customSections: (data.customSections || []).map((s) => s.id === sectionId ? { ...s, entries: [...s.entries, emptyCustomSectionEntry()] } : s) });
+  }
+  function removeCustomEntry(sectionId: string, entryId: string) {
+    set({ customSections: (data.customSections || []).map((s) => s.id === sectionId ? { ...s, entries: s.entries.filter((en) => en.id !== entryId) } : s) });
+  }
+  function sectionLabel(id: SectionId): string {
+    if (id.startsWith("custom:")) {
+      const cs = (data.customSections || []).find((s) => `custom:${s.id}` === id);
+      return cs?.title?.trim() || SECTIONS_UI[lang].customTitle;
+    }
+    return SECTIONS_UI[lang].names[id] || id;
+  }
   function loadPreset() {
     const ex = getJobExample(presetSlug, lang);
     if (!ex) return;
@@ -847,6 +911,66 @@ export default function Builder() {
             </div>
           </section>
 
+          {/* Sections */}
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="font-bold text-slate-900">{SECTIONS_UI[lang].title}</h2>
+                <p className="mt-1 text-sm text-slate-500">{SECTIONS_UI[lang].hint}</p>
+              </div>
+              <button type="button" onClick={addCustomSection} className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                <Plus size={15} /> {SECTIONS_UI[lang].addCustom}
+              </button>
+            </div>
+            <div className="mt-4 space-y-2">
+              {sectionOrder.map((id, idx) => {
+                const hidden = hiddenSections.has(id);
+                return (
+                  <div key={id} draggable onDragStart={(e) => onSectionDragStart(e, id)} onDragOver={(e) => e.preventDefault()} onDrop={(e) => onSectionDrop(e, id)} className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 ${hidden ? "border-slate-200 bg-slate-50 opacity-70" : "border-slate-200 bg-white"}`}>
+                    <span className="cursor-grab text-slate-400" aria-hidden="true"><GripVertical size={16} /></span>
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-800">{sectionLabel(id)}</span>
+                    <button type="button" onClick={() => moveSection(id, -1)} disabled={idx === 0} aria-label={SECTIONS_UI[lang].up} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 disabled:opacity-40"><ChevronUp size={16} /></button>
+                    <button type="button" onClick={() => moveSection(id, 1)} disabled={idx === sectionOrder.length - 1} aria-label={SECTIONS_UI[lang].down} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 disabled:opacity-40"><ChevronDown size={16} /></button>
+                    <button type="button" onClick={() => toggleSectionHidden(id)} aria-label={hidden ? SECTIONS_UI[lang].show : SECTIONS_UI[lang].hide} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600">
+                      {hidden ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                    {id.startsWith("custom:") && (
+                      <button type="button" onClick={() => removeCustomSection(id.slice("custom:".length))} aria-label={SECTIONS_UI[lang].remove} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-rose-200 text-rose-600"><Trash2 size={15} /></button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {(data.customSections || []).map((cs) => (
+            <section key={cs.id} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-bold text-slate-900">{cs.title.trim() || SECTIONS_UI[lang].customTitle}</h2>
+                <button type="button" onClick={() => removeCustomSection(cs.id)} className="text-sm font-medium text-rose-600 hover:text-rose-700">{SECTIONS_UI[lang].remove}</button>
+              </div>
+              <div className="mt-4">
+                <label className={labelCls}>{SECTIONS_UI[lang].customTitle}</label>
+                <input className={inputCls} value={cs.title} onChange={(e) => updateCustomSection(cs.id, { title: e.target.value })} placeholder={SECTIONS_UI[lang].customTitlePh} />
+              </div>
+              <div className="mt-4 space-y-4">
+                {cs.entries.map((en) => (
+                  <div key={en.id} className="rounded-xl border border-slate-200 p-3">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div><label className={labelCls}>{SECTIONS_UI[lang].entryTitle}</label><input className={inputCls} value={en.title} onChange={(e) => updateCustomEntry(cs.id, en.id, { title: e.target.value })} /></div>
+                      <div><label className={labelCls}>{SECTIONS_UI[lang].entrySubtitle}</label><input className={inputCls} value={en.subtitle} onChange={(e) => updateCustomEntry(cs.id, en.id, { subtitle: e.target.value })} /></div>
+                      <div><label className={labelCls}>{SECTIONS_UI[lang].entryDate}</label><input className={inputCls} value={en.date} onChange={(e) => updateCustomEntry(cs.id, en.id, { date: e.target.value })} /></div>
+                      <div className="sm:col-span-2"><label className={labelCls}>{SECTIONS_UI[lang].entryDesc}</label><textarea className={inputCls} rows={3} value={en.description} onChange={(e) => updateCustomEntry(cs.id, en.id, { description: e.target.value })} /></div>
+                    </div>
+                    <div className="mt-2 flex justify-end">
+                      <button type="button" onClick={() => removeCustomEntry(cs.id, en.id)} className="text-sm font-medium text-rose-600 hover:text-rose-700">{SECTIONS_UI[lang].remove}</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <button type="button" onClick={() => addCustomEntry(cs.id)} className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"><Plus size={15} /> {SECTIONS_UI[lang].addEntry}</button>
+            </section>
+          ))}
 
           {/* Personal */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">

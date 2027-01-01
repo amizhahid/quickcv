@@ -161,15 +161,18 @@ export function buildCvDocx(data: CVData): Document {
     );
   }
 
-  // Summary / objective
   const summary = (data.summary || data.careerObjective || "").trim();
-  if (summary) {
+  const order = (data.sectionOrder && data.sectionOrder.length ? data.sectionOrder : ["summary", "experience", "education", "projects", "skills", "languages", "references", "bd"]) as string[];
+  const hidden = new Set<string>((data.hiddenSections || []) as string[]);
+  const customById = new Map((data.customSections || []).map((s) => [s.id, s]));
+
+  const pushSummary = () => {
+    if (!summary) return;
     children.push(heading(bd ? labels.careerObjective : labels.profile, accent));
     children.push(para(summary));
-  }
-
-  // Personal details table (BD / Asia templates)
-  if (bd) {
+  };
+  const pushBd = () => {
+    if (!bd) return;
     const b = data.bd;
     const rows: [string, string][] = [
       [labels.fatherName, b.fatherName],
@@ -182,110 +185,85 @@ export function buildCvDocx(data: CVData): Document {
       [labels.permanentAddress, b.permanentAddress],
       [labels.nid, b.nid],
       [labels.bloodGroup, b.bloodGroup],
-    ].filter(([, v]) => Boolean(v && v.trim())) as [string, string][];
+    ].filter(([, v]) => Boolean(v && String(v).trim())) as [string, string][];
     if (rows.length) {
       children.push(heading(labels.personalDetails, accent));
       children.push(keyValueTable(rows));
     }
-  }
-
-  // Education
-  const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
-  if (eduRows.length) {
+  };
+  const pushEducation = () => {
+    const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
+    if (!eduRows.length) return;
     children.push(heading(labels.education, accent));
     if (bd) {
-      children.push(
-        educationTable(
-          [labels.exam, labels.board, labels.group, labels.year, labels.result],
-          eduRows.map((e) => [
-            e.exam || e.degree || "",
-            e.board || e.school || "",
-            e.group || e.field || "",
-            e.year || e.end || e.start || "",
-            e.result || "",
-          ]),
-        ),
-      );
+      children.push(educationTable([labels.exam, labels.board, labels.group, labels.year, labels.result], eduRows.map((e) => [e.exam || e.degree || "", e.board || e.school || "", e.group || e.field || "", e.year || e.end || e.start || "", e.result || ""])));
       children.push(para("", { spacingAfter: 20 }));
     } else {
       for (const e of eduRows) {
-        children.push(
-          para(e.school || e.degree || e.board || "", { bold: true, color: INK, size: 21 }),
-          para([e.degree, e.field, e.result, dateRange(e.start, e.end)].filter(Boolean).join("  ·  "), { color: GREY, size: 18 }),
-        );
+        children.push(para(e.school || e.degree || e.board || "", { bold: true, color: INK, size: 21 }));
+        children.push(para([e.degree, e.field, e.result, dateRange(e.start, e.end)].filter(Boolean).join("  ·  "), { color: GREY, size: 18 }));
         for (const line of bulletLines(e.description)) children.push(bullet(line));
       }
     }
-  }
-
-  // Experience
-  const expItems = data.experience.filter((e) => e.role || e.company);
-  if (expItems.length) {
+  };
+  const pushExperience = () => {
+    const expItems = data.experience.filter((e) => e.role || e.company);
+    if (!expItems.length) return;
     children.push(heading(labels.experience, accent));
     for (const e of expItems) {
-      children.push(
-        new Paragraph({
-          spacing: { before: 100, after: 20 },
-          children: [
-            new TextRun({ text: e.role || "Role", bold: true, size: 21, color: INK }),
-            ...(e.company ? [new TextRun({ text: ` — ${e.company}`, size: 20, color: BODY })] : []),
-            ...(dateRange(e.start, e.end, e.current, labels.present)
-              ? [new TextRun({ text: `   (${dateRange(e.start, e.end, e.current, labels.present)})`, size: 18, color: GREY })]
-              : []),
-          ],
-        }),
-      );
+      children.push(new Paragraph({ spacing: { before: 100, after: 20 }, children: [new TextRun({ text: e.role || "Role", bold: true, size: 21, color: INK }), ...(e.company ? [new TextRun({ text: ` — ${e.company}`, size: 20, color: BODY })] : []), ...(dateRange(e.start, e.end, e.current, labels.present) ? [new TextRun({ text: `   (${dateRange(e.start, e.end, e.current, labels.present)})`, size: 18, color: GREY })] : [])] }));
       for (const line of bulletLines(e.description)) children.push(bullet(line));
     }
-  }
-
-  // Projects
-  const projects = data.projects.filter((p) => p.name);
-  if (projects.length) {
+  };
+  const pushProjects = () => {
+    const projects = data.projects.filter((p) => p.name);
+    if (!projects.length) return;
     children.push(heading(labels.projects, accent));
     for (const p of projects) {
-      children.push(
-        new Paragraph({
-          spacing: { before: 80, after: 20 },
-          children: [
-            new TextRun({ text: p.name, bold: true, size: 21, color: INK }),
-            ...(p.link ? [new TextRun({ text: `  ${p.link}`, size: 18, color: accent })] : []),
-          ],
-        }),
-      );
+      children.push(new Paragraph({ spacing: { before: 80, after: 20 }, children: [new TextRun({ text: p.name, bold: true, size: 21, color: INK }), ...(p.link ? [new TextRun({ text: `  ${p.link}`, size: 18, color: accent })] : [])] }));
       for (const line of bulletLines(p.description)) children.push(bullet(line));
     }
-  }
-
-  // Skills & languages
-  if (data.skills.length) {
-    children.push(heading(labels.skills, accent));
-    children.push(para(data.skills.join(" • ")));
-  }
-  if (data.languages.length) {
-    children.push(heading(labels.languages, accent));
-    children.push(para(data.languages.join(" • ")));
-  }
-
-  // References
-  const refs = (data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email);
-  if (refs.length) {
+  };
+  const pushSkills = () => { if (!data.skills.length) return; children.push(heading(labels.skills, accent)); children.push(para(data.skills.join(" • "))); };
+  const pushLanguages = () => { if (!data.languages.length) return; children.push(heading(labels.languages, accent)); children.push(para(data.languages.join(" • "))); };
+  const pushReferences = () => {
+    const refs = (data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email);
+    if (!refs.length) return;
     children.push(heading(labels.references, accent));
     for (const r of refs) {
-      children.push(
-        new Paragraph({
-          spacing: { before: 80, after: 20 },
-          children: [new TextRun({ text: r.name || "", bold: true, size: 20, color: INK })],
-        }),
-      );
+      children.push(new Paragraph({ spacing: { before: 80, after: 20 }, children: [new TextRun({ text: r.name || "", bold: true, size: 20, color: INK })] }));
       const lines = [r.designation, r.organization, r.phone, r.email].filter(Boolean);
       if (lines.length) children.push(para(lines.join("  ·  "), { size: 19 }));
     }
+  };
+  const pushCustom = (id: string) => {
+    const section = customById.get(id);
+    if (!section) return;
+    const entries = (section.entries || []).filter((e) => e.title || e.subtitle || e.date || e.description);
+    if (!entries.length && !section.title.trim()) return;
+    children.push(heading(section.title.trim() || "Custom Section", accent));
+    for (const e of entries) {
+      children.push(new Paragraph({ spacing: { before: 80, after: 20 }, children: [new TextRun({ text: e.title || "", bold: true, size: 21, color: INK }), ...(e.subtitle ? [new TextRun({ text: ` — ${e.subtitle}`, size: 20, color: BODY })] : []), ...(e.date ? [new TextRun({ text: `   (${e.date})`, size: 18, color: GREY })] : [])] }));
+      for (const line of bulletLines(e.description || "")) children.push(bullet(line));
+    }
+  };
+
+  for (const id of order) {
+    if (hidden.has(id)) continue;
+    if (id === "summary") pushSummary();
+    else if (id === "bd") pushBd();
+    else if (id === "education") pushEducation();
+    else if (id === "experience") pushExperience();
+    else if (id === "projects") pushProjects();
+    else if (id === "skills") pushSkills();
+    else if (id === "languages") pushLanguages();
+    else if (id === "references") pushReferences();
+    else if (id.startsWith("custom:")) pushCustom(id.slice("custom:".length));
   }
 
   // Declaration + signature (BD templates, or when the user filled a declaration)
   const declText = (data.declaration || (bd ? (isBn ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.") : "")).trim();
-  if (bd || declText) {
+  if ((bd || declText) && !hidden.has("bd")) {
     children.push(heading(labels.declaration, accent));
     children.push(para(declText));
     children.push(para("", { spacingAfter: 220 }));
