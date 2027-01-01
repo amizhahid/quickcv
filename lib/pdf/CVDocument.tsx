@@ -1,4 +1,5 @@
 import { Document, Image as PdfImage, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import type { ReactNode } from "react";
 import type { CVData } from "@/lib/cv";
 import { cvLabels } from "@/lib/i18n";
 import { BENGALI_SANS_FAMILY, BENGALI_SERIF_FAMILY, containsBengali, cvNeedsBengaliFont, splitScriptRuns } from "@/lib/pdf/fonts";
@@ -7,8 +8,9 @@ const INK = "#0f172a";
 const BODY = "#475569";
 const MUTED = "#64748b";
 const FAINT = "#94a3b8";
-const CHIP_BG = "#f1f5f9";
+const CHIP_BG = "#f8fafc";
 const CHIP_TX = "#334155";
+const RULE = "#e2e8f0";
 
 type FontRoles = {
   sans: string;
@@ -116,51 +118,57 @@ function contactItems(data: CVData): ContactItem[] {
   return items;
 }
 
-function makeStyles(accent: string) {
+function makeStyles(accent: string, bold = false) {
   return StyleSheet.create({
     // Generic blocks
     section: { marginTop: 17 },
     sectionTitle: {
       fontFamily: "Helvetica-Bold",
-      fontSize: 9.5,
+      fontSize: bold ? 10.5 : 9.5,
       letterSpacing: 1.7,
       textTransform: "uppercase",
       color: accent,
     },
-    sectionRule: { width: 23, height: 2, backgroundColor: accent, marginTop: 4 },
+    // Bold template stacks the heading above a short accent bar instead of a full-width hairline.
+    titleRow: bold ? { flexDirection: "column", alignItems: "flex-start" } : { flexDirection: "row", alignItems: "center" },
+    sectionRule: bold
+      ? { width: 24, height: 2, backgroundColor: accent, marginTop: 3 }
+      : { flexGrow: 1, height: 0.75, backgroundColor: RULE, marginLeft: 8 },
+    centerRule: { width: 23, height: 2, backgroundColor: accent, marginTop: 4, alignSelf: "center" },
     entry: { marginTop: 10 },
     entryHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
-    entryTitle: { fontFamily: "Helvetica-Bold", fontSize: 11, color: INK, lineHeight: 1.25 },
-    entryDate: { fontSize: 9, color: MUTED, marginLeft: 12 },
+    entryTitle: { fontFamily: "Helvetica-Bold", fontSize: 11, color: INK, lineHeight: 1.25, flexShrink: 1 },
+    entryDate: { fontSize: 9, color: MUTED, marginLeft: 12, flexShrink: 0 },
     entryOrg: { fontFamily: "Helvetica-Bold", fontSize: 9.5, color: accent, marginTop: 1 },
     entryMeta: { fontSize: 9.5, color: BODY, marginTop: 1, lineHeight: 1.4 },
-    projectLink: { fontSize: 9, color: accent, marginLeft: 8, textDecoration: "none" },
+    projectLink: { fontSize: 9, color: accent, marginLeft: 8, textDecoration: "none", flexShrink: 1, textAlign: "right" },
     bullets: { marginTop: 4 },
     bulletRow: { flexDirection: "row", alignItems: "flex-start", marginTop: 2 },
-    bulletDot: { width: 11, fontSize: 9.5, lineHeight: 1.45, color: BODY },
+    bulletDot: { width: 10, fontSize: 9.5, lineHeight: 1.45, color: accent },
     bulletText: { flex: 1, fontSize: 9.5, lineHeight: 1.45, color: BODY },
-    bulletDotLight: { width: 11, fontSize: 9.5, lineHeight: 1.45, color: "#f1f5f9" },
+    bulletPara: { fontSize: 9.5, lineHeight: 1.45, color: BODY, marginTop: 3 },
+    bulletDotLight: { width: 10, fontSize: 9.5, lineHeight: 1.45, color: "#f1f5f9" },
     bulletTextLight: { flex: 1, fontSize: 9.5, lineHeight: 1.45, color: "#f1f5f9" },
     summary: { fontSize: 10, lineHeight: 1.5, color: BODY, marginTop: 7 },
     // Skills / languages
     chipRow: { flexDirection: "row", flexWrap: "wrap", marginTop: 7 },
     chip: {
       backgroundColor: CHIP_BG,
-      borderWidth: 0.5,
-      borderColor: `${accent}40`,
-      borderRadius: 8,
-      paddingHorizontal: 8,
-      paddingVertical: 3,
+      borderWidth: 0.75,
+      borderColor: RULE,
+      borderRadius: 3,
+      paddingHorizontal: 6,
+      paddingVertical: 2.5,
       marginRight: 5,
       marginBottom: 5,
     },
-    chipText: { fontFamily: "Helvetica", fontSize: 9, color: CHIP_TX },
+    chipText: { fontFamily: "Helvetica-Bold", fontSize: 8.5, color: CHIP_TX },
     chipLight: {
-      borderWidth: 0.5,
-      borderColor: "#ffffff80",
-      borderRadius: 8,
-      paddingHorizontal: 8,
-      paddingVertical: 3,
+      borderWidth: 0.75,
+      borderColor: "#ffffff66",
+      borderRadius: 3,
+      paddingHorizontal: 6,
+      paddingVertical: 2.5,
       marginRight: 5,
       marginBottom: 5,
     },
@@ -230,7 +238,7 @@ function makeStyles(accent: string) {
     },
     sidebarSection: { marginTop: 20 },
     sidebarTitleText: { fontFamily: "Helvetica-Bold", fontSize: 9.5, letterSpacing: 1.7, textTransform: "uppercase", color: "#ffffff" },
-    sidebarRule: { width: 23, height: 2, backgroundColor: "#ffffff", marginTop: 4 },
+    sidebarRule: { flexGrow: 1, height: 0.75, backgroundColor: "#ffffff66", marginLeft: 8 },
     sidebarContactItem: { fontSize: 9.5, lineHeight: 1.5, color: "#f1f5f9", marginTop: 4 },
     sidebarLink: { fontSize: 9.5, lineHeight: 1.5, color: "#ffffff", textDecoration: "none", marginTop: 4 },
     mainCol: { marginLeft: 191, paddingTop: 26, paddingBottom: 26, paddingLeft: 24, paddingRight: 24 },
@@ -285,6 +293,36 @@ function makeStyles(accent: string) {
     compactContact: { fontSize: 9, color: MUTED, marginTop: 5 },
     compactInline: { fontSize: 9.5, lineHeight: 1.5, color: BODY, marginTop: 11 },
     compactInlineStrong: { fontFamily: "Helvetica-Bold", color: INK },
+    // Timeline — dates in a left rail, guide line on the entry body
+    timelinePage: { paddingTop: 36, paddingBottom: 36, paddingLeft: 40, paddingRight: 40, backgroundColor: "#ffffff" },
+    timelineName: { fontFamily: "Helvetica-Bold", fontSize: 25, lineHeight: 1.15, color: INK },
+    timelineTitle: {
+      fontFamily: "Helvetica-Bold",
+      fontSize: 10,
+      letterSpacing: 2,
+      textTransform: "uppercase",
+      color: accent,
+      marginTop: 4,
+    },
+    tlRow: { flexDirection: "row" },
+    tlDate: { width: 86, paddingTop: 10, paddingRight: 8 },
+    tlDateText: { fontSize: 9, color: MUTED, lineHeight: 1.35 },
+    tlBody: { flex: 1, borderLeftWidth: 1, borderLeftColor: accent, paddingLeft: 12, paddingTop: 10 },
+    // Bold — thick fixed bar, large left-aligned name, plain-text grids
+    boldPage: { paddingTop: 42, paddingBottom: 34, paddingLeft: 40, paddingRight: 40, backgroundColor: "#ffffff" },
+    boldBar: { position: "absolute", top: 0, left: 0, right: 0, height: 9, backgroundColor: accent },
+    boldName: { fontFamily: "Helvetica-Bold", fontSize: 29, lineHeight: 1.1, color: INK },
+    boldTitle: {
+      fontFamily: "Helvetica-Bold",
+      fontSize: 10.5,
+      letterSpacing: 2,
+      textTransform: "uppercase",
+      color: accent,
+      marginTop: 6,
+    },
+    boldContact: { fontSize: 9.5, color: BODY, marginTop: 8 },
+    gridWrap: { flexDirection: "row", flexWrap: "wrap", marginTop: 6 },
+    gridItem: { width: "33.33%", paddingRight: 8, marginTop: 2 },
   });
 }
 
@@ -296,12 +334,12 @@ function SectionTitle({ s, roles, children, light = false, center = false }: { s
     return (
       <View style={s.centerTitleWrap} minPresenceAhead={100}>
         <T roles={roles} st={titleStyle}>{children}</T>
-        <View style={[s.sectionRule, { alignSelf: "center" }]} />
+        <View style={s.centerRule} />
       </View>
     );
   }
   return (
-    <View minPresenceAhead={100}>
+    <View minPresenceAhead={100} style={s.titleRow}>
       <T roles={roles} st={titleStyle}>{children}</T>
       <View style={light ? s.sidebarRule : s.sectionRule} />
     </View>
@@ -311,6 +349,7 @@ function SectionTitle({ s, roles, children, light = false, center = false }: { s
 function Bullets({ s, roles, text, light = false }: { s: Styles; roles: FontRoles; text: string; light?: boolean }) {
   const lines = bulletLines(text);
   if (lines.length === 0) return null;
+  if (lines.length === 1 && !light) return <T roles={roles} st={s.bulletPara}>{lines[0]}</T>;
   return (
     <View style={s.bullets}>
       {lines.map((line, i) => (
@@ -487,10 +526,94 @@ function ContactLine({ s, roles, data }: { s: Styles; roles: FontRoles; data: CV
   );
 }
 
+function TimelineRow({ s, roles, date, children }: { s: Styles; roles: FontRoles; date: string; children: ReactNode }) {
+  return (
+    <View style={s.tlRow} wrap={false}>
+      <View style={s.tlDate}>{date ? <T roles={roles} st={s.tlDateText}>{date}</T> : null}</View>
+      <View style={s.tlBody}>{children}</View>
+    </View>
+  );
+}
+
+function TimelineExperience({ s, roles, data }: { s: Styles; roles: FontRoles; data: CVData }) {
+  const items = data.experience.filter((e) => e.role || e.company);
+  if (items.length === 0) return null;
+  const labels = cvLabels(data.language);
+  const renderRow = (e: CVData["experience"][number]) => (
+    <TimelineRow key={e.id} s={s} roles={roles} date={dateRange(e.start, e.end, e.current, labels.present)}>
+      <T roles={roles} st={s.entryTitle}>{e.role || "Role"}</T>
+      {e.company ? <T roles={roles} st={s.entryOrg}>{e.company}</T> : null}
+      <Bullets s={s} roles={roles} text={e.description} />
+    </TimelineRow>
+  );
+  const [first, ...rest] = items;
+  return (
+    <View style={s.section}>
+      <View wrap={false}>
+        <SectionTitle s={s} roles={roles}>{labels.experience}</SectionTitle>
+        {renderRow(first)}
+      </View>
+      {rest.map(renderRow)}
+    </View>
+  );
+}
+
+function TimelineEducation({ s, roles, data }: { s: Styles; roles: FontRoles; data: CVData }) {
+  const items = data.education.filter((e) => e.school);
+  if (items.length === 0) return null;
+  const labels = cvLabels(data.language);
+  const renderRow = (e: CVData["education"][number]) => {
+    const meta = [e.degree, e.field, e.result].filter(Boolean).join(", ");
+    return (
+      <TimelineRow key={e.id} s={s} roles={roles} date={dateRange(e.start, e.end)}>
+        <T roles={roles} st={s.entryTitle}>{e.school}</T>
+        {meta ? <T roles={roles} st={s.entryMeta}>{meta}</T> : null}
+        <Bullets s={s} roles={roles} text={e.description} />
+      </TimelineRow>
+    );
+  };
+  const [first, ...rest] = items;
+  return (
+    <View style={s.section}>
+      <View wrap={false}>
+        <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
+        {renderRow(first)}
+      </View>
+      {rest.map(renderRow)}
+    </View>
+  );
+}
+
+function InlineList({ s, roles, title, items }: { s: Styles; roles: FontRoles; title: string; items: string[] }) {
+  if (items.length === 0) return null;
+  return (
+    <View wrap={false}>
+      <SectionTitle s={s} roles={roles}>{title}</SectionTitle>
+      <T roles={roles} st={s.summary}>{items.join(" · ")}</T>
+    </View>
+  );
+}
+
+function GridList({ s, roles, title, items }: { s: Styles; roles: FontRoles; title: string; items: string[] }) {
+  if (items.length === 0) return null;
+  return (
+    <View style={s.section} wrap={items.length <= 24 ? false : undefined}>
+      <SectionTitle s={s} roles={roles}>{title}</SectionTitle>
+      <View style={s.gridWrap}>
+        {items.map((item, i) => (
+          <View key={i} style={s.gridItem}>
+            <T roles={roles} st={s.langText}>{item}</T>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
 export default function CVDocument({ data }: { data: CVData }) {
   const accent = data.accent;
   const roles = makeFontRoles(cvNeedsBengaliFont(data));
-  const s = makeStyles(accent);
+  const s = makeStyles(accent, data.template === "bold");
   const name = data.fullName.trim() || "Your Name";
   const docTitle = `${name}${data.title.trim() ? ` — ${data.title.trim()}` : ""} — CV`;
   const labels = cvLabels(data.language);
@@ -711,6 +834,82 @@ export default function CVDocument({ data }: { data: CVData }) {
               <T roles={roles} st={s.compactInline}>{data.languages.join(" · ")}</T>
             </Text>
           ) : null}
+        </Page>
+      </Document>
+    );
+  }
+
+  if (data.template === "timeline") {
+    const contacts = contactItems(data).map((c) => c.label).join("  ·  ");
+    return (
+      <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
+        <Page size="A4" style={s.timelinePage}>
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignItems: "flex-start",
+              borderBottomWidth: 0.75,
+              borderBottomColor: RULE,
+              paddingBottom: 13,
+            }}
+          >
+            <View style={{ flex: 1, paddingRight: 16 }}>
+              <T roles={roles} st={s.timelineName}>{name}</T>
+              {data.title.trim() ? <T roles={roles} st={s.timelineTitle}>{data.title}</T> : null}
+              {contacts ? <T roles={roles} st={s.minContact}>{contacts}</T> : null}
+            </View>
+            {photo ? <PdfImage src={photo} style={[s.photoSquare, { width: 60, height: 60, borderRadius: 6 }]} cache /> : null}
+          </View>
+          {data.summary.trim() ? (
+            <View style={s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
+              <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
+              <T roles={roles} st={s.summary}>{data.summary}</T>
+            </View>
+          ) : null}
+          <TimelineExperience s={s} roles={roles} data={data} />
+          <TimelineEducation s={s} roles={roles} data={data} />
+          <ProjectsBlock s={s} roles={roles} data={data} />
+          <ReferencesBlock s={s} roles={roles} data={data} />
+          <View style={s.twoCol}>
+            <View style={s.twoColLeft}>
+              <InlineList s={s} roles={roles} title={labels.skills} items={data.skills} />
+            </View>
+            <View style={s.twoColRight}>
+              <InlineList s={s} roles={roles} title={labels.languages} items={data.languages} />
+            </View>
+          </View>
+        </Page>
+      </Document>
+    );
+  }
+
+  if (data.template === "bold") {
+    const contacts = contactItems(data).map((c) => c.label).join("   |   ");
+    return (
+      <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
+        <Page size="A4" style={s.boldPage}>
+          <View style={s.boldBar} fixed />
+          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
+            <View style={{ flex: 1, paddingRight: 16 }}>
+              <T roles={roles} st={s.boldName}>{name}</T>
+              {data.title.trim() ? <T roles={roles} st={s.boldTitle}>{data.title}</T> : null}
+              {contacts ? <T roles={roles} st={s.boldContact}>{contacts}</T> : null}
+            </View>
+            {photo ? <PdfImage src={photo} style={[s.photoSquare, { width: 60, height: 60, borderRadius: 4 }]} cache /> : null}
+          </View>
+          {data.summary.trim() ? (
+            <View style={s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
+              <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
+              <T roles={roles} st={s.summary}>{data.summary}</T>
+            </View>
+          ) : null}
+          <ExperienceBlock s={s} roles={roles} data={data} />
+          <EducationBlock s={s} roles={roles} data={data} />
+          <ProjectsBlock s={s} roles={roles} data={data} />
+          <ReferencesBlock s={s} roles={roles} data={data} />
+          <GridList s={s} roles={roles} title={labels.skills} items={data.skills} />
+          <GridList s={s} roles={roles} title={labels.languages} items={data.languages} />
         </Page>
       </Document>
     );

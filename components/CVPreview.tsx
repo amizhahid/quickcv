@@ -9,31 +9,56 @@ function dateRange(start: string, end: string, current?: boolean, present = "Pre
   return start || end || "";
 }
 
-function Bullets({ text, light }: { text: string; light?: boolean }) {
-  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+function Bullets({ text, light, accent }: { text: string; light?: boolean; accent?: string }) {
+  const lines = text.split("\n").map((l) => l.trim().replace(/^[-•]\s*/, "")).filter(Boolean);
   if (lines.length === 0) return null;
   if (lines.length === 1 && !light) return <p className="mt-1 text-[12px] leading-relaxed text-slate-600">{lines[0]}</p>;
   return (
-    <ul className={`mt-1 space-y-0.5 text-[12px] leading-relaxed ${light ? "text-white/85" : "text-slate-600"}`}>
+    <ul className={`mt-1.5 flex flex-col gap-1 text-[12px] leading-relaxed ${light ? "text-white/85" : "text-slate-600"}`}>
       {lines.map((line, i) => (
-        <li key={i} className="flex gap-1.5">
-          <span aria-hidden>•</span>
-          <span>{line.replace(/^[-•]\s*/, "")}</span>
+        <li key={i} className="flex gap-2">
+          <span aria-hidden className={light ? "text-white/70" : ""} style={light || !accent ? undefined : { color: accent }}>
+            •
+          </span>
+          <span className="min-w-0">{line}</span>
         </li>
       ))}
     </ul>
   );
 }
 
-function SectionTitle({ children, accent, light, center }: { children: string; accent: string; light?: boolean; center?: boolean }) {
+function SectionTitle({ children, accent, light, center, bold }: { children: string; accent: string; light?: boolean; center?: boolean; bold?: boolean }) {
+  const tracked = containsBengali(children) ? "" : "uppercase tracking-[0.16em]";
+  if (bold) {
+    return (
+      <h3 className={`text-[12px] font-extrabold ${tracked}`} style={{ color: accent }}>
+        {children}
+        <span aria-hidden className="mt-1 block h-[3px] w-8" style={{ backgroundColor: accent }} />
+      </h3>
+    );
+  }
+  if (center) {
+    return (
+      <h3 className={`text-center text-[11px] font-bold ${tracked}`} style={{ color: accent }}>
+        {children}
+        <span aria-hidden className="mx-auto mt-1 block h-0.5 w-8" style={{ backgroundColor: accent }} />
+      </h3>
+    );
+  }
   return (
-    <h3
-      className={`text-[11px] font-bold ${containsBengali(children) ? "" : "uppercase tracking-[0.18em]"} ${center ? "text-center" : ""} ${light ? "text-white" : ""}`}
-      style={light ? undefined : { color: accent }}
-    >
-      {children}
-      {!light && <span className={`mt-1 block h-0.5 w-8 ${center ? "mx-auto" : ""}`} style={{ backgroundColor: accent }} />}
+    <h3 className={`flex items-center gap-2.5 text-[11px] font-bold ${tracked} ${light ? "text-white" : ""}`} style={light ? undefined : { color: accent }}>
+      <span className="shrink-0">{children}</span>
+      <span aria-hidden className={`h-0 flex-1 border-t ${light ? "border-white/40" : "border-slate-200"}`} />
     </h3>
+  );
+}
+
+function EntryHead({ title, date, light }: { title: string; date: string; light?: boolean }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3">
+      <p className={`min-w-0 text-[13px] font-bold leading-snug ${light ? "text-white" : "text-slate-900"}`}>{title}</p>
+      {date && <p className={`shrink-0 whitespace-nowrap text-[11px] tabular-nums ${light ? "text-white/70" : "text-slate-500"}`}>{date}</p>}
+    </div>
   );
 }
 
@@ -60,20 +85,18 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   const hasEdu = data.education.some((e) => e.school);
   const name = data.fullName || "Your Name";
   const trackCls = (text: string, tracking: string) => (containsBengali(text) ? "" : `uppercase ${tracking}`);
+  const bold = data.template === "bold";
 
   const experienceBlock = (light?: boolean) =>
     hasExp && (
       <section>
-        <SectionTitle accent={accent} light={light}>{labels.experience}</SectionTitle>
+        <SectionTitle accent={accent} light={light} bold={bold}>{labels.experience}</SectionTitle>
         <div className="mt-3 space-y-4">
           {data.experience.filter((e) => e.role || e.company).map((e) => (
             <div key={e.id}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <p className={`text-[13px] font-bold ${light ? "text-white" : "text-slate-900"}`}>{e.role || "Role"}</p>
-                <p className={`text-[11px] ${light ? "text-white/70" : "text-slate-500"}`}>{dateRange(e.start, e.end, e.current, labels.present)}</p>
-              </div>
-              {e.company && <p className="text-[12px] font-medium" style={{ color: light ? "#fff" : accent }}>{e.company}</p>}
-              <Bullets text={e.description} light={light} />
+              <EntryHead title={e.role || "Role"} date={dateRange(e.start, e.end, e.current, labels.present)} light={light} />
+              {e.company && <p className="text-[12px] font-semibold" style={{ color: light ? "#fff" : accent }}>{e.company}</p>}
+              <Bullets text={e.description} light={light} accent={accent} />
             </div>
           ))}
         </div>
@@ -83,18 +106,17 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   const educationBlock = (light?: boolean) =>
     hasEdu && (
       <section>
-        <SectionTitle accent={accent} light={light}>{labels.education}</SectionTitle>
+        <SectionTitle accent={accent} light={light} bold={bold}>{labels.education}</SectionTitle>
         <div className="mt-3 space-y-3">
           {data.education.filter((e) => e.school).map((e) => (
             <div key={e.id}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <p className={`text-[13px] font-bold ${light ? "text-white" : "text-slate-900"}`}>{e.school}</p>
-                <p className={`text-[11px] ${light ? "text-white/70" : "text-slate-500"}`}>{dateRange(e.start, e.end, false, labels.present)}</p>
-              </div>
-              <p className={`text-[12px] ${light ? "text-white/85" : "text-slate-600"}`}>
-                {[e.degree, e.field, e.result].filter(Boolean).join(", ")}
-              </p>
-              <Bullets text={e.description} light={light} />
+              <EntryHead title={e.school} date={dateRange(e.start, e.end, false, labels.present)} light={light} />
+              {[e.degree, e.field, e.result].some(Boolean) && (
+                <p className={`text-[12px] ${light ? "text-white/85" : "text-slate-600"}`}>
+                  {[e.degree, e.field, e.result].filter(Boolean).join(", ")}
+                </p>
+              )}
+              <Bullets text={e.description} light={light} accent={accent} />
             </div>
           ))}
         </div>
@@ -104,15 +126,15 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   const projectsBlock = (light?: boolean) =>
     data.projects.some((p) => p.name) && (
       <section>
-        <SectionTitle accent={accent} light={light}>{labels.projects}</SectionTitle>
+        <SectionTitle accent={accent} light={light} bold={bold}>{labels.projects}</SectionTitle>
         <div className="mt-3 space-y-3">
           {data.projects.filter((p) => p.name).map((p) => (
             <div key={p.id}>
-              <p className={`text-[13px] font-bold ${light ? "text-white" : "text-slate-900"}`}>
-                {p.name}
-                {p.link && <span className="ml-2 text-[11px] font-normal" style={{ color: light ? "#fff" : accent }}>{p.link}</span>}
-              </p>
-              <Bullets text={p.description} light={light} />
+              <div className="flex items-baseline justify-between gap-3">
+                <p className={`min-w-0 text-[13px] font-bold leading-snug ${light ? "text-white" : "text-slate-900"}`}>{p.name}</p>
+                {p.link && <p className="min-w-0 break-all text-right text-[11px]" style={{ color: light ? "#fff" : accent }}>{p.link}</p>}
+              </div>
+              <Bullets text={p.description} light={light} accent={accent} />
             </div>
           ))}
         </div>
@@ -124,8 +146,8 @@ export default function CVPreview({ data, printArea = false, language }: { data:
     if (!refs.length) return null;
     return (
       <section>
-        <SectionTitle accent={accent} light={light}>{labels.references}</SectionTitle>
-        <div className="mt-2 grid gap-4 sm:grid-cols-2">
+        <SectionTitle accent={accent} light={light} bold={bold}>{labels.references}</SectionTitle>
+        <div className="mt-2.5 grid grid-cols-2 gap-4">
           {refs.map((r) => (
             <div key={r.id} className={`text-[11px] leading-relaxed ${light ? "text-white/85" : "text-slate-700"}`}>
               {r.name && <p className={`font-bold ${light ? "text-white" : "text-slate-900"}`}>{r.name}</p>}
@@ -148,8 +170,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           {data.skills.map((s, i) => (
             <span
               key={i}
-              className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${light ? "bg-white/15 text-white" : "bg-slate-100 text-slate-700"}`}
-              style={light ? undefined : { boxShadow: `inset 0 0 0 1px ${accent}33` }}
+              className={`rounded border px-2 py-0.5 text-[11px] font-medium leading-relaxed ${light ? "border-white/40 text-white" : "border-slate-200 bg-slate-50 text-slate-700"}`}
             >
               {s}
             </span>
@@ -173,7 +194,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   const profileBlock = (center = false) =>
     data.summary && (
       <section>
-        <SectionTitle accent={accent} center={center}>{labels.profile}</SectionTitle>
+        <SectionTitle accent={accent} center={center} bold={bold}>{labels.profile}</SectionTitle>
         <p className={`${center ? "mx-auto max-w-2xl text-center" : ""} mt-2 text-[12.5px] leading-relaxed text-slate-600`}>{data.summary}</p>
       </section>
     );
@@ -292,6 +313,125 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           <div className="grid grid-cols-2 gap-6">
             {skillsBlock()}
             {languagesBlock()}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- TIMELINE (dates in a left rail with a guide line) ---------- */
+  if (data.template === "timeline") {
+    const timelineRow = (key: string, date: string, body: React.ReactNode) => (
+      <div key={key} className="grid grid-cols-[92px_1fr]">
+        <p className="pr-3 pt-3 text-[11px] leading-snug tabular-nums text-slate-500">{date}</p>
+        <div className="min-w-0 border-l pb-0.5 pl-4 pt-3" style={{ borderColor: accent }}>{body}</div>
+      </div>
+    );
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+        <header className="flex items-start justify-between gap-6 border-b border-slate-200 pb-5">
+          <div className="min-w-0">
+            <p className="text-[28px] font-bold leading-tight text-slate-900">{name}</p>
+            {data.title && <p className={`mt-1 text-[12.5px] font-semibold ${trackCls(data.title, "tracking-[0.18em]")}`} style={{ color: accent }}>{data.title}</p>}
+            {contact && <p className="mt-2.5 text-[11.5px] text-slate-500">{contact}</p>}
+          </div>
+          <Photo src={photo} className="h-20 w-20 rounded-lg" />
+        </header>
+        <div className="mt-6 space-y-6">
+          {profileBlock()}
+          {hasExp && (
+            <section>
+              <SectionTitle accent={accent}>{labels.experience}</SectionTitle>
+              <div>
+                {data.experience.filter((e) => e.role || e.company).map((e) =>
+                  timelineRow(
+                    e.id,
+                    dateRange(e.start, e.end, e.current, labels.present),
+                    <>
+                      <p className="text-[13px] font-bold leading-snug text-slate-900">{e.role || "Role"}</p>
+                      {e.company && <p className="text-[12px] font-semibold" style={{ color: accent }}>{e.company}</p>}
+                      <Bullets text={e.description} accent={accent} />
+                    </>,
+                  ),
+                )}
+              </div>
+            </section>
+          )}
+          {hasEdu && (
+            <section>
+              <SectionTitle accent={accent}>{labels.education}</SectionTitle>
+              <div>
+                {data.education.filter((e) => e.school).map((e) =>
+                  timelineRow(
+                    e.id,
+                    dateRange(e.start, e.end, false, labels.present),
+                    <>
+                      <p className="text-[13px] font-bold leading-snug text-slate-900">{e.school}</p>
+                      {[e.degree, e.field, e.result].some(Boolean) && (
+                        <p className="text-[12px] text-slate-600">{[e.degree, e.field, e.result].filter(Boolean).join(", ")}</p>
+                      )}
+                      <Bullets text={e.description} accent={accent} />
+                    </>,
+                  ),
+                )}
+              </div>
+            </section>
+          )}
+          {projectsBlock()}
+          {referencesBlock()}
+          <div className="grid grid-cols-2 gap-6">
+            {data.skills.length > 0 && (
+              <section>
+                <SectionTitle accent={accent}>{labels.skills}</SectionTitle>
+                <p className="mt-2 text-[12px] leading-relaxed text-slate-600">{data.skills.join(" · ")}</p>
+              </section>
+            )}
+            {data.languages.length > 0 && (
+              <section>
+                <SectionTitle accent={accent}>{labels.languages}</SectionTitle>
+                <p className="mt-2 text-[12px] leading-relaxed text-slate-600">{data.languages.join(" · ")}</p>
+              </section>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- BOLD (thick accent bar, large name, plain-text grids) ---------- */
+  if (bold) {
+    const contactBar = [data.email, data.phone, data.location, data.website].filter(Boolean).join("   |   ");
+    const gridList = (title: string, items: string[]) =>
+      items.length > 0 && (
+        <section>
+          <SectionTitle accent={accent} bold>{title}</SectionTitle>
+          <ul className="mt-2.5 grid grid-cols-3 gap-x-4 gap-y-1 text-[12px] text-slate-700">
+            {items.map((item, i) => (
+              <li key={i} className="min-w-0 break-words">{item}</li>
+            ))}
+          </ul>
+        </section>
+      );
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+        <div aria-hidden className="h-2.5 w-full" style={{ backgroundColor: accent }} />
+        <div className="p-10 pt-8">
+          <header className="flex items-start justify-between gap-6">
+            <div className="min-w-0">
+              <p className="text-[32px] font-extrabold leading-none tracking-tight text-slate-900">{name}</p>
+              {data.title && <p className={`mt-2.5 text-[12.5px] font-bold ${trackCls(data.title, "tracking-[0.2em]")}`} style={{ color: accent }}>{data.title}</p>}
+              {contactBar && <p className="mt-3 text-[11.5px] text-slate-600">{contactBar}</p>}
+            </div>
+            <Photo src={photo} className="h-20 w-20 rounded-md" />
+          </header>
+          <div className="mt-8 space-y-6">
+            {profileBlock()}
+            {experienceBlock()}
+            {educationBlock()}
+            {projectsBlock()}
+            {referencesBlock()}
+            {gridList(labels.skills, data.skills)}
+            {gridList(labels.languages, data.languages)}
           </div>
         </div>
       </div>
@@ -794,11 +934,11 @@ export default function CVPreview({ data, printArea = false, language }: { data:
               <div className="mt-2 space-y-3">
                 {data.experience.filter((e) => e.role || e.company).map((e) => (
                   <div key={e.id}>
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                      <p className="text-[12.5px] font-bold text-slate-900">{e.role || "Role"}{e.company ? <span className="font-normal text-slate-600"> — {e.company}</span> : null}</p>
-                      <p className="text-[10.5px] text-slate-500">{dateRange(e.start, e.end, e.current, labels.present)}</p>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="min-w-0 text-[12.5px] font-bold leading-snug text-slate-900">{e.role || "Role"}{e.company ? <span className="font-normal text-slate-600"> — {e.company}</span> : null}</p>
+                      <p className="shrink-0 whitespace-nowrap text-[10.5px] tabular-nums text-slate-500">{dateRange(e.start, e.end, e.current, labels.present)}</p>
                     </div>
-                    <Bullets text={e.description} />
+                    <Bullets text={e.description} accent={accent} />
                   </div>
                 ))}
               </div>
@@ -824,7 +964,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
           {refs.length > 0 && (
             <section>
               <SectionTitle accent={accent}>{labels.references}</SectionTitle>
-              <div className="mt-2 grid gap-4 sm:grid-cols-2">
+              <div className="mt-2.5 grid grid-cols-2 gap-4">
                 {refs.map((r) => (
                   <div key={r.id} className="text-[11px] leading-relaxed text-slate-700">
                     {r.name && <p className="font-bold text-slate-900">{r.name}</p>}
