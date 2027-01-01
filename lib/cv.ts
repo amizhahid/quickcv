@@ -67,6 +67,35 @@ export interface Project {
   description: string;
 }
 
+export type BuiltInSectionId = "summary" | "experience" | "education" | "projects" | "skills" | "languages" | "references" | "bd";
+export type SectionId = BuiltInSectionId | `custom:${string}`;
+
+export interface CustomSectionEntry {
+  id: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  description: string;
+}
+
+export interface CustomSection {
+  id: string;
+  title: string;
+  entries: CustomSectionEntry[];
+}
+
+export const DEFAULT_SECTION_ORDER: BuiltInSectionId[] = [
+  "summary", "experience", "education", "projects", "skills", "languages", "references", "bd",
+];
+
+export function emptyCustomSection(id = uid()): CustomSection {
+  return { id, title: "", entries: [emptyCustomSectionEntry()] };
+}
+
+export function emptyCustomSectionEntry(id = uid()): CustomSectionEntry {
+  return { id, title: "", subtitle: "", date: "", description: "" };
+}
+
 export interface CVData {
   fullName: string;
   title: string;
@@ -89,6 +118,10 @@ export interface CVData {
   declaration: string;
   references: Reference[];
   bd: BDPersonal;
+  // Section layout (optional in old drafts; normalized by sanitizeCVData)
+  sectionOrder: SectionId[];
+  hiddenSections: SectionId[];
+  customSections: CustomSection[];
 }
 
 /** Only bounded inline JPEG/PNG data is accepted. Remote image URLs are rejected
@@ -117,11 +150,77 @@ function safeTextList(value: unknown, count: number, max: number): string[] {
     : [];
 }
 
+function isBuiltInSectionId(id: string): id is BuiltInSectionId {
+  return (DEFAULT_SECTION_ORDER as readonly string[]).includes(id);
+}
+
+function sanitizeCustomSections(value: unknown): CustomSection[] {
+  return Array.isArray(value)
+    ? value.slice(0, 12).map((item, i) => {
+        const r = asRecord(item);
+        const id = safeText(r.id, 80) || `custom-${i + 1}`;
+        const entries = Array.isArray(r.entries)
+          ? r.entries.slice(0, 20).map((e, j) => {
+              const er = asRecord(e);
+              return {
+                id: safeText(er.id, 80) || `${id}-e-${j + 1}`,
+                title: safeText(er.title, 160),
+                subtitle: safeText(er.subtitle, 200),
+                date: safeText(er.date, 80),
+                description: safeText(er.description, 4000),
+              } satisfies CustomSectionEntry;
+            })
+          : [emptyCustomSectionEntry(`${id}-e-1`)];
+        return { id, title: safeText(r.title, 120), entries: entries.length ? entries : [emptyCustomSectionEntry(`${id}-e-1`)] } satisfies CustomSection;
+      })
+    : [];
+}
+
+function sanitizeSectionOrder(value: unknown, customSections: CustomSection[]): SectionId[] {
+  const customIds = new Set(customSections.map((s) => `custom:${s.id}` as const));
+  const raw = Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+  const out: SectionId[] = [];
+  const seen = new Set<string>();
+  for (const id of raw) {
+    const ok = isBuiltInSectionId(id) || customIds.has(id as `custom:${string}`);
+    if (!ok || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id as SectionId);
+  }
+  // Backward compat: append any missing built-in sections in default order.
+  for (const id of DEFAULT_SECTION_ORDER) {
+    if (!seen.has(id)) { seen.add(id); out.push(id); }
+  }
+  // Append any custom sections not referenced.
+  for (const s of customSections) {
+    const id = `custom:${s.id}` as SectionId;
+    if (!seen.has(id)) { seen.add(id); out.push(id); }
+  }
+  return out;
+}
+
+function sanitizeHiddenSections(value: unknown, order: SectionId[]): SectionId[] {
+  const allowed = new Set(order);
+  return Array.isArray(value)
+    ? value.filter((v): v is string => typeof v === "string" && allowed.has(v as SectionId)).map((v) => v as SectionId)
+    : [];
+}
+
+export function effectiveSectionOrder(data: CVData): SectionId[] {
+  const customSections = data.customSections || [];
+  const order = sanitizeSectionOrder(data.sectionOrder, customSections);
+  const hidden = new Set(data.hiddenSections || []);
+  return order.filter((id) => !hidden.has(id));
+}
+
 /** Normalize untrusted shared, imported, or cloud CV data before rendering. */
 export function sanitizeCVData(value: unknown): CVData {
   const raw = asRecord(value);
   const base = emptyCV();
   const items = (v: unknown) => Array.isArray(v) ? v.slice(0, 30).map(asRecord) : [];
+  const customSections = sanitizeCustomSections(raw.customSections);
+  const sectionOrder = sanitizeSectionOrder(raw.sectionOrder, customSections);
+  const hiddenSections = sanitizeHiddenSections(raw.hiddenSections, sectionOrder);
   return {
     ...base,
     fullName: safeText(raw.fullName, 120), title: safeText(raw.title, 160),
@@ -166,6 +265,9 @@ export function sanitizeCVData(value: unknown): CVData {
       nid: safeText(asRecord(raw.bd).nid, 60),
       bloodGroup: safeText(asRecord(raw.bd).bloodGroup, 20),
     },
+    sectionOrder,
+    hiddenSections,
+    customSections,
   };
 }
 
@@ -376,6 +478,9 @@ export function emptyCV(): CVData {
     declaration: "",
     references: [],
     bd: emptyBDPersonal(),
+    sectionOrder: [...DEFAULT_SECTION_ORDER],
+    hiddenSections: [],
+    customSections: [],
   };
 }
 
@@ -439,6 +544,9 @@ export const sampleCV: CVData = {
   declaration: "",
   references: [],
   bd: { fatherName: "", motherName: "", dateOfBirth: "", nationality: "", religion: "", maritalStatus: "", presentAddress: "", permanentAddress: "", nid: "", bloodGroup: "" },
+  sectionOrder: [...DEFAULT_SECTION_ORDER],
+  hiddenSections: [],
+  customSections: [],
 };
 
 /** Bangladeshi sample person (BD Govt format) — used when the UI is Bangla or a BD template is selected. */
@@ -567,7 +675,10 @@ export const sampleBDEN: CVData = {
     "permanentAddress": "Vill: Shibpur, P.O: Shibpur, Dist: Narsingdi",
     "nid": "",
     "bloodGroup": "B+"
-  }
+  },
+  sectionOrder: [...DEFAULT_SECTION_ORDER],
+  hiddenSections: [],
+  customSections: [],
 };
 
 export const sampleBDBN: CVData = {
@@ -695,7 +806,10 @@ export const sampleBDBN: CVData = {
     "permanentAddress": "গ্রাম: শিবপুর, ডাকঘর: শিবপুর, জেলা: নরসিংদী",
     "nid": "",
     "bloodGroup": "বি+"
-  }
+  },
+  sectionOrder: [...DEFAULT_SECTION_ORDER],
+  hiddenSections: [],
+  customSections: [],
 };
 
 /**
