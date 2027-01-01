@@ -1,4 +1,4 @@
-export const TEMPLATE_IDS = ["professional", "modern", "minimal", "executive", "creative", "compact", "bd-govt", "bd-classic", "bd-modern", "asia-biodata"] as const;
+export const TEMPLATE_IDS = ["professional", "modern", "minimal", "executive", "creative", "compact", "timeline", "bold", "bd-govt", "bd-classic", "bd-modern", "asia-biodata"] as const;
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
 
 export const CV_LANGUAGES = ["en", "pt", "es", "fr", "bn"] as const;
@@ -260,6 +260,24 @@ export const TEMPLATES: {
     bestFor: ["ATS applications", "Long work histories", "One‑page constraints"],
     seoDescription:
       "A free compact CV template that fits more experience on one page while staying fully ATS‑readable. Download a dense, clean A4 PDF free.",
+  },
+  {
+    id: "timeline",
+    category: "international",
+    name: "Timeline",
+    blurb: "Dates in a left column with a fine guide line, so your career reads at a glance. Single reading flow, ATS-safe.",
+    bestFor: ["Career progression", "Project-based work", "Mid-level professionals"],
+    seoDescription:
+      "A free timeline CV template with dates in a left column and a fine guide line, so your career history reads at a glance. ATS‑safe text, one‑page A4 PDF, no signup.",
+  },
+  {
+    id: "bold",
+    category: "international",
+    name: "Bold",
+    blurb: "Large left-aligned name under a thick accent bar, with plain-text skills in clean columns. Confident and ATS-safe.",
+    bestFor: ["Sales & business roles", "Leadership applications", "Standing out on one page"],
+    seoDescription:
+      "A free bold CV template with a thick accent bar, a large left‑aligned name and plain‑text skill columns. Confident, ATS‑safe and ready to download as a one‑page PDF.",
   },
   {
     id: "bd-govt",
