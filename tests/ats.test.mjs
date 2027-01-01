@@ -69,3 +69,28 @@ test("sanitizeCVData bounds untrusted input", () => {
   // Remote photo URLs are stripped during sanitization (SSRF-safe).
   assert.equal(dirty.photo, "");
 });
+
+test("Bengali digits count as quantified achievement evidence", () => {
+  const base = {
+    fullName: "রহিম", title: "বিক্রয় কর্মকর্তা", email: "r@test.com", phone: "+880 1712 345678",
+    location: "ঢাকা", website: "", photo: "", language: "bn",
+    summary: "বিক্রয় কর্মকর্তা হিসেবে চার বছরের অভিজ্ঞতা রয়েছে এবং স্থানীয় বাজারে দ্রুত প্রবৃদ্ধি অর্জন করেছি।",
+    skills: ["বিক্রয়"], languages: ["বাংলা"],
+    experience: [{
+      id: "e1", role: "বিক্রয় কর্মকর্তা", company: "ঢাকা ট্রেডার্স", start: "২০২১", end: "", current: true,
+      description: "বিক্রয় ৮০% বাড়িয়েছি এই সময়ে ধারাবাহিকভাবে কাজ করে\n২০০০+ গ্রাহককে সেবা দিয়েছি প্রতিদিন নিষ্ঠার সাথে",
+    }],
+    education: [{ id: "d1", school: "ঢাকা বিশ্ববিদ্যালয়", degree: "স্নাতক", field: "ব্যবসায়", start: "২০১৭", end: "২০২১", description: "" }],
+    projects: [], template: "bd-govt", accent: "#1e3a5f",
+  };
+  const result = analyzeCVData(base, "");
+  const exp = result.sections.find((s) => s.label === "Experience evidence");
+  assert.equal(exp.score, 100);
+});
+
+test("sanitizeCVData migrates careerObjective into summary when summary is empty", () => {
+  const migrated = sanitizeCVData({ fullName: "Rahim", careerObjective: "Objective text", summary: "" });
+  assert.equal(migrated.summary, "Objective text");
+  const kept = sanitizeCVData({ summary: "Summary text", careerObjective: "Objective text" });
+  assert.equal(kept.summary, "Summary text");
+});
