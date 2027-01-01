@@ -124,3 +124,40 @@ test("getAiLimits reads env overrides", async () => {
     assert.deepEqual(getAiLimits(), { ipLimit: 7, globalLimit: 77 });
   });
 });
+
+test("generateAiText rotates to next model on 429 then succeeds", async () => {
+  const calls = [];
+  const fetchImpl = async (url, opts) => {
+    const body = JSON.parse(opts.body);
+    calls.push(body.model);
+    if (body.model === "openai/gpt-oss-120b") {
+      return new Response(JSON.stringify({ error: { message: "rate limited" } }), { status: 429, headers: { "Content-Type": "application/json" } });
+    }
+    return new Response(JSON.stringify({ choices: [{ message: { content: "Rotated summary." } }] }), { status: 200, headers: { "Content-Type": "application/json" } });
+  };
+  const text = await withEnv(
+    { AI_API_KEY: "test-key" },
+    fetchImpl,
+    () => generateAiText({ mode: "improve_summary", language: "en", text: "Old summary" }),
+  );
+  assert.equal(text, "Rotated summary.");
+  assert.deepEqual(calls, ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]);
+});
+
+test("generateAiText uses explicit AI_MODEL without rotation", async () => {
+  const calls = [];
+  const fetchImpl = async (url, opts) => {
+    const body = JSON.parse(opts.body);
+    calls.push(body.model);
+    return new Response(JSON.stringify({ error: { message: "rate limited" } }), { status: 429, headers: { "Content-Type": "application/json" } });
+  };
+  await assert.rejects(
+    withEnv(
+      { AI_API_KEY: "test-key", AI_MODEL: "my-model" },
+      fetchImpl,
+      () => generateAiText({ mode: "improve_summary", language: "en", text: "Old summary" }),
+    ),
+    (err) => err.status === 429,
+  );
+  assert.deepEqual(calls, ["my-model"]);
+});
