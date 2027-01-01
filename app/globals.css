@@ -194,6 +194,14 @@ html.dark .bg-\[\#f3f5fb\] { background-color:#111426 !important; }
 html.dark .bg-\[\#f0f3fa\] { background-color:#171c31 !important; }
 html.dark .bg-\[\#edf2ff\] { background-color:#292747 !important; color:#aaa5ff !important; }
 
+/* Preview pane: always-visible scrollbar so multi-page content is discoverable. */
+.qc-preview-pane { scrollbar-width: thin; scrollbar-color: #94a3b8 transparent; }
+.qc-preview-pane::-webkit-scrollbar { width: 10px; }
+.qc-preview-pane::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; }
+.qc-preview-pane::-webkit-scrollbar-track { background: transparent; }
+html.dark .qc-preview-pane { scrollbar-color: #64748b transparent; }
+html.dark .qc-preview-pane::-webkit-scrollbar-thumb { background: #64748b; }
+
 /* Keep the brand intact: the logo never shrinks; optional controls move into the menu. */
 .qc-site-header { width:100%; max-width:100%; }
 .qc-site-header-inner { gap:8px; }

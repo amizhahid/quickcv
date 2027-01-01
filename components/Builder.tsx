@@ -1021,7 +1021,7 @@ export default function Builder() {
             {t.livePreview}
           </p>
           {/* Scaled A4 preview: outer box reserves the scaled height (297mm ≈ 1123px × scale) */}
-          <div className="relative mx-auto w-full max-w-[210mm] overflow-y-auto overflow-x-hidden" style={{ height: previewPaneH }}>
+          <div className="qc-preview-pane relative mx-auto w-full max-w-[210mm] overflow-y-auto overflow-x-hidden" style={{ height: previewPaneH }} tabIndex={0} role="region" aria-label={t.livePreview}>
             <div ref={previewMeasureRef} className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.36] min-[400px]:scale-[0.42] sm:scale-[0.68] lg:scale-[0.75] xl:scale-[0.92] 2xl:scale-100">
               <CVPreview data={data} language={lang} />
               {Array.from({ length: previewPages - 1 }, (_, i) => i + 1).map((pn) => (
