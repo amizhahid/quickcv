@@ -33,7 +33,7 @@ function clamp(v: number, min: number, max: number): number {
 }
 
 export default function PhotoResizer() {
-  const { lang } = useLanguage();
+  const { lang, localizedHref } = useLanguage();
   const t = PHOTO_RESIZER_STRINGS[lang];
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [imgUrl, setImgUrl] = useState("");
@@ -425,7 +425,7 @@ export default function PhotoResizer() {
       <div className="mt-12 rounded-[24px] bg-indigo-600 px-6 py-9 text-center text-white">
         <h2 className="text-2xl font-bold">{t.ctaTitle}</h2>
         <p className="mx-auto mt-2 max-w-md text-indigo-100">{t.ctaBody}</p>
-        <Link href="/builder" className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">
+        <Link href={localizedHref("/builder")} className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">
           {t.ctaButton} <ArrowRight size={17} />
         </Link>
       </div>

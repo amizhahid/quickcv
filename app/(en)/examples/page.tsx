@@ -8,7 +8,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { EXAMPLES_INDEX_STRINGS, EXAMPLE_CARD_STRINGS } from "@/lib/i18n";
 
 export default function ExamplesPage() {
-  const { lang } = useLanguage();
+  const { lang, localizedHref } = useLanguage();
   const t = EXAMPLES_INDEX_STRINGS[lang];
   const cards = EXAMPLE_CARD_STRINGS[lang];
   return (
@@ -25,8 +25,8 @@ export default function ExamplesPage() {
                 <h2 className="text-lg font-bold">{cards[ex.slug as keyof typeof cards].title}</h2>
                 <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-slate-600">{cards[ex.slug as keyof typeof cards].description}</p>
                 <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
-                  <Link href={`/builder?example=${ex.slug}`} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">{t.edit} <ArrowRight size={15} /></Link>
-                  <Link href={`/examples/${ex.slug}`} className="font-semibold text-indigo-600 hover:text-indigo-500">{t.view}</Link>
+                  <Link href={localizedHref(`/builder?example=${ex.slug}`)} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">{t.edit} <ArrowRight size={15} /></Link>
+                  <Link href={localizedHref(`/examples/${ex.slug}`)} className="font-semibold text-indigo-600 hover:text-indigo-500">{t.view}</Link>
                 </div>
               </div>
             </article>
@@ -35,7 +35,7 @@ export default function ExamplesPage() {
         <div className="mt-14 rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white">
           <h2 className="text-2xl font-bold sm:text-3xl">{t.ctaTitle}</h2>
           <p className="mx-auto mt-2 max-w-md text-indigo-100">{t.ctaBody}</p>
-          <Link href="/templates" className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">{t.ctaButton} <ArrowRight size={18} /></Link>
+          <Link href={localizedHref("/templates")} className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">{t.ctaButton} <ArrowRight size={18} /></Link>
         </div>
       </main>
     </div>

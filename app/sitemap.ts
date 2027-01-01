@@ -3,11 +3,21 @@ import { TEMPLATE_IDS } from "@/lib/cv";
 import { JOB_EXAMPLES } from "@/lib/examples";
 import { GUIDES } from "@/lib/guides";
 import { JOB_PACKS } from "@/lib/job-packs";
+import { URL_LOCALES, getLocaleSitemapPaths, hreflangLanguages, localizedPath } from "@/lib/locale-routes";
 
 const BASE = "https://quickcv.cv";
 const LAST_MODIFIED = new Date("2026-12-31T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const localeEntries = URL_LOCALES.flatMap((locale) =>
+    getLocaleSitemapPaths().map((path) => ({
+      url: `${BASE}${localizedPath(path, locale)}`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: path === "/" || path === "/templates" || path === "/examples" || path === "/guides" ? ("weekly" as const) : ("monthly" as const),
+      priority: path === "/" ? 0.9 : 0.6,
+      alternates: { languages: hreflangLanguages(path) },
+    })),
+  );
   return [
     { url: `${BASE}/`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/templates`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.9 },
@@ -45,5 +55,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/privacy`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/terms`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/contact`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.4 },
+    ...localeEntries,
   ];
 }

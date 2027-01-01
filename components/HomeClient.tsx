@@ -23,7 +23,7 @@ function TemplateMock({ id }: { id: TemplateId }) {
 }
 
 export default function HomeClient() {
-  const { lang } = useLanguage();
+  const { lang, localizedHref } = useLanguage();
   const L = LANDING_STRINGS[lang];
   const templateCopy = TEMPLATE_PAGE_STRINGS[lang].templates;
   return (
@@ -43,7 +43,7 @@ export default function HomeClient() {
             {L.heroBody}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/builder" className="flex items-center gap-2 rounded-xl bg-[#3157d5] px-6 py-3 font-semibold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-[#2446b7]">
+            <Link href={localizedHref("/builder")} className="flex items-center gap-2 rounded-xl bg-[#3157d5] px-6 py-3 font-semibold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-[#2446b7]">
               {L.heroCta} <ArrowRight size={18} />
             </Link>
             <a href="#templates" className="rounded-xl border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50">
@@ -109,20 +109,20 @@ export default function HomeClient() {
               <TemplateMock id={t.id} />
               <h3 className="mt-4 font-bold">{templateCopy[t.id].name}</h3>
               <p className="mt-1 text-sm text-slate-600">{templateCopy[t.id].description}</p>
-              <Link href={`/builder?template=${t.id}`} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
+              <Link href={localizedHref(`/builder?template=${t.id}`)} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
                 {L.useTemplate} <ArrowRight size={16} />
               </Link>
             </div>
           ))}
         </div>
         <p className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-center">
-          <Link href="/templates" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
+          <Link href={localizedHref("/templates")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
             {L.navTemplates} — {L.useTemplate.toLowerCase()} <ArrowRight size={16} />
           </Link>
-          <Link href="/examples" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
+          <Link href={localizedHref("/examples")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
             {L.examplesLink} <ArrowRight size={16} />
           </Link>
-          <Link href="/guides" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
+          <Link href={localizedHref("/guides")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
             {L.guidesLink} <ArrowRight size={16} />
           </Link>
         </p>
@@ -161,7 +161,7 @@ export default function HomeClient() {
         <div className="mt-12 rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white">
           <h2 className="text-2xl font-bold sm:text-3xl">{L.ctaTitle}</h2>
           <p className="mx-auto mt-2 max-w-md text-indigo-100">{L.ctaBody}</p>
-          <Link href="/builder" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">
+          <Link href={localizedHref("/builder")} className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">
             {L.ctaButton} <ArrowRight size={18} />
           </Link>
         </div>

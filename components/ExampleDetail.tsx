@@ -15,7 +15,7 @@ const UI = {
 } as const;
 
 export default function ExampleDetail({ slug }: { slug: string }) {
-  const { lang } = useLanguage();
+  const { lang, localizedHref } = useLanguage();
   const ex = getJobExample(slug, lang);
   const t = UI[lang];
   if (!ex) return null;
@@ -23,8 +23,8 @@ export default function ExampleDetail({ slug }: { slug: string }) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-slate-500">
-        <Link href="/" className="hover:text-slate-900">{t.home}</Link><ChevronRight size={14}/>
-        <Link href="/examples" className="hover:text-slate-900">{t.examples}</Link><ChevronRight size={14}/>
+        <Link href={localizedHref("/")} className="hover:text-slate-900">{t.home}</Link><ChevronRight size={14}/>
+        <Link href={localizedHref("/examples")} className="hover:text-slate-900">{t.examples}</Link><ChevronRight size={14}/>
         <span className="font-medium text-slate-900">{ex.jobLabel}</span>
       </nav>
       <div className="mt-8 grid items-start gap-10 lg:grid-cols-2">
@@ -34,8 +34,8 @@ export default function ExampleDetail({ slug }: { slug: string }) {
           <h2 className="mt-7 font-bold">{t.why}</h2>
           <ul className="mt-2 space-y-1.5">{ex.highlights.map((h)=><li key={h} className="flex items-start gap-2 text-slate-700"><Check size={16} className="mt-0.5 shrink-0 text-emerald-500"/>{h}</li>)}</ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={`/builder?example=${ex.slug}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-500">{t.edit}<ArrowRight size={18}/></Link>
-            <Link href="/examples" className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">{t.all}</Link><Link href="/templates" className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">Browse free CV templates</Link>
+            <Link href={localizedHref(`/builder?example=${ex.slug}`)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-500">{t.edit}<ArrowRight size={18}/></Link>
+            <Link href={localizedHref("/examples")} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">{t.all}</Link><Link href={localizedHref("/templates")} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">Browse free CV templates</Link>
           </div>
           <p className="mt-4 text-sm text-slate-500">{t.opens}</p>
         </div>
@@ -46,8 +46,8 @@ export default function ExampleDetail({ slug }: { slug: string }) {
         </div>
       </div>
       <section className="mx-auto mt-16 max-w-3xl"><h2 className="text-center text-2xl font-bold">{t.faq}</h2><div className="mt-6 space-y-3">{t.faqs.map(([q,a])=><details key={q} className="group rounded-2xl border border-slate-200 p-5 [&_summary::-webkit-details-marker]:hidden"><summary className="min-h-[28px] cursor-pointer font-semibold">{q}</summary><p className="mt-2 text-sm leading-relaxed text-slate-600">{a}</p></details>)}</div></section>
-      <section className="mt-16"><h2 className="text-center text-2xl font-bold">{t.more}</h2><div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{others.map(o=><Link key={o.slug} href={`/examples/${o.slug}`} className="rounded-2xl border border-slate-200 p-4 text-center shadow-sm transition hover:border-indigo-300 hover:shadow-md"><span className="font-bold">{getJobExample(o.slug,lang)?.jobLabel ?? o.jobLabel}</span><span className="mt-1 block text-sm text-slate-500">{t.card}</span></Link>)}</div></section>
-      <div className="mt-16 rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white"><h2 className="text-2xl font-bold sm:text-3xl">{t.cta}</h2><p className="mx-auto mt-2 max-w-md text-indigo-100">{t.ctaText}</p><Link href={`/builder?example=${ex.slug}`} className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">{t.start}<ArrowRight size={18}/></Link></div>
+      <section className="mt-16"><h2 className="text-center text-2xl font-bold">{t.more}</h2><div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{others.map(o=><Link key={o.slug} href={localizedHref(`/examples/${o.slug}`)} className="rounded-2xl border border-slate-200 p-4 text-center shadow-sm transition hover:border-indigo-300 hover:shadow-md"><span className="font-bold">{getJobExample(o.slug,lang)?.jobLabel ?? o.jobLabel}</span><span className="mt-1 block text-sm text-slate-500">{t.card}</span></Link>)}</div></section>
+      <div className="mt-16 rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white"><h2 className="text-2xl font-bold sm:text-3xl">{t.cta}</h2><p className="mx-auto mt-2 max-w-md text-indigo-100">{t.ctaText}</p><Link href={localizedHref(`/builder?example=${ex.slug}`)} className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">{t.start}<ArrowRight size={18}/></Link></div>
     </main>
   );
 }
