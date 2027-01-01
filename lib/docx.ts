@@ -72,7 +72,7 @@ const TABLE_BORDERS = {
   insideVertical: { style: BorderStyle.SINGLE, size: 4, color: BORDER },
 };
 
-function cell(text: string, opts: { bold?: boolean; width?: number; shade?: string } = {}): TableCell {
+function cell(text: string, opts: { bold?: boolean; width?: number; shade?: string; font?: string } = {}): TableCell {
   return new TableCell({
     width: opts.width ? { size: opts.width, type: WidthType.PERCENTAGE } : undefined,
     shading: opts.shade ? { fill: opts.shade } : undefined,
@@ -87,29 +87,29 @@ function cell(text: string, opts: { bold?: boolean; width?: number; shade?: stri
   });
 }
 
-function keyValueTable(rows: [string, string][]): Table {
+function keyValueTable(rows: [string, string][], font = "Arial"): Table {
   return new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
     borders: TABLE_BORDERS,
     rows: rows.map(
       ([k, v]) =>
         new TableRow({
-          children: [cell(k, { bold: true, width: 34, shade: HEAD_BG }), cell(v, { width: 66 })],
+          children: [cell(k, { bold: true, width: 34, shade: HEAD_BG, font }), cell(v, { width: 66, font })],
         }),
     ),
   });
 }
 
-function educationTable(headers: string[], rows: string[][]): Table {
+function educationTable(headers: string[], rows: string[][], font = "Arial"): Table {
   return new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
     borders: TABLE_BORDERS,
     rows: [
       new TableRow({
         tableHeader: true,
-        children: headers.map((h) => cell(h, { bold: true, shade: HEAD_BG })),
+        children: headers.map((h) => cell(h, { bold: true, shade: HEAD_BG, font })),
       }),
-      ...rows.map((r) => new TableRow({ children: r.map((v) => cell(v)) })),
+      ...rows.map((r) => new TableRow({ children: r.map((v) => cell(v, { font })) })),
     ],
   });
 }
@@ -189,7 +189,7 @@ export function buildCvDocx(data: CVData): Document {
     ].filter(([, v]) => Boolean(v && v.trim())) as [string, string][];
     if (rows.length) {
       children.push(heading(labels.personalDetails, accent, font, sz));
-      children.push(keyValueTable(rows));
+      children.push(keyValueTable(rows, font));
     }
   }
 
@@ -208,6 +208,7 @@ export function buildCvDocx(data: CVData): Document {
             e.year || e.end || e.start || "",
             e.result || "",
           ]),
+          font,
         ),
       );
       children.push(para("", { spacingAfter: 20, font }));
