@@ -7,8 +7,9 @@ const INK = "#0f172a";
 const BODY = "#475569";
 const MUTED = "#64748b";
 const FAINT = "#94a3b8";
-const CHIP_BG = "#f1f5f9";
+const CHIP_BG = "#f8fafc";
 const CHIP_TX = "#334155";
+const RULE = "#e2e8f0";
 
 type FontRoles = {
   sans: string;
@@ -127,40 +128,43 @@ function makeStyles(accent: string) {
       textTransform: "uppercase",
       color: accent,
     },
-    sectionRule: { width: 23, height: 2, backgroundColor: accent, marginTop: 4 },
+    titleRow: { flexDirection: "row", alignItems: "center" },
+    sectionRule: { flexGrow: 1, height: 0.75, backgroundColor: RULE, marginLeft: 8 },
+    centerRule: { width: 23, height: 2, backgroundColor: accent, marginTop: 4, alignSelf: "center" },
     entry: { marginTop: 10 },
     entryHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
-    entryTitle: { fontFamily: "Helvetica-Bold", fontSize: 11, color: INK, lineHeight: 1.25 },
-    entryDate: { fontSize: 9, color: MUTED, marginLeft: 12 },
+    entryTitle: { fontFamily: "Helvetica-Bold", fontSize: 11, color: INK, lineHeight: 1.25, flexShrink: 1 },
+    entryDate: { fontSize: 9, color: MUTED, marginLeft: 12, flexShrink: 0 },
     entryOrg: { fontFamily: "Helvetica-Bold", fontSize: 9.5, color: accent, marginTop: 1 },
     entryMeta: { fontSize: 9.5, color: BODY, marginTop: 1, lineHeight: 1.4 },
-    projectLink: { fontSize: 9, color: accent, marginLeft: 8, textDecoration: "none" },
+    projectLink: { fontSize: 9, color: accent, marginLeft: 8, textDecoration: "none", flexShrink: 1, textAlign: "right" },
     bullets: { marginTop: 4 },
     bulletRow: { flexDirection: "row", alignItems: "flex-start", marginTop: 2 },
-    bulletDot: { width: 11, fontSize: 9.5, lineHeight: 1.45, color: BODY },
+    bulletDot: { width: 10, fontSize: 9.5, lineHeight: 1.45, color: accent },
     bulletText: { flex: 1, fontSize: 9.5, lineHeight: 1.45, color: BODY },
-    bulletDotLight: { width: 11, fontSize: 9.5, lineHeight: 1.45, color: "#f1f5f9" },
+    bulletPara: { fontSize: 9.5, lineHeight: 1.45, color: BODY, marginTop: 3 },
+    bulletDotLight: { width: 10, fontSize: 9.5, lineHeight: 1.45, color: "#f1f5f9" },
     bulletTextLight: { flex: 1, fontSize: 9.5, lineHeight: 1.45, color: "#f1f5f9" },
     summary: { fontSize: 10, lineHeight: 1.5, color: BODY, marginTop: 7 },
     // Skills / languages
     chipRow: { flexDirection: "row", flexWrap: "wrap", marginTop: 7 },
     chip: {
       backgroundColor: CHIP_BG,
-      borderWidth: 0.5,
-      borderColor: `${accent}40`,
-      borderRadius: 8,
-      paddingHorizontal: 8,
-      paddingVertical: 3,
+      borderWidth: 0.75,
+      borderColor: RULE,
+      borderRadius: 3,
+      paddingHorizontal: 6,
+      paddingVertical: 2.5,
       marginRight: 5,
       marginBottom: 5,
     },
-    chipText: { fontFamily: "Helvetica", fontSize: 9, color: CHIP_TX },
+    chipText: { fontFamily: "Helvetica-Bold", fontSize: 8.5, color: CHIP_TX },
     chipLight: {
-      borderWidth: 0.5,
-      borderColor: "#ffffff80",
-      borderRadius: 8,
-      paddingHorizontal: 8,
-      paddingVertical: 3,
+      borderWidth: 0.75,
+      borderColor: "#ffffff66",
+      borderRadius: 3,
+      paddingHorizontal: 6,
+      paddingVertical: 2.5,
       marginRight: 5,
       marginBottom: 5,
     },
@@ -230,7 +234,7 @@ function makeStyles(accent: string) {
     },
     sidebarSection: { marginTop: 20 },
     sidebarTitleText: { fontFamily: "Helvetica-Bold", fontSize: 9.5, letterSpacing: 1.7, textTransform: "uppercase", color: "#ffffff" },
-    sidebarRule: { width: 23, height: 2, backgroundColor: "#ffffff", marginTop: 4 },
+    sidebarRule: { flexGrow: 1, height: 0.75, backgroundColor: "#ffffff66", marginLeft: 8 },
     sidebarContactItem: { fontSize: 9.5, lineHeight: 1.5, color: "#f1f5f9", marginTop: 4 },
     sidebarLink: { fontSize: 9.5, lineHeight: 1.5, color: "#ffffff", textDecoration: "none", marginTop: 4 },
     mainCol: { marginLeft: 191, paddingTop: 26, paddingBottom: 26, paddingLeft: 24, paddingRight: 24 },
@@ -296,12 +300,12 @@ function SectionTitle({ s, roles, children, light = false, center = false }: { s
     return (
       <View style={s.centerTitleWrap} minPresenceAhead={100}>
         <T roles={roles} st={titleStyle}>{children}</T>
-        <View style={[s.sectionRule, { alignSelf: "center" }]} />
+        <View style={s.centerRule} />
       </View>
     );
   }
   return (
-    <View minPresenceAhead={100}>
+    <View minPresenceAhead={100} style={s.titleRow}>
       <T roles={roles} st={titleStyle}>{children}</T>
       <View style={light ? s.sidebarRule : s.sectionRule} />
     </View>
@@ -311,6 +315,7 @@ function SectionTitle({ s, roles, children, light = false, center = false }: { s
 function Bullets({ s, roles, text, light = false }: { s: Styles; roles: FontRoles; text: string; light?: boolean }) {
   const lines = bulletLines(text);
   if (lines.length === 0) return null;
+  if (lines.length === 1 && !light) return <T roles={roles} st={s.bulletPara}>{lines[0]}</T>;
   return (
     <View style={s.bullets}>
       {lines.map((line, i) => (
