@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import {
   Camera, Check, Download, Eraser, FileText, Link2, Plus, Save, Sparkles, Trash2, Upload, X,
 } from "lucide-react";
+import QRCode from "react-qr-code";
 import CVPreview from "@/components/CVPreview";
 import SiteHeader from "@/components/SiteHeader";
 import QrCard from "@/components/QrCard";
@@ -40,6 +41,20 @@ const repeatableCardCls = "qc-repeatable-card rounded-xl border border-slate-200
 const repeatableGridCls = "grid gap-2 sm:grid-cols-2";
 const CROP_BOX = 176; // px, on-screen crop square
 const CROP_OUTPUT = 640; // px, stored square JPEG size (print-sharp)
+
+const SHARE_UI: Record<UiLang, {
+  expiryLabel: string; never: string; days7: string; days30: string; days90: string;
+  create: string; creating: string; revoke: string; revoking: string; revoked: string;
+  downloadQr: string; qrLabel: string; expiresOn: string; noExpiry: string;
+  active: string; createHint: string; revokedHint: string; legacyHint: string;
+  copied: string; copy: string;
+}> = {
+  en: { expiryLabel: "Link expiry", never: "Never", days7: "7 days", days30: "30 days", days90: "90 days", create: "Create share link", creating: "Creating…", revoke: "Revoke link", revoking: "Revoking…", revoked: "Link revoked", downloadQr: "Download QR (PNG)", qrLabel: "QR code for this link", expiresOn: "Expires:", noExpiry: "No expiry", active: "Active link", createHint: "Pick an expiry, then create a secure share link. You can revoke it later from this browser.", revokedHint: "This link no longer works. Create a new one if you need to share again.", legacyHint: "Cloud sharing is not configured, so this is a legacy link encoded in the URL. It cannot expire or be revoked.", copied: "Link copied", copy: "Copy link" },
+  pt: { expiryLabel: "Validade do link", never: "Nunca", days7: "7 dias", days30: "30 dias", days90: "90 dias", create: "Criar link de partilha", creating: "A criar…", revoke: "Revogar link", revoking: "A revogar…", revoked: "Link revogado", downloadQr: "Descarregar QR (PNG)", qrLabel: "Código QR deste link", expiresOn: "Expira em:", noExpiry: "Sem validade", active: "Link ativo", createHint: "Escolha a validade e crie um link de partilha seguro. Pode revogá-lo depois neste navegador.", revokedHint: "Este link já não funciona. Crie um novo se precisar de partilhar novamente.", legacyHint: "A partilha na nuvem não está configurada, por isso este é um link antigo codificado no URL. Não pode expirar nem ser revogado.", copied: "Link copiado", copy: "Copiar link" },
+  es: { expiryLabel: "Caducidad del enlace", never: "Nunca", days7: "7 días", days30: "30 días", days90: "90 días", create: "Crear enlace para compartir", creating: "Creando…", revoke: "Revocar enlace", revoking: "Revocando…", revoked: "Enlace revocado", downloadQr: "Descargar QR (PNG)", qrLabel: "Código QR de este enlace", expiresOn: "Caduca:", noExpiry: "Sin caducidad", active: "Enlace activo", createHint: "Elige una caducidad y crea un enlace seguro. Podrás revocarlo después desde este navegador.", revokedHint: "Este enlace ya no funciona. Crea uno nuevo si necesitas compartir de nuevo.", legacyHint: "La compartición en la nube no está configurada, así que este es un enlace antiguo codificado en la URL. No puede caducar ni revocarse.", copied: "Enlace copiado", copy: "Copiar enlace" },
+  fr: { expiryLabel: "Expiration du lien", never: "Jamais", days7: "7 jours", days30: "30 jours", days90: "90 jours", create: "Créer le lien de partage", creating: "Création…", revoke: "Révoquer le lien", revoking: "Révocation…", revoked: "Lien révoqué", downloadQr: "Télécharger le QR (PNG)", qrLabel: "Code QR de ce lien", expiresOn: "Expire le :", noExpiry: "Sans expiration", active: "Lien actif", createHint: "Choisissez une durée, puis créez un lien de partage sécurisé. Vous pourrez le révoquer plus tard depuis ce navigateur.", revokedHint: "Ce lien ne fonctionne plus. Créez-en un nouveau si besoin.", legacyHint: "Le partage cloud n’est pas configuré ; il s’agit donc d’un ancien lien encodé dans l’URL. Il ne peut pas expirer ni être révoqué.", copied: "Lien copié", copy: "Copier le lien" },
+  bn: { expiryLabel: "লিংকের মেয়াদ", never: "কখনও না", days7: "৭ দিন", days30: "৩০ দিন", days90: "৯০ দিন", create: "শেয়ার লিংক তৈরি করুন", creating: "তৈরি হচ্ছে…", revoke: "লিংক বাতিল করুন", revoking: "বাতিল হচ্ছে…", revoked: "লিংক বাতিল হয়েছে", downloadQr: "QR ডাউনলোড (PNG)", qrLabel: "এই লিংকের QR কোড", expiresOn: "মেয়াদ শেষ:", noExpiry: "মেয়াদ নেই", active: "সক্রিয় লিংক", createHint: "মেয়াদ বেছে নিয়ে একটি নিরাপদ শেয়ার লিংক তৈরি করুন। পরে এই ব্রাউজার থেকে বাতিল করতে পারবেন।", revokedHint: "এই লিংকটি আর কাজ করবে না। আবার শেয়ার করতে নতুন লিংক তৈরি করুন।", legacyHint: "ক্লাউড শেয়ারিং কনফিগার করা নেই, তাই এটি URL-এ এনকোড করা পুরোনো লিংক। এর মেয়াদ শেষ বা বাতিল করা যাবে না।", copied: "লিংক কপি হয়েছে", copy: "লিংক কপি করুন" },
+};
 
 function parseList(text: string): string[] {
   return text.split(/[,;\n]/).map((s) => s.trim()).filter(Boolean);
@@ -78,9 +93,17 @@ export default function Builder() {
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
+  const [shareRecordId, setShareRecordId] = useState<string | null>(null);
+  const [shareRevokeToken, setShareRevokeToken] = useState<string | null>(null);
+  const [shareExpiresAt, setShareExpiresAt] = useState<string | null>(null);
+  const [shareExpiryDays, setShareExpiryDays] = useState<number | null>(30);
+  const [shareBusy, setShareBusy] = useState(false);
+  const [shareError, setShareError] = useState("");
+  const [shareRevoked, setShareRevoked] = useState(false);
   const shareButtonRef = useRef<HTMLButtonElement | null>(null);
   const shareDialogRef = useRef<HTMLElement | null>(null);
   const shareCloseRef = useRef<HTMLButtonElement | null>(null);
+  const shareQrRef = useRef<HTMLDivElement | null>(null);
   const [undoCloud, setUndoCloud] = useState<{ savedSlug: string; slugInput: string; isPublic: boolean } | null>(null);
   const { user } = useUser();
   const { lang, setLang, t } = useLanguage();
@@ -479,9 +502,101 @@ export default function Builder() {
 
   function share() {
     if (!validateBeforeExport()) return;
-    const url = `${window.location.origin}/s#d=${encodeCV({ ...data, language: lang })}`;
-    setShareUrl(url);
+    setShareError("");
+    setShareRevoked(false);
+    // If Supabase isn't configured, fall back to the legacy stateless hash link.
+    if (!isSupabaseConfigured) {
+      const url = `${window.location.origin}/s#d=${encodeCV({ ...data, language: lang })}`;
+      setShareRecordId(null);
+      setShareRevokeToken(null);
+      setShareExpiresAt(null);
+      setShareUrl(url);
+      setShareOpen(true);
+      return;
+    }
+    // Reset to create a fresh server-backed link.
+    setShareUrl("");
+    setShareRecordId(null);
+    setShareRevokeToken(null);
+    setShareExpiresAt(null);
     setShareOpen(true);
+  }
+
+  async function createShareLink() {
+    if (shareBusy) return;
+    setShareBusy(true);
+    setShareError("");
+    try {
+      const res = await fetch("/api/share", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: { ...data, language: lang }, expiresInDays: shareExpiryDays }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body?.id || !body?.revokeToken) {
+        throw new Error(typeof body?.error === "string" ? body.error : "Could not create share link.");
+      }
+      const url = `${window.location.origin}/s?g=${encodeURIComponent(body.id)}`;
+      setShareRecordId(body.id);
+      setShareRevokeToken(body.revokeToken);
+      setShareExpiresAt(body.expiresAt ?? null);
+      setShareUrl(url);
+      setShareRevoked(false);
+      try {
+        localStorage.setItem(`quickcv.share.${body.id}`, JSON.stringify({ revokeToken: body.revokeToken, createdAt: new Date().toISOString() }));
+      } catch { /* ignore */ }
+    } catch (err) {
+      setShareError(err instanceof Error ? err.message : "Could not create share link.");
+    } finally {
+      setShareBusy(false);
+    }
+  }
+
+  async function revokeShareLink() {
+    if (!shareRecordId || !shareRevokeToken || shareBusy) return;
+    setShareBusy(true);
+    setShareError("");
+    try {
+      const res = await fetch("/api/share/revoke", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: shareRecordId, revokeToken: shareRevokeToken }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(typeof body?.error === "string" ? body.error : "Could not revoke link.");
+      setShareRevoked(true);
+      try { localStorage.removeItem(`quickcv.share.${shareRecordId}`); } catch { /* ignore */ }
+    } catch (err) {
+      setShareError(err instanceof Error ? err.message : "Could not revoke link.");
+    } finally {
+      setShareBusy(false);
+    }
+  }
+
+  function downloadQrPng() {
+    const svg = shareQrRef.current?.querySelector("svg");
+    if (!svg || !shareUrl) return;
+    const xml = new XMLSerializer().serializeToString(svg);
+    const svgBlob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(svgBlob);
+    const img = new Image();
+    img.onload = () => {
+      const size = 512;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) { URL.revokeObjectURL(url); return; }
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(img, 0, 0, size, size);
+      URL.revokeObjectURL(url);
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "quickcv-share-qr.png";
+      a.click();
+    };
+    img.src = url;
   }
 
   async function copyShareLink() {
@@ -1290,23 +1405,87 @@ export default function Builder() {
         <CvImportDialog onClose={() => setImportOpen(false)} onApply={(imported, fields) => void handleImportApply(imported, fields)} />
       )}
       {shareOpen && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) setShareOpen(false); }}>
-          <section ref={shareDialogRef} role="dialog" aria-modal="true" aria-labelledby="share-dialog-title" className="w-full max-w-lg rounded-2xl bg-white p-5 text-slate-900 shadow-2xl">
-            <div className="flex items-start justify-between gap-4">
-              <div><h2 id="share-dialog-title" className="text-lg font-bold">{t.shareTitle}</h2><p className="mt-1 text-sm text-slate-600">{t.shareAudience}</p></div>
-              <button ref={shareCloseRef} type="button" onClick={() => setShareOpen(false)} aria-label={t.closeShare}><X size={20} /></button>
+        <div className="fixed inset-0 z-[110] flex items-end justify-center bg-slate-950/60 p-3 sm:items-center sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) setShareOpen(false); }}>
+          <section ref={shareDialogRef} role="dialog" aria-modal="true" aria-labelledby="share-dialog-title" className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-4 text-slate-900 shadow-2xl sm:p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 id="share-dialog-title" className="text-lg font-bold">{t.shareTitle}</h2>
+                <p className="mt-1 text-sm text-slate-600">{t.shareAudience}</p>
+              </div>
+              <button ref={shareCloseRef} type="button" onClick={() => setShareOpen(false)} aria-label={t.closeShare} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"><X size={18} /></button>
             </div>
-            <div className="mt-4 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-950">
-              <p>{t.sharePhoto}</p>
-              <p className="mt-2">{t.shareExpiry}</p>
-              <p className="mt-2">{t.shareRevocation}</p>
-              <p className="mt-2">{t.shareEncoding}</p>
-            </div>
-            <label htmlFor="guest-share-url" className="mt-4 block text-xs font-bold uppercase tracking-wide text-slate-500">{t.shareUrl}</label>
-            <textarea id="guest-share-url" readOnly rows={3} value={shareUrl} className="mt-1 w-full break-all rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs text-slate-800" />
+
+            {!isSupabaseConfigured ? (
+              <div className="mt-4 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-950">
+                <p>{SHARE_UI[lang].legacyHint}</p>
+                <p className="mt-2">{t.sharePhoto}</p>
+              </div>
+            ) : !shareUrl ? (
+              <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <p className="text-sm text-slate-700">{SHARE_UI[lang].createHint}</p>
+                <label className="mt-3 block text-xs font-bold uppercase tracking-wide text-slate-500">{SHARE_UI[lang].expiryLabel}</label>
+                <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {([
+                    { value: 7, label: SHARE_UI[lang].days7 },
+                    { value: 30, label: SHARE_UI[lang].days30 },
+                    { value: 90, label: SHARE_UI[lang].days90 },
+                    { value: null, label: SHARE_UI[lang].never },
+                  ] as const).map((opt) => (
+                    <button key={String(opt.value)} type="button" onClick={() => setShareExpiryDays(opt.value)} className={`min-h-[40px] rounded-lg border px-2 py-2 text-sm font-semibold ${shareExpiryDays === opt.value ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`}>
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs text-slate-500">{t.sharePhoto}</p>
+                {shareError ? <p role="status" className="mt-2 text-sm font-medium text-rose-700">{shareError}</p> : null}
+                <div className="mt-4 flex justify-end">
+                  <button type="button" onClick={() => void createShareLink()} disabled={shareBusy} className="min-h-[42px] rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60">
+                    {shareBusy ? SHARE_UI[lang].creating : SHARE_UI[lang].create}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${shareRevoked ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"}`}>{shareRevoked ? SHARE_UI[lang].revoked : SHARE_UI[lang].active}</span>
+                  <span className="text-xs text-slate-600">
+                    {SHARE_UI[lang].expiresOn} {shareExpiresAt ? new Date(shareExpiresAt).toLocaleDateString(lang === "pt" ? "pt-PT" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "bn" ? "bn-BD" : "en-GB") : SHARE_UI[lang].noExpiry}
+                  </span>
+                </div>
+                {shareRevoked ? <p className="mt-2 text-sm text-rose-700">{SHARE_UI[lang].revokedHint}</p> : null}
+              </div>
+            )}
+
+            {shareUrl && (
+              <>
+                <label htmlFor="guest-share-url" className="mt-4 block text-xs font-bold uppercase tracking-wide text-slate-500">{t.shareUrl}</label>
+                <textarea id="guest-share-url" readOnly rows={3} value={shareUrl} className="mt-1 w-full break-all rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs text-slate-800" />
+                {shareUrl.length <= 1200 ? (
+                  <div ref={shareQrRef} className="mt-4 flex flex-col items-center rounded-xl border border-slate-200 bg-white p-4">
+                    <p className="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500">{SHARE_UI[lang].qrLabel}</p>
+                    <QRCode value={shareUrl} size={160} bgColor="#ffffff" fgColor="#0f172a" />
+                    <button type="button" onClick={downloadQrPng} className="mt-3 min-h-[40px] rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                      {SHARE_UI[lang].downloadQr}
+                    </button>
+                  </div>
+                ) : (
+                  <p className="mt-3 text-xs text-slate-500">{t.shareEncoding}</p>
+                )}
+              </>
+            )}
+
+            {shareError && shareUrl ? <p role="status" className="mt-3 text-sm font-medium text-rose-700">{shareError}</p> : null}
+
             <div className="mt-4 flex flex-wrap justify-end gap-2">
-              <button type="button" onClick={() => setShareOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold">{t.cancel}</button>
-              <button type="button" onClick={() => void copyShareLink()} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">{copied ? t.linkCopied : t.copyShare}</button>
+              {shareRecordId && shareRevokeToken && !shareRevoked && (
+                <button type="button" onClick={() => void revokeShareLink()} disabled={shareBusy} className="min-h-[40px] rounded-lg border border-rose-300 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-60">
+                  {shareBusy ? SHARE_UI[lang].revoking : SHARE_UI[lang].revoke}
+                </button>
+              )}
+              <button type="button" onClick={() => setShareOpen(false)} className="min-h-[40px] rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold">{t.cancel}</button>
+              {shareUrl && (
+                <button type="button" onClick={() => void copyShareLink()} className="min-h-[40px] rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">{copied ? t.linkCopied : t.copyShare}</button>
+              )}
             </div>
           </section>
         </div>

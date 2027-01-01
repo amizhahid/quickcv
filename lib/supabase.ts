@@ -14,3 +14,9 @@ export const isSupabaseConfigured = Boolean(url && anonKey);
 export const supabase: SupabaseClient | null = isSupabaseConfigured
   ? createClient(url!, anonKey!)
   : null;
+
+/** Server-side Supabase client for API routes/RPCs (anon key + RLS/RPC enforcement). */
+export function getServerSupabase(): SupabaseClient {
+  if (!url || !anonKey) throw new Error("SUPABASE_NOT_CONFIGURED");
+  return createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+}
