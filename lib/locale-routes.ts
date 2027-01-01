@@ -46,6 +46,8 @@ export type LocaleRoute =
   | { kind: "cover-letter" }
   | { kind: "photo-resizer" }
   | { kind: "ats" }
+  | { kind: "cv-score-checker" }
+  | { kind: "cover-letter-examples" }
   | { kind: "pricing" }
   | { kind: "contact" }
   | { kind: "privacy" }
@@ -68,6 +70,8 @@ export function resolveLocaleRoute(segments?: string[]): LocaleRoute | null {
     if (key === "cover-letter") return { kind: "cover-letter" };
     if (key === "photo-resizer") return { kind: "photo-resizer" };
     if (key === "ats") return { kind: "ats" };
+    if (key === "cv-score-checker") return { kind: "cv-score-checker" };
+    if (key === "cover-letter-examples") return { kind: "cover-letter-examples" };
     if (key === "pricing") return { kind: "pricing" };
     if (key === "contact") return { kind: "contact" };
     if (key === "privacy") return { kind: "privacy" };
@@ -183,6 +187,10 @@ function getLocalePageMeta(locale: UiLang, route: LocaleRoute): { title: string;
         title: `${ATS_PAGE_STRINGS[locale].title} | QuickCV.cv`,
         description: ATS_PAGE_STRINGS[locale].intro,
       };
+    case "cv-score-checker":
+      return { title: "Free CV Score Checker | QuickCV.cv", description: ATS_PAGE_STRINGS[locale].intro };
+    case "cover-letter-examples":
+      return { title: "Cover Letter Examples Bangladesh | QuickCV.cv", description: COVER_LETTER_STRINGS[locale].intro };
     case "pricing":
       return {
         title: `${PRICING_STRINGS[locale].title} | QuickCV.cv`,
@@ -258,6 +266,8 @@ export function getLocaleSitemapPaths(): string[] {
     ...GUIDES.map((g) => `/guides/${g.slug}`),
     ...JOB_PACKS.map((p) => `/${p.slug}`),
     "/ats",
+    "/cv-score-checker",
+    "/cover-letter-examples",
     "/photo-resizer",
     "/cover-letter",
     "/pricing",

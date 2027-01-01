@@ -6,13 +6,15 @@ import { ArrowRight, Download, ImageUp, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PHOTO_RESIZER_STRINGS } from "@/lib/i18n";
 
-type PresetId = "photo" | "signature" | "passport" | "custom";
+type PresetId = "photo" | "signature" | "passport" | "bcs" | "bank" | "custom";
 type Format = "jpg" | "png";
 
 const PRESETS: Record<Exclude<PresetId, "custom">, { w: number; h: number; maxKb: number }> = {
   photo: { w: 300, h: 300, maxKb: 100 },
   signature: { w: 300, h: 80, maxKb: 60 },
   passport: { w: 413, h: 531, maxKb: 0 },
+  bcs: { w: 300, h: 300, maxKb: 100 },
+  bank: { w: 200, h: 200, maxKb: 50 },
 };
 
 interface ResultInfo {
@@ -280,7 +282,7 @@ export default function PhotoResizer() {
             <fieldset>
               <legend className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.presetLabel}</legend>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                {(["photo", "signature", "passport", "custom"] as const).map((id) => (
+                {(["photo", "signature", "passport", "bcs", "bank", "custom"] as const).map((id) => (
                   <button
                     key={id}
                     type="button"

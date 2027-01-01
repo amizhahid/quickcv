@@ -822,6 +822,240 @@ export const GUIDES: Guide[] = [
     bodyTranslations: { bn: {"sections": [{"heading": "মূল নিয়ম: পরিষ্কার, ফরমাল, আরামদায়ক", "paragraphs": ["পরিচ্ছন্ন ও পেশাদার পোশাক পরুন। কাপড় পরিষ্কার, ইস্ত্রি করা ও আরামদায়ক হতে হবে। উজ্জ্বল রং, ভারী পারফিউম ও মনোযোগ কেড়ে নেয় এমন এক্সেসরিজ এড়ান।", "সন্দেহ হলে ক্যাজুয়ালের বদলে সিম্পল ফরমাল বেছে নিন।"]}, {"heading": "রোল অনুযায়ী কী পরবেন", "paragraphs": ["কর্পোরেট/ব্যাংক: ফরমাল শার্ট ও ট্রাউজার (প্রয়োজনে টাই/স্যুট); নারীরা ফরমাল সালোয়ার কামিজ, শাড়ি বা বিজনেস ফরমাল পরতে পারেন।", "সরকারি/ইন্টারভিউ বোর্ড: রক্ষণশীল ফরমাল পোশাক, হালকা রং, কম এক্সেসরিজ।", "ফ্যাক্টরি/ফিল্ড রোল: ভূমিকা অনুযায়ী পরিচ্ছন্ন স্মার্ট-ক্যাজুয়াল বা ফরমাল; পরিষ্কার জুতা।"], "bullets": ["পুরুষ: হালকা শার্ট, গাঢ় ট্রাউজার, পালিশ করা জুতা", "নারী: শালীন ফরমাল পোশাক, সিম্পল এক্সেসরিজ", "ডকুমেন্টের জন্য পরিষ্কার ফোল্ডার নিন"]}, {"heading": "গ্রুমিং ও শেষ চেক", "paragraphs": ["চুল গুছানো, নখ পরিষ্কার ও জুতা পালিশ রাখুন। সিভি ও সার্টিফিকেটের কপি নিন। আগে পৌঁছান যাতে চাপ বা ঘাম না থাকে।"]}], "faqs": [["বাংলাদেশে ইন্টারভিউতে জিন্স পরা যাবে?", "বেশিরভাগ ফরমাল ইন্টারভিউতে জিন্স এড়ানো নিরাপদ। ফরমাল ট্রাউজার বা উপযুক্ত ফরমাল পোশাক বেছে নিন।"], ["কোন রং ভালো?", "সাদা, হালকা নীল, ধূসর বা নেভি যেমন নিউট্রাল রং নিরাপদ।"], ["ব্যাংক ইন্টারভিউতে কি স্যুট লাগবে?", "স্যুট ভালো কিন্তু সবসময় বাধ্যতামূলক নয়। পরিষ্কার ফরমাল শার্ট, ট্রাউজার ও পালিশ করা জুতা সাধারণত যথেষ্ট।"]]} }
   },
 
+  {
+    "slug": "govt-job-salary-bangladesh",
+    "title": "Government Job Salary in Bangladesh (Pay Scale Guide)",
+    "description": "How Bangladesh government salary works: national pay scale grades, basic pay, allowances and what to check in a circular before applying.",
+    "minutes": "5 min read",
+    "sections": [
+      {
+        "heading": "How govt pay is structured",
+        "paragraphs": [
+          "Bangladesh government salary follows the national pay scale. Each post has a grade; your monthly pay is basic pay for that grade plus allowances such as house rent, medical and transport, minus deductions. Always check the grade and basic stated in the circular — figures here are approximate and change when a new pay scale is announced."
+        ],
+        "bullets": [
+          "Grade 9 (first-class officer entry, e.g. BCS cadre): basic around BDT 22,000",
+          "Grade 10 (second-class / non-cadre officer): basic around BDT 16,000",
+          "Grade 13-16 (many assistant/teacher/clerical posts): basic roughly BDT 9,300-11,000",
+          "Allowances can add a large share on top of basic, varying by posting location"
+        ]
+      },
+      {
+        "heading": "What to check in the circular",
+        "paragraphs": [
+          "Note the grade, basic pay, age limit, education requirement and whether the post is permanent or project-based. Project posts may pay a consolidated salary instead of the pay scale."
+        ]
+      },
+      {
+        "heading": "Make your application match the grade",
+        "paragraphs": [
+          "Use the BD Govt CV format with the education table and declaration, and size your photo and signature to the circular."
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "What is the starting salary of a BCS cadre officer?",
+        "Basic pay is around BDT 22,000 (grade 9) plus allowances; total monthly pay is higher and depends on posting. Check the latest circular."
+      ],
+      [
+        "Is govt salary only the basic pay?",
+        "No. House rent, medical, transport and other allowances are added to basic pay."
+      ]
+    ],
+    "bodyTranslations": {
+      "bn": {
+        "sections": [
+          {
+            "heading": "সরকারি বেতন কীভাবে গঠিত",
+            "paragraphs": [
+              "বাংলাদেশে সরকারি বেতন জাতীয় বেতন স্কেল অনুযায়ী হয়। প্রতিটি পদের একটি গ্রেড থাকে; মাসিক বেতন হলো ওই গ্রেডের মূল বেতন ও বাড়ি ভাড়া, চিকিৎসা, যাতায়াতসহ ভাতা, কর্তনের পর। সার্কুলারে দেওয়া গ্রেড ও মূল বেতন যাচাই করুন—এখানকার অঙ্ক আনুমানিক এবং নতুন স্কেলে বদলাতে পারে।"
+            ],
+            "bullets": [
+              "গ্রেড ৯ (বিসিএস ক্যাডারসহ প্রথম শ্রেণির প্রবেশ): মূল বেতন প্রায় ২২,০০০ টাকা",
+              "গ্রেড ১০ (দ্বিতীয় শ্রেণি/নন-ক্যাডার অফিসার): মূল বেতন প্রায় ১৬,০০০ টাকা",
+              "গ্রেড ১৩-১৬ (অনেক সহকারী/শিক্ষক/কেরানি পদ): মূল বেতন প্রায় ৯,৩০০-১১,০০০ টাকা",
+              "কর্মস্থল অনুযায়ী ভাতা মূল বেতনের বড় অংশ যোগ করতে পারে"
+            ]
+          },
+          {
+            "heading": "সার্কুলারে যা দেখবেন",
+            "paragraphs": [
+              "গ্রেড, মূল বেতন, বয়সসীমা, শিক্ষাগত যোগ্যতা এবং পদটি স্থায়ী না প্রকল্পভিত্তিক তা দেখুন। প্রকল্পের পদে বেতন স্কেলের বদলে এককালীন বেতন থাকতে পারে।"
+            ]
+          },
+          {
+            "heading": "গ্রেড অনুযায়ী আবেদন সাজান",
+            "paragraphs": [
+              "শিক্ষার ছক ও ঘোষণাপত্রসহ বিডি সরকারি CV ফরম্যাট ব্যবহার করুন এবং সার্কুলার অনুযায়ী ছবি ও স্বাক্ষরের সাইজ করুন।"
+            ]
+          }
+        ],
+        "faqs": [
+          [
+            "বিসিএস ক্যাডার কর্মকর্তার শুরুর বেতন কত?",
+            "মূল বেতন প্রায় ২২,০০০ টাকা (গ্রেড ৯) ও ভাতা; মোট মাসিক বেতন কর্মস্থল অনুযায়ী বেশি হয়। সর্বশেষ সার্কুলার দেখুন।"
+          ],
+          [
+            "সরকারি বেতন কি শুধু মূল বেতন?",
+            "না। মূল বেতনের সঙ্গে বাড়ি ভাড়া, চিকিৎসা, যাতায়াতসহ ভাতা যোগ হয়।"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "slug": "bank-job-salary-bangladesh",
+    "title": "Bank Job Salary in Bangladesh (Officer & Trainee Guide)",
+    "description": "Typical entry salary ranges for bank jobs in Bangladesh — management trainee, officer, cash officer — and what affects pay.",
+    "minutes": "5 min read",
+    "sections": [
+      {
+        "heading": "Typical entry ranges (approximate)",
+        "paragraphs": [
+          "Private bank pay varies by bank, post and location, and circulars do not always state salary. Ranges below are approximate market figures for Dhaka-based entry roles; always confirm in the circular or interview."
+        ],
+        "bullets": [
+          "Management Trainee Officer (MTO): roughly BDT 45,000-70,000/month total",
+          "Officer / Junior Officer: roughly BDT 30,000-50,000/month",
+          "Cash Officer / Teller: roughly BDT 22,000-35,000/month",
+          "Government banks follow the national pay scale by grade, plus bank allowances"
+        ]
+      },
+      {
+        "heading": "What affects your offer",
+        "paragraphs": [
+          "University and CGPA, English and computer skills, prior banking experience, and posting location. Festival bonuses and provident fund are common in banks."
+        ]
+      },
+      {
+        "heading": "Apply with a bank-format CV",
+        "paragraphs": [
+          "Use the BD Govt format, highlight cash handling, KYC and customer service, and keep the objective matched to the bank."
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "What is an MTO salary in Bangladesh?",
+        "Approximately BDT 45,000-70,000 per month in many private banks, depending on the bank. Check the circular."
+      ],
+      [
+        "Do government banks pay by pay scale?",
+        "Yes, government bank posts follow national pay scale grades plus applicable allowances."
+      ]
+    ],
+    "bodyTranslations": {
+      "bn": {
+        "sections": [
+          {
+            "heading": "শুরুর বেতনের সাধারণ পরিসর (আনুমানিক)",
+            "paragraphs": [
+              "বেসরকারি ব্যাংকের বেতন ব্যাংক, পদ ও কর্মস্থল অনুযায়ী ভিন্ন হয় এবং সার্কুলারে সবসময় বেতন উল্লেখ থাকে না। নিচের পরিসর ঢাকাভিত্তিক প্রবেশ পদের আনুমানিক বাজার অঙ্ক; সার্কুলার বা ইন্টারভিউতে নিশ্চিত করুন।"
+            ],
+            "bullets": [
+              "ম্যানেজমেন্ট ট্রেইনি অফিসার (MTO): মাসে প্রায় ৪৫,০০০-৭০,০০০ টাকা মোট",
+              "অফিসার / জুনিয়র অফিসার: মাসে প্রায় ৩০,০০০-৫০,০০০ টাকা",
+              "ক্যাশ অফিসার / টেলার: মাসে প্রায় ২২,০০০-৩৫,০০০ টাকা",
+              "সরকারি ব্যাংকে জাতীয় বেতন স্কেলের গ্রেড ও ব্যাংক ভাতা প্রযোজ্য"
+            ]
+          },
+          {
+            "heading": "অফারে যা প্রভাব ফেলে",
+            "paragraphs": [
+              "বিশ্ববিদ্যালয় ও CGPA, ইংরেজি ও কম্পিউটার দক্ষতা, আগের ব্যাংকিং অভিজ্ঞতা এবং কর্মস্থল। ব্যাংকে উৎসব বোনাস ও প্রভিডেন্ট ফান্ড সাধারণ।"
+            ]
+          },
+          {
+            "heading": "ব্যাংক ফরম্যাটের CV দিয়ে আবেদন করুন",
+            "paragraphs": [
+              "বিডি সরকারি ফরম্যাট ব্যবহার করুন, নগদ ব্যবস্থাপনা, KYC ও গ্রাহকসেবা তুলে ধরুন এবং উদ্দেশ্য ব্যাংকের সঙ্গে মিলিয়ে লিখুন।"
+            ]
+          }
+        ],
+        "faqs": [
+          [
+            "বাংলাদেশে MTO-এর বেতন কত?",
+            "অনেক বেসরকারি ব্যাংকে মাসে প্রায় ৪৫,০০০-৭০,০০০ টাকা, ব্যাংক অনুযায়ী ভিন্ন। সার্কুলার দেখুন।"
+          ],
+          [
+            "সরকারি ব্যাংকে কি বেতন স্কেল অনুযায়ী বেতন হয়?",
+            "হ্যাঁ, সরকারি ব্যাংকের পদে জাতীয় বেতন স্কেলের গ্রেড ও প্রযোজ্য ভাতা থাকে।"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "slug": "primary-teacher-salary-bangladesh",
+    "title": "Primary Teacher Salary in Bangladesh (Assistant Teacher Guide)",
+    "description": "Primary assistant teacher salary in Bangladesh: pay scale grade, basic pay, allowances and how to apply with the right CV.",
+    "minutes": "5 min read",
+    "sections": [
+      {
+        "heading": "Grade and basic pay",
+        "paragraphs": [
+          "Government primary school assistant teachers are paid under the national pay scale (commonly grade 13 for trained assistant teachers, with basic pay around BDT 11,000), plus house rent, medical and other allowances. Head teachers are in a higher grade. Figures are approximate — check the Directorate of Primary Education circular for the exact grade and basic."
+        ]
+      },
+      {
+        "heading": "Total monthly pay",
+        "paragraphs": [
+          "With allowances, total monthly pay is noticeably higher than basic pay and varies by posting area (city vs rural house-rent rates). Festival allowance and annual increments apply as per government rules."
+        ]
+      },
+      {
+        "heading": "Apply well",
+        "paragraphs": [
+          "Use a Bangla or English BD-format CV highlighting classroom results, training (DPEd/PTI) and parent communication, and size photo/signature to the circular."
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "What grade is a primary assistant teacher?",
+        "Commonly grade 13 (trained), basic around BDT 11,000 plus allowances. Verify in the current circular."
+      ],
+      [
+        "Do primary teachers get festival allowance?",
+        "Yes, government primary teachers receive festival allowance and increments under government rules."
+      ]
+    ],
+    "bodyTranslations": {
+      "bn": {
+        "sections": [
+          {
+            "heading": "গ্রেড ও মূল বেতন",
+            "paragraphs": [
+              "সরকারি প্রাথমিক বিদ্যালয়ের সহকারী শিক্ষক জাতীয় বেতন স্কেলে বেতন পান (প্রশিক্ষণপ্রাপ্ত সহকারী শিক্ষক সাধারণত গ্রেড ১৩, মূল বেতন প্রায় ১১,০০০ টাকা), সঙ্গে বাড়ি ভাড়া, চিকিৎসাসহ ভাতা। প্রধান শিক্ষক উচ্চতর গ্রেডে থাকেন। অঙ্ক আনুমানিক—সঠিক গ্রেড ও মূল বেতনের জন্য প্রাথমিক শিক্ষা অধিদপ্তরের সার্কুলার দেখুন।"
+            ]
+          },
+          {
+            "heading": "মোট মাসিক বেতন",
+            "paragraphs": [
+              "ভাতাসহ মোট মাসিক বেতন মূল বেতনের চেয়ে লক্ষণীয়ভাবে বেশি এবং কর্মস্থল (শহর বনাম গ্রামে বাড়ি ভাড়ার হার) অনুযায়ী ভিন্ন হয়। সরকারি নিয়মে উৎসব ভাতা ও বার্ষিক ইনক্রিমেন্ট প্রযোজ্য।"
+            ]
+          },
+          {
+            "heading": "ভালোভাবে আবেদন করুন",
+            "paragraphs": [
+              "শ্রেণিকক্ষের ফলাফল, প্রশিক্ষণ (ডিপিএড/পিটিআই) ও অভিভাবক যোগাযোগ তুলে ধরে বাংলা বা ইংরেজি বিডি ফরম্যাটের CV ব্যবহার করুন এবং সার্কুলার অনুযায়ী ছবি/স্বাক্ষরের সাইজ করুন।"
+            ]
+          }
+        ],
+        "faqs": [
+          [
+            "প্রাথমিক সহকারী শিক্ষক কোন গ্রেডে?",
+            "সাধারণত গ্রেড ১৩ (প্রশিক্ষণপ্রাপ্ত), মূল বেতন প্রায় ১১,০০০ টাকা ও ভাতা। চলমান সার্কুলারে যাচাই করুন।"
+          ],
+          [
+            "প্রাথমিক শিক্ষক কি উৎসব ভাতা পান?",
+            "হ্যাঁ, সরকারি প্রাথমিক শিক্ষক সরকারি নিয়মে উৎসব ভাতা ও ইনক্রিমেন্ট পান।"
+          ]
+        ]
+      }
+    }
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

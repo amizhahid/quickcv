@@ -11,6 +11,8 @@ import BuilderPage from "@/app/(en)/builder/page";
 import CoverLetterPage from "@/app/(en)/cover-letter/page";
 import PhotoResizerPage from "@/app/(en)/photo-resizer/page";
 import AtsPage from "@/app/(en)/ats/page";
+import CvScoreCheckerPage from "@/app/(en)/cv-score-checker/page";
+import CoverLetterExamplesPage from "@/app/(en)/cover-letter-examples/page";
 import PricingPage from "@/app/(en)/pricing/page";
 import ContactPage from "@/app/(en)/contact/page";
 import PrivacyPage from "@/app/(en)/privacy/page";
@@ -71,6 +73,10 @@ export default async function LocalePage({
       return <PhotoResizerPage />;
     case "ats":
       return <AtsPage />;
+    case "cv-score-checker":
+      return <CvScoreCheckerPage />;
+    case "cover-letter-examples":
+      return <CoverLetterExamplesPage />;
     case "pricing":
       return <PricingPage />;
     case "contact":
