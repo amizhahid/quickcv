@@ -52,6 +52,7 @@ const CATEGORY_CV: Record<Circular["category"], string> = {
 
 export default async function CircularsPage() {
   const { circulars, today } = await fetchCirculars();
+  const count = (k: string) => k === "all" ? circulars.length : circulars.filter((c) => c.category === k).length;
 
   return (
     <div className="qc-page">
@@ -65,7 +66,18 @@ export default async function CircularsPage() {
           the official source before applying, then make your CV free — no signup.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">{[["BCS CV","/bcs-cv"],["Bank CV","/bank-job-cv"],["Govt CV","/govt-job-cv"],["Teacher CV","/primary-teacher-cv"],["Photo & signature","/photo-resizer"]].map(([l,h])=><Link key={h} href={h} className="inline-flex min-h-[40px] items-center rounded-full bg-indigo-50 px-4 text-sm font-semibold text-indigo-700">{l}</Link>)}</div>
+        <div className="mt-4 flex flex-wrap gap-2">{[["BCS CV","/bcs-cv"],["Bank CV","/bank-job-cv"],["Govt CV","/govt-job-cv"],["Teacher CV","/primary-teacher-cv"],["Photo & signature","/photo-resizer"]].map(([l,h])=><Link key={h} href={h} className="inline-flex min-h-[48px] items-center rounded-full bg-indigo-50 px-4 text-sm font-semibold text-indigo-700">{l}</Link>)}</div>
+        <div className="qc-circ-filter mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter circulars">
+          {([["all","সব / All"],["bcs","BCS"],["bank","Bank"],["govt","Govt"],["teacher","Teacher"]] as const).map(([k,l]) => (
+            <label key={k} className="qc-circ-chip-btn">
+              <input type="radio" name="circ-cat" value={k} defaultChecked={k === "all"} className="sr-only" />
+              {l} <span className="opacity-75">({count(k)})</span>
+            </label>
+          ))}
+        </div>
+        {(["bcs","bank","govt","teacher"] as const).filter((k) => count(k) === 0 && circulars.length > 0).map((k) => (
+          <p key={k} data-cat-empty={k} className="qc-card mt-6 px-5 py-7 text-center font-semibold">এই ক্যাটাগরিতে এখন সার্কুলার নেই / No circulars in this category yet</p>
+        ))}
         {circulars.length === 0 ? (
           <div className="qc-card mt-6 px-5 py-7 text-center sm:px-8">
             <Newspaper className="mx-auto text-indigo-500" size={28} />
@@ -74,13 +86,13 @@ export default async function CircularsPage() {
               New circulars will appear here. Meanwhile, prepare your CV in the right format.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
-              <Link href="/govt-job-cv" className="inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500">
+              <Link href="/govt-job-cv" className="inline-flex min-h-[48px] items-center rounded-xl bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500">
                 Govt Job CV
               </Link>
-              <Link href="/bcs-cv" className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-200 px-5 py-2.5 font-semibold text-slate-700">
+              <Link href="/bcs-cv" className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-200 px-5 py-2.5 font-semibold text-slate-700">
                 BCS CV
               </Link>
-              <Link href="/bank-job-cv" className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-200 px-5 py-2.5 font-semibold text-slate-700">
+              <Link href="/bank-job-cv" className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-200 px-5 py-2.5 font-semibold text-slate-700">
                 Bank Job CV
               </Link>
             </div>
@@ -90,15 +102,14 @@ export default async function CircularsPage() {
             {circulars.map((c) => {
               const expired = Boolean(c.deadline && c.deadline < today); const daysLeft = c.deadline ? Math.ceil((Date.parse(c.deadline)-Date.parse(today))/86400000) : null;
               return (
-                <article key={c.id} className={`qc-card px-4 py-4 sm:px-5 ${expired?"opacity-60":""}`}>
+                <article key={c.id} data-cat={c.category} className={`qc-card px-4 py-4 sm:px-5 ${expired?"opacity-60":""}`}>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-indigo-700">
                       {CATEGORY_LABEL[c.category]}
                     </span>
                     {c.deadline && (
-                      <span className={`inline-flex items-center gap-1 text-xs font-semibold ${expired ? "text-rose-600" : "text-slate-500"}`}>
-                        <CalendarClock size={13} /> Deadline {c.deadline}
-                        {expired ? " (closed)" : daysLeft===0 ? " (today!)" : daysLeft!==null && daysLeft<=7 ? ` (${daysLeft} days left)` : ""}
+                      <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${expired ? "bg-rose-50 text-rose-700" : daysLeft!==null && daysLeft<=7 ? "bg-amber-100 text-amber-900" : "bg-emerald-50 text-emerald-800"}`}>
+                        <CalendarClock size={13} /> {expired ? "বন্ধ / Closed" : daysLeft===0 ? "আজই শেষ দিন! / Last day today!" : `${daysLeft} দিন বাকি / ${daysLeft} days left`} · {c.deadline}
                       </span>
                     )}
                     {c.vacancy && <span className="text-xs font-semibold text-slate-500">{/^\d+$/.test(c.vacancy.trim()) ? `${c.vacancy} posts` : c.vacancy}</span>}
@@ -110,16 +121,16 @@ export default async function CircularsPage() {
                   )}
                   <div className="mt-3 flex flex-wrap gap-2">
                     {c.apply_url && (
-                      <a href={c.apply_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+                      <a href={c.apply_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
                         Apply <ExternalLink size={14} />
                       </a>
                     )}
                     {c.source_url && (
-                      <a href={c.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">
+                      <a href={c.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-1 rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">
                         Official circular <ExternalLink size={14} />
                       </a>
                     )}
-                    <Link href={CATEGORY_CV[c.category]} className="inline-flex min-h-[44px] items-center rounded-lg bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700">
+                    <Link href={CATEGORY_CV[c.category]} className="inline-flex min-h-[48px] items-center rounded-lg bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700">
                       Make CV for this job
                     </Link>
                   </div>

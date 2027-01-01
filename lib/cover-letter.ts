@@ -92,7 +92,7 @@ export function fillLetterPlaceholders(text: string, data: Pick<CoverLetterData,
   const map: Record<string, string> = {
     recipientName: data.recipientName.trim() || (bn ? "নিয়োগকর্তা" : "Hiring Manager"),
     company: data.company.trim() || (bn ? "আপনার প্রতিষ্ঠান" : "your organization"),
-    jobTitle: data.jobTitle.trim() || (bn ? "বিজ্ঞাপিত পদ" : "the advertised position"),
+    jobTitle: data.jobTitle.trim() || (bn ? "বিজ্ঞাপিত পদ" : "advertised"),
     applicantName: data.signatureName.trim() || (bn ? "আপনার নাম" : "Your Name"),
   };
   return text.replace(/\{(recipientName|company|jobTitle|applicantName)\}/g, (_, key: string) => map[key] ?? "");

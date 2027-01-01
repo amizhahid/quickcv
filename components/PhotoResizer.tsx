@@ -259,7 +259,7 @@ export default function PhotoResizer() {
         {/* Controls */}
         <div className="min-w-0 space-y-4">
           <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_5px_22px_rgba(25,39,75,.045)] sm:p-5">
-            <label htmlFor="photo-resizer-file" className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500">
+            <label htmlFor="photo-resizer-file" className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500">
               <ImageUp size={16} /> {img ? t.changePhoto : t.upload}
             </label>
             <input
@@ -289,7 +289,7 @@ export default function PhotoResizer() {
                     type="button"
                     aria-pressed={preset === id}
                     onClick={() => choosePreset(id)}
-                    className={`rounded-xl border px-3 py-2 text-left transition ${preset === id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}
+                    className={`min-h-12 rounded-xl border px-3 py-2 text-left transition ${preset === id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}
                   >
                     <span className="block text-sm font-semibold">{t.presets[id].label}</span>
                     <span className="mt-0.5 block text-[11px] leading-snug opacity-75">{t.presets[id].hint}</span>
@@ -341,7 +341,7 @@ export default function PhotoResizer() {
                       type="button"
                       aria-pressed={format === f}
                       onClick={() => setFormat(f)}
-                      className={`min-h-10 flex-1 rounded-lg border px-3 text-sm font-semibold transition ${format === f ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}
+                      className={`min-h-12 flex-1 rounded-lg border px-3 text-sm font-semibold transition ${format === f ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}
                     >
                       {f === "jpg" ? t.jpg : t.png}
                     </button>
@@ -354,7 +354,7 @@ export default function PhotoResizer() {
                   href={result && !busy ? result.url : undefined}
                   download={downloadName}
                   aria-disabled={!result || busy}
-                  className={`inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition ${result && !busy ? "bg-[#3157d5] text-white hover:bg-[#2446b7]" : "pointer-events-none bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-400"}`}
+                  className={`inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition ${result && !busy ? "bg-[#3157d5] text-white hover:bg-[#2446b7]" : "pointer-events-none bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-400"}`}
                 >
                   <Download size={15} /> {busy ? t.processing : t.download}
                 </a>
