@@ -86,6 +86,7 @@ export default function Builder() {
   const cropDragRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
   const previewMeasureRef = useRef<HTMLDivElement | null>(null);
   const [previewH, setPreviewH] = useState(1123);
+  const [previewBreaks, setPreviewBreaks] = useState<number[]>([]);
   const [vpW, setVpW] = useState(1400);
   const [vpH, setVpH] = useState(900);
   useEffect(() => {
@@ -95,6 +96,40 @@ export default function Builder() {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  // Section-aware preview breaks: snap each A4 boundary to a nearby section end
+  // (within -260/+140px) so the line does not cross a section the PDF keeps together.
+  useEffect(() => {
+    const wrap = previewMeasureRef.current;
+    if (!wrap) return;
+    const measure = () => {
+      const bottomOf = (el: Element) => {
+        let y = 0;
+        let n: HTMLElement | null = el as HTMLElement;
+        while (n && n !== wrap) { y += n.offsetTop; n = n.offsetParent as HTMLElement | null; }
+        return y + (el as HTMLElement).offsetHeight;
+      };
+      const bounds = [...wrap.querySelectorAll("section")]
+        .filter((el) => (el as HTMLElement).offsetWidth >= 300)
+        .map(bottomOf)
+        .filter((h) => h > 0);
+      const sorted = [...new Set(bounds)].sort((a, b) => a - b);
+      const total = wrap.offsetHeight || 1123;
+      const out: number[] = [];
+      let pageEnd = 1123;
+      while (pageEnd < total - 40) {
+        const prev = out.length ? out[out.length - 1] : 0;
+        const cands = sorted.filter((b) => b <= pageEnd + 140 && b >= Math.max(pageEnd - 260, prev + 200));
+        const pick = cands.length ? Math.max(...cands) : pageEnd;
+        out.push(pick);
+        pageEnd = pick + 1123;
+      }
+      setPreviewBreaks(out);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, [data, lang]);
   useEffect(() => {
     const onResize = () => { setVpW(window.innerWidth); setVpH(window.innerHeight); };
     onResize();
@@ -461,7 +496,7 @@ export default function Builder() {
   const tplCat = tplCatManual ?? templateCategory(data.template);
   const pScale = vpW < 400 ? 0.36 : vpW < 640 ? 0.42 : vpW < 1024 ? 0.68 : vpW < 1280 ? 0.75 : vpW < 1536 ? 0.92 : 1;
   const PAGE_H = 1123; // 297mm at 96dpi
-  const previewPages = Math.max(1, Math.ceil((previewH - 1) / PAGE_H));
+  const previewPages = previewBreaks.length > 0 ? previewBreaks.length + 1 : Math.max(1, Math.ceil((previewH - 1) / PAGE_H));
   const previewPaneH = Math.min(Math.max(PAGE_H, previewH) * pScale, Math.max(320, vpH - 190));
   const defaultDecl = lang === "bn" ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.";
 
@@ -1024,9 +1059,9 @@ export default function Builder() {
           <div className="qc-preview-pane relative mx-auto w-full max-w-[210mm] overflow-y-auto overflow-x-hidden" style={{ height: previewPaneH }} tabIndex={0} role="region" aria-label={t.livePreview}>
             <div ref={previewMeasureRef} className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.36] min-[400px]:scale-[0.42] sm:scale-[0.68] lg:scale-[0.75] xl:scale-[0.92] 2xl:scale-100">
               <CVPreview data={data} language={lang} />
-              {Array.from({ length: previewPages - 1 }, (_, i) => i + 1).map((pn) => (
-                <div key={pn} className="pointer-events-none absolute left-0 right-0" style={{ top: pn * PAGE_H, borderTop: `${2.5 / pScale}px dashed #f43f5e` }}>
-                  <span className="absolute right-0 rounded-full bg-rose-500 font-semibold text-white" style={{ fontSize: 11 / pScale, lineHeight: 1.4, padding: `${3 / pScale}px ${9 / pScale}px`, marginTop: 4 / pScale, marginRight: 8 / pScale }}>{t.pageLabel.replace("{page}", String(pn + 1))}</span>
+              {previewBreaks.map((y, i) => (
+                <div key={y} className="pointer-events-none absolute left-0 right-0" style={{ top: y, borderTop: `${2.5 / pScale}px dashed #f43f5e` }}>
+                  <span className="absolute right-0 rounded-full bg-rose-500 font-semibold text-white" style={{ fontSize: 11 / pScale, lineHeight: 1.4, padding: `${3 / pScale}px ${9 / pScale}px`, marginTop: 4 / pScale, marginRight: 8 / pScale }}>{t.pageLabel.replace("{page}", String(i + 2))}</span>
                 </div>
               ))}
             </div>

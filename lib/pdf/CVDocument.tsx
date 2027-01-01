@@ -84,6 +84,12 @@ function photoSrc(photo: string): string | { data: Buffer; format: "jpg" | "png"
   return undefined;
 }
 
+function chunkArray<T>(items: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+}
+
 function bulletLines(text: string): string[] {
   return text
     .split("\n")
@@ -288,14 +294,14 @@ function SectionTitle({ s, roles, children, light = false, center = false }: { s
   const titleStyle = light ? s.sidebarTitleText : s.sectionTitle;
   if (center) {
     return (
-      <View style={s.centerTitleWrap}>
+      <View style={s.centerTitleWrap} minPresenceAhead={100}>
         <T roles={roles} st={titleStyle}>{children}</T>
         <View style={[s.sectionRule, { alignSelf: "center" }]} />
       </View>
     );
   }
   return (
-    <View>
+    <View minPresenceAhead={100}>
       <T roles={roles} st={titleStyle}>{children}</T>
       <View style={light ? s.sidebarRule : s.sectionRule} />
     </View>
@@ -320,19 +326,26 @@ function Bullets({ s, roles, text, light = false }: { s: Styles; roles: FontRole
 function ExperienceBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data: CVData }) {
   const items = data.experience.filter((e) => e.role || e.company);
   if (items.length === 0) return null;
+  const labels = cvLabels(data.language);
+  const renderEntry = (e: CVData["experience"][number]) => (
+    <View key={e.id} style={s.entry} wrap={false}>
+      <View style={s.entryHead}>
+        <T roles={roles} st={s.entryTitle}>{e.role || "Role"}</T>
+        <T roles={roles} st={s.entryDate}>{dateRange(e.start, e.end, e.current, labels.present)}</T>
+      </View>
+      {e.company ? <T roles={roles} st={s.entryOrg}>{e.company}</T> : null}
+      <Bullets s={s} roles={roles} text={e.description} />
+    </View>
+  );
+  const [first, ...rest] = items;
   return (
     <View style={s.section}>
-      <SectionTitle s={s} roles={roles}>{cvLabels(data.language).experience}</SectionTitle>
-      {items.map((e) => (
-        <View key={e.id} style={s.entry} wrap={false}>
-          <View style={s.entryHead}>
-            <T roles={roles} st={s.entryTitle}>{e.role || "Role"}</T>
-            <T roles={roles} st={s.entryDate}>{dateRange(e.start, e.end, e.current, cvLabels(data.language).present)}</T>
-          </View>
-          {e.company ? <T roles={roles} st={s.entryOrg}>{e.company}</T> : null}
-          <Bullets s={s} roles={roles} text={e.description} />
-        </View>
-      ))}
+      {/* Heading travels with the first entry — never orphaned at the page bottom. */}
+      <View wrap={false}>
+        <SectionTitle s={s} roles={roles}>{labels.experience}</SectionTitle>
+        {renderEntry(first)}
+      </View>
+      {rest.map(renderEntry)}
     </View>
   );
 }
@@ -340,21 +353,28 @@ function ExperienceBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data
 function EducationBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data: CVData }) {
   const items = data.education.filter((e) => e.school);
   if (items.length === 0) return null;
+  const labels = cvLabels(data.language);
+  const renderEntry = (e: CVData["education"][number]) => (
+    <View key={e.id} style={s.entry} wrap={false}>
+      <View style={s.entryHead}>
+        <T roles={roles} st={s.entryTitle}>{e.school}</T>
+        <T roles={roles} st={s.entryDate}>{dateRange(e.start, e.end)}</T>
+      </View>
+      {[e.degree, e.field, e.result].filter(Boolean).length > 0 ? (
+        <T roles={roles} st={s.entryMeta}>{[e.degree, e.field, e.result].filter(Boolean).join(", ")}</T>
+      ) : null}
+      <Bullets s={s} roles={roles} text={e.description} />
+    </View>
+  );
+  const [first, ...rest] = items;
+  // Small education section stays whole; a long one may break between entries.
   return (
-    <View style={s.section}>
-      <SectionTitle s={s} roles={roles}>{cvLabels(data.language).education}</SectionTitle>
-      {items.map((e) => (
-        <View key={e.id} style={s.entry} wrap={false}>
-          <View style={s.entryHead}>
-            <T roles={roles} st={s.entryTitle}>{e.school}</T>
-            <T roles={roles} st={s.entryDate}>{dateRange(e.start, e.end)}</T>
-          </View>
-          {[e.degree, e.field, e.result].filter(Boolean).length > 0 ? (
-            <T roles={roles} st={s.entryMeta}>{[e.degree, e.field, e.result].filter(Boolean).join(", ")}</T>
-          ) : null}
-          <Bullets s={s} roles={roles} text={e.description} />
-        </View>
-      ))}
+    <View style={s.section} wrap={items.length <= 8 ? false : undefined}>
+      <View wrap={false}>
+        <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
+        {renderEntry(first)}
+      </View>
+      {rest.map(renderEntry)}
     </View>
   );
 }
@@ -362,27 +382,33 @@ function EducationBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data:
 function ProjectsBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data: CVData }) {
   const items = data.projects.filter((p) => p.name);
   if (items.length === 0) return null;
+  const labels = cvLabels(data.language);
+  const renderEntry = (p: CVData["projects"][number]) => {
+    const href = p.link ? safeHttpsUrl(p.link) : undefined;
+    return (
+      <View key={p.id} style={s.entry} wrap={false}>
+        <View style={s.entryHead}>
+          <T roles={roles} st={s.entryTitle}>{p.name}</T>
+          {p.link ? (
+            href ? (
+              <Link src={href} style={s.projectLink}><T roles={roles} st={s.projectLink}>{p.link}</T></Link>
+            ) : (
+              <T roles={roles} st={s.projectLink}>{p.link}</T>
+            )
+          ) : null}
+        </View>
+        <Bullets s={s} roles={roles} text={p.description} />
+      </View>
+    );
+  };
+  const [first, ...rest] = items;
   return (
-    <View style={s.section}>
-      <SectionTitle s={s} roles={roles}>{cvLabels(data.language).projects}</SectionTitle>
-      {items.map((p) => {
-        const href = p.link ? safeHttpsUrl(p.link) : undefined;
-        return (
-          <View key={p.id} style={s.entry} wrap={false}>
-            <View style={s.entryHead}>
-              <T roles={roles} st={s.entryTitle}>{p.name}</T>
-              {p.link ? (
-                href ? (
-                  <Link src={href} style={s.projectLink}><T roles={roles} st={s.projectLink}>{p.link}</T></Link>
-                ) : (
-                  <T roles={roles} st={s.projectLink}>{p.link}</T>
-                )
-              ) : null}
-            </View>
-            <Bullets s={s} roles={roles} text={p.description} />
-          </View>
-        );
-      })}
+    <View style={s.section} wrap={items.length <= 3 ? false : undefined}>
+      <View wrap={false}>
+        <SectionTitle s={s} roles={roles}>{labels.projects}</SectionTitle>
+        {renderEntry(first)}
+      </View>
+      {rest.map(renderEntry)}
     </View>
   );
 }
@@ -390,7 +416,7 @@ function ProjectsBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data: 
 function SkillsBlock({ s, roles, data, light = false }: { s: Styles; roles: FontRoles; data: CVData; light?: boolean }) {
   if (data.skills.length === 0) return null;
   return (
-    <View>
+    <View wrap={data.skills.length <= 24 ? false : undefined}>
       <SectionTitle s={s} roles={roles} light={light}>{cvLabels(data.language).skills}</SectionTitle>
       <View style={s.chipRow}>
         {data.skills.map((skill, i) => (
@@ -406,7 +432,7 @@ function SkillsBlock({ s, roles, data, light = false }: { s: Styles; roles: Font
 function LanguagesBlock({ s, roles, data, light = false }: { s: Styles; roles: FontRoles; data: CVData; light?: boolean }) {
   if (data.languages.length === 0) return null;
   return (
-    <View>
+    <View wrap={data.languages.length <= 12 ? false : undefined}>
       <SectionTitle s={s} roles={roles} light={light}>{cvLabels(data.language).languages}</SectionTitle>
       <View style={{ marginTop: 5 }}>
         {data.languages.map((lang, i) => (
@@ -425,7 +451,7 @@ function ReferencesBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data
   if (refs.length === 0) return null;
   const labels = cvLabels(data.language);
   return (
-    <View style={s.section}>
+    <View style={s.section} wrap={refs.length <= 4 ? false : undefined}>
       <SectionTitle s={s} roles={roles}>{labels.references}</SectionTitle>
       <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 5 }}>
         {refs.map((r, i) => (
@@ -504,7 +530,7 @@ export default function CVDocument({ data }: { data: CVData }) {
           </View>
           <View style={s.mainCol}>
             {data.summary.trim() ? (
-              <View>
+              <View wrap={data.summary.trim().length <= 600 ? false : undefined}>
                 <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
                 <T roles={roles} st={s.summary}>{data.summary}</T>
               </View>
@@ -533,7 +559,7 @@ export default function CVDocument({ data }: { data: CVData }) {
             {photo ? <PdfImage src={photo} style={s.photoCircle} cache /> : null}
           </View>
           {data.summary.trim() ? (
-            <View style={s.section}>
+            <View style={s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
               <T roles={roles} st={s.minSummary}>{data.summary}</T>
             </View>
@@ -579,7 +605,7 @@ export default function CVDocument({ data }: { data: CVData }) {
           </View>
           <View style={{ borderBottomWidth: 0.5, borderBottomColor: "#cbd5e1", marginTop: 3 }} />
           {data.summary.trim() ? (
-            <View style={s.section}>
+            <View style={s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
               <T roles={roles} st={s.minSummary}>{data.summary}</T>
             </View>
@@ -618,7 +644,7 @@ export default function CVDocument({ data }: { data: CVData }) {
           </View>
           <View style={s.creativeBody}>
             {data.summary.trim() ? (
-              <View>
+              <View wrap={data.summary.trim().length <= 600 ? false : undefined}>
                 <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
                 <T roles={roles} st={s.summary}>{data.summary}</T>
               </View>
@@ -664,7 +690,7 @@ export default function CVDocument({ data }: { data: CVData }) {
             {photo ? <PdfImage src={photo} style={s.photoSquare} cache /> : null}
           </View>
           {data.summary.trim() ? (
-            <View style={{ marginTop: 11 }}>
+            <View style={{ marginTop: 11 }} wrap={data.summary.trim().length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.profile}</SectionTitle>
               <T roles={roles} st={s.summary}>{data.summary}</T>
             </View>
@@ -674,13 +700,13 @@ export default function CVDocument({ data }: { data: CVData }) {
           <ProjectsBlock s={s} roles={roles} data={data} />
           <ReferencesBlock s={s} roles={roles} data={data} />
           {data.skills.length > 0 ? (
-            <Text style={s.compactInline}>
+            <Text wrap={false} style={s.compactInline}>
               <T roles={roles} st={s.compactInlineStrong}>{`${labels.skills}: `}</T>
               <T roles={roles} st={s.compactInline}>{data.skills.join(" · ")}</T>
             </Text>
           ) : null}
           {data.languages.length > 0 ? (
-            <Text style={s.compactInline}>
+            <Text wrap={false} style={s.compactInline}>
               <T roles={roles} st={s.compactInlineStrong}>{`${labels.languages}: `}</T>
               <T roles={roles} st={s.compactInline}>{data.languages.join(" · ")}</T>
             </Text>
@@ -726,18 +752,18 @@ export default function CVDocument({ data }: { data: CVData }) {
           </View>
 
           {objective ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={objective.length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.careerObjective}</SectionTitle>
               <T roles={roles} st={{ ...serifBody, marginTop:6 }}>{objective}</T>
             </View>
           ) : null}
 
           {personalRows.length > 0 ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={personalRows.length <= 12 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.personalDetails}</SectionTitle>
               <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
                 {personalRows.map(([k,v], idx) => (
-                  <View key={k} style={{ ...row, borderTopWidth: idx===0?0:0.5, borderTopColor:"#cbd5e1" }}>
+                  <View key={k} wrap={false} style={{ ...row, borderTopWidth: idx===0?0:0.5, borderTopColor:"#cbd5e1" }}>
                     <View style={{ width:"34%", paddingHorizontal:4, paddingVertical:3, borderRightWidth:0.5, borderRightColor:"#cbd5e1", backgroundColor:"#f8fafc" }}>
                       <T roles={roles} st={{ fontSize:9, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{k}</T>
                     </View>
@@ -752,31 +778,60 @@ export default function CVDocument({ data }: { data: CVData }) {
 
           {eduRows.length > 0 ? (
             <View style={{ marginTop: 14 }}>
+            <View wrap={false}>
               <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
-              <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
-                <View style={{ ...row, backgroundColor:"#f8fafc" }}>
-                  {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
-                    <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
-                      <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
-                    </View>
-                  ))}
-                </View>
-                {eduRows.map((e) => (
-                  <View key={e.id} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
-                    {[
-                      e.exam || e.degree || "",
-                      e.board || e.school || "",
-                      e.group || e.field || "",
-                      e.year || e.end || e.start || "",
-                      e.result || "",
-                    ].map((v, i) => (
-                      <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
-                        <T roles={roles} st={{ fontSize:9, fontFamily:"Times-Roman", color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
-                      </View>
-                    ))}
-                  </View>
+              <View wrap={false} style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                <View wrap={false} style={{ ...row, backgroundColor:"#f8fafc" }}>
+                                                    {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
+                                                      <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                        <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                                                      </View>
+                                                    ))}
+                                                  </View>
+                {eduRows.slice(0, 12).map((e) => (
+                  <View key={e.id} wrap={false} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                                                          {[
+                                                            e.exam || e.degree || "",
+                                                            e.board || e.school || "",
+                                                            e.group || e.field || "",
+                                                            e.year || e.end || e.start || "",
+                                                            e.result || "",
+                                                          ].map((v, i) => (
+                                                            <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                              <T roles={roles} st={{ fontSize:9, fontFamily:"Times-Roman", color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                                                            </View>
+                                                          ))}
+                                                        </View>
                 ))}
               </View>
+            </View>
+            {chunkArray(eduRows.slice(12), 12).map((chunk, ci) => (
+              <View key={ci} wrap={false} style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                <View wrap={false} style={{ ...row, backgroundColor:"#f8fafc" }}>
+                                                    {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
+                                                      <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                        <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                                                      </View>
+                                                    ))}
+                                                  </View>
+                {chunk.map((e) => (
+                  <View key={e.id} wrap={false} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                                                          {[
+                                                            e.exam || e.degree || "",
+                                                            e.board || e.school || "",
+                                                            e.group || e.field || "",
+                                                            e.year || e.end || e.start || "",
+                                                            e.result || "",
+                                                          ].map((v, i) => (
+                                                            <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                              <T roles={roles} st={{ fontSize:9, fontFamily:"Times-Roman", color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                                                            </View>
+                                                          ))}
+                                                        </View>
+                ))}
+              </View>
+            ))}
+            
             </View>
           ) : null}
 
@@ -784,14 +839,14 @@ export default function CVDocument({ data }: { data: CVData }) {
           <ProjectsBlock s={s} roles={roles} data={data} />
 
           {data.skills.length > 0 ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={data.skills.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.skills}</SectionTitle>
               <T roles={roles} st={{ ...serifBody, marginTop:6 }}>{data.skills.join(" • ")}</T>
             </View>
           ) : null}
 
           {data.languages.length > 0 ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={data.languages.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.languages}</SectionTitle>
               <T roles={roles} st={{ ...serifBody, marginTop:6 }}>{data.languages.join(" • ")}</T>
             </View>
@@ -851,7 +906,7 @@ export default function CVDocument({ data }: { data: CVData }) {
           <View style={{ flexDirection:"row", paddingLeft:20, paddingRight:20, paddingTop:14 }}>
             <View style={{ flex:1, paddingRight:14 }}>
               {objective ? (
-                <View>
+                <View wrap={objective.length <= 600 ? false : undefined}>
                   <SectionTitle s={s} roles={roles}>{labels.careerObjective}</SectionTitle>
                   <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{objective}</T>
                 </View>
@@ -859,31 +914,60 @@ export default function CVDocument({ data }: { data: CVData }) {
 
               {eduRows.length > 0 ? (
                 <View style={{ marginTop: 14 }}>
+                <View wrap={false}>
                   <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
-                  <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
-                    <View style={{ ...row, backgroundColor:"#f8fafc" }}>
-                      {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
-                        <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
-                          <T roles={roles} st={{ fontSize:8.5, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
-                        </View>
-                      ))}
-                    </View>
-                    {eduRows.map((e) => (
-                      <View key={e.id} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
-                        {[
-                          e.exam || e.degree || "",
-                          e.board || e.school || "",
-                          e.group || e.field || "",
-                          e.year || e.end || e.start || "",
-                          e.result || "",
-                        ].map((v, i) => (
-                          <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
-                            <T roles={roles} st={{ fontSize:8.5, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
-                          </View>
-                        ))}
-                      </View>
+                  <View wrap={false} style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                    <View wrap={false} style={{ ...row, backgroundColor:"#f8fafc" }}>
+                                                                {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
+                                                                  <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                                    <T roles={roles} st={{ fontSize:8.5, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                                                                  </View>
+                                                                ))}
+                                                              </View>
+                    {eduRows.slice(0, 12).map((e) => (
+                      <View key={e.id} wrap={false} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                                                                      {[
+                                                                        e.exam || e.degree || "",
+                                                                        e.board || e.school || "",
+                                                                        e.group || e.field || "",
+                                                                        e.year || e.end || e.start || "",
+                                                                        e.result || "",
+                                                                      ].map((v, i) => (
+                                                                        <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                                          <T roles={roles} st={{ fontSize:8.5, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                                                                        </View>
+                                                                      ))}
+                                                                    </View>
                     ))}
                   </View>
+                </View>
+                {chunkArray(eduRows.slice(12), 12).map((chunk, ci) => (
+                  <View key={ci} wrap={false} style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                    <View wrap={false} style={{ ...row, backgroundColor:"#f8fafc" }}>
+                                                                {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
+                                                                  <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                                    <T roles={roles} st={{ fontSize:8.5, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                                                                  </View>
+                                                                ))}
+                                                              </View>
+                    {chunk.map((e) => (
+                      <View key={e.id} wrap={false} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                                                                      {[
+                                                                        e.exam || e.degree || "",
+                                                                        e.board || e.school || "",
+                                                                        e.group || e.field || "",
+                                                                        e.year || e.end || e.start || "",
+                                                                        e.result || "",
+                                                                      ].map((v, i) => (
+                                                                        <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                                          <T roles={roles} st={{ fontSize:8.5, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                                                                        </View>
+                                                                      ))}
+                                                                    </View>
+                    ))}
+                  </View>
+                ))}
+                
                 </View>
               ) : null}
 
@@ -893,7 +977,7 @@ export default function CVDocument({ data }: { data: CVData }) {
 
             <View style={{ width: 152 }}>
               {personalRows.length > 0 ? (
-                <View>
+                <View wrap={personalRows.length <= 12 ? false : undefined}>
                   <SectionTitle s={s} roles={roles}>{labels.personalDetails}</SectionTitle>
                   <View style={{ marginTop:6 }}>
                     {personalRows.map(([k,v]) => (
@@ -984,18 +1068,18 @@ export default function CVDocument({ data }: { data: CVData }) {
           </View>
 
           {objective ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={objective.length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.careerObjective}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{objective}</T>
             </View>
           ) : null}
 
           {personalRows.length > 0 ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={personalRows.length <= 12 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.personalDetails}</SectionTitle>
               <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
                 {personalRows.map(([k,v], idx) => (
-                  <View key={k} style={{ ...row, borderTopWidth: idx===0?0:0.5, borderTopColor:"#cbd5e1" }}>
+                  <View key={k} wrap={false} style={{ ...row, borderTopWidth: idx===0?0:0.5, borderTopColor:"#cbd5e1" }}>
                     <View style={{ width:"34%", paddingHorizontal:4, paddingVertical:3, borderRightWidth:0.5, borderRightColor:"#cbd5e1", backgroundColor:"#f8fafc" }}>
                       <T roles={roles} st={{ fontSize:9, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{k}</T>
                     </View>
@@ -1010,74 +1094,131 @@ export default function CVDocument({ data }: { data: CVData }) {
 
           {eduRows.length > 0 ? (
             <View style={{ marginTop: 14 }}>
+            <View wrap={false}>
               <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
-              <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
-                <View style={{ ...row, backgroundColor:"#f8fafc" }}>
-                  {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
-                    <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
-                      <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
-                    </View>
-                  ))}
-                </View>
-                {eduRows.map((e) => (
-                  <View key={e.id} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
-                    {[
-                      e.exam || e.degree || "",
-                      e.board || e.school || "",
-                      e.group || e.field || "",
-                      e.year || e.end || e.start || "",
-                      e.result || "",
-                    ].map((v, i) => (
-                      <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
-                        <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
-                      </View>
-                    ))}
-                  </View>
+              <View wrap={false} style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                <View wrap={false} style={{ ...row, backgroundColor:"#f8fafc" }}>
+                                                    {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
+                                                      <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                        <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                                                      </View>
+                                                    ))}
+                                                  </View>
+                {eduRows.slice(0, 12).map((e) => (
+                  <View key={e.id} wrap={false} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                                                          {[
+                                                            e.exam || e.degree || "",
+                                                            e.board || e.school || "",
+                                                            e.group || e.field || "",
+                                                            e.year || e.end || e.start || "",
+                                                            e.result || "",
+                                                          ].map((v, i) => (
+                                                            <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                              <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                                                            </View>
+                                                          ))}
+                                                        </View>
                 ))}
               </View>
+            </View>
+            {chunkArray(eduRows.slice(12), 12).map((chunk, ci) => (
+              <View key={ci} wrap={false} style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                <View wrap={false} style={{ ...row, backgroundColor:"#f8fafc" }}>
+                                                    {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
+                                                      <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                        <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                                                      </View>
+                                                    ))}
+                                                  </View>
+                {chunk.map((e) => (
+                  <View key={e.id} wrap={false} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                                                          {[
+                                                            e.exam || e.degree || "",
+                                                            e.board || e.school || "",
+                                                            e.group || e.field || "",
+                                                            e.year || e.end || e.start || "",
+                                                            e.result || "",
+                                                          ].map((v, i) => (
+                                                            <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                              <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                                                            </View>
+                                                          ))}
+                                                        </View>
+                ))}
+              </View>
+            ))}
+            
             </View>
           ) : null}
 
           {expItems.length > 0 ? (
             <View style={{ marginTop: 14 }}>
+            <View wrap={false}>
               <SectionTitle s={s} roles={roles}>{labels.experience}</SectionTitle>
-              <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
-                <View style={{ ...row, backgroundColor:"#f8fafc" }}>
-                  {[isBn ? "পদ" : "Role", labels.organization, isBn ? "মেয়াদ" : "Period", isBn ? "বিবরণ" : "Details"].map((h, i) => (
-                    <View key={h} style={{ flex: [1,1.2,0.8,1.7][i], paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===3?0:0.5, borderRightColor:"#cbd5e1" }}>
-                      <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
-                    </View>
-                  ))}
-                </View>
-                {expItems.map((e) => (
-                  <View key={e.id} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
-                    {[
-                      e.role || "",
-                      e.company || "",
-                      dateRange(e.start, e.end, e.current, labels.present),
-                      e.description.split("\n").map((l) => l.trim()).filter(Boolean).join(" • "),
-                    ].map((v, i) => (
-                      <View key={i} style={{ flex: [1,1.2,0.8,1.7][i], paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===3?0:0.5, borderRightColor:"#cbd5e1" }}>
-                        <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
-                      </View>
-                    ))}
-                  </View>
+              <View wrap={false} style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                <View wrap={false} style={{ ...row, backgroundColor:"#f8fafc" }}>
+                                                    {[isBn ? "পদ" : "Role", labels.organization, isBn ? "মেয়াদ" : "Period", isBn ? "বিবরণ" : "Details"].map((h, i) => (
+                                                      <View key={h} style={{ flex: [1,1.2,0.8,1.7][i], paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===3?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                        <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                                                      </View>
+                                                    ))}
+                                                  </View>
+                {expItems.slice(0, 8).map((e) => (
+                  <View key={e.id} wrap={false} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                                                          {[
+                                                            e.role || "",
+                                                            e.company || "",
+                                                            dateRange(e.start, e.end, e.current, labels.present),
+                                                            e.description.split("\n").map((l) => l.trim()).filter(Boolean).join(" • "),
+                                                          ].map((v, i) => (
+                                                            <View key={i} style={{ flex: [1,1.2,0.8,1.7][i], paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===3?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                              <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                                                            </View>
+                                                          ))}
+                                                        </View>
                 ))}
               </View>
+            </View>
+            {chunkArray(expItems.slice(8), 8).map((chunk, ci) => (
+              <View key={ci} wrap={false} style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                <View wrap={false} style={{ ...row, backgroundColor:"#f8fafc" }}>
+                                                    {[isBn ? "পদ" : "Role", labels.organization, isBn ? "মেয়াদ" : "Period", isBn ? "বিবরণ" : "Details"].map((h, i) => (
+                                                      <View key={h} style={{ flex: [1,1.2,0.8,1.7][i], paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===3?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                        <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                                                      </View>
+                                                    ))}
+                                                  </View>
+                {chunk.map((e) => (
+                  <View key={e.id} wrap={false} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                                                          {[
+                                                            e.role || "",
+                                                            e.company || "",
+                                                            dateRange(e.start, e.end, e.current, labels.present),
+                                                            e.description.split("\n").map((l) => l.trim()).filter(Boolean).join(" • "),
+                                                          ].map((v, i) => (
+                                                            <View key={i} style={{ flex: [1,1.2,0.8,1.7][i], paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===3?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                              <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                                                            </View>
+                                                          ))}
+                                                        </View>
+                ))}
+              </View>
+            ))}
+            
             </View>
           ) : null}
 
           <ProjectsBlock s={s} roles={roles} data={data} />
 
           {data.skills.length > 0 ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={data.skills.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.skills}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{data.skills.join(" • ")}</T>
             </View>
           ) : null}
 
           {data.languages.length > 0 ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={data.languages.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.languages}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{data.languages.join(" • ")}</T>
             </View>
@@ -1135,18 +1276,18 @@ export default function CVDocument({ data }: { data: CVData }) {
           </View>
 
           {objective ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={objective.length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.careerObjective}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{objective}</T>
             </View>
           ) : null}
 
           {personalRows.length > 0 ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={personalRows.length <= 12 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.personalDetails}</SectionTitle>
               <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
                 {personalRows.map(([k,v], idx) => (
-                  <View key={k} style={{ ...row, borderTopWidth: idx===0?0:0.5, borderTopColor:"#cbd5e1" }}>
+                  <View key={k} wrap={false} style={{ ...row, borderTopWidth: idx===0?0:0.5, borderTopColor:"#cbd5e1" }}>
                     <View style={{ width:"34%", paddingHorizontal:4, paddingVertical:3, borderRightWidth:0.5, borderRightColor:"#cbd5e1", backgroundColor:"#f8fafc" }}>
                       <T roles={roles} st={{ fontSize:9, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{k}</T>
                     </View>
@@ -1161,31 +1302,60 @@ export default function CVDocument({ data }: { data: CVData }) {
 
           {eduRows.length > 0 ? (
             <View style={{ marginTop: 14 }}>
+            <View wrap={false}>
               <SectionTitle s={s} roles={roles}>{labels.education}</SectionTitle>
-              <View style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
-                <View style={{ ...row, backgroundColor:"#f8fafc" }}>
-                  {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
-                    <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
-                      <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
-                    </View>
-                  ))}
-                </View>
-                {eduRows.map((e) => (
-                  <View key={e.id} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
-                    {[
-                      e.exam || e.degree || "",
-                      e.board || e.school || "",
-                      e.group || e.field || "",
-                      e.year || e.end || e.start || "",
-                      e.result || "",
-                    ].map((v, i) => (
-                      <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
-                        <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
-                      </View>
-                    ))}
-                  </View>
+              <View wrap={false} style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                <View wrap={false} style={{ ...row, backgroundColor:"#f8fafc" }}>
+                                                    {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
+                                                      <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                        <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                                                      </View>
+                                                    ))}
+                                                  </View>
+                {eduRows.slice(0, 12).map((e) => (
+                  <View key={e.id} wrap={false} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                                                          {[
+                                                            e.exam || e.degree || "",
+                                                            e.board || e.school || "",
+                                                            e.group || e.field || "",
+                                                            e.year || e.end || e.start || "",
+                                                            e.result || "",
+                                                          ].map((v, i) => (
+                                                            <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                              <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                                                            </View>
+                                                          ))}
+                                                        </View>
                 ))}
               </View>
+            </View>
+            {chunkArray(eduRows.slice(12), 12).map((chunk, ci) => (
+              <View key={ci} wrap={false} style={{ marginTop:6, borderWidth:0.5, borderColor:"#cbd5e1" }}>
+                <View wrap={false} style={{ ...row, backgroundColor:"#f8fafc" }}>
+                                                    {[labels.exam, labels.board, labels.group, labels.year, labels.result].map((h, i) => (
+                                                      <View key={h} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                        <T roles={roles} st={{ fontSize:8.8, fontFamily:"Helvetica-Bold", color:"#1e293b" }}>{h}</T>
+                                                      </View>
+                                                    ))}
+                                                  </View>
+                {chunk.map((e) => (
+                  <View key={e.id} wrap={false} style={{ ...row, borderTopWidth:0.5, borderTopColor:"#cbd5e1" }}>
+                                                          {[
+                                                            e.exam || e.degree || "",
+                                                            e.board || e.school || "",
+                                                            e.group || e.field || "",
+                                                            e.year || e.end || e.start || "",
+                                                            e.result || "",
+                                                          ].map((v, i) => (
+                                                            <View key={i} style={{ flex: i===1?1.4:i===2?1.2:1, paddingHorizontal:4, paddingVertical:3, borderRightWidth:i===4?0:0.5, borderRightColor:"#cbd5e1" }}>
+                                                              <T roles={roles} st={{ fontSize:8.8, color:"#334155", lineHeight:1.35 }}>{v || " "}</T>
+                                                            </View>
+                                                          ))}
+                                                        </View>
+                ))}
+              </View>
+            ))}
+            
             </View>
           ) : null}
 
@@ -1193,14 +1363,14 @@ export default function CVDocument({ data }: { data: CVData }) {
           <ProjectsBlock s={s} roles={roles} data={data} />
 
           {data.skills.length > 0 ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={data.skills.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.skills}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{data.skills.join(" • ")}</T>
             </View>
           ) : null}
 
           {data.languages.length > 0 ? (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 14 }} wrap={data.languages.join(" • ").length <= 600 ? false : undefined}>
               <SectionTitle s={s} roles={roles}>{labels.languages}</SectionTitle>
               <T roles={roles} st={{ fontSize:9.5, lineHeight:1.5, color: BODY, marginTop:6 }}>{data.languages.join(" • ")}</T>
             </View>
@@ -1250,7 +1420,7 @@ export default function CVDocument({ data }: { data: CVData }) {
           <ContactLine s={s} roles={roles} data={data} />
         </View>
         {data.summary.trim() ? (
-          <View style={s.section}>
+          <View style={s.section} wrap={data.summary.trim().length <= 600 ? false : undefined}>
             <SectionTitle s={s} roles={roles} center>{labels.profile}</SectionTitle>
             <T roles={roles} st={s.proSummary}>{data.summary}</T>
           </View>
