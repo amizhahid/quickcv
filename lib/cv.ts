@@ -431,12 +431,14 @@ export const sampleBDEN: CVData = {
   "phone": "+880 1712-345678",
   "location": "Dhaka, Bangladesh",
   "website": "",
-  "summary": "",
+  "summary": "To build a career in a reputed government/bank organization where I can apply my finance knowledge, integrity, and dedication to public service.",
   "skills": [
     "MS Office",
     "Banking Operations",
     "Customer Service",
-    "Report Writing"
+    "Report Writing",
+    "Cash Handling",
+    "Computer Literacy"
   ],
   "languages": [
     "Bengali (Native)",
@@ -450,7 +452,7 @@ export const sampleBDEN: CVData = {
       "start": "2021",
       "end": "",
       "current": true,
-      "description": "Handled customer transactions and account opening\nPrepared daily branch reports"
+      "description": "Handled 2000+ customer transactions and account opening\nPrepared daily branch reports with 98% accuracy"
     }
   ],
   "education": [
@@ -557,12 +559,14 @@ export const sampleBDBN: CVData = {
   "phone": "+880 1712-345678",
   "location": "ঢাকা, বাংলাদেশ",
   "website": "",
-  "summary": "",
+  "summary": "একটি সুনামধন্য সরকারি/ব্যাংক প্রতিষ্ঠানে আর্থিক জ্ঞান, সততা ও নিষ্ঠার সাথে জনসেবায় নিয়োজিত হয়ে ক্যারিয়ার গড়তে চাই।",
   "skills": [
     "এমএস অফিস",
     "ব্যাংকিং কার্যক্রম",
     "গ্রাহক সেবা",
-    "প্রতিবেদন লেখা"
+    "প্রতিবেদন লেখা",
+    "ক্যাশ হ্যান্ডলিং",
+    "কম্পিউটার দক্ষতা"
   ],
   "languages": [
     "বাংলা (মাতৃভাষা)",
@@ -576,7 +580,7 @@ export const sampleBDBN: CVData = {
       "start": "২০২১",
       "end": "",
       "current": true,
-      "description": "গ্রাহক লেনদেন ও হিসাব খোলা পরিচালনা করেছি\nদৈনিক শাখা প্রতিবেদন প্রস্তুত করেছি"
+      "description": "২০০০+ গ্রাহকের লেনদেন ও হিসাব খোলা পরিচালনা করেছি\n৯৮% নির্ভুলতায় দৈনিক শাখা প্রতিবেদন প্রস্তুত করেছি"
     }
   ],
   "education": [

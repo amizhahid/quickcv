@@ -429,7 +429,7 @@ function ReferencesBlock({ s, roles, data }: { s: Styles; roles: FontRoles; data
       <SectionTitle s={s} roles={roles}>{labels.references}</SectionTitle>
       <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 5 }}>
         {refs.map((r, i) => (
-          <View key={r.id} style={{ width: "50%", paddingRight: i % 2 === 0 ? 12 : 0, marginBottom: 6 }}>
+          <View key={r.id} wrap={false} style={{ width: "50%", paddingRight: i % 2 === 0 ? 12 : 0, marginBottom: 6 }}>
             {r.name ? <T roles={roles} st={s.entryTitle}>{r.name}</T> : null}
             {r.designation ? <T roles={roles} st={s.entryMeta}>{r.designation}</T> : null}
             {r.organization ? <T roles={roles} st={s.entryMeta}>{r.organization}</T> : null}
@@ -916,7 +916,7 @@ export default function CVDocument({ data }: { data: CVData }) {
                   <SectionTitle s={s} roles={roles}>{labels.references}</SectionTitle>
                   <View style={{ marginTop:5 }}>
                     {refs.map((r) => (
-                      <View key={r.id} style={{ marginBottom:7 }}>
+                      <View key={r.id} wrap={false} style={{ marginBottom:7 }}>
                         {r.name ? <T roles={roles} st={s.entryTitle}>{r.name}</T> : null}
                         {r.designation ? <T roles={roles} st={s.entryMeta}>{r.designation}</T> : null}
                         {r.organization ? <T roles={roles} st={s.entryMeta}>{r.organization}</T> : null}
@@ -1211,7 +1211,7 @@ export default function CVDocument({ data }: { data: CVData }) {
               <SectionTitle s={s} roles={roles}>{labels.references}</SectionTitle>
               <View style={{ flexDirection:"row", flexWrap:"wrap", marginTop:6 }}>
                 {refs.map((r, i) => (
-                  <View key={r.id} style={{ width:"50%", paddingRight: i%2===0 ? 12 : 0, marginBottom:8 }}>
+                  <View key={r.id} wrap={false} style={{ width:"50%", paddingRight: i%2===0 ? 12 : 0, marginBottom:8 }}>
                     {r.name ? <T roles={roles} st={{ fontSize:9.5, fontFamily:"Helvetica-Bold", color: INK }}>{r.name}</T> : null}
                     {r.designation ? <T roles={roles} st={{ fontSize:9, color: BODY, marginTop:1 }}>{r.designation}</T> : null}
                     {r.organization ? <T roles={roles} st={{ fontSize:9, color: BODY, marginTop:1 }}>{r.organization}</T> : null}

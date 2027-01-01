@@ -84,6 +84,23 @@ export default function Builder() {
   const [cropDisp, setCropDisp] = useState({ w: 0, h: 0 });
   const cropImgRef = useRef<HTMLImageElement | null>(null);
   const cropDragRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
+  const previewMeasureRef = useRef<HTMLDivElement | null>(null);
+  const [previewH, setPreviewH] = useState(1123);
+  const [vpW, setVpW] = useState(1400);
+  const [vpH, setVpH] = useState(900);
+  useEffect(() => {
+    const el = previewMeasureRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setPreviewH(el.offsetHeight || 1123));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => {
+    const onResize = () => { setVpW(window.innerWidth); setVpH(window.innerHeight); };
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   // Load draft + initial template (?template=modern) once on mount.
   // One-time sync from localStorage (external browser store) after mount;
@@ -225,8 +242,9 @@ export default function Builder() {
   function executeLoadSample() {
     const useBD = lang === "bn" || isBDTemplate(data.template);
     const base = useBD ? (lang === "bn" ? sampleBDBN : sampleBDEN) : sampleCV;
-    setTplCatManual(templateCategory(base.template));
-    replaceDraft({ ...base, language: lang }, t.sampleLoaded);
+    // Keep the currently selected template — Sample only replaces the data.
+    setTplCatManual(templateCategory(data.template));
+    replaceDraft({ ...base, template: data.template, language: lang }, t.sampleLoaded);
   }
 
   function updateItem<K extends "experience" | "education" | "projects">(key: K, id: string, patch: Partial<CVData[K][number]>) {
@@ -441,6 +459,10 @@ export default function Builder() {
   const cvl = cvLabels(lang);
   const bdTpl = isBDTemplate(data.template);
   const tplCat = tplCatManual ?? templateCategory(data.template);
+  const pScale = vpW < 400 ? 0.36 : vpW < 640 ? 0.42 : vpW < 1024 ? 0.68 : vpW < 1280 ? 0.75 : vpW < 1536 ? 0.92 : 1;
+  const PAGE_H = 1123; // 297mm at 96dpi
+  const previewPages = Math.max(1, Math.ceil((previewH - 1) / PAGE_H));
+  const previewPaneH = Math.min(Math.max(PAGE_H, previewH) * pScale, Math.max(320, vpH - 190));
   const defaultDecl = lang === "bn" ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.";
 
   return (
@@ -699,7 +721,7 @@ export default function Builder() {
           {/* Summary / career objective (one field) */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{bdTpl ? cvl.careerObjective : cvl.profile}</h2>
-            <textarea id="summary" aria-label={bdTpl ? cvl.careerObjective : cvl.profile} rows={4} className={`${inputCls} mt-3`} value={data.summary || data.careerObjective || ""} onChange={(e) => set({ summary: e.target.value, careerObjective: e.target.value })} placeholder={lang === "bn" ? "২–৪ বাক্যে নিজের পরিচয়, অভিজ্ঞতা ও প্রধান দক্ষতা লিখুন…" : lang === "pt" ? "2–4 frases: quem é, a sua experiência e principais pontos fortes…" : lang === "es" ? "2–4 frases: quién eres, tu experiencia y tus principales fortalezas…" : lang === "fr" ? "2 à 4 phrases : profil, expérience et principaux atouts…" : "2–4 sentences: who you are, your experience, and your biggest strengths…"} />
+            <textarea id="summary" aria-label={bdTpl ? cvl.careerObjective : cvl.profile} rows={5} className={`${inputCls} mt-3`} value={data.summary || data.careerObjective || ""} onChange={(e) => set({ summary: e.target.value, careerObjective: e.target.value })} placeholder={lang === "bn" ? "২–৪ বাক্যে নিজের পরিচয়, অভিজ্ঞতা ও প্রধান দক্ষতা লিখুন…" : lang === "pt" ? "2–4 frases: quem é, a sua experiência e principais pontos fortes…" : lang === "es" ? "2–4 frases: quién eres, tu experiencia y tus principales fortalezas…" : lang === "fr" ? "2 à 4 phrases : profil, expérience et principaux atouts…" : "2–4 sentences: who you are, your experience, and your biggest strengths…"} />
           </section>
 
           {/* BD Govt / Bank details */}
@@ -999,14 +1021,20 @@ export default function Builder() {
             {t.livePreview}
           </p>
           {/* Scaled A4 preview: outer box reserves the scaled height (297mm ≈ 1123px × scale) */}
-          <div className="relative mx-auto h-[404px] w-full max-w-[210mm] overflow-hidden min-[400px]:h-[472px] sm:h-[764px] lg:h-[842px] xl:h-[1033px] 2xl:h-[1123px]">
-            <div className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.36] min-[400px]:scale-[0.42] sm:scale-[0.68] lg:scale-[0.75] xl:scale-[0.92] 2xl:scale-100">
+          <div className="relative mx-auto w-full max-w-[210mm] overflow-y-auto overflow-x-hidden" style={{ height: previewPaneH }}>
+            <div ref={previewMeasureRef} className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.36] min-[400px]:scale-[0.42] sm:scale-[0.68] lg:scale-[0.75] xl:scale-[0.92] 2xl:scale-100">
               <CVPreview data={data} language={lang} />
+              {Array.from({ length: previewPages - 1 }, (_, i) => i + 1).map((pn) => (
+                <div key={pn} className="pointer-events-none absolute left-0 right-0" style={{ top: pn * PAGE_H, borderTop: `${2.5 / pScale}px dashed #f43f5e` }}>
+                  <span className="absolute right-0 rounded-full bg-rose-500 font-semibold text-white" style={{ fontSize: 11 / pScale, lineHeight: 1.4, padding: `${3 / pScale}px ${9 / pScale}px`, marginTop: 4 / pScale, marginRight: 8 / pScale }}>{t.pageLabel.replace("{page}", String(pn + 1))}</span>
+                </div>
+              ))}
             </div>
           </div>
           <p className="print:hidden mx-auto mt-3 max-w-md text-center text-xs text-slate-400">
             {pdfMsg || b.pdfGenerated}
           </p>
+          {previewPages > 1 && <p className="print:hidden mx-auto mt-2 max-w-md text-center text-xs font-semibold text-rose-600">{t.overflowNote} — {t.pageLabel.replace("{page}", String(previewPages))}</p>}
           <div className="print:hidden mx-auto mt-5 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm">
             <div className="flex items-baseline justify-between">
               <h3 className="font-bold text-slate-900">{BUILDER_STRINGS[lang].resumeScore}</h3>

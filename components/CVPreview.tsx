@@ -130,9 +130,9 @@ export default function CVPreview({ data, printArea = false, language }: { data:
             <div key={r.id} className={`text-[11px] leading-relaxed ${light ? "text-white/85" : "text-slate-700"}`}>
               {r.name && <p className={`font-bold ${light ? "text-white" : "text-slate-900"}`}>{r.name}</p>}
               {r.designation && <p>{r.designation}</p>}
-              {r.organization && <p>{r.organization}</p>}
-              {r.phone && <p>{r.phone}</p>}
-              {r.email && <p>{r.email}</p>}
+              {r.organization && <p className="break-words">{r.organization}</p>}
+              {r.phone && <p className="break-words">{r.phone}</p>}
+              {r.email && <p className="break-all">{r.email}</p>}
             </div>
           ))}
         </div>
@@ -537,8 +537,8 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                     <div key={r.id} className="text-[11px] leading-relaxed text-slate-700">
                       {r.name && <p className="font-bold text-slate-900">{r.name}</p>}
                       {r.designation && <p>{r.designation}</p>}
-                      {r.organization && <p>{r.organization}</p>}
-                      {r.phone && <p>{r.phone}</p>}
+                      {r.organization && <p className="break-words">{r.organization}</p>}
+                      {r.phone && <p className="break-words">{r.phone}</p>}
                       {r.email && <p className="break-all">{r.email}</p>}
                     </div>
                   ))}
@@ -829,9 +829,9 @@ export default function CVPreview({ data, printArea = false, language }: { data:
                   <div key={r.id} className="text-[11px] leading-relaxed text-slate-700">
                     {r.name && <p className="font-bold text-slate-900">{r.name}</p>}
                     {r.designation && <p>{r.designation}</p>}
-                    {r.organization && <p>{r.organization}</p>}
-                    {r.phone && <p>{r.phone}</p>}
-                    {r.email && <p>{r.email}</p>}
+                    {r.organization && <p className="break-words">{r.organization}</p>}
+                    {r.phone && <p className="break-words">{r.phone}</p>}
+                    {r.email && <p className="break-all">{r.email}</p>}
                   </div>
                 ))}
               </div>

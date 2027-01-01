@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { extractKeywords, analyzeCVData } from "../lib/ats.ts";
-import { sanitizeCVData, sanitizePhoto } from "../lib/cv.ts";
+import { sampleBDEN, sampleBDBN, sanitizeCVData, sanitizePhoto } from "../lib/cv.ts";
 
 const JD =
   "Marketing Specialist required. SEO and Google Analytics experience essential. Copywriting and social media skills required. We are looking for a strong communicator to join our team.";
@@ -86,6 +86,15 @@ test("Bengali digits count as quantified achievement evidence", () => {
   const result = analyzeCVData(base, "");
   const exp = result.sections.find((s) => s.label === "Experience evidence");
   assert.equal(exp.score, 100);
+});
+
+test("BD samples are complete: long summary, 6+ skills, quantified bullets", () => {
+  for (const sample of [sampleBDEN, sampleBDBN]) {
+    assert.ok(sample.summary.trim().length >= 80, `summary too short: ${sample.summary.length}`);
+    assert.ok(sample.skills.length >= 6, `skills: ${sample.skills.length}`);
+    const exp = analyzeCVData(sample, "").sections.find((s) => s.label === "Experience evidence");
+    assert.equal(exp.score, 100, `experience evidence for ${sample.language}`);
+  }
 });
 
 test("sanitizeCVData migrates careerObjective into summary when summary is empty", () => {
