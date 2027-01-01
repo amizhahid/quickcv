@@ -69,8 +69,17 @@ export default function GuideArticle({ slug }: { slug: string }) {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href={localizedHref("/builder")} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">{t.build} <ArrowRight size={18} /></Link>
           <Link href={localizedHref("/examples")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">{t.examples}</Link><Link href={localizedHref("/templates")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Free CV templates</Link>
+          <Link href={localizedHref("/cv-score-checker")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">CV Score Checker</Link>
+          <Link href={localizedHref("/cover-letter-examples")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Cover Letter Examples</Link>
+          <Link href={localizedHref("/govt-job-cv")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Government Job CV</Link>
         </div>
       </div>
+      <section className="mt-14">
+        <h2 className="text-center text-2xl font-bold">{t.examples}</h2>
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">{relatedExamples.map((e) => (
+          <Link key={e.slug} href={localizedHref(`/examples/${e.slug}`)} className="rounded-2xl border border-slate-200 p-5 text-center shadow-sm transition hover:border-indigo-300 hover:shadow-md"><span className="font-bold">{e.title}</span></Link>
+        ))}</div>
+      </section>
       <section className="mt-14">
         <h2 className="text-center text-2xl font-bold">{t.more}</h2>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">{others.map((g) => {

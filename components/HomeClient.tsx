@@ -125,6 +125,15 @@ export default function HomeClient() {
           <Link href={localizedHref("/guides")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
             {L.guidesLink} <ArrowRight size={16} />
           </Link>
+          <Link href={localizedHref("/govt-job-cv")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
+            Government Job CV <ArrowRight size={16} />
+          </Link>
+          <Link href={localizedHref("/cv-score-checker")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
+            CV Score Checker <ArrowRight size={16} />
+          </Link>
+          <Link href={localizedHref("/cover-letter-examples")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
+            Cover Letter Examples <ArrowRight size={16} />
+          </Link>
         </p>
       </section>
 

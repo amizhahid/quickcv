@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ArrowRight, Check, CheckCircle2, ChevronRight, Copy } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { EXAMPLE_CARD_STRINGS, GUIDE_CARD_STRINGS, JOB_PACK_STRINGS } from "@/lib/i18n";
-import { getJobPack, getJobPackCopy, jobPackJsonLd } from "@/lib/job-packs";
+import { JOB_PACKS, getJobPack, getJobPackCopy, jobPackJsonLd } from "@/lib/job-packs";
 
 async function copyText(text: string): Promise<void> {
   if (navigator.clipboard?.writeText) {
@@ -132,6 +132,23 @@ export default function JobPackPage({ slug }: { slug: string }) {
             <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600">{t.relatedGuide}</span>
             <span className="mt-1 block font-bold text-slate-900 group-hover:text-indigo-700">{guideCard?.title ?? pack.guideSlug}</span>
           </Link>
+          <Link href={localizedHref("/cv-score-checker")} className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+            <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600">Free tool</span>
+            <span className="mt-1 block font-bold text-slate-900 group-hover:text-indigo-700">CV Score Checker</span>
+          </Link>
+          <Link href={localizedHref("/cover-letter-examples")} className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+            <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600">Free tool</span>
+            <span className="mt-1 block font-bold text-slate-900 group-hover:text-indigo-700">Cover Letter Examples</span>
+          </Link>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold">CV by job</h2>
+          <nav aria-label="CV by job" className="mt-4 flex flex-wrap gap-2">
+            {JOB_PACKS.filter((p) => p.slug !== pack.slug).map((p) => (
+              <Link key={p.slug} href={localizedHref(`/${p.slug}`)} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700">{(t.jobs as Record<string, string>)[p.slug] ?? p.slug}</Link>
+            ))}
+          </nav>
         </section>
 
         <section className="mt-12">

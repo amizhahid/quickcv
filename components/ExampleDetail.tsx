@@ -19,7 +19,7 @@ export default function ExampleDetail({ slug }: { slug: string }) {
   const ex = getJobExample(slug, lang);
   const t = UI[lang];
   if (!ex) return null;
-  const others = JOB_EXAMPLES.filter((e) => e.slug !== ex.slug).slice(0, 3);
+  const start = Math.max(0, JOB_EXAMPLES.findIndex((e) => e.slug === ex.slug)); const others = [...JOB_EXAMPLES.slice(start + 1), ...JOB_EXAMPLES.slice(0, start)].slice(0, 5);
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-slate-500">
@@ -36,6 +36,9 @@ export default function ExampleDetail({ slug }: { slug: string }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={localizedHref(`/builder?example=${ex.slug}`)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-500">{t.edit}<ArrowRight size={18}/></Link>
             <Link href={localizedHref("/examples")} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">{t.all}</Link><Link href={localizedHref("/templates")} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">Browse free CV templates</Link>
+            <Link href={localizedHref("/cv-score-checker")} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">CV Score Checker</Link>
+            <Link href={localizedHref("/cover-letter-examples")} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">Cover Letter Examples</Link>
+            <Link href={localizedHref("/govt-job-cv")} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">Government Job CV</Link>
           </div>
           <p className="mt-4 text-sm text-slate-500">{t.opens}</p>
         </div>

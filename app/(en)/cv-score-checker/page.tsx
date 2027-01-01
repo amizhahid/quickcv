@@ -46,6 +46,7 @@ export default function CvScoreCheckerPage() {
         <div className="mt-14 rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white">
           <h2 className="text-2xl font-bold sm:text-3xl">Fix your CV and download free</h2>
           <Link href="/builder" className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">Open CV Builder</Link>
+          <p className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold"><Link href="/cover-letter-examples" className="underline">Cover Letter Examples</Link><Link href="/examples" className="underline">CV Examples</Link><Link href="/guides" className="underline">CV Guides</Link><Link href="/templates" className="underline">CV Templates</Link></p>
         </div>
       </main>
     </div>

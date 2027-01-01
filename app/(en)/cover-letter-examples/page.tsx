@@ -47,6 +47,7 @@ export default function CoverLetterExamplesPage() {
         <div className="mt-12 rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white">
           <h2 className="text-2xl font-bold">Make your cover letter free</h2>
           <Link href="/cover-letter" className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-white px-6 py-3 font-semibold text-indigo-700 hover:bg-indigo-50">Open Cover Letter Maker</Link>
+          <p className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold"><Link href="/govt-job-cv" className="underline">Government Job CV</Link><Link href="/cv-score-checker" className="underline">CV Score Checker</Link><Link href="/examples" className="underline">CV Examples</Link><Link href="/guides" className="underline">CV Guides</Link></p>
         </div>
       </main>
     </div>
