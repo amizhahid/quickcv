@@ -128,7 +128,7 @@ html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slat
 html.dark .qc-mobile-menu:hover, html.dark .hover\\:bg-slate-50:hover { background:#29314d !important; }
 html.dark input, html.dark textarea, html.dark select { color-scheme:dark; }
 html.dark .qc-builder input:not([type="checkbox"]), html.dark .qc-builder select, html.dark .qc-builder textarea { background:#202640; color:#eef0ff; border-color:#3a4260; }
-html.dark .qc-builder header { background:rgba(24,29,49,.95); }
+/* .qc-builder header dark bg intentionally omitted — would clobber CV paper headers (see .qc-cv-paper rules below). */
 html.dark .qc-builder .bg-slate-900 { background:#090d1d !important; }
 html.dark .qc-builder .text-slate-400 { color:#929ab5 !important; }
 html.dark .qc-builder .bg-indigo-50 { background:#292747 !important; }
@@ -180,7 +180,7 @@ html.dark .qc-cv-paper .text-slate-900, html.dark .qc-cv-paper .text-slate-800 {
 html.dark .qc-cv-paper .text-slate-700, html.dark .qc-cv-paper .text-slate-600, html.dark .qc-cv-paper .text-slate-500 { color:#475569 !important; }
 html.dark .qc-cv-paper .text-slate-400 { color:#94a3b8 !important; }
 html.dark .qc-cv-paper .border-slate-200, html.dark .qc-cv-paper .border-slate-300 { border-color:#cbd5e1 !important; }
-html.dark .qc-cv-paper header { background:transparent !important; }
+/* CV paper keeps its own inline/template backgrounds in dark mode. */
 html.dark .text-slate-400 { color:#a5abc2 !important; }
 html.dark .text-amber-900, html.dark .text-amber-800 { color:#fcd34d !important; }
 html.dark .text-rose-700, html.dark .text-rose-600 { color:#fda4af !important; }
