@@ -59,31 +59,51 @@ export function isMissingTableError(error: unknown): boolean {
   return /relation .* does not exist|Could not find the table|42P01|PGRST205/i.test(msg);
 }
 
-async function adminFetch(init?: RequestInit): Promise<Record<string, unknown>> {
+/** Fresh access token: refresh first if expired / expiring within 60s,
+ * so the server never sees a stale cached token from getSession(). */
+async function freshToken(forceRefresh = false): Promise<string> {
   if (!supabase) throw new Error("Supabase is not configured (env vars missing).");
   const { data } = await supabase.auth.getSession();
-  const token = data.session?.access_token;
-  if (!token) throw new Error("Session expired. Sign in again.");
-  const res = await fetch("/api/admin", {
-    ...init,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      ...(init?.body ? { "Content-Type": "application/json" } : {}),
-    },
-    cache: "no-store",
-  });
-  const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-  if (!res.ok) throw new Error(typeof payload.error === "string" ? payload.error : `Admin API error (${res.status}).`);
-  return payload;
+  const session = data.session;
+  if (!session) throw new Error("Session expired. Sign in again.");
+  const expiresSoon = !session.expires_at || session.expires_at * 1000 - Date.now() < 60_000;
+  if (forceRefresh || expiresSoon) {
+    const { data: refreshed, error } = await supabase.auth.refreshSession();
+    if (!error && refreshed.session?.access_token) return refreshed.session.access_token;
+    if (forceRefresh) throw new Error("Session expired. Sign in again.");
+  }
+  return session.access_token;
+}
+
+async function adminFetch(init?: RequestInit, path = "/api/admin"): Promise<Record<string, unknown>> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const token = await freshToken(attempt > 0);
+    const res = await fetch(path, {
+      ...init,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        ...(init?.body ? { "Content-Type": "application/json" } : {}),
+      },
+      cache: "no-store",
+    });
+    const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    if (res.ok) return payload;
+    // One retry with a forced refresh on auth failure (stale token race).
+    if (res.status === 401 && attempt === 0) continue;
+    const msg = typeof payload.error === "string" ? payload.error : "Admin API error.";
+    throw new Error(`${msg} (HTTP ${res.status})`);
+  }
+  throw new Error("Session expired. Sign in again.");
 }
 
 function post(body: Record<string, unknown>): Promise<Record<string, unknown>> {
   return adminFetch({ method: "POST", body: JSON.stringify(body) });
 }
 
-/** Server-verified admin check (JWT + allowlist + session age). */
+/** Server-verified admin check (JWT + allowlist). Verify-only endpoint,
+ * independent of circulars/settings data loading. */
 export async function verifyAdmin(): Promise<string> {
-  const payload = await adminFetch();
+  const payload = await adminFetch(undefined, "/api/admin?verify=1");
   return String(payload.email ?? "");
 }
 

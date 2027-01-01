@@ -73,9 +73,19 @@ export default function AdminPage() {
   // JWT + allowlist. Anyone else (signed out, non-admin, verify failure)
   // gets the generic 404 — no admin UI, no denied/sign-in message.
   const [gate, setGate] = useState<"checking" | "hidden" | "verified">("checking");
+  const [gateError, setGateError] = useState("");
+  // Temporary diagnostic: /admin?debug=1 shows the gate failure reason,
+  // but only to a signed-in user. Signed-out visitors still get 404.
+  const debug = typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("debug") === "1";
   useEffect(() => {
     if (loading) return;
     if (!isSupabaseConfigured || !user || !isAdmin) {
+      setGateError(
+        !isSupabaseConfigured ? "Supabase is not configured."
+        : !user ? "Not signed in."
+        : `Signed in as ${user.email}, which is not in the client admin list.`,
+      );
       setGate("hidden");
       return;
     }
@@ -86,8 +96,10 @@ export default function AdminPage() {
         setGate("verified");
         void load();
       })
-      .catch(() => {
-        if (!cancelled) setGate("hidden");
+      .catch((e) => {
+        if (cancelled) return;
+        setGateError(errText(e));
+        setGate("hidden");
       });
     return () => {
       cancelled = true;
@@ -152,7 +164,28 @@ export default function AdminPage() {
     </div>
   );
 
-  if (gate === "hidden") notFound();
+  if (gate === "hidden") {
+    if (debug && user) {
+      return (
+        <div className="qc-page">
+          <main className="mx-auto w-full max-w-xl px-5 py-10">
+            <h1 className="text-lg font-bold text-slate-900">Admin gate diagnostic</h1>
+            <p className="mt-2 text-sm text-slate-600">Signed in as {user.email}</p>
+            <p className="mt-3 rounded-xl bg-rose-50 px-4 py-3 font-medium text-rose-700">
+              {gateError || "Verification failed."}
+            </p>
+            <p className="mt-3 text-sm text-slate-500">
+              Try signing out and back in, then open /admin again.
+            </p>
+            <button onClick={() => void signOut()} className="mt-2 font-medium text-indigo-600 hover:underline">
+              Sign out
+            </button>
+          </main>
+        </div>
+      );
+    }
+    notFound();
+  }
   if (gate !== "verified" || !user) return null; // blank while verifying
 
   const published = (circulars ?? []).filter((c) => c.is_published).length;
@@ -160,8 +193,7 @@ export default function AdminPage() {
   return shell(
     <>
       <p className="mt-1.5 text-sm text-slate-600">
-        Signed in as {user.email} (server-verified) · Admin sessions
-        expire 24h after sign-in; sign out when done.{" "}
+        Signed in as {user.email} (server-verified) · Sign out when done.{" "}
         <button onClick={() => void signOut()} className="font-medium text-indigo-600 hover:underline">
           Sign out
         </button>{" "}

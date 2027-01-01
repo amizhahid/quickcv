@@ -64,6 +64,12 @@ function circularInput(body: Record<string, unknown>) {
 export async function GET(request: Request) {
   const auth = await requireAdmin(request);
   if (!auth.ok) return fail(auth.status, auth.error);
+  // Verify-only probe for the /admin gate: auth success must not depend
+  // on circulars/settings queries (a table/RLS error there hid the
+  // panel from the owner as a 404).
+  if (new URL(request.url).searchParams.get("verify") === "1") {
+    return NextResponse.json({ email: auth.email }, { headers: HEADERS });
+  }
   const [circulars, settings, audit] = await Promise.all([
     auth.db.from("circulars").select("*")
       .order("deadline", { ascending: true, nullsFirst: false })

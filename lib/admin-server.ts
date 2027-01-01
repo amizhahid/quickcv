@@ -7,20 +7,21 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * Server-side admin gate for /api/admin.
  *
  * Defense in depth, in order:
- *  1. Rate limit by IP (Upstash, fail-closed) — slows token probing.
+ *  1. Rate limit by IP (Upstash) — slows token probing. Fail-OPEN with a
+ *     server log when Upstash is unconfigured/erroring: fail-closed locked
+ *     the owner out (404) whenever the limiter hiccuped, and JWT +
+ *     allowlist + RLS below still gate every request.
  *  2. Supabase JWT verified server-side via auth.getUser(token), which
  *     validates the signature/expiry against the Supabase Auth server.
  *     The client-side email check in lib/admin.ts is only UI gating.
  *  3. Email allowlist from ADMIN_EMAILS env (comma-separated). Falls back
  *     to the two owner addresses so a missing env var cannot lock the
  *     owner out or widen access; set ADMIN_EMAILS in Vercel to override.
- *  4. Session age cap: the JWT `auth_time` claim (initial sign-in) must be
- *     younger than ADMIN_SESSION_MAX_HOURS (default 24). Access tokens
- *     refresh hourly, so without this a stolen refresh token / forgotten
- *     signed-in browser would keep admin access indefinitely. Note:
- *     providers that omit auth_time skip this check (token expiry and
- *     RLS still apply) — also set a session timeout in Supabase Dashboard
- *     -> Authentication -> Sessions for a hard cap.
+ *  4. Optional session age cap: if ADMIN_SESSION_MAX_HOURS is set (>0),
+ *     the JWT `auth_time` claim (initial sign-in) must be younger than
+ *     that. Unset = no cap (the old 24h default locked the owner out of
+ *     a long-lived Google session). Set a session timeout in Supabase
+ *     Dashboard -> Authentication -> Sessions for a hard cap instead.
  *  5. All DB writes run with the caller's JWT, so Postgres RLS
  *     (is_quickcv_admin()) is the final enforcement. No service-role key
  *     is used or needed; never add one for this panel.
@@ -38,9 +39,10 @@ export function adminEmails(): string[] {
   return list.length ? list : DEFAULT_ADMIN_EMAILS;
 }
 
-function sessionMaxMs(): number {
+/** Null = no session-age cap (default). Only cap when explicitly set. */
+function sessionMaxMs(): number | null {
   const hours = Number(process.env.ADMIN_SESSION_MAX_HOURS);
-  return (Number.isFinite(hours) && hours > 0 ? hours : 24) * 3_600_000;
+  return Number.isFinite(hours) && hours > 0 ? hours * 3_600_000 : null;
 }
 
 const RATE_SCRIPT = [
@@ -49,7 +51,7 @@ const RATE_SCRIPT = [
   "return count",
 ].join("\n");
 
-/** Same Upstash pairs/fail-closed policy as lib/pdf-rate-limit.ts. */
+/** Same Upstash pairs as lib/pdf-rate-limit.ts, but caller fails open. */
 async function isAdminRateLimited(request: Request): Promise<boolean> {
   const candidates: [string | undefined, string | undefined][] = [
     [process.env.KV_REST_API_URL, process.env.KV_REST_API_TOKEN],
@@ -111,9 +113,10 @@ export async function requireAdmin(request: Request): Promise<AdminAuth> {
     if (await isAdminRateLimited(request)) {
       return { ok: false, status: 429, error: "Too many requests. Wait a minute and retry." };
     }
-  } catch {
-    // Fail closed: no rate limiter, no admin API.
-    return { ok: false, status: 503, error: "Admin API temporarily unavailable." };
+  } catch (e) {
+    // Fail open (logged): a missing/erroring Upstash must not lock the
+    // owner out; JWT verification + allowlist + RLS still apply below.
+    console.error(`[admin] rate limiter unavailable, proceeding: ${e instanceof Error ? e.message : e}`);
   }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -131,14 +134,23 @@ export async function requireAdmin(request: Request): Promise<AdminAuth> {
   const { data, error } = await db.auth.getUser(token);
   const email = data?.user?.email?.toLowerCase();
   if (error || !email) return { ok: false, status: 401, error: "Invalid or expired session. Sign in again." };
-  if (!data.user.email_confirmed_at) return { ok: false, status: 403, error: "Email not verified." };
+  // OAuth (Google) users may carry verification in metadata instead of
+  // email_confirmed_at depending on how the account was created/linked.
+  const meta = data.user.user_metadata ?? {};
+  const provider = data.user.app_metadata?.provider;
+  const emailVerified = Boolean(
+    data.user.email_confirmed_at || data.user.confirmed_at ||
+    meta.email_verified === true || provider === "google",
+  );
+  if (!emailVerified) return { ok: false, status: 403, error: "Email not verified." };
   if (!adminEmails().includes(email)) {
     console.warn(`[admin] denied non-admin ${email}`);
     return { ok: false, status: 403, error: "Not an admin account." };
   }
   // auth_time is trustworthy here: getUser() already validated this token.
   const authTime = jwtClaim(token, "auth_time");
-  if (authTime && Date.now() - authTime * 1000 > sessionMaxMs()) {
+  const maxMs = sessionMaxMs();
+  if (authTime && maxMs !== null && Date.now() - authTime * 1000 > maxMs) {
     return { ok: false, status: 401, error: "Admin session expired. Sign out and sign in again." };
   }
   return { ok: true, email, db };
