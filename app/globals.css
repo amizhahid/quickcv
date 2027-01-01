@@ -125,7 +125,7 @@ html.dark .text-slate-600, html.dark .text-slate-500 { color:#a5abc2 !important;
 html.dark .text-indigo-700, html.dark .text-indigo-600 { color:#aaa5ff !important; }
 html.dark .text-emerald-700, html.dark .text-emerald-600 { color:#5de0c4 !important; }
 html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-200\/80, html.dark .border-slate-300 { border-color:#30364f !important; }
-html.dark .qc-mobile-menu:hover, html.dark .hover\\:bg-slate-50:hover { background:#29314d !important; }
+html.dark .qc-mobile-menu:hover, html.dark .hover\:bg-slate-50:hover { background:#29314d !important; }
 html.dark input, html.dark textarea, html.dark select { color-scheme:dark; }
 html.dark .qc-builder input:not([type="checkbox"]), html.dark .qc-builder select, html.dark .qc-builder textarea { background:#202640; color:#eef0ff; border-color:#3a4260; }
 /* .qc-builder header dark bg intentionally omitted — would clobber CV paper headers (see .qc-cv-paper rules below). */
@@ -140,11 +140,11 @@ html.dark .qc-builder .bg-gradient-to-t { --tw-gradient-from:#111426 var(--tw-gr
 
 
 /* Brand accents for existing Tailwind-based page components */
-.bg-indigo-600, .bg-\\[\\#3157d5\\] { background-color:#635bff !important; }
+.bg-indigo-600, .bg-\[\#3157d5\] { background-color:#635bff !important; }
 .text-indigo-600, .text-indigo-700 { color:#635bff; }
 .border-indigo-200 { border-color:#d9d6ff; }
 .shadow-blue-200 { --tw-shadow-color:rgba(99,91,255,.18); }
-html.dark .bg-indigo-600, html.dark .bg-\\[\\#3157d5\\] { background-color:#756dff !important; }
+html.dark .bg-indigo-600, html.dark .bg-\[\#3157d5\] { background-color:#756dff !important; }
 html.dark .text-indigo-600, html.dark .text-indigo-700 { color:#aaa5ff !important; }
 html.dark .bg-indigo-50 { background-color:#292747 !important; }
 html.dark .bg-indigo-100 { background-color:#35305e !important; }
