@@ -529,7 +529,22 @@ export default function CVPreview({ data, printArea = false, language }: { data:
             )}
             {skillsBlock()}
             {languagesBlock()}
-            {referencesBlock()}
+            {(data.references || []).some((r) => r.name || r.designation || r.organization || r.phone || r.email) && (
+              <section>
+                <SectionTitle accent={accent}>{labels.references}</SectionTitle>
+                <div className="mt-2 space-y-3">
+                  {(data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email).map((r) => (
+                    <div key={r.id} className="text-[11px] leading-relaxed text-slate-700">
+                      {r.name && <p className="font-bold text-slate-900">{r.name}</p>}
+                      {r.designation && <p>{r.designation}</p>}
+                      {r.organization && <p>{r.organization}</p>}
+                      {r.phone && <p>{r.phone}</p>}
+                      {r.email && <p className="break-all">{r.email}</p>}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
           </aside>
         </div>
         <section className="px-7 pb-7">
