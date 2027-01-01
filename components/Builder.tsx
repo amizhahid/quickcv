@@ -19,8 +19,9 @@ import { stripLocale } from "@/lib/locale-path";
 import { analyzeCVData } from "@/lib/ats";
 import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
-import { UI_LANGUAGES, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, CV_IMPORT_STRINGS, cvLabels, detectUiLang, type UiLang } from "@/lib/i18n";
+import { UI_LANGUAGES, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, CV_IMPORT_STRINGS, AI_WRITER_STRINGS, cvLabels, detectUiLang, type UiLang } from "@/lib/i18n";
 import type { ImportedCvData, ImportFieldKey } from "@/lib/cv-import";
+import type { AiWriteMode } from "@/lib/ai-writer";
 import {
   ACCENTS, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
   emptyProject, emptyReference, encodeCV, isBDTemplate, isTemplateId, sampleBDEN, sampleBDBN, sampleCV, sanitizeCVData, templateCategory, uid,
@@ -51,6 +52,22 @@ export default function Builder() {
   const [undoMessage, setUndoMessage] = useState("");
   const [confirmAction, setConfirmAction] = useState<"sample" | "clear" | null>(null);
   const [importOpen, setImportOpen] = useState(false);
+  const [aiEnabled, setAiEnabled] = useState<boolean | null>(true);
+  const [aiBusy, setAiBusy] = useState<string | null>(null);
+  const [aiModal, setAiModal] = useState<{ title: string; original: string; suggestion: string; apply: () => void } | null>(null);
+  const [aiError, setAiError] = useState("");
+  useEffect(() => {
+    fetch("/api/ai/write", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((json) => { setAiEnabled(Boolean((json as { enabled?: unknown })?.enabled)); })
+      .catch(() => { setAiEnabled(false); });
+  }, []);
+  useEffect(() => {
+    if (!aiModal) return;
+    function onKey(e: KeyboardEvent) { if (e.key === "Escape") { setAiModal(null); setAiError(""); } }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [aiModal]);
   useEffect(() => {
     if (!confirmAction) return;
     function onKey(e: KeyboardEvent) { if (e.key === "Escape") setConfirmAction(null); }
@@ -322,6 +339,36 @@ export default function Builder() {
     a.click();
     a.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  async function runAi(actionKey: string, mode: AiWriteMode, payload: Record<string, unknown>, original: string, apply: (text: string) => void, title: string) {
+    const tAi = AI_WRITER_STRINGS[lang];
+    setAiError("");
+    setAiBusy(actionKey);
+    try {
+      const res = await fetch("/api/ai/write", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode, language: lang, ...payload }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { text?: string; code?: string; error?: string };
+      if (!res.ok) {
+        const msg =
+          json.code === "rate_limited" ? tAi.limitReached
+          : json.code === "not_configured" ? tAi.notConfigured
+          : json.code === "unavailable" ? tAi.unavailable
+          : tAi.error;
+        setAiError(msg);
+        return;
+      }
+      const suggestion = (json.text || "").trim();
+      if (!suggestion) { setAiError(tAi.error); return; }
+      setAiModal({ title, original, suggestion, apply: () => { apply(suggestion); setAiModal(null); setAiError(""); } });
+    } catch {
+      setAiError(AI_WRITER_STRINGS[lang].error);
+    } finally {
+      setAiBusy(null);
+    }
   }
 
   function updateItem<K extends "experience" | "education" | "projects">(key: K, id: string, patch: Partial<CVData[K][number]>) {
@@ -820,8 +867,39 @@ export default function Builder() {
 
           {/* Summary / career objective (one field) */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
-            <h2 className="font-bold text-slate-900">{bdTpl ? cvl.careerObjective : cvl.profile}</h2>
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+              <h2 className="font-bold text-slate-900">{bdTpl ? cvl.careerObjective : cvl.profile}</h2>
+              {aiEnabled ? (
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={aiBusy !== null}
+                    onClick={() => {
+                      const text = (data.summary || data.careerObjective || "").trim();
+                      if (!text) { setAiError(AI_WRITER_STRINGS[lang].needText); return; }
+                      void runAi("summary-improve", "improve_summary", { text, title: data.title }, text, (next) => set({ summary: next, careerObjective: next }), AI_WRITER_STRINGS[lang].improve);
+                    }}
+                    className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-60 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200"
+                  >
+                    <Sparkles size={13} /> {aiBusy === "summary-improve" ? AI_WRITER_STRINGS[lang].improving : AI_WRITER_STRINGS[lang].improve}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={aiBusy !== null}
+                    onClick={() => {
+                      const exp = data.experience.map((e) => [e.role, e.company, e.description].filter(Boolean).join(" — ")).filter(Boolean);
+                      if (!data.title.trim() && !exp.length && !data.skills.length) { setAiError(AI_WRITER_STRINGS[lang].needSummaryInput); return; }
+                      void runAi("summary-write", "write_summary", { title: data.title, experience: exp, skills: data.skills }, (data.summary || data.careerObjective || "").trim(), (next) => set({ summary: next, careerObjective: next }), AI_WRITER_STRINGS[lang].writeSummary);
+                    }}
+                    className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                  >
+                    <Sparkles size={13} /> {aiBusy === "summary-write" ? AI_WRITER_STRINGS[lang].writing : AI_WRITER_STRINGS[lang].writeSummary}
+                  </button>
+                </div>
+              ) : null}
+            </div>
             <textarea id="summary" aria-label={bdTpl ? cvl.careerObjective : cvl.profile} rows={5} className={`${inputCls} mt-3`} value={data.summary || data.careerObjective || ""} onChange={(e) => set({ summary: e.target.value, careerObjective: e.target.value })} placeholder={lang === "bn" ? "২–৪ বাক্যে নিজের পরিচয়, অভিজ্ঞতা ও প্রধান দক্ষতা লিখুন…" : lang === "pt" ? "2–4 frases: quem é, a sua experiência e principais pontos fortes…" : lang === "es" ? "2–4 frases: quién eres, tu experiencia y tus principales fortalezas…" : lang === "fr" ? "2 à 4 phrases : profil, expérience et principaux atouts…" : "2–4 sentences: who you are, your experience, and your biggest strengths…"} />
+            {aiEnabled ? <p className="mt-2 text-xs text-slate-500">{AI_WRITER_STRINGS[lang].privacy}</p> : null}
           </section>
 
           {/* BD Govt / Bank details */}
@@ -895,7 +973,24 @@ export default function Builder() {
                     <input type="checkbox" checked={e.current} onChange={(ev) => updateItem("experience", e.id, { current: ev.target.checked })} className="h-4 w-4 accent-indigo-600" />
                     {t.currentJob}
                   </label>
-                  <label className={`${labelCls} mt-2`} htmlFor={`exp-description-${e.id}`}>{t.experienceDetails}</label><textarea id={`exp-description-${e.id}`} rows={3} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("experience", e.id, { description: ev.target.value })} placeholder={lang === "bn" ? "প্রতি লাইনে একটি অর্জন…\nবিক্রয় ৩০% বাড়িয়েছি" : lang === "pt" ? "Principais resultados, um por linha…\nAumentei as vendas em 30%" : lang === "es" ? "Logros clave, uno por línea…\nAumenté las ventas un 30%" : lang === "fr" ? "Réalisations clés, une par ligne…\nHausse des ventes de 30 %" : "Key achievements, one per line…\nGrew sales by 30%"} />
+                  <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                    <label className={labelCls} htmlFor={`exp-description-${e.id}`}>{t.experienceDetails}</label>
+                    {aiEnabled ? (
+                      <button
+                        type="button"
+                        disabled={aiBusy !== null}
+                        onClick={() => {
+                          const text = e.description.trim();
+                          if (!text) { setAiError(AI_WRITER_STRINGS[lang].needText); return; }
+                          void runAi(`exp-${e.id}`, "improve_experience", { text, role: e.role, company: e.company, title: data.title }, text, (next) => updateItem("experience", e.id, { description: next }), AI_WRITER_STRINGS[lang].improve);
+                        }}
+                        className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-60 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200"
+                      >
+                        <Sparkles size={13} /> {aiBusy === `exp-${e.id}` ? AI_WRITER_STRINGS[lang].improving : AI_WRITER_STRINGS[lang].improve}
+                      </button>
+                    ) : null}
+                  </div>
+                  <textarea id={`exp-description-${e.id}`} rows={3} className={`${inputCls} mt-2`} value={e.description} onChange={(ev) => updateItem("experience", e.id, { description: ev.target.value })} placeholder={lang === "bn" ? "প্রতি লাইনে একটি অর্জন…\nবিক্রয় ৩০% বাড়িয়েছি" : lang === "pt" ? "Principais resultados, um por linha…\nAumentei as vendas em 30%" : lang === "es" ? "Logros clave, uno por línea…\nAumenté las ventas un 30%" : lang === "fr" ? "Réalisations clés, une par ligne…\nHausse des ventes de 30 %" : "Key achievements, one per line…\nGrew sales by 30%"} />
                   <p className="mt-1 text-xs text-slate-500">{t.expNumberHint}</p>
                   <button onClick={() => removeItem("experience", e.id)} className="mt-2 flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-500">
                     <Trash2 size={14} /> {t.remove}
@@ -1163,6 +1258,34 @@ export default function Builder() {
           </div>
         </div>
       </main>
+      {aiModal && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/60 p-3 sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) { setAiModal(null); setAiError(""); } }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="ai-modal-title" className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-slate-100">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 p-4 dark:border-slate-700">
+              <div>
+                <h2 id="ai-modal-title" className="text-lg font-bold">{aiModal.title}</h2>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{AI_WRITER_STRINGS[lang].privacy}</p>
+              </div>
+              <button type="button" onClick={() => { setAiModal(null); setAiError(""); }} aria-label={AI_WRITER_STRINGS[lang].close} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"><X size={18} /></button>
+            </div>
+            <div className="grid flex-1 gap-4 overflow-y-auto p-4 md:grid-cols-2">
+              <div>
+                <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{AI_WRITER_STRINGS[lang].original}</p>
+                <div className="min-h-[120px] whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm leading-relaxed text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">{aiModal.original || "—"}</div>
+              </div>
+              <div>
+                <p className="mb-2 text-xs font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-300">{AI_WRITER_STRINGS[lang].suggestion}</p>
+                <div className="min-h-[120px] whitespace-pre-wrap rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-sm leading-relaxed text-slate-800 dark:border-indigo-500/40 dark:bg-indigo-950/20 dark:text-slate-100">{aiModal.suggestion}</div>
+              </div>
+            </div>
+            {aiError ? <p role="status" className="px-4 pb-2 text-sm font-medium text-rose-700">{aiError}</p> : null}
+            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 p-4 dark:border-slate-700">
+              <button type="button" onClick={() => { setAiModal(null); setAiError(""); }} className="min-h-[40px] rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 dark:border-slate-600 dark:text-slate-200">{AI_WRITER_STRINGS[lang].reject}</button>
+              <button type="button" onClick={aiModal.apply} className="min-h-[40px] rounded-lg bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2446b7]">{AI_WRITER_STRINGS[lang].accept}</button>
+            </div>
+          </section>
+        </div>
+      )}
       {importOpen && (
         <CvImportDialog onClose={() => setImportOpen(false)} onApply={(imported, fields) => void handleImportApply(imported, fields)} />
       )}
@@ -1197,6 +1320,12 @@ export default function Builder() {
               <button type="button" autoFocus onClick={() => { const action = confirmAction; setConfirmAction(null); if (action === "clear") executeClearDraft(); else executeLoadSample(); }} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white ${confirmAction === "clear" ? "bg-rose-600 hover:bg-rose-700" : "bg-slate-900 hover:bg-slate-800"}`}>{confirmAction === "clear" ? b.clearAction : t.sample}</button>
             </div>
           </div>
+        </div>
+      )}
+      {aiError && !aiModal && !undoData && (
+        <div role="status" className="fixed bottom-4 left-1/2 z-[100] flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-xl bg-rose-700 px-4 py-3 text-sm text-white shadow-xl">
+          <span>{aiError}</span>
+          <button type="button" onClick={() => setAiError("")} aria-label={AI_WRITER_STRINGS[lang].close}><X size={16} /></button>
         </div>
       )}
       {undoData && (

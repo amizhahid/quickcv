@@ -2750,6 +2750,124 @@ export const JOB_PACK_STRINGS = {
   }
 } as const;
 
+
+export interface AiWriterStrings {
+  improve: string;
+  writeSummary: string;
+  improving: string;
+  writing: string;
+  modalTitle: string;
+  original: string;
+  suggestion: string;
+  accept: string;
+  reject: string;
+  close: string;
+  privacy: string;
+  limitReached: string;
+  unavailable: string;
+  notConfigured: string;
+  error: string;
+  needText: string;
+  needSummaryInput: string;
+}
+
+export const AI_WRITER_STRINGS: Record<UiLang, AiWriterStrings> = {
+  en: {
+    improve: "AI improve",
+    writeSummary: "AI write summary",
+    improving: "Improving…",
+    writing: "Writing…",
+    modalTitle: "AI suggestion",
+    original: "Original",
+    suggestion: "Suggestion",
+    accept: "Apply suggestion",
+    reject: "Discard",
+    close: "Close",
+    privacy: "Your text is sent to the AI provider to generate this suggestion. Don’t include sensitive personal data.",
+    limitReached: "Daily AI limit reached. Please try again tomorrow.",
+    unavailable: "AI is temporarily unavailable. Please try again.",
+    notConfigured: "AI writer is not configured.",
+    error: "Could not generate a suggestion. Please try again.",
+    needText: "Add some text first so AI can improve it.",
+    needSummaryInput: "Add a job title, skills, or experience first.",
+  },
+  pt: {
+    improve: "Melhorar com IA",
+    writeSummary: "Escrever resumo com IA",
+    improving: "A melhorar…",
+    writing: "A escrever…",
+    modalTitle: "Sugestão da IA",
+    original: "Original",
+    suggestion: "Sugestão",
+    accept: "Aplicar sugestão",
+    reject: "Descartar",
+    close: "Fechar",
+    privacy: "O seu texto é enviado ao fornecedor de IA para gerar esta sugestão. Não inclua dados pessoais sensíveis.",
+    limitReached: "Limite diário de IA atingido. Tente novamente amanhã.",
+    unavailable: "A IA está temporariamente indisponível. Tente novamente.",
+    notConfigured: "O escritor de IA não está configurado.",
+    error: "Não foi possível gerar uma sugestão. Tente novamente.",
+    needText: "Adicione algum texto primeiro para a IA o melhorar.",
+    needSummaryInput: "Adicione primeiro um cargo, competências ou experiência.",
+  },
+  es: {
+    improve: "Mejorar con IA",
+    writeSummary: "Escribir resumen con IA",
+    improving: "Mejorando…",
+    writing: "Escribiendo…",
+    modalTitle: "Sugerencia de IA",
+    original: "Original",
+    suggestion: "Sugerencia",
+    accept: "Aplicar sugerencia",
+    reject: "Descartar",
+    close: "Cerrar",
+    privacy: "Tu texto se envía al proveedor de IA para generar esta sugerencia. No incluyas datos personales sensibles.",
+    limitReached: "Se alcanzó el límite diario de IA. Vuelve a intentarlo mañana.",
+    unavailable: "La IA no está disponible temporalmente. Inténtalo de nuevo.",
+    notConfigured: "El escritor de IA no está configurado.",
+    error: "No se pudo generar una sugerencia. Inténtalo de nuevo.",
+    needText: "Añade texto primero para que la IA pueda mejorarlo.",
+    needSummaryInput: "Añade primero un puesto, habilidades o experiencia.",
+  },
+  fr: {
+    improve: "Améliorer avec l’IA",
+    writeSummary: "Rédiger le résumé avec l’IA",
+    improving: "Amélioration…",
+    writing: "Rédaction…",
+    modalTitle: "Suggestion de l’IA",
+    original: "Original",
+    suggestion: "Suggestion",
+    accept: "Appliquer la suggestion",
+    reject: "Ignorer",
+    close: "Fermer",
+    privacy: "Votre texte est envoyé au fournisseur d’IA pour générer cette suggestion. N’incluez pas de données personnelles sensibles.",
+    limitReached: "Limite quotidienne d’IA atteinte. Réessayez demain.",
+    unavailable: "L’IA est temporairement indisponible. Réessayez.",
+    notConfigured: "L’assistant IA n’est pas configuré.",
+    error: "Impossible de générer une suggestion. Réessayez.",
+    needText: "Ajoutez d’abord du texte pour que l’IA puisse l’améliorer.",
+    needSummaryInput: "Ajoutez d’abord un poste, des compétences ou une expérience.",
+  },
+  bn: {
+    improve: "AI দিয়ে উন্নত করুন",
+    writeSummary: "AI দিয়ে সারাংশ লিখুন",
+    improving: "উন্নত করা হচ্ছে…",
+    writing: "লেখা হচ্ছে…",
+    modalTitle: "AI পরামর্শ",
+    original: "মূল লেখা",
+    suggestion: "পরামর্শ",
+    accept: "পরামর্শ ব্যবহার করুন",
+    reject: "বাতিল",
+    close: "বন্ধ করুন",
+    privacy: "এই পরামর্শ তৈরি করতে আপনার লেখা AI সেবাদাতার কাছে পাঠানো হয়। সংবেদনশীল ব্যক্তিগত তথ্য দেবেন না।",
+    limitReached: "আজকের AI সীমা শেষ। আগামীকাল আবার চেষ্টা করুন।",
+    unavailable: "AI সাময়িকভাবে unavailable। আবার চেষ্টা করুন।",
+    notConfigured: "AI লেখক সেট করা নেই।",
+    error: "পরামর্শ তৈরি করা যায়নি। আবার চেষ্টা করুন।",
+    needText: "AI উন্নত করতে আগে কিছু লেখা যোগ করুন।",
+    needSummaryInput: "আগে চাকরির শিরোনাম, দক্ষতা বা অভিজ্ঞতা যোগ করুন।",
+  },
+};
 export const CV_IMPORT_STRINGS = {
   en: {
     importCv: "Import CV",
