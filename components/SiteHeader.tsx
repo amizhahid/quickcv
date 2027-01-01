@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -18,11 +18,19 @@ export default function SiteHeader({ active }: { active?: string }) {
     { href: "/templates", key: "templates", label: t.templates },
     { href: "/examples", key: "examples", label: t.examples },
     { href: "/guides", key: "guides", label: t.guides },
-    { href: "/ats", key: "ats", label: t.ats },
-    { href: "/photo-resizer", key: "photoResizer", label: t.photoResizer },
-    { href: "/cover-letter", key: "coverLetter", label: t.coverLetter },
     { href: "/pricing", key: "pricing", label: t.pricing },
     { href: "/#faq", key: "faq", label: t.faq },
+  ];
+  const tools = [
+    { href: "/biodata", key: "biodata", label: t.biodata, plain: true },
+    { href: "/result-admit-card", key: "resultAdmit", label: t.resultAdmit, plain: true },
+    { href: "/circulars", key: "circulars", label: t.circulars, plain: true },
+    { href: "/govt-job-cv", key: "govtJobCv", label: t.govtJobCv, plain: false },
+    { href: "/cv-score-checker", key: "cvScore", label: t.cvScore, plain: false },
+    { href: "/cover-letter-examples", key: "coverExamples", label: t.coverExamples, plain: false },
+    { href: "/photo-resizer", key: "photoResizer", label: t.photoResizer, plain: false },
+    { href: "/cover-letter", key: "coverLetter", label: t.coverLetter, plain: false },
+    { href: "/ats", key: "ats", label: t.ats, plain: false },
   ];
   const linkClass = (key: string) => `rounded-lg px-3 py-2 text-sm font-semibold transition-colors hover:bg-slate-50 hover:text-[#3157d5] ${active === key ? "bg-[#edf2ff] text-[#3157d5]" : "text-slate-600"}`;
   return (
@@ -31,6 +39,12 @@ export default function SiteHeader({ active }: { active?: string }) {
         <Link href={localizedHref("/")} aria-label={t.home} onClick={() => setOpen(false)} className="flex-none whitespace-nowrap"><Logo markSize={34} /></Link>
         <nav aria-label={t.siteNavigation} className="hidden items-center gap-1 xl:flex">
           {links.map((item) => <Link key={item.key} href={localizedHref(item.href)} aria-current={active === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
+          <div className="group relative">
+            <button type="button" aria-haspopup="true" className={linkClass("tools") + " inline-flex items-center gap-1"}>{t.tools} <ChevronDown size={14} /></button>
+            <div className="invisible absolute left-0 top-full z-50 grid w-64 gap-1 rounded-2xl border border-slate-200 bg-white p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              {tools.map((item) => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} className={linkClass(item.key)}>{item.label}</Link>)}
+            </div>
+          </div>
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           <ThemeToggle compact />
@@ -41,6 +55,8 @@ export default function SiteHeader({ active }: { active?: string }) {
       </div>
       {open && <div id="qc-mobile-navigation" className="border-t border-slate-100 bg-white px-4 pb-4 pt-3 shadow-lg xl:hidden"><nav aria-label={t.mobileNavigation} className="mx-auto grid max-w-6xl gap-1">
         {links.map(item => <Link key={item.key} href={localizedHref(item.href)} onClick={() => setOpen(false)} aria-current={active === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
+        <p className="px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-slate-400">{t.tools}</p>
+        {tools.map(item => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} onClick={() => setOpen(false)} className={linkClass(item.key)}>{item.label}</Link>)}
         <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3"><AuthNav /><Link href={localizedHref("/builder")} onClick={() => setOpen(false)} className="qc-button-primary max-w-full whitespace-normal text-center">{t.create} <ArrowRight size={16} /></Link></div>
       </nav></div>}
     </header>

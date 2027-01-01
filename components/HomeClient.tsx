@@ -9,7 +9,7 @@ import CVPreview from "@/components/CVPreview";
 import ScaledPreview from "@/components/ScaledPreview";
 import { TEMPLATES, sampleCV, type TemplateId } from "@/lib/cv";
 import { useLanguage } from "@/components/LanguageProvider";
-import { LANDING_STRINGS, TEMPLATE_PAGE_STRINGS } from "@/lib/i18n";
+import { LANDING_STRINGS, SITE_CHROME_STRINGS, TEMPLATE_PAGE_STRINGS } from "@/lib/i18n";
 
 const stepIcons = [MousePointerClick, Sparkles, Download];
 const featureIcons = [Download, Link2, ShieldCheck, Wallet];
@@ -25,6 +25,7 @@ function TemplateMock({ id }: { id: TemplateId }) {
 export default function HomeClient() {
   const { lang, localizedHref } = useLanguage();
   const L = LANDING_STRINGS[lang];
+  const t = SITE_CHROME_STRINGS[lang];
   const templateCopy = TEMPLATE_PAGE_STRINGS[lang].templates;
   return (
     <div className="qc-page overflow-x-clip">
@@ -126,15 +127,35 @@ export default function HomeClient() {
             {L.guidesLink} <ArrowRight size={16} />
           </Link>
           <Link href={localizedHref("/govt-job-cv")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
-            Government Job CV <ArrowRight size={16} />
+            {t.govtJobCv} <ArrowRight size={16} />
           </Link>
           <Link href={localizedHref("/cv-score-checker")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
-            CV Score Checker <ArrowRight size={16} />
+            {t.cvScore} <ArrowRight size={16} />
           </Link>
           <Link href={localizedHref("/cover-letter-examples")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-500">
-            Cover Letter Examples <ArrowRight size={16} />
+            {t.coverExamples} <ArrowRight size={16} />
           </Link>
         </p>
+      </section>
+
+      {/* Tools */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="text-center text-3xl font-bold">{t.tools}</h2>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { href: "/biodata", label: t.biodata, plain: true },
+            { href: "/result-admit-card", label: t.resultAdmit, plain: true },
+            { href: "/circulars", label: t.circulars, plain: true },
+            { href: "/govt-job-cv", label: t.govtJobCv, plain: false },
+            { href: "/cv-score-checker", label: t.cvScore, plain: false },
+            { href: "/cover-letter-examples", label: t.coverExamples, plain: false },
+          ].map((c) => (
+            <Link key={c.href} href={c.plain ? c.href : localizedHref(c.href)} className="qc-card group p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+              <h3 className="font-bold">{c.label}</h3>
+              <span className="mt-3 inline-flex items-center gap-1.5 font-semibold text-indigo-600 group-hover:text-indigo-500">{c.label} <ArrowRight size={16} /></span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Features */}
