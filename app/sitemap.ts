@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { TEMPLATE_IDS } from "@/lib/cv";
 import { JOB_EXAMPLES } from "@/lib/examples";
 import { GUIDES } from "@/lib/guides";
+import { JOB_PACKS } from "@/lib/job-packs";
 
 const BASE = "https://quickcv.cv";
 const LAST_MODIFIED = new Date("2026-12-31T00:00:00.000Z");
@@ -23,6 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_MODIFIED,
       changeFrequency: "monthly" as const,
       priority: 0.75,
+    })),
+    ...JOB_PACKS.map((p) => ({
+      url: `${BASE}/${p.slug}`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
     { url: `${BASE}/guides`, lastModified: LAST_MODIFIED, changeFrequency: "weekly" as const, priority: 0.85 },
     ...GUIDES.map((g) => ({

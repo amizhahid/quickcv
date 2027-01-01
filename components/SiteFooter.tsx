@@ -4,7 +4,8 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
 import { useLanguage } from "@/components/LanguageProvider";
-import { SITE_CHROME_STRINGS } from "@/lib/i18n";
+import { JOB_PACK_STRINGS, SITE_CHROME_STRINGS } from "@/lib/i18n";
+import { JOB_PACKS } from "@/lib/job-packs";
 
 export default function SiteFooter() {
   const { lang } = useLanguage();
@@ -14,6 +15,12 @@ export default function SiteFooter() {
       <div><Logo markSize={30} /><p className="mt-3 max-w-xs leading-relaxed">{t.tagline}</p></div>
       <div><h2 className="font-bold text-slate-900">{t.product}</h2><nav className="mt-3 grid gap-2"><Link href="/templates">{t.templates}</Link><Link href="/govt-cv-format-bangladesh">BD Govt CV</Link><Link href="/examples">{t.examples}</Link><Link href="/guides">{t.guides}</Link><Link href="/ats">{t.ats}</Link><Link href="/photo-resizer">{t.photoResizer}</Link><Link href="/cover-letter">{t.coverLetter}</Link><Link href="/pricing">{t.pricing}</Link></nav></div>
       <div><h2 className="font-bold text-slate-900">{t.legal}</h2><nav className="mt-3 grid gap-2"><Link href="/privacy">{t.privacy}</Link><Link href="/terms">{t.terms}</Link><Link href="/contact">{t.contact}</Link></nav><div className="mt-4"><AuthNav /></div></div>
+    </div>
+    <div className="mx-auto mt-8 max-w-6xl border-t border-slate-100 px-4 pt-6">
+      <h2 className="font-bold text-slate-900">{t.cvByJob}</h2>
+      <nav aria-label={t.cvByJob} className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3 lg:grid-cols-5">
+        {JOB_PACKS.map((p) => <Link key={p.slug} href={`/${p.slug}`}>{JOB_PACK_STRINGS[lang].jobs[p.slug as keyof (typeof JOB_PACK_STRINGS)["en"]["jobs"]]}</Link>)}
+      </nav>
     </div>
   </footer>;
 }
