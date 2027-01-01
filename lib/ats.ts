@@ -74,7 +74,7 @@ function achievementScore(text: string): number {
   const bullets = lines.filter((line) => /^[-•*▪]/.test(line));
   const candidates = bullets.length ? bullets : lines.filter((line) => line.length > 35);
   if (!candidates.length) return 0;
-  const evidence = candidates.filter((line) => /\d|%|[$€£]|\b(increased|reduced|improved|delivered|managed|led|created|saved|achieved|trained|served|completed|maintained)\b/i.test(line)).length;
+  const evidence = candidates.filter((line) => /[\d০-৯]|%|[$€£]|\b(increased|reduced|improved|delivered|managed|led|created|saved|achieved|trained|served|completed|maintained)\b/i.test(line)).length;
   return Math.round(evidence / candidates.length * 100);
 }
 function sectionScores(cvText: string, keywords: string[], matched: string[]): AtsSectionScore[] {

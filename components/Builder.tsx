@@ -416,7 +416,7 @@ export default function Builder() {
   }
 
   const bulletLines = data.experience.flatMap((e) => e.description.split("\n").map((line) => line.trim()).filter(Boolean));
-  const quantified = bulletLines.filter((line) => /\d/.test(line)).length;
+  const quantified = bulletLines.filter((line) => /[\d০-৯]/.test(line)).length;
   const scoreChecks = [
     { label: b.nameJob, ok: Boolean(data.fullName.trim() && data.title.trim()), href: "#fullName" },
     { label: b.emailPhone, ok: /^\S+@\S+\.\S+$/.test(data.email) && data.phone.trim().length > 3, href: "#email" },
