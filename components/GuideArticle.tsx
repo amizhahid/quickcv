@@ -20,7 +20,7 @@ export default function GuideArticle({ slug }: { slug: string }) {
   if (!guide) return null;
   const t = UI[lang];
   const body = lang === "en" ? guide : (guide.bodyTranslations?.[lang] ?? guide);
-  const card = GUIDE_CARD_STRINGS[lang][slug as keyof typeof GUIDE_CARD_STRINGS.en] ?? { title: guide.title, description: guide.description, minutes: String(guide.minutes ?? 4), readTimeLabel: lang === "bn" ? "মিনিট পড়তে" : "min read" };
+  const card = GUIDE_CARD_STRINGS[lang][slug as keyof typeof GUIDE_CARD_STRINGS.en] ?? { title: guide.title, description: guide.description, minutes: String(guide.minutes ?? "4").replace(/\s*min read/i,""), readTimeLabel: lang === "bn" ? "মিনিট পড়তে" : "min read" };
   const others = GUIDES.filter((g) => g.slug !== guide.slug);
   const relatedByGuide: Record<string, string[]> = {
     "cv-summary": ["marketing", "teacher", "developer"],
@@ -74,7 +74,7 @@ export default function GuideArticle({ slug }: { slug: string }) {
       <section className="mt-14">
         <h2 className="text-center text-2xl font-bold">{t.more}</h2>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">{others.map((g) => {
-          const other = GUIDE_CARD_STRINGS[lang][g.slug as keyof typeof GUIDE_CARD_STRINGS.en] ?? { title: g.title, minutes: String(g.minutes ?? 4), readTimeLabel: lang === "bn" ? "মিনিট পড়তে" : "min read" };
+          const other = GUIDE_CARD_STRINGS[lang][g.slug as keyof typeof GUIDE_CARD_STRINGS.en] ?? { title: g.title, minutes: String(g.minutes ?? "4").replace(/\s*min read/i,""), readTimeLabel: lang === "bn" ? "মিনিট পড়তে" : "min read" };
           return <Link key={g.slug} href={localizedHref(`/guides/${g.slug}`)} className="rounded-2xl border border-slate-200 p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md"><span className="font-bold">{other.title}</span><span className="mt-1 block text-sm text-slate-500">{other.minutes} {other.readTimeLabel}</span></Link>;
         })}</div>
       </section>
