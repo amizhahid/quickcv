@@ -1,4 +1,4 @@
-export const TEMPLATE_IDS = ["professional", "modern", "minimal", "executive", "creative", "compact"] as const;
+export const TEMPLATE_IDS = ["professional", "modern", "minimal", "executive", "creative", "compact", "bd-govt"] as const;
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
 
 export const CV_LANGUAGES = ["en", "pt", "es", "fr", "bn"] as const;
@@ -30,6 +30,34 @@ export interface Education {
   start: string;
   end: string;
   description: string;
+  // BD govt table fields (optional; used by bd-govt template)
+  exam?: string;
+  board?: string;
+  group?: string;
+  year?: string;
+  result?: string;
+}
+
+export interface Reference {
+  id: string;
+  name: string;
+  designation: string;
+  organization: string;
+  phone: string;
+  email: string;
+}
+
+export interface BDPersonal {
+  fatherName: string;
+  motherName: string;
+  dateOfBirth: string;
+  nationality: string;
+  religion: string;
+  maritalStatus: string;
+  presentAddress: string;
+  permanentAddress: string;
+  nid: string;
+  bloodGroup: string;
 }
 
 export interface Project {
@@ -55,7 +83,12 @@ export interface CVData {
   template: TemplateId;
   accent: string; // hex colour
   photo: string; // data URL (JPEG/PNG) or https URL — "" when none
-  language: CvLanguage; // UI/CV heading language: en | pt | es | fr
+  language: CvLanguage; // UI/CV heading language
+  // BD Govt / bank format (all optional)
+  careerObjective: string;
+  declaration: string;
+  references: Reference[];
+  bd: BDPersonal;
 }
 
 /** Only bounded inline JPEG/PNG data is accepted. Remote image URLs are rejected
@@ -105,6 +138,7 @@ export function sanitizeCVData(value: unknown): CVData {
       id: safeText(e.id, 80) || `edu-${i + 1}`, school: safeText(e.school, 200),
       degree: safeText(e.degree, 160), field: safeText(e.field, 200),
       start: safeText(e.start, 40), end: safeText(e.end, 40), description: safeText(e.description, 3000),
+      exam: safeText(e.exam, 160), board: safeText(e.board, 200), group: safeText(e.group, 160), year: safeText(e.year, 40), result: safeText(e.result, 80),
     })),
     projects: items(raw.projects).map((p, i) => ({
       id: safeText(p.id, 80) || `proj-${i + 1}`, name: safeText(p.name, 200),
@@ -114,6 +148,24 @@ export function sanitizeCVData(value: unknown): CVData {
     accent: typeof raw.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(raw.accent) ? raw.accent : ACCENTS[0].value,
     photo: sanitizePhoto(raw.photo),
     language: isCvLanguage(raw.language) ? raw.language : "en",
+    careerObjective: safeText(raw.careerObjective, 2000),
+    declaration: safeText(raw.declaration, 2000),
+    references: items(raw.references).map((r, i) => ({
+      id: safeText(r.id, 80) || `ref-${i + 1}`, name: safeText(r.name, 160), designation: safeText(r.designation, 160),
+      organization: safeText(r.organization, 200), phone: safeText(r.phone, 60), email: safeText(r.email, 160),
+    })),
+    bd: {
+      fatherName: safeText(asRecord(raw.bd).fatherName, 160),
+      motherName: safeText(asRecord(raw.bd).motherName, 160),
+      dateOfBirth: safeText(asRecord(raw.bd).dateOfBirth, 60),
+      nationality: safeText(asRecord(raw.bd).nationality, 80),
+      religion: safeText(asRecord(raw.bd).religion, 80),
+      maritalStatus: safeText(asRecord(raw.bd).maritalStatus, 60),
+      presentAddress: safeText(asRecord(raw.bd).presentAddress, 300),
+      permanentAddress: safeText(asRecord(raw.bd).permanentAddress, 300),
+      nid: safeText(asRecord(raw.bd).nid, 60),
+      bloodGroup: safeText(asRecord(raw.bd).bloodGroup, 20),
+    },
   };
 }
 
@@ -202,6 +254,14 @@ export const TEMPLATES: {
     seoDescription:
       "A free compact CV template that fits more experience on one page while staying fully ATS‑readable. Download a dense, clean A4 PDF free.",
   },
+  {
+    id: "bd-govt",
+    name: "BD Govt / Bank",
+    blurb: "Bangladesh government and bank CV format with personal details, education table, declaration and signature.",
+    bestFor: ["Bangladesh government jobs", "Bank applications", "NGO / formal CVs"],
+    seoDescription:
+      "A free Bangladesh government CV format template with personal details, education table, declaration and references. Download a clean A4 PDF in English or Bangla.",
+  },
 ];
 
 export function uid(): string {
@@ -215,11 +275,19 @@ export function emptyExperience(id = "exp-1"): Experience {
 }
 
 export function emptyEducation(id = "edu-1"): Education {
-  return { id, school: "", degree: "", field: "", start: "", end: "", description: "" };
+  return { id, school: "", degree: "", field: "", start: "", end: "", description: "", exam: "", board: "", group: "", year: "", result: "" };
 }
 
 export function emptyProject(id = "proj-1"): Project {
   return { id, name: "", link: "", description: "" };
+}
+
+export function emptyReference(id = "ref-1"): Reference {
+  return { id, name: "", designation: "", organization: "", phone: "", email: "" };
+}
+
+export function emptyBDPersonal(): BDPersonal {
+  return { fatherName: "", motherName: "", dateOfBirth: "", nationality: "", religion: "", maritalStatus: "", presentAddress: "", permanentAddress: "", nid: "", bloodGroup: "" };
 }
 
 export function emptyCV(): CVData {
@@ -240,6 +308,10 @@ export function emptyCV(): CVData {
     accent: ACCENTS[0].value,
     photo: "",
     language: "en",
+    careerObjective: "",
+    declaration: "",
+    references: [],
+    bd: emptyBDPersonal(),
   };
 }
 
@@ -299,6 +371,10 @@ export const sampleCV: CVData = {
   accent: ACCENTS[0].value,
   photo: "",
   language: "en",
+  careerObjective: "",
+  declaration: "",
+  references: [],
+  bd: { fatherName: "", motherName: "", dateOfBirth: "", nationality: "", religion: "", maritalStatus: "", presentAddress: "", permanentAddress: "", nid: "", bloodGroup: "" },
 };
 
 /**

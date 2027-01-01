@@ -19,7 +19,7 @@ import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider
 import { UI_LANGUAGES, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, detectUiLang, type UiLang } from "@/lib/i18n";
 import {
   ACCENTS, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
-  emptyProject, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
+  emptyProject, emptyReference, encodeCV, isTemplateId, sampleCV, sanitizeCVData, uid,
   type CVData, type TemplateId,
 } from "@/lib/cv";
 
@@ -70,6 +70,7 @@ export default function Builder() {
   const [cloudMsg, setCloudMsg] = useState("");
   const [cloudBusy, setCloudBusy] = useState(false);
   const [cloudCopied, setCloudCopied] = useState(false);
+  const [showBd, setShowBd] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfMsg, setPdfMsg] = useState("");
   const [photoMsg, setPhotoMsg] = useState("");
@@ -548,6 +549,101 @@ export default function Builder() {
             </div>
           </section>
 
+
+          {/* BD Govt / Bank details */}
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h2 className="font-bold text-slate-900">{lang === "bn" ? "বিডি সরকারি / ব্যাংক CV (ঐচ্ছিক)" : "BD Govt / Bank details (optional)"}</h2>
+                <p className="mt-1 text-xs text-slate-500">{lang === "bn" ? "সরকারি/ব্যাংক ফরম্যাটের অতিরিক্ত তথ্য। সব ঘর ঐচ্ছিক।" : "Extra fields for Bangladesh government/bank format. All optional."}</p>
+              </div>
+              {data.template !== "bd-govt" && <button type="button" onClick={() => setShowBd((v)=>!v)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600">{showBd ? (lang==="bn"?"লুকান":"Hide") : (lang==="bn"?"দেখান":"Show")}</button>}
+            </div>
+
+            {(data.template === "bd-govt" || showBd) && (
+            <div className="mt-4 space-y-4">
+              <div>
+                <label className={labelCls}>{lang === "bn" ? "ক্যারিয়ার উদ্দেশ্য" : "Career objective"}</label>
+                <textarea rows={3} className={inputCls} value={data.careerObjective} onChange={(e)=>set({careerObjective:e.target.value})} placeholder={lang==="bn"?"একটি সরকারি/ব্যাংক পদে নিজের দক্ষতা কাজে লাগাতে চাই...":"To build a career in a government/bank role where I can use my skills..."} />
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                {([
+                  ["fatherName", lang==="bn"?"পিতার নাম":"Father's name"],
+                  ["motherName", lang==="bn"?"মাতার নাম":"Mother's name"],
+                  ["dateOfBirth", lang==="bn"?"জন্ম তারিখ":"Date of birth"],
+                  ["nationality", lang==="bn"?"জাতীয়তা":"Nationality"],
+                  ["religion", lang==="bn"?"ধর্ম":"Religion"],
+                  ["maritalStatus", lang==="bn"?"বৈবাহিক অবস্থা":"Marital status"],
+                  ["nid", lang==="bn"?"জাতীয় পরিচয়পত্র (NID)":"National ID (NID)"],
+                  ["bloodGroup", lang==="bn"?"রক্তের গ্রুপ":"Blood group"],
+                ] as const).map(([key,label]) => (
+                  <div key={key}>
+                    <label className={labelCls}>{label}{key==="nid"? <span className="ml-1 normal-case tracking-normal text-slate-400">({lang==="bn"?"শুধু সার্কুলার চাইলে":"only if asked"})</span>:null}</label>
+                    <input className={inputCls} value={data.bd[key]} onChange={(e)=>set({bd:{...data.bd,[key]:e.target.value}})} />
+                  </div>
+                ))}
+              </div>
+              <div>
+                <label className={labelCls}>{lang==="bn"?"বর্তমান ঠিকানা":"Present address"}</label>
+                <textarea rows={2} className={inputCls} value={data.bd.presentAddress} onChange={(e)=>set({bd:{...data.bd,presentAddress:e.target.value}})} />
+              </div>
+              <div>
+                <label className={labelCls}>{lang==="bn"?"স্থায়ী ঠিকানা":"Permanent address"}</label>
+                <textarea rows={2} className={inputCls} value={data.bd.permanentAddress} onChange={(e)=>set({bd:{...data.bd,permanentAddress:e.target.value}})} />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold text-slate-900">{lang==="bn"?"শিক্ষা সারণি (BD ফরম্যাট)":"Education table (BD format)"}</h3>
+                  <button type="button" onClick={()=>setData((d)=>({...d,education:[...d.education,{...emptyEducation(uid()), exam:"", board:"", group:"", year:"", result:""}]}))} className="text-xs font-semibold text-indigo-600">+ {lang==="bn"?"সারি যোগ":"Add row"}</button>
+                </div>
+                <p className="mt-1 text-xs text-slate-500">{lang==="bn"?"পরীক্ষা / বোর্ড / বিভাগ / সাল / ফলাফল (SSC, HSC, অনার্স, মাস্টার্স)।":"Exam / Board / Group / Year / Result (SSC, HSC, Honours, Masters)."}</p>
+                <div className="mt-3 space-y-3">
+                  {data.education.map((e,i) => (
+                    <div key={e.id} className={repeatableCardCls}>
+                      <div className={repeatableGridCls}>
+                        <div><label className={labelCls}>{lang==="bn"?"পরীক্ষা":"Exam"}</label><input className={inputCls} value={e.exam||""} onChange={(ev)=>updateItem("education",e.id,{exam:ev.target.value, degree:ev.target.value})} placeholder={i===0?"SSC":i===1?"HSC":i===2?"Honours":""} /></div>
+                        <div><label className={labelCls}>{lang==="bn"?"বোর্ড/বিশ্ববিদ্যালয়":"Board/University"}</label><input className={inputCls} value={e.board||e.school||""} onChange={(ev)=>updateItem("education",e.id,{board:ev.target.value, school:ev.target.value})} /></div>
+                        <div><label className={labelCls}>{lang==="bn"?"বিভাগ/বিষয়":"Group/Subject"}</label><input className={inputCls} value={e.group||e.field||""} onChange={(ev)=>updateItem("education",e.id,{group:ev.target.value, field:ev.target.value})} /></div>
+                        <div><label className={labelCls}>{lang==="bn"?"সাল":"Year"}</label><input className={inputCls} value={e.year||e.end||""} onChange={(ev)=>updateItem("education",e.id,{year:ev.target.value, end:ev.target.value})} /></div>
+                        <div className="sm:col-span-2"><label className={labelCls}>{lang==="bn"?"ফলাফল":"Result"}</label><input className={inputCls} value={e.result||e.description||""} onChange={(ev)=>updateItem("education",e.id,{result:ev.target.value, description:ev.target.value})} placeholder={lang==="bn"?"GPA 5.00 / ১ম শ্রেণি":"GPA 5.00 / 1st Class"} /></div>
+                      </div>
+                      {data.education.length > 1 && <button type="button" onClick={()=>removeItem("education",e.id)} className="mt-2 text-sm font-medium text-rose-600">{t.remove}</button>}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className={labelCls}>{lang==="bn"?"ঘোষণা (সম্পাদনাযোগ্য)":"Declaration (editable)"}</label>
+                <textarea rows={3} className={inputCls} value={data.declaration} onChange={(e)=>set({declaration:e.target.value})} placeholder={lang==="bn"?"আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।":"I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief."} />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold text-slate-900">{lang==="bn"?"রেফারেন্স (২ জন)":"References (2)"}</h3>
+                  <button type="button" onClick={()=>setData((d)=>({...d,references:[...d.references, emptyReference(uid())]}))} className="text-xs font-semibold text-indigo-600">+ {lang==="bn"?"যোগ করুন":"Add"}</button>
+                </div>
+                <div className="mt-3 space-y-3">
+                  {(data.references||[]).map((r) => (
+                    <div key={r.id} className={repeatableCardCls}>
+                      <div className={repeatableGridCls}>
+                        <div><label className={labelCls}>{lang==="bn"?"নাম":"Name"}</label><input className={inputCls} value={r.name} onChange={(e)=>setData((d)=>({...d,references:d.references.map((x)=>x.id===r.id?{...x,name:e.target.value}:x)}))} /></div>
+                        <div><label className={labelCls}>{lang==="bn"?"পদবি":"Designation"}</label><input className={inputCls} value={r.designation} onChange={(e)=>setData((d)=>({...d,references:d.references.map((x)=>x.id===r.id?{...x,designation:e.target.value}:x)}))} /></div>
+                        <div><label className={labelCls}>{lang==="bn"?"প্রতিষ্ঠান":"Organization"}</label><input className={inputCls} value={r.organization} onChange={(e)=>setData((d)=>({...d,references:d.references.map((x)=>x.id===r.id?{...x,organization:e.target.value}:x)}))} /></div>
+                        <div><label className={labelCls}>{lang==="bn"?"ফোন":"Phone"}</label><input className={inputCls} value={r.phone} onChange={(e)=>setData((d)=>({...d,references:d.references.map((x)=>x.id===r.id?{...x,phone:e.target.value}:x)}))} /></div>
+                        <div><label className={labelCls}>{lang==="bn"?"ইমেইল":"Email"}</label><input className={inputCls} value={r.email} onChange={(e)=>setData((d)=>({...d,references:d.references.map((x)=>x.id===r.id?{...x,email:e.target.value}:x)}))} /></div>
+                      </div>
+                      <button type="button" onClick={()=>setData((d)=>({...d,references:d.references.filter((x)=>x.id!==r.id)}))} className="mt-2 text-sm font-medium text-rose-600">{t.remove}</button>
+                    </div>
+                  ))}
+                  {(data.references||[]).length===0 && <p className="text-xs text-slate-500">{lang==="bn"?"কোনো রেফারেন্স যোগ করা হয়নি।":"No references added."}</p>}
+                </div>
+              </div>
+            </div>
+            )}
+          </section>
           {/* Cloud save */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{t.cloudTitle}</h2>

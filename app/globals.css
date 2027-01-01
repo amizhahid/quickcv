@@ -176,11 +176,15 @@ html.dark .qc-builder .qc-cv-paper, html.dark .qc-cv-paper { background-color:#f
 html.dark .qc-cv-paper .bg-white { background-color:#ffffff !important; }
 html.dark .qc-cv-paper .bg-slate-50 { background-color:#f8fafc !important; }
 html.dark .qc-cv-paper .bg-slate-100 { background-color:#f1f5f9 !important; }
-html.dark .qc-cv-paper .text-slate-900, html.dark .qc-cv-paper .text-slate-800 { color:#0f172a !important; }
-html.dark .qc-cv-paper .text-slate-700, html.dark .qc-cv-paper .text-slate-600, html.dark .qc-cv-paper .text-slate-500 { color:#475569 !important; }
+html.dark .qc-cv-paper .text-slate-900 { color:#0f172a !important; }
+html.dark .qc-cv-paper .text-slate-800 { color:#1e293b !important; }
+html.dark .qc-cv-paper .text-slate-700 { color:#334155 !important; }
+html.dark .qc-cv-paper .text-slate-600 { color:#475569 !important; }
+html.dark .qc-cv-paper .text-slate-500 { color:#64748b !important; }
 html.dark .qc-cv-paper .text-slate-400 { color:#94a3b8 !important; }
-html.dark .qc-cv-paper .border-slate-200, html.dark .qc-cv-paper .border-slate-300 { border-color:#cbd5e1 !important; }
-/* CV paper keeps its own inline/template backgrounds in dark mode. */
+html.dark .qc-cv-paper .border-slate-200 { border-color:#e2e8f0 !important; }
+html.dark .qc-cv-paper .border-slate-300 { border-color:#cbd5e1 !important; }
+/* CV paper keeps its own template/inline backgrounds in dark mode (Creative header, Modern sidebar, BD Govt). */
 html.dark .text-slate-400 { color:#a5abc2 !important; }
 html.dark .text-amber-900, html.dark .text-amber-800 { color:#fcd34d !important; }
 html.dark .text-rose-700, html.dark .text-rose-600 { color:#fda4af !important; }

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${BASE}/`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/templates`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/govt-cv-format-bangladesh`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.8 },
     ...TEMPLATE_IDS.map((id) => ({
       url: `${BASE}/templates/${id}`,
       lastModified: LAST_MODIFIED,
