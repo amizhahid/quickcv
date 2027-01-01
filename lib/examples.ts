@@ -717,24 +717,890 @@ export const JOB_EXAMPLES: JobExample[] = [
       ],
     },
   },
+  {
+    slug: "data-entry",
+    heading: "Data Entry Operator CV Example",
+    jobLabel: "Data Entry Operator",
+    description: "A data entry CV example showing speed, accuracy and software skills for office and freelance roles in Bangladesh and beyond.",
+    highlights: [
+      "Accuracy and typing speed shown with numbers",
+      "Excel/Google Sheets and data tools highlighted",
+      "Clean ATS-friendly layout recruiters scan fast",
+    ],
+    data: {
+      ...sampleCV,
+      template: "compact",
+      accent: "#0f766e",
+      summary: "Detail-oriented data entry operator with 3+ years entering, cleaning and verifying records in Excel and Google Sheets. Known for 99.8% accuracy, fast typing (55 WPM) and meeting daily targets without errors.",
+      skills: ["MS Excel", "Google Sheets", "Typing (55 WPM)", "Data Cleaning", "CRM Entry", "Bangla/English Typing", "Attention to Detail", "Scanning & Filing"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("deo-exp-1", "Data Entry Operator", "Rahman Trading Ltd, Dhaka", "2022", "", true, "Entered 500+ invoices weekly into Excel with 99.8% accuracy\\nCleaned and deduplicated a 20,000-row customer database\\nPrepared daily reports for the accounts team"),
+        exp("deo-exp-2", "Junior Data Entry Clerk", "City Office Services", "2020", "2022", false, "Typed and verified 200+ forms per day in Bangla and English\\nScanned and filed documents, reducing retrieval time by 30%"),
+      ],
+      education: [
+        {"id": "deo-edu-1", "school": "Dhaka City College", "degree": "HSC", "field": "Business Studies", "start": "2018", "end": "2020", "description": "GPA 4.50/5.00. Computer applications course."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "ngo-officer",
+    heading: "NGO Field Officer CV Example",
+    jobLabel: "NGO Field Officer",
+    description: "An NGO CV example for field and program roles, highlighting community work, reporting and donor-funded project experience.",
+    highlights: [
+      "Field impact and beneficiary numbers quantified",
+      "Reporting and donor compliance skills visible",
+      "Professional format trusted by NGOs",
+    ],
+    data: {
+      ...sampleCV,
+      template: "professional",
+      accent: "#166534",
+      summary: "NGO field officer with 4+ years implementing community development and health projects in rural Bangladesh. Experienced in beneficiary mobilization, field reporting and working with donor compliance requirements.",
+      skills: ["Community Mobilization", "Field Reporting", "Monitoring & Evaluation", "MS Office", "Data Collection (Kobo)", "Stakeholder Coordination", "Training Facilitation"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("ngo-exp-1", "Field Officer", "BRAC, Khulna", "2022", "", true, "Mobilized 1,200+ beneficiaries across 15 villages for a health program\\nCollected field data via KoboToolbox and submitted weekly donor reports\\nFacilitated 40+ community awareness sessions on sanitation"),
+        exp("ngo-exp-2", "Project Assistant", "Local NGO Network", "2019", "2022", false, "Supported a livelihoods project reaching 500 households\\nMaintained beneficiary records and assisted M&E officer with surveys"),
+      ],
+      education: [
+        {"id": "ngo-edu-1", "school": "Khulna University", "degree": "Bachelor", "field": "Sociology", "start": "2015", "end": "2019", "description": "Field research on rural health access."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "pharma-sales",
+    heading: "Pharmaceutical Sales Rep CV Example",
+    jobLabel: "Pharmaceutical Sales Representative",
+    description: "A pharma sales CV example showing doctor coverage, sales growth and product knowledge for pharmaceutical companies.",
+    highlights: [
+      "Sales growth and doctor-call targets quantified",
+      "Territory and product knowledge clear",
+      "Clean professional layout for pharma HR",
+    ],
+    data: {
+      ...sampleCV,
+      template: "modern",
+      accent: "#1d4ed8",
+      summary: "Pharmaceutical sales representative with 5+ years promoting prescription medicines to doctors and hospitals in Dhaka. Consistent 115% target achievement with strong relationships across 120+ physicians.",
+      skills: ["Doctor Detailing", "Territory Management", "Sales Target Achievement", "Product Knowledge", "MS Excel", "CRM Reporting", "Negotiation"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("pharma-exp-1", "Medical Promotion Officer", "Square Pharmaceuticals Ltd", "2021", "", true, "Achieved 118% of annual sales target in 2024 across Dhaka North territory\\nCovered 120+ doctors and 40 pharmacies with regular detailing visits\\nLaunched 2 new products, gaining 15% market share in assigned area"),
+        exp("pharma-exp-2", "Sales Representative", "Healthcare Pharma", "2018", "2021", false, "Grew territory sales by 22% year-on-year\\nOrganized 10+ CME programs with key opinion leaders"),
+      ],
+      education: [
+        {"id": "pharma-edu-1", "school": "University of Dhaka", "degree": "Bachelor", "field": "Pharmacy", "start": "2014", "end": "2018", "description": "Major in pharmaceutical marketing."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "waiter",
+    heading: "Waiter CV Example",
+    jobLabel: "Waiter / Service Staff",
+    description: "A waiter CV example for restaurants and hotels, highlighting customer service, order accuracy and busy-shift experience.",
+    highlights: [
+      "Guest service and table volume quantified",
+      "Food safety and POS skills included",
+      "Simple one-page format for quick hiring",
+    ],
+    data: {
+      ...sampleCV,
+      template: "minimal",
+      accent: "#92400e",
+      summary: "Friendly waiter with 4 years serving guests in busy restaurants and hotel dining in Dhaka. Known for accurate orders, calm service during rush hours and a 95% positive guest feedback score.",
+      skills: ["Customer Service", "Order Taking (POS)", "Food Safety & Hygiene", "Table Service", "Cash Handling", "Teamwork", "Menu Knowledge"],
+      languages: ["Bangla (Native)", "English (Conversational)"],
+      experience: [
+        exp("waiter-exp-1", "Senior Waiter", "Hotel Sarina, Dhaka", "2022", "", true, "Served 80+ guests per shift with 95% positive feedback ratings\\nHandled POS orders and cash/card payments accurately\\nTrained 4 new waiters on menu and service standards"),
+        exp("waiter-exp-2", "Waiter", "Food Garden Restaurant", "2019", "2022", false, "Took orders and served tables of up to 20 guests during peak hours\\nMaintained hygiene standards and assisted with banquet setups"),
+      ],
+      education: [
+        {"id": "waiter-edu-1", "school": "Dhaka College", "degree": "HSC", "field": "Humanities", "start": "2017", "end": "2019", "description": "Hospitality basics training."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "call-center",
+    heading: "Call Center Agent CV Example",
+    jobLabel: "Call Center Agent",
+    description: "A call center CV example focused on call handling, customer satisfaction and issue resolution for BPO and telecom roles.",
+    highlights: [
+      "Call volume and CSAT scores quantified",
+      "CRM and conflict-handling skills clear",
+      "Professional layout for BPO recruiters",
+    ],
+    data: {
+      ...sampleCV,
+      template: "modern",
+      accent: "#7c3aed",
+      summary: "Call center agent with 3+ years handling inbound and outbound calls for telecom and e-commerce clients. Maintained 94% CSAT and resolved 85% of issues on first contact in Bangla and English.",
+      skills: ["Inbound/Outbound Calls", "Customer Support", "CRM (Zendesk)", "Issue Resolution", "CSAT Focus", "Bangla & English Support", "Data Entry"],
+      languages: ["Bangla (Native)", "English (Fluent)"],
+      experience: [
+        exp("cc-exp-1", "Customer Service Executive", "Grameenphone (BPO Partner)", "2023", "", true, "Handled 80+ inbound calls daily with 94% CSAT score\\nResolved 85% of billing and service issues on first contact\\nLogged cases accurately in CRM and escalated complex issues"),
+        exp("cc-exp-2", "Call Center Agent", "Daraz Bangladesh (Vendor)", "2021", "2023", false, "Managed order and return queries for e-commerce customers\\nMet daily call and quality targets for 18 consecutive months"),
+      ],
+      education: [
+        {"id": "cc-edu-1", "school": "National University", "degree": "Bachelor", "field": "English", "start": "2017", "end": "2021", "description": "Communication and customer service coursework."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "hr-officer",
+    heading: "HR Officer CV Example",
+    jobLabel: "HR Officer",
+    description: "An HR CV example showing recruitment, payroll support and employee relations for corporate and factory HR roles.",
+    highlights: [
+      "Hiring numbers and HR processes quantified",
+      "Recruitment and payroll skills highlighted",
+      "Executive-friendly professional layout",
+    ],
+    data: {
+      ...sampleCV,
+      template: "executive",
+      accent: "#334e68",
+      summary: "HR officer with 5 years managing recruitment, attendance and employee relations for a 300+ staff manufacturing company. Reduced time-to-hire by 30% and maintained accurate payroll and compliance records.",
+      skills: ["Recruitment & Selection", "Payroll Support", "Attendance Management", "Employee Relations", "HRIS", "Labor Law Basics", "MS Excel"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("hr-exp-1", "HR Officer", "Akij Group, Dhaka", "2022", "", true, "Managed end-to-end recruitment for 120+ hires per year\\nProcessed monthly attendance and payroll inputs for 300+ employees\\nHandled employee grievances and reduced turnover by 15%"),
+        exp("hr-exp-2", "HR Assistant", "Pran-RFL Group", "2019", "2022", false, "Screened CVs and scheduled interviews for factory and office roles\\nMaintained personnel files and supported compliance audits"),
+      ],
+      education: [
+        {"id": "hr-edu-1", "school": "Jahangirnagar University", "degree": "BBA", "field": "Human Resource Management", "start": "2015", "end": "2019", "description": "HRM major; internship at a local NGO."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "admin-officer",
+    heading: "Admin Officer CV Example",
+    jobLabel: "Admin Officer",
+    description: "An admin officer CV example for office administration roles, showing coordination, records and vendor management skills.",
+    highlights: [
+      "Office operations and cost savings quantified",
+      "Vendor and document control skills clear",
+      "Compact ATS-safe format",
+    ],
+    data: {
+      ...sampleCV,
+      template: "compact",
+      accent: "#475569",
+      summary: "Admin officer with 6 years running office operations, procurement and records for corporate teams in Dhaka. Reliable at vendor management, scheduling and keeping documentation audit-ready.",
+      skills: ["Office Administration", "Procurement", "Vendor Management", "Record Keeping", "Scheduling", "MS Office", "Inventory Control"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("admin-exp-1", "Admin Officer", "Bashundhara Group", "2021", "", true, "Coordinated office operations for a 50-person head office\\nManaged vendor contracts and cut supply costs by 12%\\nMaintained document control system with zero audit findings"),
+        exp("admin-exp-2", "Administrative Assistant", "Navana Limited", "2018", "2021", false, "Handled meeting logistics, travel bookings and correspondence\\nManaged stationery inventory and purchase requests"),
+      ],
+      education: [
+        {"id": "admin-edu-1", "school": "National University", "degree": "Bachelor", "field": "Management", "start": "2014", "end": "2018", "description": "Office management coursework."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "pharmacist",
+    heading: "Pharmacist CV Example",
+    jobLabel: "Pharmacist",
+    description: "A pharmacist CV example for retail and hospital pharmacy roles, highlighting dispensing, counseling and inventory control.",
+    highlights: [
+      "Dispensing volume and accuracy highlighted",
+      "Patient counseling and drug knowledge clear",
+      "Professional format for hospital/retail pharmacy",
+    ],
+    data: {
+      ...sampleCV,
+      template: "professional",
+      accent: "#0f766e",
+      summary: "Licensed pharmacist (A-grade) with 4 years in retail and hospital pharmacy. Experienced in accurate dispensing, patient counseling and inventory management with zero dispensing errors.",
+      skills: ["Prescription Dispensing", "Patient Counseling", "Inventory Management", "Drug Interaction Checks", "Hospital Pharmacy", "MS Excel", "Customer Service"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("pharm-exp-1", "Pharmacist", "Lazz Pharma, Dhaka", "2022", "", true, "Dispensed 150+ prescriptions daily with zero dispensing errors\\nCounseled patients on dosage, side effects and storage\\nManaged stock and reduced expiry waste by 20%"),
+        exp("pharm-exp-2", "Hospital Pharmacist (Intern)", "Dhaka Medical College Hospital", "2020", "2022", false, "Supported ward dispensing and IV preparation under supervision\\nMaintained narcotics register and inventory records"),
+      ],
+      education: [
+        {"id": "pharm-edu-1", "school": "University of Dhaka", "degree": "Bachelor", "field": "Pharmacy (B.Pharm)", "start": "2016", "end": "2020", "description": "A-grade registered pharmacist (Bangladesh Pharmacy Council)."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "lab-technician",
+    heading: "Lab Technician CV Example",
+    jobLabel: "Laboratory Technician",
+    description: "A lab technician CV example for diagnostic and industrial labs, showing sample handling, testing and safety compliance.",
+    highlights: [
+      "Sample volumes and test accuracy shown",
+      "Lab equipment and safety skills listed",
+      "Clean format for hospitals and labs",
+    ],
+    data: {
+      ...sampleCV,
+      template: "modern",
+      accent: "#0369a1",
+      summary: "Laboratory technician with 4+ years performing diagnostic tests and sample handling in a busy pathology lab. Accurate, safety-focused and experienced with hematology and biochemistry analyzers.",
+      skills: ["Sample Collection", "Hematology & Biochemistry", "Lab Safety", "Microscopy", "Analyzer Operation", "Record Keeping", "Quality Control"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("lab-exp-1", "Medical Laboratory Technician", "Popular Diagnostic Centre", "2022", "", true, "Processed 100+ blood and urine samples daily with accurate reporting\\nOperated hematology and biochemistry analyzers and ran QC checks\\nMaintained lab safety and infection-control standards"),
+        exp("lab-exp-2", "Lab Assistant", "Community Clinic Lab", "2019", "2022", false, "Collected samples and prepared slides for microscopy\\nRecorded results and maintained reagent inventory"),
+      ],
+      education: [
+        {"id": "lab-edu-1", "school": "Dhaka Institute of Health Technology", "degree": "Diploma", "field": "Medical Laboratory Technology", "start": "2016", "end": "2019", "description": "Clinical lab practicum completed."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "digital-marketer",
+    heading: "Digital Marketer CV Example",
+    jobLabel: "Digital Marketer",
+    description: "A digital marketing CV example showing campaign results, SEO and paid ads skills for agencies and in-house roles.",
+    highlights: [
+      "ROAS, traffic and lead numbers quantified",
+      "SEO/ads/tools keywords recruiters search for",
+      "Modern layout for marketing roles",
+    ],
+    data: {
+      ...sampleCV,
+      template: "creative",
+      accent: "#b45309",
+      summary: "Digital marketer with 4 years driving leads and sales through SEO, Meta ads and content. Managed monthly ad budgets up to BDT 5 lakh and delivered an average 4.2x ROAS for e-commerce and service brands.",
+      skills: ["Meta Ads", "Google Ads", "SEO", "Google Analytics", "Content Marketing", "Facebook Pixel", "Copywriting", "Canva"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("dm-exp-1", "Digital Marketing Executive", "ShopUp, Dhaka", "2022", "", true, "Managed Meta/Google ad spend of BDT 5 lakh/month at 4.2x ROAS\\nGrew organic traffic by 60% in 6 months through SEO content\\nBuilt weekly performance reports in Google Analytics"),
+        exp("dm-exp-2", "Junior Digital Marketer", "Creative IT Agency", "2020", "2022", false, "Ran Facebook ad campaigns for 10+ local business clients\\nCreated social content calendars and grew pages by 25k followers"),
+      ],
+      education: [
+        {"id": "dm-edu-1", "school": "North South University", "degree": "Bachelor", "field": "Marketing", "start": "2016", "end": "2020", "description": "Digital marketing certification (Google)."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "content-writer",
+    heading: "Content Writer CV Example",
+    jobLabel: "Content Writer",
+    description: "A content writer CV example showing published work, SEO writing and clear communication for media and marketing teams.",
+    highlights: [
+      "Writing samples and output volume shown",
+      "SEO/content tools and niches clear",
+      "Minimal layout that keeps focus on words",
+    ],
+    data: {
+      ...sampleCV,
+      template: "minimal",
+      accent: "#7c3aed",
+      summary: "Content writer with 3+ years producing SEO blogs, web copy and social content for tech and lifestyle brands. Published 300+ articles and grew client blog traffic by up to 70%.",
+      skills: ["SEO Writing", "Blog & Article Writing", "Copywriting", "WordPress", "Keyword Research", "Editing", "Grammarly", "Content Strategy"],
+      languages: ["Bangla (Native)", "English (Fluent)"],
+      experience: [
+        exp("cw-exp-1", "Content Writer", "Bdjobs.com (Content Team)", "2022", "", true, "Wrote 20+ SEO articles per month on career and HR topics\\nIncreased blog organic traffic by 70% in 8 months\\nEdited and proofread content for clarity and brand tone"),
+        exp("cw-exp-2", "Freelance Writer", "Upwork / Local Clients", "2020", "2022", false, "Delivered 150+ web copy and blog projects with 5-star ratings\\nResearched keywords and wrote product descriptions for e-commerce"),
+      ],
+      education: [
+        {"id": "cw-edu-1", "school": "University of Dhaka", "degree": "Bachelor", "field": "English Literature", "start": "2016", "end": "2020", "description": "Editor, university magazine."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "mechanical-engineer",
+    heading: "Mechanical Engineer CV Example",
+    jobLabel: "Mechanical Engineer",
+    description: "A mechanical engineer CV example for factory and project roles, highlighting maintenance, design and safety achievements.",
+    highlights: [
+      "Project and uptime numbers quantified",
+      "CAD/maintenance tools listed",
+      "Professional engineering layout",
+    ],
+    data: {
+      ...sampleCV,
+      template: "professional",
+      accent: "#1e3a5f",
+      summary: "Mechanical engineer with 6 years in factory maintenance and production equipment. Improved line uptime to 96% and led installation of new machinery worth BDT 2 crore on schedule.",
+      skills: ["Preventive Maintenance", "AutoCAD/SolidWorks", "Production Machinery", "Root Cause Analysis", "HSE", "Project Installation", "Spare Parts Planning"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("me-exp-1", "Mechanical Engineer", "Walton Hi-Tech Industries", "2021", "", true, "Maintained production lines achieving 96% equipment uptime\\nLed installation and commissioning of machinery worth BDT 2 crore\\nReduced breakdown incidents by 25% through preventive maintenance"),
+        exp("me-exp-2", "Junior Mechanical Engineer", "Beximco Engineering", "2018", "2021", false, "Assisted in HVAC and piping installation for factory projects\\nPrepared maintenance logs and spare-parts requisitions"),
+      ],
+      education: [
+        {"id": "me-edu-1", "school": "BUET", "degree": "BSc", "field": "Mechanical Engineering", "start": "2014", "end": "2018", "description": "Thesis on industrial maintenance optimization."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "garment-merchandiser",
+    heading: "Garment Merchandiser CV Example",
+    jobLabel: "Garment Merchandiser",
+    description: "A garment merchandiser CV example for RMG buying and production roles, showing order handling, T&A and buyer communication.",
+    highlights: [
+      "Order value and buyer accounts quantified",
+      "T&A, costing and sampling skills visible",
+      "Professional format for RMG industry",
+    ],
+    data: {
+      ...sampleCV,
+      template: "executive",
+      accent: "#9a3412",
+      summary: "Garment merchandiser with 5 years managing knitwear orders for European buyers. Handled FOB orders up to $500k, controlled T&A and reduced shipment delays through proactive follow-up.",
+      skills: ["Order Management", "T&A Planning", "Costing & Consumption", "Buyer Communication", "Sampling", "Production Follow-up", "MS Excel"],
+      languages: ["Bangla (Native)", "English (Fluent)"],
+      experience: [
+        exp("gm-exp-1", "Senior Merchandiser", "Ha-Meem Group", "2022", "", true, "Managed knitwear orders worth $500k/season for EU buyers\\nControlled time-and-action plans, achieving 98% on-time shipment\\nNegotiated fabric and trim costs saving 5% per order"),
+        exp("gm-exp-2", "Assistant Merchandiser", "DBL Group", "2019", "2022", false, "Prepared costing sheets and consumption for woven products\\nCoordinated sampling and lab dips with buyers and factory"),
+      ],
+      education: [
+        {"id": "gm-edu-1", "school": "BGMEA University of Fashion & Technology", "degree": "Bachelor", "field": "Apparel Merchandising", "start": "2015", "end": "2019", "description": "Internship at a knit composite factory."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "quality-inspector",
+    heading: "Quality Inspector CV Example",
+    jobLabel: "Quality Inspector (QC)",
+    description: "A QC inspector CV example for factory and production roles, showing defect control, AQL and inspection reporting.",
+    highlights: [
+      "Defect reduction and inspection counts quantified",
+      "AQL/QA tools and standards listed",
+      "Clean format for factory HR",
+    ],
+    data: {
+      ...sampleCV,
+      template: "compact",
+      accent: "#166534",
+      summary: "Quality inspector with 4 years in garment and manufacturing QC. Skilled in inline/final inspection, AQL checks and defect reporting that reduced rejection rates by 18%.",
+      skills: ["Inline & Final Inspection", "AQL Standards", "Defect Reporting", "Measurement Check", "Quality Control", "MS Excel", "5S"],
+      languages: ["Bangla (Native)", "English (Basic)"],
+      experience: [
+        exp("qc-exp-1", "Quality Inspector", "Square Fashions Ltd", "2022", "", true, "Performed inline and final AQL inspections on 5,000+ pcs/day\\nReduced defect rejection rate by 18% through root-cause feedback\\nPrepared daily QC reports for production and management"),
+        exp("qc-exp-2", "QC Assistant", "Youngone Corporation", "2020", "2022", false, "Checked measurements and workmanship against buyer specs\\nLogged defects and supported corrective action follow-up"),
+      ],
+      education: [
+        {"id": "qc-edu-1", "school": "Govt. Textile Institute", "degree": "Diploma", "field": "Textile Technology", "start": "2016", "end": "2020", "description": "Quality control coursework."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "store-keeper",
+    heading: "Store Keeper CV Example",
+    jobLabel: "Store Keeper",
+    description: "A store keeper CV example for warehouse and factory store roles, showing inventory control, receiving and record keeping.",
+    highlights: [
+      "Stock accuracy and inventory counts shown",
+      "ERP/Excel and receiving skills clear",
+      "Simple compact format for factory roles",
+    ],
+    data: {
+      ...sampleCV,
+      template: "compact",
+      accent: "#475569",
+      summary: "Store keeper with 5 years managing raw materials and finished goods inventory for a manufacturing plant. Maintained 99% stock accuracy and improved receiving/dispatch documentation.",
+      skills: ["Inventory Management", "Stock Control", "GRN & Dispatch", "ERP/Excel", "Material Receiving", "Record Keeping", "FIFO/FEFO"],
+      languages: ["Bangla (Native)", "English (Basic)"],
+      experience: [
+        exp("sk-exp-1", "Store Keeper", "Meghna Group of Industries", "2021", "", true, "Managed inventory of 2,000+ SKUs with 99% stock accuracy\\nHandled GRN, issue slips and dispatch records daily\\nReduced stock variance by implementing monthly cycle counts"),
+        exp("sk-exp-2", "Assistant Store Keeper", "Apex Footwear Ltd", "2018", "2021", false, "Received and verified incoming materials against purchase orders\\nOrganized store layout for faster picking and FIFO compliance"),
+      ],
+      education: [
+        {"id": "sk-edu-1", "school": "National University", "degree": "Bachelor", "field": "Management", "start": "2014", "end": "2018", "description": "Supply basics coursework."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "delivery-rider",
+    heading: "Delivery Rider CV Example",
+    jobLabel: "Delivery Rider",
+    description: "A delivery rider CV example for courier and food delivery roles, showing safe riding, on-time delivery and customer handling.",
+    highlights: [
+      "Delivery volume and on-time rate quantified",
+      "Route knowledge and safety highlighted",
+      "Simple one-page format",
+    ],
+    data: {
+      ...sampleCV,
+      template: "minimal",
+      accent: "#b91c1c",
+      summary: "Reliable delivery rider with 3+ years completing food and parcel deliveries across Dhaka. Clean driving record, 98% on-time delivery rate and strong knowledge of local routes.",
+      skills: ["Safe Riding", "Route Planning", "On-time Delivery", "Customer Handling", "Cash Collection", "Mobile Apps (Pathao/Foodpanda)", "Basic Bike Maintenance"],
+      languages: ["Bangla (Native)", "English (Basic)"],
+      experience: [
+        exp("dr-exp-1", "Delivery Rider", "Foodpanda Bangladesh", "2022", "", true, "Completed 40+ deliveries per day with 98% on-time rate\\nHandled cash and digital payments accurately\\nMaintained 4.8/5 customer rating over 12 months"),
+        exp("dr-exp-2", "Courier Rider", "Pathao Courier", "2020", "2022", false, "Delivered parcels across Dhaka city following optimized routes\\nVerified recipient IDs and obtained proof of delivery"),
+      ],
+      education: [
+        {"id": "dr-edu-1", "school": "Tejgaon College", "degree": "HSC", "field": "Humanities", "start": "2018", "end": "2020", "description": "Valid motorcycle driving license."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "tutor",
+    heading: "Private Tutor CV Example",
+    jobLabel: "Private Tutor / Teacher",
+    description: "A tutor CV example for home and coaching-center teaching, showing subjects, student results and teaching style.",
+    highlights: [
+      "Student results and subject range shown",
+      "Lesson planning and communication skills clear",
+      "Friendly professional format",
+    ],
+    data: {
+      ...sampleCV,
+      template: "modern",
+      accent: "#0f766e",
+      summary: "Private tutor with 4 years teaching SSC/HSC students in Math and English. Helped 30+ students improve grades by one to two letter grades through structured lessons and regular tests.",
+      skills: ["Lesson Planning", "Math & English Teaching", "Student Assessment", "Communication with Parents", "Online Teaching (Zoom)", "Exam Preparation"],
+      languages: ["Bangla (Native)", "English (Fluent)"],
+      experience: [
+        exp("tutor-exp-1", "Private Tutor", "Self-employed, Dhaka", "2021", "", true, "Taught Math and English to 15+ SSC/HSC students weekly\\nImproved average student grades by 1-2 letter grades within 6 months\\nPrepared mock tests and progress reports for parents"),
+        exp("tutor-exp-2", "Assistant Teacher", "Coaching Center, Mirpur", "2019", "2021", false, "Conducted classes for groups of 25+ students\\nChecked scripts and provided feedback on weak areas"),
+      ],
+      education: [
+        {"id": "tutor-edu-1", "school": "National University", "degree": "Bachelor", "field": "Mathematics", "start": "2015", "end": "2019", "description": "Tutoring since university years."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "madrasa-teacher",
+    heading: "Madrasa Teacher CV Example",
+    jobLabel: "Madrasa / Imam Teacher",
+    description: "A madrasa teacher CV example highlighting Islamic studies teaching, Hifz supervision and community leadership.",
+    highlights: [
+      "Teaching and student outcomes shown",
+      "Islamic qualifications clearly listed",
+      "Respectful professional format",
+    ],
+    data: {
+      ...sampleCV,
+      template: "traditional",
+      accent: "#166534",
+      summary: "Madrasa teacher with 6 years teaching Quran, Hadith and Fiqh to students aged 8-18. Experienced in Hifz supervision and organizing Islamic programs with strong community trust.",
+      skills: ["Quran & Tajweed Teaching", "Hifz Supervision", "Hadith & Fiqh", "Classroom Management", "Student Counseling", "Community Programs", "Arabic"],
+      languages: ["Bangla (Native)", "Arabic (Proficient)", "English (Basic)"],
+      experience: [
+        exp("mt-exp-1", "Madrasa Teacher", "Al-Amin Madrasa, Cumilla", "2021", "", true, "Taught Quran, Tajweed and Fiqh to 60+ students across 3 classes\\nSupervised 12 Hifz students with structured memorization plans\\nOrganized annual Islamic competition and parent meetings"),
+        exp("mt-exp-2", "Assistant Teacher", "Jamia Islamia, Chattogram", "2018", "2021", false, "Assisted senior teachers in Hadith and Arabic grammar classes\\nPrepared lesson plans and evaluated student progress"),
+      ],
+      education: [
+        {"id": "mt-edu-1", "school": "Islamic University, Kushtia", "degree": "Kamil (MA Equivalent)", "field": "Hadith Studies", "start": "2014", "end": "2018", "description": "Dawrah-e-Hadith completed."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "agricultural-officer",
+    heading: "Agricultural Officer CV Example",
+    jobLabel: "Agricultural Officer",
+    description: "An agriculture CV example for extension and field officer roles, showing farmer support, crop yield and training work.",
+    highlights: [
+      "Farmer reach and yield improvements quantified",
+      "Extension and reporting skills clear",
+      "Professional public-sector friendly format",
+    ],
+    data: {
+      ...sampleCV,
+      template: "professional",
+      accent: "#166534",
+      summary: "Agricultural officer with 5 years supporting smallholder farmers in rice and vegetable production. Trained 800+ farmers on modern practices and contributed to 15% average yield improvement.",
+      skills: ["Farmer Training", "Crop Management", "Field Demonstration", "Data Collection", "Report Writing", "Pest Management", "MS Office"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("ag-exp-1", "Agriculture Extension Officer", "DAE (Project-based), Rangpur", "2022", "", true, "Trained 800+ farmers on improved rice and vegetable cultivation\\nSet up 20 field demonstrations increasing yield by 15%\\nCollected field data and submitted monthly progress reports"),
+        exp("ag-exp-2", "Field Officer", "Local Agri NGO", "2019", "2022", false, "Supported input distribution and farmer group formation\\nConducted household surveys and monitored crop performance"),
+      ],
+      education: [
+        {"id": "ag-edu-1", "school": "Bangladesh Agricultural University", "degree": "BSc", "field": "Agriculture", "start": "2015", "end": "2019", "description": "Major in agronomy."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "fisheries-officer",
+    heading: "Fisheries Officer CV Example",
+    jobLabel: "Fisheries Officer",
+    description: "A fisheries CV example for aquaculture and extension roles, showing pond management, farmer training and production gains.",
+    highlights: [
+      "Production and farmer-support numbers shown",
+      "Aquaculture technical skills listed",
+      "Professional format for govt/NGO roles",
+    ],
+    data: {
+      ...sampleCV,
+      template: "professional",
+      accent: "#0369a1",
+      summary: "Fisheries officer with 4 years supporting fish farmers in pond aquaculture and hatchery management. Improved average pond yield by 20% through training and on-site technical support.",
+      skills: ["Pond Aquaculture", "Hatchery Management", "Farmer Training", "Water Quality Testing", "Feed Management", "Field Reporting", "MS Office"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("fish-exp-1", "Fisheries Extension Officer", "WorldFish (Project), Jashore", "2022", "", true, "Provided technical support to 300+ fish farmers on pond management\\nImproved average pond yield by 20% through training sessions\\nMonitored water quality and feeding practices on-site"),
+        exp("fish-exp-2", "Hatchery Assistant", "Local Hatchery", "2020", "2022", false, "Assisted in fry production and brood stock management\\nMaintained hatchery records and water quality logs"),
+      ],
+      education: [
+        {"id": "fish-edu-1", "school": "Bangladesh Agricultural University", "degree": "BSc", "field": "Fisheries", "start": "2016", "end": "2020", "description": "Aquaculture major."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "midwife",
+    heading: "Midwife CV Example",
+    jobLabel: "Midwife",
+    description: "A midwife CV example for hospital and community roles, highlighting maternal care, deliveries and patient counseling.",
+    highlights: [
+      "Delivery and ANC visit numbers shown",
+      "Maternal health certifications clear",
+      "Professional clinical format",
+    ],
+    data: {
+      ...sampleCV,
+      template: "professional",
+      accent: "#be123c",
+      summary: "Registered midwife with 5 years providing antenatal, delivery and postnatal care in hospital and community settings. Supported 500+ safe deliveries and counseled mothers on newborn care.",
+      skills: ["Antenatal Care (ANC)", "Safe Delivery", "Postnatal Care", "Newborn Care", "Patient Counseling", "Emergency Obstetric Care", "Record Keeping"],
+      languages: ["Bangla (Native)", "English (Basic)"],
+      experience: [
+        exp("mw-exp-1", "Midwife", "Upazila Health Complex, Tangail", "2022", "", true, "Assisted 200+ normal deliveries with zero maternal mortality cases\\nProvided ANC checkups to 40+ mothers per week\\nCounseled mothers on breastfeeding and newborn care"),
+        exp("mw-exp-2", "Community Midwife", "BRAC Health Program", "2019", "2022", false, "Conducted home visits and referred high-risk pregnancies\\nMaintained maternal health registers and reports"),
+      ],
+      education: [
+        {"id": "mw-edu-1", "school": "Nursing & Midwifery College, Dhaka", "degree": "Diploma", "field": "Midwifery", "start": "2016", "end": "2019", "description": "Registered with Bangladesh Nursing and Midwifery Council."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "physiotherapist",
+    heading: "Physiotherapist CV Example",
+    jobLabel: "Physiotherapist",
+    description: "A physiotherapist CV example for clinic and hospital roles, showing treatment plans, patient recovery and therapy skills.",
+    highlights: [
+      "Patient caseload and recovery outcomes shown",
+      "Therapy techniques and certifications listed",
+      "Clean clinical layout",
+    ],
+    data: {
+      ...sampleCV,
+      template: "modern",
+      accent: "#0f766e",
+      summary: "Physiotherapist with 4 years treating musculoskeletal and post-stroke patients in clinic and hospital settings. Created personalized rehab plans that improved patient mobility scores by 35% on average.",
+      skills: ["Manual Therapy", "Exercise Therapy", "Post-stroke Rehab", "Musculoskeletal Assessment", "Electrotherapy", "Patient Education", "Documentation"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("pt-exp-1", "Physiotherapist", "CRP (Centre for the Rehabilitation of the Paralysed)", "2022", "", true, "Treated 20+ patients daily with musculoskeletal and neuro conditions\\nDesigned rehab plans improving mobility scores by 35% on average\\nEducated patients and families on home exercise programs"),
+        exp("pt-exp-2", "Intern Physiotherapist", "Dhaka Medical College Hospital", "2020", "2022", false, "Assisted in post-operative and stroke rehabilitation sessions\\nMaintained treatment notes and progress records"),
+      ],
+      education: [
+        {"id": "pt-edu-1", "school": "Bangladesh Health Professions Institute", "degree": "BSc", "field": "Physiotherapy", "start": "2016", "end": "2020", "description": "Clinical placements in neuro and ortho."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "bank-cashier",
+    heading: "Bank Cashier CV Example",
+    jobLabel: "Bank Cashier / Teller",
+    description: "A bank cashier CV example for bank teller roles, showing cash handling, customer service and compliance accuracy.",
+    highlights: [
+      "Cash handling volume and zero-error record shown",
+      "Banking software and KYC skills clear",
+      "Formal professional format for banks",
+    ],
+    data: {
+      ...sampleCV,
+      template: "professional",
+      accent: "#1e3a5f",
+      summary: "Bank cashier with 4 years handling cash transactions, customer service and KYC compliance at a private commercial bank. Processed 100+ daily transactions with zero cash discrepancies.",
+      skills: ["Cash Handling", "Customer Service", "KYC/AML Basics", "Teller Operations", "Core Banking Software", "Remittance", "Attention to Detail"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("bc-exp-1", "Bank Cashier (Teller)", "Dutch-Bangla Bank Ltd", "2022", "", true, "Processed 100+ cash deposits/withdrawals daily with zero discrepancies\\nVerified KYC documents and supported AML compliance checks\\nHandled remittance disbursement and customer queries professionally"),
+        exp("bc-exp-2", "Junior Officer (Cash)", "Mutual Trust Bank", "2020", "2022", false, "Balanced cash drawer daily and prepared end-of-day reports\\nAssisted customers with account opening forms and documentation"),
+      ],
+      education: [
+        {"id": "bc-edu-1", "school": "University of Chittagong", "degree": "BBA", "field": "Finance", "start": "2016", "end": "2020", "description": "Banking and finance major."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "it-support",
+    heading: "IT Support Officer CV Example",
+    jobLabel: "IT Support Officer",
+    description: "An IT support CV example for helpdesk and desktop support roles, showing troubleshooting, ticket resolution and uptime.",
+    highlights: [
+      "Ticket volume and resolution time quantified",
+      "Hardware/network/software skills listed",
+      "Modern technical layout",
+    ],
+    data: {
+      ...sampleCV,
+      template: "modern",
+      accent: "#1d4ed8",
+      summary: "IT support officer with 4 years providing desktop, network and helpdesk support for 200+ users. Resolved 95% of tickets within SLA and maintained 99% workstation uptime.",
+      skills: ["Desktop Support", "Networking (LAN/Wi-Fi)", "Windows & Office 365", "Troubleshooting", "Ticketing Systems", "Printer & Hardware", "Active Directory"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("it-exp-1", "IT Support Officer", "BRAC IT Services", "2022", "", true, "Provided helpdesk support for 200+ users, resolving 95% tickets within SLA\\nInstalled and configured Windows, Office 365 and printers\\nMaintained network uptime and documented common fixes"),
+        exp("it-exp-2", "Junior IT Support", "Local ISP/Office", "2020", "2022", false, "Troubleshot hardware, software and connectivity issues\\nSet up new user accounts and email configurations"),
+      ],
+      education: [
+        {"id": "it-edu-1", "school": "Daffodil International University", "degree": "BSc", "field": "Computer Science", "start": "2016", "end": "2020", "description": "Networking and support coursework."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "plumber",
+    heading: "Plumber CV Example",
+    jobLabel: "Plumber",
+    description: "A plumber CV example for construction and maintenance roles, showing installation, repair and safety skills.",
+    highlights: [
+      "Jobs completed and response time quantified",
+      "Pipe-fitting and safety skills clear",
+      "Simple practical format",
+    ],
+    data: {
+      ...sampleCV,
+      template: "traditional",
+      accent: "#0f766e",
+      summary: "Skilled plumber with 7 years installing and repairing water supply, drainage and sanitary systems in residential and commercial buildings. Known for fast fault diagnosis and neat workmanship.",
+      skills: ["Pipe Installation", "Leak Repair", "Drainage Systems", "Sanitary Fitting", "Blueprint Reading", "Safety Compliance", "Cost Estimation"],
+      languages: ["Bangla (Native)", "English (Basic)"],
+      experience: [
+        exp("pl-exp-1", "Plumber", "Building Maintenance Services, Dhaka", "2021", "", true, "Installed and repaired plumbing for 50+ residential units per year\\nResponded to emergency leaks within 2 hours on average\\nRead blueprints and coordinated with electricians on site"),
+        exp("pl-exp-2", "Assistant Plumber", "Rahman Construction", "2018", "2021", false, "Assisted in pipe fitting and sanitary installation for new buildings\\nMaintained tools and followed site safety procedures"),
+      ],
+      education: [
+        {"id": "pl-edu-1", "school": "BTEB Technical Training Center", "degree": "Trade Certificate", "field": "Plumbing & Pipe Fitting", "start": "2016", "end": "2018", "description": "Vocational certification."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "social-worker",
+    heading: "Social Worker CV Example",
+    jobLabel: "Social Worker",
+    description: "A social worker CV example for NGO and community roles, showing case management, counseling and program delivery.",
+    highlights: [
+      "Cases handled and community impact quantified",
+      "Counseling and reporting skills shown",
+      "Professional NGO-ready format",
+    ],
+    data: {
+      ...sampleCV,
+      template: "professional",
+      accent: "#7c3aed",
+      summary: "Social worker with 5 years supporting vulnerable children and families through case management, counseling and community programs. Managed 80+ active cases and linked clients to health and legal services.",
+      skills: ["Case Management", "Counseling", "Community Outreach", "Child Protection", "Report Writing", "Referral Coordination", "MS Office"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("sw-exp-1", "Social Worker", "Save the Children (Project)", "2022", "", true, "Managed 80+ child protection cases with documented follow-ups\\nProvided counseling and referred families to health/legal services\\nFacilitated community awareness sessions on child rights"),
+        exp("sw-exp-2", "Field Social Worker", "Local NGO", "2019", "2022", false, "Conducted household visits and vulnerability assessments\\nMaintained case files and prepared donor reports"),
+      ],
+      education: [
+        {"id": "sw-edu-1", "school": "University of Dhaka", "degree": "Bachelor", "field": "Social Work", "start": "2015", "end": "2019", "description": "Field practicum in child protection."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "hotel-housekeeping",
+    heading: "Housekeeping Staff CV Example",
+    jobLabel: "Hotel Housekeeping Staff",
+    description: "A housekeeping CV example for hotel and facility roles, showing room standards, speed and guest satisfaction.",
+    highlights: [
+      "Rooms cleaned per shift and inspection scores shown",
+      "Hygiene and safety skills listed",
+      "Simple clean format",
+    ],
+    data: {
+      ...sampleCV,
+      template: "minimal",
+      accent: "#475569",
+      summary: "Hotel housekeeping staff with 4 years maintaining guest rooms and public areas in 4-star hotels. Consistently passed room inspections with 98% score and praised for speed and attention to detail.",
+      skills: ["Room Cleaning", "Housekeeping Standards", "Laundry Handling", "Guest Service", "Hygiene & Safety", "Time Management", "Inventory of Supplies"],
+      languages: ["Bangla (Native)", "English (Basic)"],
+      experience: [
+        exp("hk-exp-1", "Housekeeping Attendant", "Pan Pacific Sonargaon, Dhaka", "2022", "", true, "Cleaned and prepared 16+ guest rooms per shift to 4-star standards\\nAchieved 98% room inspection score over 12 months\\nResponded to guest requests promptly and professionally"),
+        exp("hk-exp-2", "Housekeeping Assistant", "Hotel Sea Crown, Cox's Bazar", "2020", "2022", false, "Maintained cleanliness of rooms and public areas\\nManaged linen and amenity supplies"),
+      ],
+      education: [
+        {"id": "hk-edu-1", "school": "Cox's Bazar Govt. College", "degree": "SSC", "field": "General", "start": "2016", "end": "2018", "description": "Hospitality housekeeping training."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "travel-agent",
+    heading: "Travel Agent CV Example",
+    jobLabel: "Travel Agent / Ticketing Officer",
+    description: "A travel agent CV example for ticketing and visa support roles, showing bookings, GDS tools and customer service.",
+    highlights: [
+      "Booking volume and customer satisfaction shown",
+      "GDS/visa/ticketing skills listed",
+      "Professional format for travel agencies",
+    ],
+    data: {
+      ...sampleCV,
+      template: "modern",
+      accent: "#0369a1",
+      summary: "Travel agent with 4 years handling air ticketing, hotel bookings and visa support for corporate and leisure clients. Managed 200+ monthly bookings with high customer satisfaction and accurate fare quoting.",
+      skills: ["Air Ticketing", "GDS (Sabre/Amadeus)", "Visa Processing Support", "Hotel Booking", "Customer Service", "Fare Quoting", "MS Office"],
+      languages: ["Bangla (Native)", "English (Fluent)"],
+      experience: [
+        exp("ta-exp-1", "Ticketing Officer", "ShareTrip, Dhaka", "2022", "", true, "Issued 200+ air tickets monthly using GDS with accurate fare construction\\nHandled visa documentation support and hotel reservations\\nResolved reissue/refund requests within same day"),
+        exp("ta-exp-2", "Travel Executive", "Local Travel Agency", "2020", "2022", false, "Managed corporate travel bookings and itineraries\\nMaintained client records and payment follow-ups"),
+      ],
+      education: [
+        {"id": "ta-edu-1", "school": "National University", "degree": "Bachelor", "field": "Tourism & Hospitality Management", "start": "2016", "end": "2020", "description": "IATA foundation course."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "journalist",
+    heading: "Journalist CV Example",
+    jobLabel: "Journalist / Reporter",
+    description: "A journalist CV example for newsroom and digital media roles, showing beats, published stories and reporting skills.",
+    highlights: [
+      "Published stories and beats highlighted",
+      "Research and multimedia skills listed",
+      "Clean editorial layout",
+    ],
+    data: {
+      ...sampleCV,
+      template: "minimal",
+      accent: "#1e3a5f",
+      summary: "Journalist with 4 years reporting on local government, education and community issues for print and online media. Published 400+ stories and known for accurate, fast-breaking reporting.",
+      skills: ["News Reporting", "Interviewing", "Fact-checking", "SEO for News", "Copy Editing", "Social Media", "Photography Basics"],
+      languages: ["Bangla (Native)", "English (Fluent)"],
+      experience: [
+        exp("jr-exp-1", "Staff Reporter", "Prothom Alo (Online)", "2022", "", true, "Reported 200+ stories on education and local government beats\\nBroke 10+ exclusive stories picked up by national outlets\\nWrote SEO headlines and used CMS for fast publishing"),
+        exp("jr-exp-2", "Junior Reporter", "The Daily Star", "2020", "2022", false, "Covered community events and produced daily news copy\\nFact-checked sources and assisted senior editors"),
+      ],
+      education: [
+        {"id": "jr-edu-1", "school": "University of Dhaka", "degree": "Bachelor", "field": "Mass Communication & Journalism", "start": "2016", "end": "2020", "description": "Campus reporter and editor."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "garments-worker",
+    heading: "Garments Worker CV Example",
+    jobLabel: "Garment Machine Operator",
+    description: "A garment worker CV example for sewing operator and factory floor roles, showing production targets and quality.",
+    highlights: [
+      "Production output and efficiency quantified",
+      "Machine and quality skills listed",
+      "Simple clear format for factory hiring",
+    ],
+    data: {
+      ...sampleCV,
+      template: "compact",
+      accent: "#475569",
+      summary: "Garment sewing operator with 5 years in knit and woven production lines. Consistently met 100% hourly production targets while maintaining quality standards and low defect rates.",
+      skills: ["Sewing Machine Operation", "Overlock/Flatlock", "Production Target Achievement", "Quality Awareness", "5S & Workplace Safety", "Teamwork"],
+      languages: ["Bangla (Native)"],
+      experience: [
+        exp("gw-exp-1", "Sewing Machine Operator", "Epyllion Group", "2021", "", true, "Operated overlock machine achieving 100% hourly production target\\nMaintained defect rate below 2% through careful workmanship\\nFollowed 5S and factory safety rules consistently"),
+        exp("gw-exp-2", "Helper/Operator", "Small Garments Factory", "2019", "2021", false, "Assisted in sewing line operations and thread trimming\\nLearned flatlock and single-needle machine operation"),
+      ],
+      education: [
+        {"id": "gw-edu-1", "school": "Local High School", "degree": "SSC", "field": "General", "start": "2016", "end": "2018", "description": "Vocational sewing training."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "librarian",
+    heading: "Librarian CV Example",
+    jobLabel: "Librarian",
+    description: "A librarian CV example for school and university library roles, showing cataloging, digital resources and student support.",
+    highlights: [
+      "Collection size and service improvements shown",
+      "Cataloging and library systems listed",
+      "Clean academic format",
+    ],
+    data: {
+      ...sampleCV,
+      template: "traditional",
+      accent: "#334e68",
+      summary: "Librarian with 5 years managing school and college library services. Organized 10,000+ books with cataloging system, introduced digital lending records and increased student library use by 40%.",
+      skills: ["Cataloging (DDC)", "Library Management", "Digital Records", "Student Support", "Book Acquisition", "Inventory Management", "MS Office"],
+      languages: ["Bangla (Native)", "English (Professional)"],
+      experience: [
+        exp("lib-exp-1", "Librarian", "Dhaka College Library", "2022", "", true, "Managed collection of 10,000+ books and journals\\nIntroduced digital lending register, reducing loss by 25%\\nRan reading programs increasing student visits by 40%"),
+        exp("lib-exp-2", "Assistant Librarian", "School Library", "2019", "2022", false, "Cataloged new books and assisted students with research\\nMaintained quiet study environment and circulation desk"),
+      ],
+      education: [
+        {"id": "lib-edu-1", "school": "University of Dhaka", "degree": "Bachelor", "field": "Information Science & Library Management", "start": "2015", "end": "2019", "description": "Library automation project."},
+      ],
+      projects: [],
+    },
+  },
+  {
+    slug: "welder",
+    heading: "Welder CV Example",
+    jobLabel: "Welder",
+    description: "A welder CV example for fabrication and construction roles, showing welding types, safety and project work.",
+    highlights: [
+      "Welding certifications and project work shown",
+      "Safety and blueprint reading skills listed",
+      "Practical format for trades hiring",
+    ],
+    data: {
+      ...sampleCV,
+      template: "traditional",
+      accent: "#92400e",
+      summary: "Certified welder with 6 years in structural and pipe welding for construction and factory fabrication. Skilled in MIG, TIG and arc welding with a strong safety record.",
+      skills: ["MIG/TIG/Arc Welding", "Pipe & Structural Welding", "Blueprint Reading", "Fabrication", "Grinding & Cutting", "Safety Compliance", "Measurement"],
+      languages: ["Bangla (Native)"],
+      experience: [
+        exp("wel-exp-1", "Welder", "Steel Fabrication Workshop, Chattogram", "2021", "", true, "Performed MIG and arc welding on structural steel for 20+ projects\\nRead fabrication drawings and completed jobs within deadlines\\nMaintained zero workplace accident record"),
+        exp("wel-exp-2", "Assistant Welder", "Shipyard Contractor", "2018", "2021", false, "Assisted in pipe welding and metal cutting tasks\\nPrepared materials and maintained welding equipment"),
+      ],
+      education: [
+        {"id": "wel-edu-1", "school": "BTEB Technical Training Center", "degree": "Trade Certificate", "field": "Welding & Fabrication", "start": "2016", "end": "2018", "description": "6G pipe welding certification."},
+      ],
+      projects: [],
+    },
+  },
 ];
 
 export function getJobExample(slug: string, lang: UiLang = "en"): JobExample | undefined {
   const example = JOB_EXAMPLES.find((e) => e.slug === slug);
   if (!example || lang === "en") return example;
-  const job = localizedExampleLabel(slug, lang);
+  const job = localizedExampleLabel(slug, lang) || example.jobLabel;
   const data = localizedExampleData(slug, lang, example.data);
-  const card = EXAMPLE_CARD_STRINGS[lang][slug as keyof typeof EXAMPLE_CARD_STRINGS.en];
+  const card = (EXAMPLE_CARD_STRINGS as any)[lang]?.[slug] as {title:string;description:string}|undefined;
   const copy = {
     pt: { suffix: " — Exemplo de CV", description: "Exemplo de CV para {job}, com experiência, competências e resultados apresentados de forma clara. Adapte os detalhes à sua trajetória.", highlights: ["Experiência e resultados mensuráveis em destaque", "Competências profissionais alinhadas com a função", "Estrutura clara e adequada à leitura ATS"] },
     es: { suffix: " — Ejemplo de CV", description: "Ejemplo de CV para {job}, con experiencia, habilidades y resultados presentados con claridad. Adapta los detalles a tu trayectoria.", highlights: ["Experiencia y resultados medibles destacados", "Habilidades profesionales alineadas con el puesto", "Estructura clara y compatible con sistemas ATS"] },
     fr: { suffix: " — Exemple de CV", description: "Exemple de CV pour {job}, présentant clairement l’expérience, les compétences et les résultats. Adaptez les détails à votre parcours.", highlights: ["Expérience et résultats mesurables mis en avant", "Compétences professionnelles adaptées au poste", "Structure claire et compatible avec les systèmes ATS"] },
     bn: { suffix: " — CV-এর উদাহরণ", description: "{job} পদের জন্য CV-এর নমুনা; এখানে অভিজ্ঞতা, দক্ষতা ও অর্জন স্পষ্টভাবে তুলে ধরা হয়েছে। নিজের কর্মজীবনের তথ্য অনুযায়ী পরিবর্তন করুন।", highlights: ["পরিমাপযোগ্য অভিজ্ঞতা ও অর্জন স্পষ্টভাবে তুলে ধরা", "পদের সঙ্গে সামঞ্জস্যপূর্ণ পেশাগত দক্ষতা", "পরিষ্কার ও ATS-উপযোগী কাঠামো"] },
   }[lang];
-  const highlights = [
+  const highlights = card ? example.highlights : [
     `${copy.highlights[0]}: ${data.experience[0]?.description.split("\n")[0] ?? ""}`,
     `${copy.highlights[1]}: ${data.skills.slice(0, 3).join(" · ")}`,
     copy.highlights[2],
   ];
-  return { ...example, heading: card.title, jobLabel: job, description: card.description, highlights, data };
+  const heading = card?.title ?? `${job}${copy.suffix}`;
+  const description = card?.description ?? copy.description.replace("{job}", job);
+  return { ...example, heading, jobLabel: job, description, highlights, data };
 }

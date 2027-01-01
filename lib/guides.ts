@@ -620,6 +620,208 @@ export const GUIDES: Guide[] = [
       }
     },
   },
+  {
+    slug: "cv-photo-rules-bd",
+    title: "CV Photo Rules in Bangladesh (Govt & Private Jobs)",
+    description: "When to add a photo to a Bangladesh CV, what size and dress to use, and the common photo mistakes that hurt govt and private job applications.",
+    minutes: "4 min read",
+    sections: [
+      {
+        heading: "When a CV photo is required in Bangladesh",
+        paragraphs: ["In Bangladesh, many government, bank and NGO applications expect a formal passport-style photo on the CV. For private corporate roles, a photo is often optional unless the employer asks for it.", "When in doubt, follow the job circular. If the circular asks for a photo, include a professional one. If it does not mention a photo, a clean CV without a photo is also acceptable for many corporate roles."],
+        bullets: ["Govt/bank/NGO circular asks for photo: include it", "Corporate/private role with no instruction: optional", "International/remote role: usually no photo needed"],
+      },
+      {
+        heading: "Photo size, dress and background",
+        paragraphs: ["Use a recent passport-style photo (usually 300x300 to 600x600 pixels). Your face should be clear, centered and well-lit.", "Wear formal or neat professional clothing. For men, a plain shirt or suit works; for women, modest formal attire. Avoid heavy filters, selfies, casual backgrounds and sunglasses."],
+        bullets: ["Plain light background", "Neutral expression, look at camera", "No hats/sunglasses (unless religious)", "Recent photo (within 6 months)"],
+      },
+      {
+        heading: "Common photo mistakes to avoid",
+        paragraphs: ["A bad photo can make a good CV look unprofessional. Avoid blurry images, cropped group photos, party photos and casual selfies.", "Do not use an old photo that no longer looks like you. Also avoid large file sizes that make the PDF heavy; compress the image before uploading."],
+      },
+    ],
+    faqs: [["Should I add a photo to a BD govt job CV?", "Yes, if the circular requires it. Use a formal passport-style photo with a plain background."], ["What size photo is best for a CV?", "A square passport-style image around 300x300 to 600x600 pixels is usually enough. Keep it clear and under 1 MB."], ["Can I use a selfie on my CV?", "Avoid selfies. Use a properly taken passport-style photo with good lighting and formal dress."]],
+    bodyTranslations: { bn: {"sections": [{"heading": "বাংলাদেশে সিভিতে ছবি কখন দরকার", "paragraphs": ["বাংলাদেশে অনেক সরকারি, ব্যাংক ও এনজিও আবেদনে সিভিতে ফরমাল পাসপোর্ট সাইজ ছবি চাওয়া হয়। বেসরকারি কর্পোরেট চাকরিতে ছবি সাধারণত ঐচ্ছিক, যদি নিয়োগকর্তা না চান।", "সন্দেহ হলে চাকরির সার্কুলার দেখুন। সার্কুলারে ছবি চাইলে পেশাদার ছবি দিন। না চাইলে অনেক কর্পোরেট রোলে ছবি ছাড়াও পরিষ্কার সিভি গ্রহণযোগ্য।"], "bullets": ["সরকারি/ব্যাংক/এনজিও সার্কুলারে ছবি চাইলে: দিন", "কর্পোরেট/প্রাইভেট রোলে নির্দেশনা না থাকলে: ঐচ্ছিক", "আন্তর্জাতিক/রিমোট রোল: সাধারণত ছবি লাগে না"]}, {"heading": "ছবির সাইজ, পোশাক ও ব্যাকগ্রাউন্ড", "paragraphs": ["সাম্প্রতিক পাসপোর্ট স্টাইল ছবি ব্যবহার করুন (সাধারণত ৩০০x৩০০ থেকে ৬০০x৬০০ পিক্সেল)। মুখ পরিষ্কার, মাঝখানে এবং ভালো আলোতে হতে হবে।", "ফরমাল বা পরিচ্ছন্ন পেশাদার পোশাক পরুন। পুরুষদের জন্য সাদা/সাদামাটা শার্ট বা স্যুট; নারীদের জন্য শালীন ফরমাল পোশাক। সেলফি, ফিল্টার, ক্যাজুয়াল ব্যাকগ্রাউন্ড ও সানগ্লাস এড়িয়ে চলুন।"], "bullets": ["সাদা/হালকা ব্যাকগ্রাউন্ড", "নিউট্রাল এক্সপ্রেশন, ক্যামেরার দিকে তাকান", "টুপি/সানগ্লাস নয় (ধর্মীয় কারণ ছাড়া)", "সাম্প্রতিক ছবি (৬ মাসের মধ্যে)"]}, {"heading": "এড়িয়ে চলার সাধারণ ভুল", "paragraphs": ["খারাপ ছবি ভালো সিভিকেও অপরেশাদার দেখাতে পারে। ঝাপসা ছবি, গ্রুপ ছবি কেটে ব্যবহার, পার্টির ছবি ও ক্যাজুয়াল সেলফি এড়িয়ে চলুন।", "পুরনো ছবি ব্যবহার করবেন না। ছবির ফাইল সাইজ খুব বড় করবেন না; আপলোডের আগে কমপ্রেস করুন।"]}], "faqs": [["বিডি সরকারি চাকরির সিভিতে ছবি দেব?", "হ্যাঁ, সার্কুলারে চাইলে দিন। সাদা ব্যাকগ্রাউন্ডে ফরমাল পাসপোর্ট স্টাইল ছবি ব্যবহার করুন।"], ["সিভির জন্য ছবির সাইজ কত?", "৩০০x৩০০ থেকে ৬০০x৬০০ পিক্সেল স্কয়ার পাসপোর্ট স্টাইল ছবি যথেষ্ট। পরিষ্কার এবং ১ MB-এর নিচে রাখুন।"], ["সিভিতে সেলফি ব্যবহার করা যাবে?", "না। ভালো আলো ও ফরমাল পোশাকে তোলা পাসপোর্ট স্টাইল ছবি ব্যবহার করুন।"]]} }
+  },
+  {
+    slug: "govt-job-cv-mistakes-bd",
+    title: "Common Govt Job CV Mistakes in Bangladesh (and Fixes)",
+    description: "Avoid the most common Bangladesh government job CV mistakes: missing personal details, wrong format, weak declaration and sloppy documents.",
+    minutes: "5 min read",
+    sections: [
+      {
+        heading: "Missing or inconsistent personal details",
+        paragraphs: ["Govt CVs in Bangladesh often require father's/mother's name, date of birth, NID, address and nationality. Missing these details can delay or weaken your application.", "Make sure names and dates match your certificates and NID. Inconsistencies create doubt during verification."],
+        bullets: ["Match NID and certificates exactly", "Include permanent/present address if asked", "Use correct date format"],
+      },
+      {
+        heading: "Using the wrong format",
+        paragraphs: ["A generic modern design is not always best for government jobs. Use a clean, formal format with clear sections: career objective, education, personal details, experience and references.", "Keep it readable and printable on A4. Avoid decorative fonts and crowded layouts."],
+      },
+      {
+        heading: "Weak declaration and missing signature/date",
+        paragraphs: ["Many BD govt CVs expect a declaration that information is true, plus signature and date. Leaving this out looks careless.", "Write a short, clear declaration and leave space for signature and date when printing."],
+      },
+      {
+        heading: "Typos and unverified documents",
+        paragraphs: ["Spelling mistakes, wrong phone numbers and missing documents are common reasons applications fail. Proofread carefully and keep photocopies/certificates ready."],
+      },
+    ],
+    faqs: [["Which format is best for a Bangladesh govt job CV?", "A clean formal format with personal details, education, experience and declaration works best. QuickCV's BD Govt templates are designed for this."], ["Do I need a declaration on a govt CV?", "Usually yes. A short declaration confirming the information is true is standard in Bangladesh."], ["Should I include references?", "Yes, if you have them. Include name, designation, organization and contact details with permission."]],
+    bodyTranslations: { bn: {"sections": [{"heading": "ব্যক্তিগত তথ্য বাদ পড়া বা অমিল", "paragraphs": ["বাংলাদেশের সরকারি সিভিতে প্রায়ই বাবার/মায়ের নাম, জন্মতারিখ, এনআইডি, ঠিকানা ও জাতীয়তা লাগে। এগুলো বাদ দিলে আবেদন দুর্বল হয়।", "নাম ও তারিখ যেন সার্টিফিকেট ও এনআইডির সাথে মেলে। অমিল থাকলে যাচাইয়ে সমস্যা হয়।"], "bullets": ["এনআইডি ও সার্টিফিকেটের সাথে মিল রাখুন", "চাইলে স্থায়ী/বর্তমান ঠিকানা দিন", "সঠিক তারিখ ফরম্যাট ব্যবহার করুন"]}, {"heading": "ভুল ফরম্যাট ব্যবহার", "paragraphs": ["সরকারি চাকরিতে খুব ডিজাইনি আধুনিক ফরম্যাট সবসময় ভালো নয়। পরিষ্কার ফরমাল ফরম্যাট ব্যবহার করুন: ক্যারিয়ার অবজেক্টিভ, শিক্ষা, ব্যক্তিগত তথ্য, অভিজ্ঞতা ও রেফারেন্স।", "A4-এ পড়া ও প্রিন্ট করা সহজ রাখুন। সাজানো ফন্ট ও ভিড় লেআউট এড়ান।"]}, {"heading": "দুর্বল ঘোষণা ও স্বাক্ষর/তারিখ না থাকা", "paragraphs": ["অনেক সরকারি সিভিতে তথ্য সত্য বলে ঘোষণা, স্বাক্ষর ও তারিখ থাকে। এগুলো না থাকলে অসতর্ক মনে হয়।", "সংক্ষিপ্ত ঘোষণা লিখুন এবং প্রিন্টের জন্য স্বাক্ষর ও তারিখের জায়গা রাখুন।"]}, {"heading": "বানান ভুল ও অযাচাইকৃত কাগজ", "paragraphs": ["বানান ভুল, ভুল ফোন নম্বর ও কাগজপত্র না থাকা আবেদনের বড় সমস্যা। ভালো করে প্রুফরিড করুন এবং সার্টিফিকেট প্রস্তুত রাখুন।"]}], "faqs": [["সরকারি চাকরির সিভির সেরা ফরম্যাট কোনটি?", "ব্যক্তিগত তথ্য, শিক্ষা, অভিজ্ঞতা ও ঘোষণাসহ পরিষ্কার ফরমাল ফরম্যাট ভালো। QuickCV-এর BD Govt টেমপ্লেট এজন্য তৈরি।"], ["সরকারি সিভিতে ঘোষণা দিতে হবে?", "সাধারণত হ্যাঁ। তথ্য সঠিক তা নিশ্চিত করে সংক্ষিপ্ত ঘোষণা স্ট্যান্ডার্ড।"], ["রেফারেন্স দিতে হবে?", "থাকলে দিন। নাম, পদবি, প্রতিষ্ঠান ও যোগাযোগ তথ্য অনুমতি নিয়ে লিখুন।"]]} }
+  },
+  {
+    slug: "ats-keywords-bd",
+    title: "ATS Keywords for Bangladesh Job CVs (Practical Guide)",
+    description: "How to find and use the right keywords for Bangladesh job applications so your CV passes ATS and recruiter scans.",
+    minutes: "5 min read",
+    sections: [
+      {
+        heading: "What ATS keywords mean in BD jobs",
+        paragraphs: ["Many banks, NGOs and large companies in Bangladesh use software to filter CVs. ATS looks for job-related words like skills, tools, job titles and qualifications.", "If the circular asks for 'MS Excel, reporting, field visit' and your CV never mentions them, it may be filtered out even if you have the experience."],
+      },
+      {
+        heading: "How to find the right keywords",
+        paragraphs: ["Read the job circular carefully. Highlight required skills, tools, education and responsibilities. Use the same plain words in your CV where they honestly apply."],
+        bullets: ["Job title (e.g., Accounts Officer, Field Officer)", "Tools (Excel, Tally, SAP, KoboToolbox)", "Skills (reporting, negotiation, customer service)", "Qualifications (BBA, MBA, Diploma)"],
+      },
+      {
+        heading: "Where to place keywords naturally",
+        paragraphs: ["Put keywords in your summary, skills section and experience bullets. Do not stuff them in a hidden list. Use them inside real achievements.", "Example: 'Prepared monthly sales reports in MS Excel for 40+ clients' is better than just listing 'Excel'."],
+      },
+      {
+        heading: "Mistakes to avoid",
+        paragraphs: ["Do not copy the whole circular into your CV. Do not lie about skills. Keep formatting simple so ATS can read it."],
+      },
+    ],
+    faqs: [["Do Bangladesh employers use ATS?", "Many large companies, banks and NGOs do, especially for high-volume roles. A keyword-matched, clean CV helps."], ["Should I use English or Bangla keywords?", "Match the job circular language. If the circular is in English, use English keywords; if mixed, include the common English term."], ["Can I use the same CV for every job?", "You should adjust keywords and summary for each role. Small edits can improve shortlisting chances."]],
+    bodyTranslations: { bn: {"sections": [{"heading": "BD চাকরিতে ATS কীওয়ার্ড কী", "paragraphs": ["বাংলাদেশের অনেক ব্যাংক, এনজিও ও বড় কোম্পানি সিভি ফিল্টার করতে সফটওয়্যার ব্যবহার করে। ATS চাকরির সাথে সম্পর্কিত শব্দ যেমন স্কিল, টুল, পদবী ও যোগ্যতা খোঁজে।", "সার্কুলারে 'MS Excel, reporting, field visit' চাইলে আপনার সিভিতে এগুলো না থাকলে অভিজ্ঞতা থাকলেও ফিল্টার হয়ে যেতে পারে।"]}, {"heading": "সঠিক কীওয়ার্ড কোথা থেকে পাবেন", "paragraphs": ["চাকরির সার্কুলার মনোযোগ দিয়ে পড়ুন। দরকারি স্কিল, টুল, শিক্ষা ও দায়িত্ব হাইলাইট করুন। যেগুলো সত্যিই আপনার আছে সেগুলো সিভিতে ব্যবহার করুন।"], "bullets": ["পদবী (যেমন: Accounts Officer, Field Officer)", "টুলস (Excel, Tally, SAP, KoboToolbox)", "স্কিল (reporting, negotiation, customer service)", "যোগ্যতা (BBA, MBA, Diploma)"]}, {"heading": "কীওয়ার্ড কোথায় বসাবেন", "paragraphs": ["সামারি, স্কিল সেকশন ও অভিজ্ঞতার বুলেটে কীওয়ার্ড রাখুন। লুকানো তালিকা করবেন না। বাস্তব অর্জনের ভেতরে ব্যবহার করুন।", "উদাহরণ: '৪০+ ক্লায়েন্টের জন্য MS Excel-এ মাসিক সেলস রিপোর্ট প্রস্তুত' শুধু 'Excel' লেখার চেয়ে ভালো।"]}, {"heading": "যেসব ভুল এড়াবেন", "paragraphs": ["পুরো সার্কুলার কপি করবেন না। যেসব স্কিল নেই সেগুলো মিথ্যা লিখবেন না। ফরম্যাট সহজ রাখুন যাতে ATS পড়তে পারে।"]}], "faqs": [["বাংলাদেশের নিয়োগকর্তারা কি ATS ব্যবহার করে?", "অনেক বড় কোম্পানি, ব্যাংক ও এনজিও করে, বিশেষ করে বেশি আবেদন আসে এমন পদে। কীওয়ার্ড-ম্যাচড পরিষ্কার সিভি সাহায্য করে।"], ["ইংরেজি না বাংলা কীওয়ার্ড ব্যবহার করব?", "সার্কুলারের ভাষা অনুসরণ করুন। ইংরেজি হলে ইংরেজি কীওয়ার্ড ব্যবহার করুন।"], ["সব চাকরিতে একই সিভি দেব?", "প্রতিটি রোলের জন্য সামারি ও কীওয়ার্ড একটু বদলানো ভালো।"]]} }
+  },
+  {
+    slug: "fresher-cv-bd",
+    title: "Fresher CV in Bangladesh: How to Write Your First CV",
+    description: "A step-by-step guide for fresh graduates in Bangladesh to write a strong first CV with no job experience.",
+    minutes: "5 min read",
+    sections: [
+      {
+        heading: "Start with a clear objective and contact info",
+        paragraphs: ["As a fresher, use a short career objective that states your degree, key skills and the role you want. Keep contact details professional: phone, email, location and LinkedIn if available."],
+      },
+      {
+        heading: "Highlight education and relevant coursework",
+        paragraphs: ["Put education near the top. Include degree, institution, passing year and result/CGPA if good. Add relevant coursework, thesis or academic projects."],
+        bullets: ["Degree and major", "University/college and year", "CGPA/result (if strong)", "Relevant projects or thesis"],
+      },
+      {
+        heading: "Use internships, projects and extracurriculars",
+        paragraphs: ["No job experience does not mean no experience. Include internships, volunteer work, club roles, university projects and freelancing. Show what you did and the result."],
+      },
+      {
+        heading: "Skills and formatting",
+        paragraphs: ["List real skills: MS Office, communication, teamwork, basic tools for your field. Keep the CV one page, clean and easy to scan."],
+      },
+    ],
+    faqs: [["How long should a fresher CV be?", "One page is ideal for most freshers in Bangladesh."], ["Should I include CGPA?", "Include it if it is strong or required. If not strong, focus on projects, skills and coursework."], ["Can I apply without experience?", "Yes. Emphasize education, internships, projects, skills and willingness to learn."]],
+    bodyTranslations: { bn: {"sections": [{"heading": "পরিষ্কার অবজেক্টিভ ও যোগাযোগ তথ্য দিয়ে শুরু", "paragraphs": ["ফ্রেশার হিসেবে সংক্ষিপ্ত ক্যারিয়ার অবজেক্টিভ লিখুন যেখানে আপনার ডিগ্রি, মূল স্কিল এবং কাঙ্ক্ষিত রোল থাকবে। যোগাযোগ তথ্য পেশাদার রাখুন: ফোন, ইমেইল, লোকেশন এবং থাকলে LinkedIn।"]}, {"heading": "শিক্ষা ও প্রাসঙ্গিক কোর্সওয়ার্ক তুলে ধরুন", "paragraphs": ["শিক্ষা সেকশন উপরে রাখুন। ডিগ্রি, প্রতিষ্ঠান, পাশের বছর এবং ভালো হলে CGPA/রেজাল্ট দিন। প্রাসঙ্গিক কোর্সওয়ার্ক, থিসিস বা একাডেমিক প্রজেক্ট যোগ করুন।"], "bullets": ["ডিগ্রি ও মেজর", "বিশ্ববিদ্যালয়/কলেজ ও বছর", "CGPA/রেজাল্ট (ভালো হলে)", "প্রাসঙ্গিক প্রজেক্ট বা থিসিস"]}, {"heading": "ইন্টার্নশিপ, প্রজেক্ট ও এক্সট্রাকারিকুলার ব্যবহার করুন", "paragraphs": ["চাকরির অভিজ্ঞতা নেই মানে কোনো অভিজ্ঞতা নেই না। ইন্টার্নশিপ, স্বেচ্ছাসেবা, ক্লাব রোল, বিশ্ববিদ্যালয় প্রজেক্ট ও ফ্রিল্যান্সিং যোগ করুন। আপনি কী করেছেন এবং ফল কী ছিল তা দেখান।"]}, {"heading": "স্কিল ও ফরম্যাটিং", "paragraphs": ["বাস্তব স্কিল লিখুন: MS Office, যোগাযোগ, টিমওয়ার্ক, আপনার ক্ষেত্রের বেসিক টুলস। সিভি এক পৃষ্ঠা, পরিষ্কার ও সহজে স্ক্যানযোগ্য রাখুন।"]}], "faqs": [["ফ্রেশার সিভি কত পৃষ্ঠা হবে?", "বাংলাদেশের অধিকাংশ ফ্রেশারের জন্য এক পৃষ্ঠা যথেষ্ট।"], ["CGPA লিখব?", "ভালো হলে বা চাইলে লিখুন। ভালো না হলে প্রজেক্ট, স্কিল ও কোর্সওয়ার্কে জোর দিন।"], ["অভিজ্ঞতা ছাড়া আবেদন করা যাবে?", "হ্যাঁ। শিক্ষা, ইন্টার্নশিপ, প্রজেক্ট, স্কিল ও শেখার আগ্রহ তুলে ধরুন।"]]} }
+  },
+  {
+    slug: "career-objective-examples-bd",
+    title: "Career Objective Examples for Bangladesh CVs",
+    description: "Simple career objective examples for BD job seekers: fresher, govt job, bank, NGO, and career change.",
+    minutes: "4 min read",
+    sections: [
+      {
+        heading: "What makes a good career objective",
+        paragraphs: ["A career objective is 2-3 lines at the top of your CV. It should mention who you are, your key skill/education, and what value you want to bring to the role.", "Avoid vague lines like 'seeking a challenging position'. Be specific and honest."],
+      },
+      {
+        heading: "Examples you can adapt",
+        paragraphs: ["Fresher: 'BBA graduate in Marketing with internship experience in social media and sales support. Seeking an entry-level marketing role to apply communication skills and grow with a results-driven team.'", "Bank/Govt: 'Detail-oriented BCom graduate with strong MS Excel and record-keeping skills. Looking for a bank officer position where I can support accurate operations and customer service.'", "NGO: 'Sociology graduate with field survey and community mobilization experience. Seeking a field officer role to support community development programs and accurate reporting.'"],
+        bullets: ["Keep it 2-3 lines", "Mention degree/skill + target role", "Show value, not only what you want"],
+      },
+      {
+        heading: "Mistakes to avoid",
+        paragraphs: ["Do not make it too long. Do not copy generic objectives from the internet without editing. Match the objective to the job."],
+      },
+    ],
+    faqs: [["Is a career objective required in Bangladesh?", "It is common and useful, especially for freshers and govt/bank CVs. Keep it short and specific."], ["How is an objective different from a summary?", "An objective focuses on your goal and fit for the role; a summary focuses more on your experience and achievements. Both should be short."], ["Can I use the same objective for every job?", "Better to adjust it slightly for each role or sector."]],
+    bodyTranslations: { bn: {"sections": [{"heading": "ভালো ক্যারিয়ার অবজেক্টিভের বৈশিষ্ট্য", "paragraphs": ["ক্যারিয়ার অবজেক্টিভ সিভির উপরে ২-৩ লাইনের একটি অংশ। এতে আপনি কে, আপনার মূল স্কিল/শিক্ষা এবং রোলে কী মূল্য দিতে চান তা থাকবে।", "'Challenging position চাই' ধরনের অস্পষ্ট লাইন এড়ান। নির্দিষ্ট ও সৎ থাকুন।"]}, {"heading": "মানিয়ে নেওয়ার মতো উদাহরণ", "paragraphs": ["ফ্রেশার: 'মার্কেটিং-এ BBA গ্র্যাজুয়েট, সোশ্যাল মিডিয়া ও সেলস সাপোর্টে ইন্টার্নশিপ অভিজ্ঞতা আছে। এন্ট্রি-লেভেল মার্কেটিং রোলে যোগাযোগ দক্ষতা প্রয়োগ করে ফলাফলমুখী টিমের সাথে বাড়তে চাই।'", "ব্যাংক/সরকারি: 'বিবিএ গ্র্যাজুয়েট, MS Excel ও রেকর্ড-কিপিংয়ে দক্ষ। ব্যাংক অফিসার পদে নির্ভুল অপারেশন ও কাস্টমার সার্ভিসে সহায়তা করতে চাই।'", "এনজিও: 'সমাজবিজ্ঞান গ্র্যাজুয়েট, ফিল্ড সার্ভে ও কমিউনিটি মবিলাইজেশন অভিজ্ঞতা আছে। ফিল্ড অফিসার হিসেবে কমিউনিটি উন্নয়ন ও সঠিক রিপোর্টিংয়ে কাজ করতে চাই।'"], "bullets": ["২-৩ লাইন রাখুন", "ডিগ্রি/স্কিল + কাঙ্ক্ষিত রোল উল্লেখ করুন", "শুধু কী চান না, কী দিতে পারবেন তা দেখান"]}, {"heading": "এড়িয়ে চলার ভুল", "paragraphs": ["বেশি লম্বা করবেন না। ইন্টারনেট থেকে কপি করে হুবহু বসাবেন না। চাকরির সাথে মিলিয়ে লিখুন।"]}], "faqs": [["বাংলাদেশে ক্যারিয়ার অবজেক্টিভ কি দরকার?", "এটি সাধারণ এবং উপকারী, বিশেষ করে ফ্রেশার ও সরকারি/ব্যাংক সিভিতে। ছোট ও নির্দিষ্ট রাখুন।"], ["অবজেক্টিভ আর সামারির পার্থক্য কী?", "অবজেক্টিভ আপনার লক্ষ্য ও রোলের সাথে মানানসইতা দেখায়; সামারি আপনার অভিজ্ঞতা ও অর্জন দেখায়। দুটোই ছোট হওয়া উচিত।"], ["সব চাকরিতে একই অবজেক্টিভ ব্যবহার করব?", "প্রতিটি রোল বা সেক্টর অনুযায়ী একটু বদলানো ভালো।"]]} }
+  },
+  {
+    slug: "reference-section-cv-bd",
+    title: "How to Write a Reference Section in a BD CV",
+    description: "Who to list as references on a Bangladesh CV, what details to include, and when to write 'available on request'.",
+    minutes: "4 min read",
+    sections: [
+      {
+        heading: "Who can be a reference",
+        paragraphs: ["Choose people who know your work or character professionally: a former manager, teacher, supervisor, or senior colleague. Always ask their permission first.", "Avoid listing family members as professional references."],
+        bullets: ["Former supervisor/manager", "University teacher (for freshers)", "Senior colleague or project lead"],
+      },
+      {
+        heading: "What to include",
+        paragraphs: ["Write full name, designation, organization, phone number and email. Make sure the contact details are current.", "If the employer does not require references now, you can write 'References available on request.'"],
+      },
+      {
+        heading: "Common mistakes",
+        paragraphs: ["Do not give wrong numbers. Do not list someone without asking. Do not add too many references; 1-2 is enough."],
+      },
+    ],
+    faqs: [["How many references should I add?", "One or two professional references are enough."], ["Can I use my teacher as a reference?", "Yes, especially if you are a fresher with no work supervisor."], ["Is 'available on request' okay?", "Yes. It is common when the employer has not asked for references upfront."]],
+    bodyTranslations: { bn: {"sections": [{"heading": "রেফারেন্স হিসেবে কাকে দেবেন", "paragraphs": ["যারা আপনার কাজ বা পেশাগত আচরণ জানেন তাদের বেছে নিন: সাবেক ম্যানেজার, শিক্ষক, সুপারভাইজার বা সিনিয়র সহকর্মী। আগে অবশ্যই অনুমতি নিন।", "পরিবারের সদস্যকে পেশাদার রেফারেন্স হিসেবে দেবেন না।"], "bullets": ["সাবেক সুপারভাইজার/ম্যানেজার", "বিশ্ববিদ্যালয়ের শিক্ষক (ফ্রেশারের জন্য)", "সিনিয়র সহকর্মী বা প্রজেক্ট লিড"]}, {"heading": "কী তথ্য লিখবেন", "paragraphs": ["পূর্ণ নাম, পদবি, প্রতিষ্ঠান, ফোন নম্বর ও ইমেইল লিখুন। যোগাযোগ তথ্য আপডেট আছে কিনা নিশ্চিত করুন।", "নিয়োগকর্তা এখন রেফারেন্স না চাইলে 'References available on request' লিখতে পারেন।"]}, {"heading": "সাধারণ ভুল", "paragraphs": ["ভুল নম্বর দেবেন না। অনুমতি ছাড়া কাউকে রেফারেন্স দেবেন না। অনেক রেফারেন্স দেবেন না; ১-২ জন যথেষ্ট।"]}], "faqs": [["কয়জন রেফারেন্স দেব?", "১-২ জন পেশাদার রেফারেন্স যথেষ্ট।"], ["শিক্ষককে রেফারেন্স দেওয়া যাবে?", "হ্যাঁ, বিশেষ করে ফ্রেশার হলে যখন কর্মস্থলের সুপারভাইজার নেই।"], ["‘Available on request’ লেখা কি ঠিক?", "হ্যাঁ। নিয়োগকর্তা আগে থেকে রেফারেন্স না চাইলে এটি সাধারণ।"]]} }
+  },
+  {
+    slug: "email-cv-to-employer",
+    title: "How to Email Your CV to an Employer (BD Guide)",
+    description: "How to write a clear email when sending your CV: subject line, short message, file name and attachments.",
+    minutes: "4 min read",
+    sections: [
+      {
+        heading: "Use a clear subject line",
+        paragraphs: ["Your subject should include the job title and your name. Example: 'Application for Accounts Officer - Rahim Uddin'.", "If the circular gives a subject format, follow it exactly."],
+      },
+      {
+        heading: "Write a short professional message",
+        paragraphs: ["Keep the email body short: who you are, which role you are applying for, and that your CV is attached. Add one line on your key fit.", "End with your phone number and email signature."],
+        bullets: ["Greeting and role name", "1-2 lines on your fit", "Mention attached CV/documents", "Professional closing"],
+      },
+      {
+        heading: "Attach the right file",
+        paragraphs: ["Send PDF unless asked for Word. Name the file clearly, like 'Rahim-Uddin-CV.pdf'. Avoid names like 'finalcv2new.pdf'.", "Check attachments before sending. If certificates are requested, attach them in the format asked."],
+      },
+      {
+        heading: "Before you send",
+        paragraphs: ["Proofread the email, check the recipient address, and send a test to yourself if needed. Send during business hours."],
+      },
+    ],
+    faqs: [["What should I write in the email body?", "A short 3-5 line message with the role, your key fit, and a note that your CV is attached."], ["Should I send CV as PDF or Word?", "PDF is usually safest unless the employer asks for Word/doc."], ["What is a good CV file name?", "Use your name and role/context, e.g., 'Name-CV.pdf' or 'Name-Accounts-Officer-CV.pdf'."]],
+    bodyTranslations: { bn: {"sections": [{"heading": "পরিষ্কার সাবজেক্ট লাইন ব্যবহার করুন", "paragraphs": ["সাবজেক্টে পদের নাম ও আপনার নাম দিন। উদাহরণ: 'Application for Accounts Officer - Rahim Uddin'।", "সার্কুলারে নির্দিষ্ট সাবজেক্ট ফরম্যাট দিলে সেটাই অনুসরণ করুন।"]}, {"heading": "সংক্ষিপ্ত পেশাদার বার্তা লিখুন", "paragraphs": ["ইমেইল বডি ছোট রাখুন: আপনি কে, কোন পদে আবেদন করছেন, এবং সিভি সংযুক্ত আছে। আপনার মূল মানানসইতা এক লাইনে দিন।", "শেষে ফোন নম্বর ও ইমেইল সিগনেচার দিন।"], "bullets": ["সম্ভাষণ ও পদের নাম", "আপনার ফিট নিয়ে ১-২ লাইন", "সংযুক্ত সিভি/ডকুমেন্ট উল্লেখ", "পেশাদার সমাপ্তি"]}, {"heading": "সঠিক ফাইল সংযুক্ত করুন", "paragraphs": ["Word না চাইলে PDF পাঠান। ফাইলের নাম পরিষ্কার রাখুন, যেমন 'Rahim-Uddin-CV.pdf'। 'finalcv2new.pdf' ধরনের নাম এড়ান।", "পাঠানোর আগে অ্যাটাচমেন্ট চেক করুন। সার্টিফিকেট চাইলে নির্দিষ্ট ফরম্যাটে দিন।"]}, {"heading": "পাঠানোর আগে", "paragraphs": ["ইমেইল প্রুফরিড করুন, প্রাপকের ঠিকানা চেক করুন, দরকার হলে নিজেকে টেস্ট পাঠান। অফিস সময়ে পাঠান।"]}], "faqs": [["ইমেইল বডিতে কী লিখব?", "৩-৫ লাইনের ছোট বার্তা: পদ, আপনার উপযুক্ততা, এবং সিভি সংযুক্ত আছে বলে উল্লেখ।"], ["সিভি PDF না Word পাঠাব?", "নিয়োগকর্তা Word না চাইলে PDF নিরাপদ।"], ["সিভি ফাইলের নাম কী হওয়া উচিত?", "আপনার নাম ও রোল/কনটেক্সট দিন, যেমন 'Name-CV.pdf'।"]]} }
+  },
+  {
+    slug: "interview-dress-bd",
+    title: "Interview Dress Code in Bangladesh (Practical Tips)",
+    description: "What to wear to a job interview in Bangladesh for corporate, bank, govt and factory roles, with simple do's and don'ts.",
+    minutes: "4 min read",
+    sections: [
+      {
+        heading: "General rule: clean, formal, comfortable",
+        paragraphs: ["Dress neatly and professionally. Your clothes should be clean, ironed and comfortable. Avoid loud colors, heavy perfume and distracting accessories.", "When unsure, choose simple formal wear over casual clothes."],
+      },
+      {
+        heading: "What to wear by role",
+        paragraphs: ["Corporate/bank: formal shirt and trousers (and tie/suit where appropriate); women can wear formal salwar kameez, saree or business formal.", "Govt/interview board: conservative formal dress, light colors, minimal accessories.", "Factory/field roles: neat smart-casual or formal depending on role; clean shoes."],
+        bullets: ["Men: light shirt, dark trousers, polished shoes", "Women: modest formal wear, simple accessories", "Carry documents in a clean folder"],
+      },
+      {
+        heading: "Grooming and final checks",
+        paragraphs: ["Keep hair neat, nails clean and shoes polished. Bring copies of your CV and certificates. Arrive early so you are not stressed or sweaty."],
+      },
+    ],
+    faqs: [["Can I wear jeans to an interview in Bangladesh?", "It is safer to avoid jeans for most formal interviews. Choose formal trousers or appropriate formal wear."], ["What colors are best?", "Light/neutral colors like white, light blue, grey or navy are safe choices."], ["Do I need a suit for a bank interview?", "A suit is good but not always mandatory. A clean formal shirt, trousers and polished shoes are usually acceptable."]],
+    bodyTranslations: { bn: {"sections": [{"heading": "মূল নিয়ম: পরিষ্কার, ফরমাল, আরামদায়ক", "paragraphs": ["পরিচ্ছন্ন ও পেশাদার পোশাক পরুন। কাপড় পরিষ্কার, ইস্ত্রি করা ও আরামদায়ক হতে হবে। উজ্জ্বল রং, ভারী পারফিউম ও মনোযোগ কেড়ে নেয় এমন এক্সেসরিজ এড়ান।", "সন্দেহ হলে ক্যাজুয়ালের বদলে সিম্পল ফরমাল বেছে নিন।"]}, {"heading": "রোল অনুযায়ী কী পরবেন", "paragraphs": ["কর্পোরেট/ব্যাংক: ফরমাল শার্ট ও ট্রাউজার (প্রয়োজনে টাই/স্যুট); নারীরা ফরমাল সালোয়ার কামিজ, শাড়ি বা বিজনেস ফরমাল পরতে পারেন।", "সরকারি/ইন্টারভিউ বোর্ড: রক্ষণশীল ফরমাল পোশাক, হালকা রং, কম এক্সেসরিজ।", "ফ্যাক্টরি/ফিল্ড রোল: ভূমিকা অনুযায়ী পরিচ্ছন্ন স্মার্ট-ক্যাজুয়াল বা ফরমাল; পরিষ্কার জুতা।"], "bullets": ["পুরুষ: হালকা শার্ট, গাঢ় ট্রাউজার, পালিশ করা জুতা", "নারী: শালীন ফরমাল পোশাক, সিম্পল এক্সেসরিজ", "ডকুমেন্টের জন্য পরিষ্কার ফোল্ডার নিন"]}, {"heading": "গ্রুমিং ও শেষ চেক", "paragraphs": ["চুল গুছানো, নখ পরিষ্কার ও জুতা পালিশ রাখুন। সিভি ও সার্টিফিকেটের কপি নিন। আগে পৌঁছান যাতে চাপ বা ঘাম না থাকে।"]}], "faqs": [["বাংলাদেশে ইন্টারভিউতে জিন্স পরা যাবে?", "বেশিরভাগ ফরমাল ইন্টারভিউতে জিন্স এড়ানো নিরাপদ। ফরমাল ট্রাউজার বা উপযুক্ত ফরমাল পোশাক বেছে নিন।"], ["কোন রং ভালো?", "সাদা, হালকা নীল, ধূসর বা নেভি যেমন নিউট্রাল রং নিরাপদ।"], ["ব্যাংক ইন্টারভিউতে কি স্যুট লাগবে?", "স্যুট ভালো কিন্তু সবসময় বাধ্যতামূলক নয়। পরিষ্কার ফরমাল শার্ট, ট্রাউজার ও পালিশ করা জুতা সাধারণত যথেষ্ট।"]]} }
+  },
+
 ];
 
 export function getGuide(slug: string): Guide | undefined {
