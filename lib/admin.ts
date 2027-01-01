@@ -4,7 +4,7 @@ import { supabase } from "@/lib/supabase";
  * Supabase JWT, checks the ADMIN_EMAILS env allowlist, rate-limits, and
  * writes with the caller's JWT so Postgres RLS (is_quickcv_admin()) is the
  * final check. Keep this list in sync for correct UI, not for security. */
-export const ADMIN_EMAILS = ["zhahid.zuman@gmail.com", "admin@quickcv.cv"];
+export const ADMIN_EMAILS = ["zhahid.zuman@gmail.com"];
 
 export function isAdminEmail(email: string | null | undefined): boolean {
   return Boolean(email && ADMIN_EMAILS.includes(email.toLowerCase()));

@@ -27,7 +27,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  *     is used or needed; never add one for this panel.
  */
 
-const DEFAULT_ADMIN_EMAILS = ["zhahid.zuman@gmail.com", "admin@quickcv.cv"];
+const DEFAULT_ADMIN_EMAILS = ["zhahid.zuman@gmail.com"];
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_PER_WINDOW = 60; // admin UI bursts (load + save) stay well under
 const RATE_TTL_SECONDS = 65;
