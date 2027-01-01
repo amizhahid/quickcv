@@ -1881,6 +1881,40 @@ export const JOB_PACKS: JobPack[] = [
     ]
   }
 },
+  {
+    slug: "govt-job-cv",
+    template: "bd-govt",
+    exampleSlug: "administrator",
+    guideSlug: "govt-job-cv-mistakes-bd",
+    sampleRole: { en: "Assistant Officer (Government)", bn: "সহকারী অফিসার (সরকারি)" },
+    sampleCompany: { en: "Government of Bangladesh", bn: "বাংলাদেশ সরকার" },
+    sampleSkills: { en: ["MS Office", "Bangla & English Drafting", "File Management", "Report Writing", "Public Service", "Record Keeping"], bn: ["MS Office", "বাংলা ও ইংরেজি খসড়া", "নথি ব্যবস্থাপনা", "প্রতিবেদন লেখা", "জনসেবা", "রেকর্ড সংরক্ষণ"] },
+    preload: { kind: "bd" },
+    en: {
+      seoTitle: "Government Job CV in Bangladesh — Free Govt CV Format PDF | QuickCV.cv",
+      seoDescription: "Make a government job CV for Bangladesh circulars in the BD Govt format: personal details, education table, objective, experience, references and declaration. Free PDF in English or Bangla.",
+      title: "Government Job CV in Bangladesh (Circular Format)",
+      eyebrow: "Govt job circular CV guide",
+      intro: "Most Bangladesh government job circulars ask for a formal CV with personal details, an education table with board, year and result, and a signed declaration. Build it once in the BD Govt format, then adjust the objective and post name for each circular.",
+      include: ["Career objective matched to the post and ministry/department", "Personal details (father/mother name, DOB, NID if asked, addresses)", "SSC, HSC, Honours/Masters with board, group, year and result", "Experience, training and computer skills", "Language proficiency (Bangla and English)", "Two references with designation and phone", "Declaration, date and signature", "Photo and signature sized to the circular (use Photo Resizer)"],
+      objective: "To serve in a government office with honesty, discipline and accountability, using my education, computer skills and drafting ability to support accurate public service delivery.",
+      duties: ["Maintained official files, registers and digital records accurately.", "Drafted letters, notices and monthly reports in Bangla and English.", "Assisted visitors and applicants with information on office services.", "Entered and verified application data within the given deadline."],
+      structure: [{ label: "Personal details", detail: "Name, parents' names, date of birth, nationality, marital status, present and permanent address." }, { label: "Career objective", detail: "Two lines naming the post and your public-service motivation." }, { label: "Education table", detail: "Exam, board/university, group/subject, year and result for SSC to Masters." }, { label: "Experience and skills", detail: "Office, field or service experience plus MS Office and typing speed if relevant." }, { label: "References and declaration", detail: "Two references and a dated declaration with signature." }],
+      faqs: [["Which format do Bangladesh govt job circulars expect?", "A formal BD Govt CV: personal details, education table, objective, experience, references and declaration. QuickCV's BD Govt template follows this structure."], ["Should a govt job CV be in Bangla or English?", "Follow the circular. Many posts accept either; QuickCV supports both and embeds Bengali fonts in the PDF."], ["What photo size do govt portals ask for?", "Commonly 300x300 px (max 100 KB) for photo and 300x80 px (max 60 KB) for signature, but always check your circular. The free Photo Resizer has BCS/govt presets."]],
+    },
+    bn: {
+      seoTitle: "সরকারি চাকরির CV বাংলাদেশ — ফ্রি সরকারি CV ফরম্যাট PDF | QuickCV.cv",
+      seoDescription: "বাংলাদেশের সরকারি চাকরির সার্কুলারের জন্য বিডি সরকারি ফরম্যাটে CV তৈরি করুন: ব্যক্তিগত তথ্য, শিক্ষার ছক, উদ্দেশ্য, অভিজ্ঞতা, রেফারেন্স ও ঘোষণাপত্র। ইংরেজি বা বাংলায় ফ্রি PDF।",
+      title: "সরকারি চাকরির CV (সার্কুলার ফরম্যাট)",
+      eyebrow: "সরকারি চাকরি CV গাইড",
+      intro: "বাংলাদেশের বেশিরভাগ সরকারি চাকরির সার্কুলারে ব্যক্তিগত তথ্য, বোর্ড-সাল-ফলাফলসহ শিক্ষার ছক এবং স্বাক্ষরিত ঘোষণাপত্রসহ আনুষ্ঠানিক CV চাওয়া হয়। বিডি সরকারি ফরম্যাটে একবার তৈরি করে প্রতিটি সার্কুলারের জন্য উদ্দেশ্য ও পদের নাম বদলে নিন।",
+      include: ["পদ ও মন্ত্রণালয়/বিভাগ অনুযায়ী ক্যারিয়ার উদ্দেশ্য", "ব্যক্তিগত তথ্য (পিতা-মাতার নাম, জন্ম তারিখ, চাইলে NID, ঠিকানা)", "SSC, HSC, স্নাতক/স্নাতকোত্তর—বোর্ড, বিভাগ, সাল ও ফলাফল", "অভিজ্ঞতা, প্রশিক্ষণ ও কম্পিউটার দক্ষতা", "ভাষা দক্ষতা (বাংলা ও ইংরেজি)", "পদবি ও ফোনসহ দুইজন রেফারেন্স", "ঘোষণাপত্র, তারিখ ও স্বাক্ষর", "সার্কুলার অনুযায়ী ছবি ও স্বাক্ষরের সাইজ (Photo Resizer ব্যবহার করুন)"],
+      objective: "সততা, শৃঙ্খলা ও জবাবদিহিতার সঙ্গে সরকারি দপ্তরে সেবা দিতে চাই, যেখানে আমার শিক্ষা, কম্পিউটার দক্ষতা ও খসড়া লেখার সক্ষমতা নির্ভুল জনসেবায় সহায়তা করবে।",
+      duties: ["সরকারি নথি, রেজিস্টার ও ডিজিটাল রেকর্ড নির্ভুলভাবে সংরক্ষণ করেছি।", "বাংলা ও ইংরেজিতে পত্র, নোটিশ ও মাসিক প্রতিবেদনের খসড়া তৈরি করেছি।", "দপ্তরের সেবা সম্পর্কে দর্শনার্থী ও আবেদনকারীদের তথ্য দিয়ে সহায়তা করেছি।", "নির্ধারিত সময়ের মধ্যে আবেদনের তথ্য এন্ট্রি ও যাচাই করেছি।"],
+      structure: [{ label: "ব্যক্তিগত তথ্য", detail: "নাম, পিতা-মাতার নাম, জন্ম তারিখ, জাতীয়তা, বৈবাহিক অবস্থা, বর্তমান ও স্থায়ী ঠিকানা।" }, { label: "ক্যারিয়ার উদ্দেশ্য", detail: "পদের নাম ও জনসেবার মনোভাব উল্লেখ করে দুই লাইন।" }, { label: "শিক্ষার ছক", detail: "SSC থেকে স্নাতকোত্তর—পরীক্ষা, বোর্ড/বিশ্ববিদ্যালয়, বিভাগ, সাল ও ফলাফল।" }, { label: "অভিজ্ঞতা ও দক্ষতা", detail: "অফিস, মাঠ বা সেবার অভিজ্ঞতা এবং MS Office ও প্রয়োজনে টাইপিং গতি।" }, { label: "রেফারেন্স ও ঘোষণাপত্র", detail: "দুইজন রেফারেন্স এবং তারিখসহ স্বাক্ষরের ঘোষণাপত্র।" }],
+      faqs: [["সরকারি চাকরির সার্কুলারে কোন ফরম্যাট লাগে?", "আনুষ্ঠানিক বিডি সরকারি CV: ব্যক্তিগত তথ্য, শিক্ষার ছক, উদ্দেশ্য, অভিজ্ঞতা, রেফারেন্স ও ঘোষণাপত্র। QuickCV-এর BD Govt টেমপ্লেট এই কাঠামো অনুসরণ করে।"], ["সরকারি CV বাংলায় হবে না ইংরেজিতে?", "সার্কুলার অনুসরণ করুন। অনেক পদে দুটোই গ্রহণযোগ্য; QuickCV দুই ভাষাই সমর্থন করে এবং PDF-এ বাংলা ফন্ট এমবেড করে।"], ["সরকারি পোর্টালে ছবির সাইজ কত লাগে?", "সাধারণত ছবি 300x300 px (সর্বোচ্চ 100 KB) ও স্বাক্ষর 300x80 px (সর্বোচ্চ 60 KB), তবে সার্কুলার যাচাই করুন। ফ্রি Photo Resizer-এ BCS/সরকারি প্রিসেট আছে।"]],
+    },
+  },
 ];
 
 export function getJobPack(slug: string): JobPack | undefined {

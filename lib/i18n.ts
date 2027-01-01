@@ -1333,6 +1333,22 @@ export const EXAMPLE_CARD_STRINGS = {
       "title": "Welder CV Example",
       "description": "A welder CV example for fabrication and construction roles, showing welding types, safety and project work."
     },
+    "govt-officer-bd": {
+      "title": "Government Officer CV Example (Bangla)",
+      "description": "Bangla govt job CV in BD format with education table and declaration."
+    },
+    "bank-officer-bd": {
+      "title": "Bank Officer CV Example (Bangla)",
+      "description": "Bangla bank job CV for officer and trainee posts in BD format."
+    },
+    "primary-teacher-bd": {
+      "title": "Primary Teacher CV Example (Bangla)",
+      "description": "Bangla primary assistant teacher CV with classroom results."
+    },
+    "garments-merchandiser-bd": {
+      "title": "Garments Merchandiser CV Example (Bangla)",
+      "description": "Bangla RMG merchandiser CV with buyer and order follow-up."
+    },
   },
   "pt": {
     "marketing": {
@@ -1542,6 +1558,22 @@ export const EXAMPLE_CARD_STRINGS = {
     "welder": {
       "title": "Exemplo de CV de Welder",
       "description": "Exemplo de CV para Welder, com estrutura clara e profissional. Adapte ao seu percurso."
+    },
+    "govt-officer-bd": {
+      "title": "Exemplo CV Funcionário Público (Bangla)",
+      "description": "CV público em Bangla no formato BD."
+    },
+    "bank-officer-bd": {
+      "title": "Exemplo CV Bancário (Bangla)",
+      "description": "CV bancário em Bangla no formato BD."
+    },
+    "primary-teacher-bd": {
+      "title": "Exemplo CV Professor Primário (Bangla)",
+      "description": "CV de professor primário em Bangla."
+    },
+    "garments-merchandiser-bd": {
+      "title": "Exemplo CV Merchandiser Têxtil (Bangla)",
+      "description": "CV de merchandiser têxtil em Bangla."
     },
   },
   "es": {
@@ -1753,6 +1785,22 @@ export const EXAMPLE_CARD_STRINGS = {
       "title": "Ejemplo de CV de Welder",
       "description": "Ejemplo de CV para Welder, con estructura clara y profesional. Adáptalo a tu perfil."
     },
+    "govt-officer-bd": {
+      "title": "Ejemplo CV Funcionario Público (Bangla)",
+      "description": "CV público en Bangla en formato BD."
+    },
+    "bank-officer-bd": {
+      "title": "Ejemplo CV Bancario (Bangla)",
+      "description": "CV bancario en Bangla en formato BD."
+    },
+    "primary-teacher-bd": {
+      "title": "Ejemplo CV Maestro Primaria (Bangla)",
+      "description": "CV de maestro de primaria en Bangla."
+    },
+    "garments-merchandiser-bd": {
+      "title": "Ejemplo CV Merchandiser Textil (Bangla)",
+      "description": "CV de merchandiser textil en Bangla."
+    },
   },
   "fr": {
     "marketing": {
@@ -1963,6 +2011,22 @@ export const EXAMPLE_CARD_STRINGS = {
       "title": "Exemple de CV de Welder",
       "description": "Exemple de CV pour Welder, avec une structure claire et professionnelle. Adaptez-le à votre profil."
     },
+    "govt-officer-bd": {
+      "title": "Exemple CV Fonctionnaire (Bangla)",
+      "description": "CV public en bangla au format BD."
+    },
+    "bank-officer-bd": {
+      "title": "Exemple CV Bancaire (Bangla)",
+      "description": "CV bancaire en bangla au format BD."
+    },
+    "primary-teacher-bd": {
+      "title": "Exemple CV Enseignant Primaire (Bangla)",
+      "description": "CV d'enseignant primaire en bangla."
+    },
+    "garments-merchandiser-bd": {
+      "title": "Exemple CV Merchandiser Textile (Bangla)",
+      "description": "CV de merchandiser textile en bangla."
+    },
   },
   "bn": {
     "marketing": {
@@ -2172,7 +2236,23 @@ export const EXAMPLE_CARD_STRINGS = {
     "welder": {
       "title": "ওয়েল্ডার CV-এর উদাহরণ",
       "description": "ওয়েল্ডার পদের জন্য একটি পেশাদার CV উদাহরণ। আপনার তথ্য দিয়ে সহজে এডিট করুন।"
-    }
+    },
+    "govt-officer-bd": {
+      "title": "সরকারি কর্মকর্তা CV-এর উদাহরণ",
+      "description": "শিক্ষার ছক ও ঘোষণাপত্রসহ বিডি ফরম্যাটে বাংলা সরকারি CV।"
+    },
+    "bank-officer-bd": {
+      "title": "ব্যাংক অফিসার CV-এর উদাহরণ",
+      "description": "অফিসার ও ট্রেইনি পদের জন্য বিডি ফরম্যাটে বাংলা ব্যাংক CV।"
+    },
+    "primary-teacher-bd": {
+      "title": "প্রাথমিক শিক্ষক CV-এর উদাহরণ",
+      "description": "শ্রেণিকক্ষের ফলাফলসহ বাংলা সহকারী শিক্ষক CV।"
+    },
+    "garments-merchandiser-bd": {
+      "title": "গার্মেন্টস মার্চেন্ডাইজার CV-এর উদাহরণ",
+      "description": "বায়ার ও অর্ডার ফলো-আপসহ বাংলা RMG মার্চেন্ডাইজার CV।"
+    },
   },
 } as const;
 
@@ -2679,6 +2759,8 @@ export interface PhotoResizerStrings {
     photo: { label: string; hint: string };
     signature: { label: string; hint: string };
     passport: { label: string; hint: string };
+    bcs: { label: string; hint: string };
+    bank: { label: string; hint: string };
     custom: { label: string; hint: string };
   };
   cropHint: string;
@@ -2725,6 +2807,8 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
       photo: { label: "Photo", hint: "300×300 px · ≤100 KB" },
       signature: { label: "Signature", hint: "300×80 px · ≤60 KB" },
       passport: { label: "Passport", hint: "413×531 px" },
+      bcs: { label: "BCS / Govt", hint: "300×300 px · ≤100 KB" },
+      bank: { label: "Bank job", hint: "200×200 px · ≤50 KB" },
       custom: { label: "Custom", hint: "Your size + KB limit" },
     },
     cropHint: "Drag the image to adjust the crop, or use the zoom slider.",
@@ -2779,6 +2863,8 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
       photo: { label: "Fotografia", hint: "300×300 px · ≤100 KB" },
       signature: { label: "Assinatura", hint: "300×80 px · ≤60 KB" },
       passport: { label: "Passaporte", hint: "413×531 px" },
+      bcs: { label: "BCS / Governo", hint: "300×300 px · ≤100 KB" },
+      bank: { label: "Emprego bancário", hint: "200×200 px · ≤50 KB" },
       custom: { label: "Personalizado", hint: "O seu tamanho + limite KB" },
     },
     cropHint: "Arraste a imagem para ajustar o recorte ou use o cursor de zoom.",
@@ -2833,6 +2919,8 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
       photo: { label: "Foto", hint: "300×300 px · ≤100 KB" },
       signature: { label: "Firma", hint: "300×80 px · ≤60 KB" },
       passport: { label: "Pasaporte", hint: "413×531 px" },
+      bcs: { label: "BCS / Gobierno", hint: "300×300 px · ≤100 KB" },
+      bank: { label: "Empleo bancario", hint: "200×200 px · ≤50 KB" },
       custom: { label: "Personalizado", hint: "Tu tamaño + límite KB" },
     },
     cropHint: "Arrastra la imagen para ajustar el recorte o usa el control de zoom.",
@@ -2887,6 +2975,8 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
       photo: { label: "Photo", hint: "300×300 px · ≤100 Ko" },
       signature: { label: "Signature", hint: "300×80 px · ≤60 Ko" },
       passport: { label: "Passeport", hint: "413×531 px" },
+      bcs: { label: "BCS / Gouvernement", hint: "300×300 px · ≤100 Ko" },
+      bank: { label: "Emploi bancaire", hint: "200×200 px · ≤50 KB" },
       custom: { label: "Personnalisé", hint: "Votre taille + limite Ko" },
     },
     cropHint: "Glissez l’image pour ajuster le recadrage ou utilisez le curseur de zoom.",
@@ -2941,6 +3031,8 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
       photo: { label: "ছবি", hint: "300×300 px · ≤100 KB" },
       signature: { label: "স্বাক্ষর", hint: "300×80 px · ≤60 KB" },
       passport: { label: "পাসপোর্ট", hint: "413×531 px" },
+      bcs: { label: "BCS / সরকারি", hint: "300×300 px · ≤100 KB" },
+      bank: { label: "ব্যাংক জব", hint: "200×200 px · ≤50 KB" },
       custom: { label: "কাস্টম", hint: "নিজের সাইজ + KB সীমা" },
     },
     cropHint: "ছবিটি ড্র্যাগ করে ক্রপ ঠিক করুন, অথবা জুম স্লাইডার ব্যবহার করুন।",
@@ -3304,6 +3396,7 @@ export const JOB_PACK_STRINGS = {
       "electrician-cv": "Electrician CV",
       "call-center-cv": "Call Center CV",
       "admin-cv": "Admin Officer CV",
+      "govt-job-cv": "Government Job CV",
     }
   },
   pt: {
@@ -3342,6 +3435,7 @@ export const JOB_PACK_STRINGS = {
       "electrician-cv": "CV Electricista",
       "call-center-cv": "CV Call Center",
       "admin-cv": "CV Administrativo",
+      "govt-job-cv": "CV Emprego Público",
     }
   },
   es: {
@@ -3380,6 +3474,7 @@ export const JOB_PACK_STRINGS = {
       "electrician-cv": "CV Électricien",
       "call-center-cv": "CV Centre d'Appels",
       "admin-cv": "CV Administratif",
+      "govt-job-cv": "CV Fonction Publique",
     }
   },
   fr: {
@@ -3417,7 +3512,8 @@ export const JOB_PACK_STRINGS = {
       "digital-marketer-cv": "ডিজিটাল মার্কেটার CV",
       "electrician-cv": "ইলেকট্রিশিয়ান CV",
       "call-center-cv": "কল সেন্টার CV",
-      "admin-cv": "অ্যাডমিন অফিসার CV"
+      "admin-cv": "অ্যাডমিন অফিসার CV",
+      "govt-job-cv": "সরকারি চাকরির CV",
     }
   },
   bn: {
@@ -3445,7 +3541,8 @@ export const JOB_PACK_STRINGS = {
       "accounts-cv": "হিসাবরক্ষণ CV",
       "engineer-cv": "ইঞ্জিনিয়ার CV",
       "fresher-cv": "ফ্রেশার CV",
-      "student-cv": "শিক্ষার্থী CV"
+      "student-cv": "শিক্ষার্থী CV",
+      "govt-job-cv": "সরকারি চাকরির CV"
     }
   },
 } as const;
