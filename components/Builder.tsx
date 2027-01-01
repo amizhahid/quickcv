@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
-  Camera, Check, Download, Eraser, FileText, Link2, Plus, Save, Sparkles, Trash2, X,
+  Camera, Check, Download, Eraser, FileText, Link2, Plus, Save, Sparkles, Trash2, Upload, X,
 } from "lucide-react";
 import CVPreview from "@/components/CVPreview";
 import SiteHeader from "@/components/SiteHeader";
@@ -18,12 +19,15 @@ import { stripLocale } from "@/lib/locale-path";
 import { analyzeCVData } from "@/lib/ats";
 import AtsResults from "@/components/AtsResults";
 import { LANGUAGE_STORAGE_KEY, useLanguage } from "@/components/LanguageProvider";
-import { UI_LANGUAGES, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, cvLabels, detectUiLang, type UiLang } from "@/lib/i18n";
+import { UI_LANGUAGES, BUILDER_STRINGS, TEMPLATE_PAGE_STRINGS, EXAMPLE_CARD_STRINGS, COMMON_LANGUAGE_CHIPS, CV_IMPORT_STRINGS, cvLabels, detectUiLang, type UiLang } from "@/lib/i18n";
+import type { ImportedCvData, ImportFieldKey } from "@/lib/cv-import";
 import {
   ACCENTS, TEMPLATES, emptyCV, emptyEducation, emptyExperience,
   emptyProject, emptyReference, encodeCV, isBDTemplate, isTemplateId, sampleBDEN, sampleBDBN, sampleCV, sanitizeCVData, templateCategory, uid,
   type CVData, type TemplateCategory, type TemplateId,
 } from "@/lib/cv";
+
+const CvImportDialog = dynamic(() => import("@/components/CvImportDialog"), { ssr: false });
 
 const GUEST_STORAGE_KEY = "quickcv:guest-draft:v2";
 const LEGACY_STORAGE_KEY = "quickcv-draft-v1";
@@ -46,6 +50,7 @@ export default function Builder() {
   const [undoData, setUndoData] = useState<CVData | null>(null);
   const [undoMessage, setUndoMessage] = useState("");
   const [confirmAction, setConfirmAction] = useState<"sample" | "clear" | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
   useEffect(() => {
     if (!confirmAction) return;
     function onKey(e: KeyboardEvent) { if (e.key === "Escape") setConfirmAction(null); }
@@ -296,6 +301,27 @@ export default function Builder() {
     // Keep the currently selected template — Sample only replaces the data.
     setTplCatManual(templateCategory(data.template));
     replaceDraft({ ...base, template: data.template, language: lang }, t.sampleLoaded);
+  }
+
+  async function handleImportApply(imported: ImportedCvData, fields: ImportFieldKey[]) {
+    const { mergeImportedCv } = await import("@/lib/cv-import");
+    const merged = mergeImportedCv(data, imported, fields);
+    replaceDraft(merged, CV_IMPORT_STRINGS[lang].appliedMessage);
+    setImportOpen(false);
+  }
+
+  async function exportBackup() {
+    const { serializeCvBackup, backupFilename } = await import("@/lib/cv-import");
+    const payload = { ...data, language: lang };
+    const blob = new Blob([serializeCvBackup(payload)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = backupFilename(payload);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
   function updateItem<K extends "experience" | "education" | "projects">(key: K, id: string, patch: Partial<CVData[K][number]>) {
@@ -552,12 +578,18 @@ export default function Builder() {
             <Save size={16} className="shrink-0" /> <span className="hidden min-[420px]:inline">{cloudBusy ? t.saving : t.save}</span>
           </button>
         </div>
-        <div className="mx-auto flex w-full max-w-[1600px] flex-nowrap items-center gap-2 px-3 pb-2 sm:px-4">
-          <button onClick={() => setConfirmAction("sample")} className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-2 px-3 pb-2 sm:flex-nowrap sm:px-4">
+          <button onClick={() => setConfirmAction("sample")} className="inline-flex min-h-10 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:basis-auto sm:px-3 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
             <Sparkles size={15} className="shrink-0" /> <span className="truncate">{t.sample}</span>
           </button>
-          <span aria-hidden="true" className="h-6 w-px shrink-0 bg-slate-200 dark:bg-slate-700" />
-          <button onClick={() => setConfirmAction("clear")} aria-label={b.clearAction} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-200">
+          <button onClick={() => setImportOpen(true)} className="inline-flex min-h-10 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-2 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 sm:basis-auto sm:px-3 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200">
+            <Upload size={15} className="shrink-0" /> <span className="truncate">{CV_IMPORT_STRINGS[lang].importCv}</span>
+          </button>
+          <button onClick={() => void exportBackup()} className="inline-flex min-h-10 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:basis-auto sm:px-3 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+            <Download size={15} className="shrink-0" /> <span className="truncate">{CV_IMPORT_STRINGS[lang].exportBackup}</span>
+          </button>
+          <span aria-hidden="true" className="hidden h-6 w-px shrink-0 bg-slate-200 sm:block dark:bg-slate-700" />
+          <button onClick={() => setConfirmAction("clear")} aria-label={b.clearAction} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 sm:px-3 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-200">
             <Eraser size={15} className="shrink-0" /> <span className="truncate">{t.clear}</span>
           </button>
         </div>
@@ -1131,6 +1163,9 @@ export default function Builder() {
           </div>
         </div>
       </main>
+      {importOpen && (
+        <CvImportDialog onClose={() => setImportOpen(false)} onApply={(imported, fields) => void handleImportApply(imported, fields)} />
+      )}
       {shareOpen && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) setShareOpen(false); }}>
           <section ref={shareDialogRef} role="dialog" aria-modal="true" aria-labelledby="share-dialog-title" className="w-full max-w-lg rounded-2xl bg-white p-5 text-slate-900 shadow-2xl">
