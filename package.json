@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/ats.test.mjs tests/pdf-rate-limit.test.mjs tests/i18n-parity.test.mjs tests/pdf-bengali-fonts.test.mjs tests/docx.test.mjs tests/cover-letter.test.mjs tests/job-packs.test.mjs tests/locale-routes.test.mjs"
+    "test": "node --test tests/ats.test.mjs tests/pdf-rate-limit.test.mjs tests/i18n-parity.test.mjs tests/pdf-bengali-fonts.test.mjs tests/docx.test.mjs tests/cover-letter.test.mjs tests/job-packs.test.mjs tests/locale-routes.test.mjs tests/cv-import.test.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",
@@ -20,7 +20,8 @@
     "pdfkit": "0.21.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-qr-code": "^2.2.0"
+    "react-qr-code": "^2.2.0",
+    "fflate": "^0.8.4"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
