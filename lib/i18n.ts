@@ -2870,7 +2870,7 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
     emptyPreview: "Choose an image to start.",
     howTitle: "How it works",
     howSteps: [
-      ["1. Pick a preset", "Photo 300×300 (≤100 KB), Signature 300×80 (≤60 KB) or Passport 413×531 — or enter a custom width, height and KB limit."],
+      ["1. Pick a preset", "Photo 300×300 (≤100 KB), BCS/Govt 300×300, Bank photo 200×200 (≤50 KB), Signature 300×80 (≤60 KB), Bank signature 200×80 (≤30 KB) or Passport 413×531 — or enter a custom width, height and KB limit."],
       ["2. Crop and zoom", "Drag the image inside the frame and zoom until the face or signature fits. The output is always the exact pixel size of the preset."],
       ["3. Download", "JPG quality adjusts automatically until the file fits the KB limit. Download JPG or PNG."],
     ],
@@ -2927,7 +2927,7 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
     emptyPreview: "Escolha uma imagem para começar.",
     howTitle: "Como funciona",
     howSteps: [
-      ["1. Escolha uma predefinição", "Fotografia 300×300 (≤100 KB), Assinatura 300×80 (≤60 KB) ou Passaporte 413×531 — ou introduza largura, altura e limite KB personalizados."],
+      ["1. Escolha uma predefinição", "Fotografia 300×300 (≤100 KB), BCS/Governo 300×300, foto de banco 200×200 (≤50 KB), assinatura 300×80 (≤60 KB), assinatura de banco 200×80 (≤30 KB) ou passaporte 413×531 — ou introduza largura, altura e limite KB personalizados."],
       ["2. Recorte e zoom", "Arraste a imagem dentro da moldura e amplie até o rosto ou assinatura caber. O resultado tem sempre o tamanho exato em pixels da predefinição."],
       ["3. Descarregue", "A qualidade JPG ajusta-se automaticamente até o ficheiro caber no limite KB. Descarregue JPG ou PNG."],
     ],
@@ -2984,7 +2984,7 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
     emptyPreview: "Elige una imagen para empezar.",
     howTitle: "Cómo funciona",
     howSteps: [
-      ["1. Elige un preajuste", "Foto 300×300 (≤100 KB), Firma 300×80 (≤60 KB) o Pasaporte 413×531 — o introduce ancho, alto y límite KB personalizados."],
+      ["1. Elige un preajuste", "Foto 300×300 (≤100 KB), BCS/Gobierno 300×300, foto bancaria 200×200 (≤50 KB), firma 300×80 (≤60 KB), firma bancaria 200×80 (≤30 KB) o pasaporte 413×531 — o introduce ancho, alto y límite KB personalizados."],
       ["2. Recorta y amplía", "Arrastra la imagen dentro del marco y amplía hasta que quepa la cara o la firma. El resultado siempre tiene el tamaño exacto en píxeles del preajuste."],
       ["3. Descarga", "La calidad JPG se ajusta automáticamente hasta que el archivo cabe en el límite KB. Descarga JPG o PNG."],
     ],
@@ -3041,7 +3041,7 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
     emptyPreview: "Choisissez une image pour commencer.",
     howTitle: "Comment ça marche",
     howSteps: [
-      ["1. Choisissez un préréglage", "Photo 300×300 (≤100 Ko), Signature 300×80 (≤60 Ko) ou Passeport 413×531 — ou saisissez largeur, hauteur et limite Ko personnalisées."],
+      ["1. Choisissez un préréglage", "Photo 300×300 (≤100 Ko), BCS/Gouvernement 300×300, photo bancaire 200×200 (≤50 Ko), signature 300×80 (≤60 Ko), signature bancaire 200×80 (≤30 Ko) ou passeport 413×531 — ou saisissez largeur, hauteur et limite Ko personnalisées."],
       ["2. Recadrez et zoomez", "Glissez l’image dans le cadre et zoomez jusqu’à ce que le visage ou la signature tienne. Le résultat a toujours la taille exacte en pixels du préréglage."],
       ["3. Téléchargez", "La qualité JPG s’ajuste automatiquement jusqu’à ce que le fichier tienne dans la limite Ko. Téléchargez en JPG ou PNG."],
     ],
@@ -3098,7 +3098,7 @@ export const PHOTO_RESIZER_STRINGS: Record<UiLang, PhotoResizerStrings> = {
     emptyPreview: "শুরু করতে একটি ছবি বেছে নিন।",
     howTitle: "কীভাবে কাজ করে",
     howSteps: [
-      ["1. প্রিসেট বেছে নিন", "ছবি 300×300 (≤100 KB), স্বাক্ষর 300×80 (≤60 KB) বা পাসপোর্ট 413×531 — অথবা নিজের প্রস্থ, উচ্চতা ও KB সীমা লিখুন।"],
+      ["1. প্রিসেট বেছে নিন", "ছবি 300×300 (≤100 KB), BCS/সরকারি 300×300, ব্যাংক ছবি 200×200 (≤50 KB), স্বাক্ষর 300×80 (≤60 KB), ব্যাংক স্বাক্ষর 200×80 (≤30 KB) বা পাসপোর্ট 413×531 — অথবা নিজের প্রস্থ, উচ্চতা ও KB সীমা লিখুন।"],
       ["2. ক্রপ ও জুম করুন", "ছবিটি ফ্রেমের ভেতরে ড্র্যাগ করুন এবং জুম করুন যতক্ষণ মুখ বা স্বাক্ষর ঠিকভাবে বসে। আউটপুট সবসময় প্রিসেটের সঠিক পিক্সেল মাপের হয়।"],
       ["3. ডাউনলোড করুন", "ফাইল KB সীমায় না আসা পর্যন্ত JPG কোয়ালিটি নিজে থেকেই কমে। JPG বা PNG ডাউনলোড করুন।"],
     ],

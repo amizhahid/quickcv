@@ -49,11 +49,11 @@ export default function BiodataMaker() {
         <div className="flex flex-wrap gap-2">
           {([["bn", "বাংলা"], ["en", "English"]] as const).map(([id, label]) => (
             <button key={id} onClick={() => setLang(id)} aria-pressed={lang === id}
-              className={`min-h-[44px] rounded-xl border px-4 text-sm font-semibold ${lang === id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600"}`}>{label}</button>
+              className={`min-h-[48px] rounded-xl border px-4 text-sm font-semibold ${lang === id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600"}`}>{label}</button>
           ))}
           {([["classic", lang === "bn" ? "ক্লাসিক বাংলা" : "Classic Bangla"], ["modern", lang === "bn" ? "মডার্ন" : "Modern"]] as const).map(([id, label]) => (
             <button key={id} onClick={() => setStyle(id)} aria-pressed={style === id}
-              className={`min-h-[44px] rounded-xl border px-4 text-sm font-semibold ${style === id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600"}`}>{label}</button>
+              className={`min-h-[48px] rounded-xl border px-4 text-sm font-semibold ${style === id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600"}`}>{label}</button>
           ))}
         </div>
         <label className="mt-4 block text-xs font-semibold uppercase tracking-wide text-slate-500">{lang === "bn" ? "ছবি (ঐচ্ছিক)" : "Photo (optional)"}
@@ -64,13 +64,13 @@ export default function BiodataMaker() {
           {FIELDS.map((f) => (
             <label key={f.key} className="block text-xs font-semibold uppercase tracking-wide text-slate-500">{lang === "bn" ? f.bn : f.en}
               <input value={v[f.key] ?? ""} placeholder={f.ph ?? ""} onChange={(e) => setV({ ...v, [f.key]: e.target.value })}
-                className="mt-1.5 min-h-[44px] text-base sm:text-sm w-full rounded-xl border border-slate-200 px-3 text-sm normal-case tracking-normal text-slate-800 outline-none focus:border-indigo-400" />
+                className="mt-1.5 min-h-[48px] text-base sm:text-sm w-full rounded-xl border border-slate-200 px-3 text-sm normal-case tracking-normal text-slate-800 outline-none focus:border-indigo-400" />
             </label>
           ))}
         </div>
-        <button onClick={download} className="mt-5 inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-indigo-600 px-6 font-semibold text-white hover:bg-indigo-500">
+        <button onClick={download} className="mt-5 inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-indigo-600 px-6 font-semibold text-white hover:bg-indigo-500">
           <Download size={17} /> {lang === "bn" ? "PDF ডাউনলোড / প্রিন্ট" : "Download PDF / Print"}
-        </button> <button onClick={()=>{setV({});setPhoto("")}} className="mt-5 inline-flex min-h-[46px] items-center rounded-xl border border-slate-200 px-5 font-semibold text-slate-600">{lang==="bn"?"মুছে ফেলুন":"Clear"}</button>
+        </button> <button onClick={()=>{setV({});setPhoto("")}} className="mt-5 inline-flex min-h-[48px] items-center rounded-xl border border-slate-200 px-5 font-semibold text-slate-600">{lang==="bn"?"মুছে ফেলুন":"Clear"}</button>
         <p className="mt-2 text-xs text-slate-500">{lang === "bn" ? "সব তথ্য আপনার ব্রাউজারেই থাকে, কোথাও আপলোড হয় না।" : "Everything stays in your browser — nothing is uploaded."}</p>
       </div>
 
