@@ -1188,7 +1188,7 @@ export const JOB_EXAMPLES: JobExample[] = [
     ],
     data: {
       ...sampleCV,
-      template: "traditional",
+      template: "bd-classic",
       accent: "#166534",
       summary: "Madrasa teacher with 6 years teaching Quran, Hadith and Fiqh to students aged 8-18. Experienced in Hifz supervision and organizing Islamic programs with strong community trust.",
       skills: ["Quran & Tajweed Teaching", "Hifz Supervision", "Hadith & Fiqh", "Classroom Management", "Student Counseling", "Community Programs", "Arabic"],
@@ -1377,7 +1377,7 @@ export const JOB_EXAMPLES: JobExample[] = [
     ],
     data: {
       ...sampleCV,
-      template: "traditional",
+      template: "bd-classic",
       accent: "#0f766e",
       summary: "Skilled plumber with 7 years installing and repairing water supply, drainage and sanitary systems in residential and commercial buildings. Known for fast fault diagnosis and neat workmanship.",
       skills: ["Pipe Installation", "Leak Repair", "Drainage Systems", "Sanitary Fitting", "Blueprint Reading", "Safety Compliance", "Cost Estimation"],
@@ -1539,7 +1539,7 @@ export const JOB_EXAMPLES: JobExample[] = [
     ],
     data: {
       ...sampleCV,
-      template: "traditional",
+      template: "bd-classic",
       accent: "#334e68",
       summary: "Librarian with 5 years managing school and college library services. Organized 10,000+ books with cataloging system, introduced digital lending records and increased student library use by 40%.",
       skills: ["Cataloging (DDC)", "Library Management", "Digital Records", "Student Support", "Book Acquisition", "Inventory Management", "MS Office"],
@@ -1566,7 +1566,7 @@ export const JOB_EXAMPLES: JobExample[] = [
     ],
     data: {
       ...sampleCV,
-      template: "traditional",
+      template: "bd-classic",
       accent: "#92400e",
       summary: "Certified welder with 6 years in structural and pipe welding for construction and factory fabrication. Skilled in MIG, TIG and arc welding with a strong safety record.",
       skills: ["MIG/TIG/Arc Welding", "Pipe & Structural Welding", "Blueprint Reading", "Fabrication", "Grinding & Cutting", "Safety Compliance", "Measurement"],

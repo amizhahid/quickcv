@@ -42,6 +42,14 @@ const repeatableGridCls = "grid gap-2 sm:grid-cols-2";
 const CROP_BOX = 176; // px, on-screen crop square
 const CROP_OUTPUT = 640; // px, stored square JPEG size (print-sharp)
 
+
+const FONT_UI: Record<UiLang,{title:string;font:string;size:string;sans:string;serif:string;s:string;m:string;l:string}> = {
+  en:{title:"Font",font:"Style",size:"Size",sans:"Sans",serif:"Serif",s:"S",m:"M",l:"L"},
+  pt:{title:"Fonte",font:"Estilo",size:"Tamanho",sans:"Sem serifa",serif:"Serif",s:"P",m:"M",l:"G"},
+  es:{title:"Fuente",font:"Estilo",size:"Tamaño",sans:"Sans",serif:"Serif",s:"S",m:"M",l:"L"},
+  fr:{title:"Police",font:"Style",size:"Taille",sans:"Sans",serif:"Serif",s:"S",m:"M",l:"L"},
+  bn:{title:"ফন্ট",font:"স্টাইল",size:"আকার",sans:"স্যান্স",serif:"সেরিফ",s:"S",m:"M",l:"L"},
+};
 const SHARE_UI: Record<UiLang, {
   expiryLabel: string; never: string; days7: string; days30: string; days90: string;
   create: string; creating: string; revoke: string; revoking: string; revoked: string;
@@ -1100,6 +1108,29 @@ export default function Builder() {
               <div>
                 <label className={labelCls} htmlFor="website">{t.website}</label>
                 <input id="website" className={inputCls} value={data.website} onChange={(e) => set({ website: e.target.value })} placeholder={lang === "bn" ? "linkedin.com/in/আপনি" : "linkedin.com/in/you"} />
+              </div>
+            </div>
+          </section>
+
+          {/* Font */}
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
+            <h2 className="font-bold text-slate-900">{FONT_UI[lang].title}</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <p className={labelCls}>{FONT_UI[lang].font}</p>
+                <div className="flex gap-2">
+                  {(["sans","serif"] as const).map((f) => (
+                    <button key={f} type="button" onClick={() => set({ fontFamily: f })} className={`min-h-[40px] rounded-lg border px-3 py-2 text-sm font-semibold ${ (data.fontFamily||"sans")===f ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`}>{f==="sans"?FONT_UI[lang].sans:FONT_UI[lang].serif}</button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className={labelCls}>{FONT_UI[lang].size}</p>
+                <div className="flex gap-2">
+                  {(["s","m","l"] as const).map((s) => (
+                    <button key={s} type="button" onClick={() => set({ fontSize: s })} className={`min-h-[40px] rounded-lg border px-3 py-2 text-sm font-semibold ${ (data.fontSize||"m")===s ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`}>{s==="s"?FONT_UI[lang].s:s==="m"?FONT_UI[lang].m:FONT_UI[lang].l}</button>
+                  ))}
+                </div>
               </div>
             </div>
           </section>

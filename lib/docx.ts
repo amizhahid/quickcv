@@ -24,15 +24,15 @@ function safeAccent(accent: string): string {
   return /^#[0-9a-fA-F]{6}$/.test(accent) ? accent.slice(1).toUpperCase() : "1E3A5F";
 }
 
-function heading(text: string, accent: string): Paragraph {
+function heading(text: string, accent: string, font = "Arial", sz = (n:number)=>n): Paragraph {
   return new Paragraph({
     spacing: { before: 240, after: 100 },
     border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: accent, space: 3 } },
-    children: [new TextRun({ text, bold: true, size: 22, color: accent })],
+    children: [new TextRun({ text, bold: true, size: sz(22), color: accent, font })],
   });
 }
 
-function para(text: string, opts: { bold?: boolean; color?: string; size?: number; italics?: boolean; spacingAfter?: number; alignment?: (typeof AlignmentType)[keyof typeof AlignmentType] } = {}): Paragraph {
+function para(text: string, opts: { bold?: boolean; color?: string; size?: number; italics?: boolean; spacingAfter?: number; alignment?: (typeof AlignmentType)[keyof typeof AlignmentType]; font?: string } = {}): Paragraph {
   return new Paragraph({
     spacing: { after: opts.spacingAfter ?? 80 },
     alignment: opts.alignment,
@@ -48,11 +48,11 @@ function para(text: string, opts: { bold?: boolean; color?: string; size?: numbe
   });
 }
 
-function bullet(text: string): Paragraph {
+function bullet(text: string, font = "Arial", sz = (n:number)=>n): Paragraph {
   return new Paragraph({
     bullet: { level: 0 },
     spacing: { after: 40 },
-    children: [new TextRun({ text, size: 20, color: BODY })],
+    children: [new TextRun({ text, size: sz(20), color: BODY, font })],
   });
 }
 
@@ -131,6 +131,9 @@ export function buildCvDocx(data: CVData): Document {
   const name = data.fullName.trim() || "Your Name";
   const bd = isBDTemplate(data.template);
   const isBn = data.language === "bn";
+  const font = data.fontFamily === "serif" ? "Times New Roman" : "Arial";
+  const sizeScale = data.fontSize === "s" ? 0.92 : data.fontSize === "l" ? 1.08 : 1;
+  const sz = (n: number) => Math.round(n * sizeScale);
   const contact = [data.email, data.phone, data.location, data.website].filter(Boolean).join("  ·  ");
   const children: (Paragraph | Table)[] = [];
 
@@ -168,7 +171,7 @@ export function buildCvDocx(data: CVData): Document {
 
   const pushSummary = () => {
     if (!summary) return;
-    children.push(heading(bd ? labels.careerObjective : labels.profile, accent));
+    children.push(heading(bd ? labels.careerObjective : labels.profile, accent, font, sz));
     children.push(para(summary));
   };
   const pushBd = () => {
@@ -187,14 +190,14 @@ export function buildCvDocx(data: CVData): Document {
       [labels.bloodGroup, b.bloodGroup],
     ].filter(([, v]) => Boolean(v && String(v).trim())) as [string, string][];
     if (rows.length) {
-      children.push(heading(labels.personalDetails, accent));
+      children.push(heading(labels.personalDetails, accent, font, sz));
       children.push(keyValueTable(rows));
     }
   };
   const pushEducation = () => {
     const eduRows = data.education.filter((e) => e.exam || e.school || e.degree || e.board || e.group || e.year || e.result || e.end);
     if (!eduRows.length) return;
-    children.push(heading(labels.education, accent));
+    children.push(heading(labels.education, accent, font, sz));
     if (bd) {
       children.push(educationTable([labels.exam, labels.board, labels.group, labels.year, labels.result], eduRows.map((e) => [e.exam || e.degree || "", e.board || e.school || "", e.group || e.field || "", e.year || e.end || e.start || "", e.result || ""])));
       children.push(para("", { spacingAfter: 20 }));
@@ -202,34 +205,34 @@ export function buildCvDocx(data: CVData): Document {
       for (const e of eduRows) {
         children.push(para(e.school || e.degree || e.board || "", { bold: true, color: INK, size: 21 }));
         children.push(para([e.degree, e.field, e.result, dateRange(e.start, e.end)].filter(Boolean).join("  ·  "), { color: GREY, size: 18 }));
-        for (const line of bulletLines(e.description)) children.push(bullet(line));
+        for (const line of bulletLines(e.description)) children.push(bullet(line, font, sz));
       }
     }
   };
   const pushExperience = () => {
     const expItems = data.experience.filter((e) => e.role || e.company);
     if (!expItems.length) return;
-    children.push(heading(labels.experience, accent));
+    children.push(heading(labels.experience, accent, font, sz));
     for (const e of expItems) {
       children.push(new Paragraph({ spacing: { before: 100, after: 20 }, children: [new TextRun({ text: e.role || "Role", bold: true, size: 21, color: INK }), ...(e.company ? [new TextRun({ text: ` — ${e.company}`, size: 20, color: BODY })] : []), ...(dateRange(e.start, e.end, e.current, labels.present) ? [new TextRun({ text: `   (${dateRange(e.start, e.end, e.current, labels.present)})`, size: 18, color: GREY })] : [])] }));
-      for (const line of bulletLines(e.description)) children.push(bullet(line));
+      for (const line of bulletLines(e.description)) children.push(bullet(line, font, sz));
     }
   };
   const pushProjects = () => {
     const projects = data.projects.filter((p) => p.name);
     if (!projects.length) return;
-    children.push(heading(labels.projects, accent));
+    children.push(heading(labels.projects, accent, font, sz));
     for (const p of projects) {
       children.push(new Paragraph({ spacing: { before: 80, after: 20 }, children: [new TextRun({ text: p.name, bold: true, size: 21, color: INK }), ...(p.link ? [new TextRun({ text: `  ${p.link}`, size: 18, color: accent })] : [])] }));
-      for (const line of bulletLines(p.description)) children.push(bullet(line));
+      for (const line of bulletLines(p.description)) children.push(bullet(line, font, sz));
     }
   };
-  const pushSkills = () => { if (!data.skills.length) return; children.push(heading(labels.skills, accent)); children.push(para(data.skills.join(" • "))); };
-  const pushLanguages = () => { if (!data.languages.length) return; children.push(heading(labels.languages, accent)); children.push(para(data.languages.join(" • "))); };
+  const pushSkills = () => { if (!data.skills.length) return; children.push(heading(labels.skills, accent, font, sz)); children.push(para(data.skills.join(" • "))); };
+  const pushLanguages = () => { if (!data.languages.length) return; children.push(heading(labels.languages, accent, font, sz)); children.push(para(data.languages.join(" • "))); };
   const pushReferences = () => {
     const refs = (data.references || []).filter((r) => r.name || r.designation || r.organization || r.phone || r.email);
     if (!refs.length) return;
-    children.push(heading(labels.references, accent));
+    children.push(heading(labels.references, accent, font, sz));
     for (const r of refs) {
       children.push(new Paragraph({ spacing: { before: 80, after: 20 }, children: [new TextRun({ text: r.name || "", bold: true, size: 20, color: INK })] }));
       const lines = [r.designation, r.organization, r.phone, r.email].filter(Boolean);
@@ -244,7 +247,7 @@ export function buildCvDocx(data: CVData): Document {
     children.push(heading(section.title.trim() || "Custom Section", accent));
     for (const e of entries) {
       children.push(new Paragraph({ spacing: { before: 80, after: 20 }, children: [new TextRun({ text: e.title || "", bold: true, size: 21, color: INK }), ...(e.subtitle ? [new TextRun({ text: ` — ${e.subtitle}`, size: 20, color: BODY })] : []), ...(e.date ? [new TextRun({ text: `   (${e.date})`, size: 18, color: GREY })] : [])] }));
-      for (const line of bulletLines(e.description || "")) children.push(bullet(line));
+      for (const line of bulletLines(e.description || "")) children.push(bullet(line, font, sz));
     }
   };
 
@@ -264,7 +267,7 @@ export function buildCvDocx(data: CVData): Document {
   // Declaration + signature (BD templates, or when the user filled a declaration)
   const declText = (data.declaration || (bd ? (isBn ? "আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।" : "I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.") : "")).trim();
   if ((bd || declText) && !hidden.has("bd")) {
-    children.push(heading(labels.declaration, accent));
+    children.push(heading(labels.declaration, accent, font, sz));
     children.push(para(declText));
     children.push(para("", { spacingAfter: 220 }));
     children.push(para(`${labels.signature}: ${name}`, { bold: true, color: INK }));

@@ -27,7 +27,7 @@ export default async function JobExamplePage({ params }: { params: Promise<{ job
   if (!ex) notFound();
   const faqs: [string, string][] = [
     [`Is this ${ex.jobLabel} CV example really free?`, "Yes — open it in the builder, edit every word, and download the PDF free. No signup and no watermark."],
-    ["Can I change the template and colours?", "Anytime. Switch between all twelve templates and ten accent colours in the builder — your text stays the same, and the PDF regenerates to match."],
+    ["Can I change the template and colours?", "Anytime. Switch between all sixteen templates and ten accent colours in the builder — your text stays the same, and the PDF regenerates to match."],
     ["Can I add a photo and share my CV?", "Yes. Upload a photo in the builder (saved cloud CVs keep it), then share a link or QR code, or download the PDF for applications."],
   ];
   const jsonLd = {

@@ -1427,7 +1427,7 @@ export const JOB_PACKS: JobPack[] = [
 },
 {
   "slug": "electrician-cv",
-  "template": "traditional",
+  "template": "bd-classic",
   "exampleSlug": "electrician",
   "guideSlug": "cv-summary",
   "sampleRole": {
