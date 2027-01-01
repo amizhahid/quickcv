@@ -82,13 +82,28 @@ export async function POST(request: Request) {
     return Response.json({ text }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     const status = (error as { status?: number })?.status;
+    const message = error instanceof Error ? error.message : String(error);
     if (status === 429) {
       return Response.json(
         { error: "Daily AI limit reached. Please try again tomorrow.", code: "rate_limited" },
         { status: 429, headers: { "Retry-After": "3600", "Cache-Control": "no-store" } },
       );
     }
-    console.error("[api/ai/write] generation failed", error);
+    if (status === 401 || status === 403) {
+      console.error("[api/ai/write] provider auth failed", { status, message });
+      return Response.json(
+        { error: "AI provider authentication failed. Check AI_API_KEY.", code: "auth_error" },
+        { status: 502, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+    if (status === 404) {
+      console.error("[api/ai/write] provider/model not found", { status, message });
+      return Response.json(
+        { error: "AI model or endpoint not found. Check AI_BASE_URL/AI_MODEL.", code: "model_error" },
+        { status: 502, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+    console.error("[api/ai/write] generation failed", { status, message });
     return Response.json(
       { error: "Could not generate AI text. Please try again.", code: "ai_error" },
       { status: 502, headers: { "Cache-Control": "no-store" } },

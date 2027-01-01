@@ -154,8 +154,11 @@ export async function generateAiText(req: AiWriteRequest): Promise<string> {
   });
 
   if (!response.ok) {
-    const err = new Error(`AI_PROVIDER_${response.status}`) as Error & { status?: number };
+    let detail = "";
+    try { detail = (await response.text()).slice(0, 300); } catch { /* ignore */ }
+    const err = new Error(`AI_PROVIDER_${response.status}${detail ? `:${detail}` : ""}`) as Error & { status?: number; detail?: string };
     err.status = response.status;
+    err.detail = detail;
     throw err;
   }
 
