@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { BarChart3, Loader2, Megaphone, Newspaper, Pencil, Plus, ShieldAlert, ToggleLeft, Trash2 } from "lucide-react";
+import { notFound } from "next/navigation";
+import { BarChart3, Loader2, Megaphone, Newspaper, Pencil, Plus, ToggleLeft, Trash2 } from "lucide-react";
 import { signOut, useUser } from "@/components/useUser";
 import { isSupabaseConfigured } from "@/lib/supabase-config";
 import {
@@ -68,15 +69,30 @@ export default function AdminPage() {
     }
   }, []);
 
-  const [serverVerified, setServerVerified] = useState(false);
+  // Totally hidden: nothing admin renders until the server verifies the
+  // JWT + allowlist. Anyone else (signed out, non-admin, verify failure)
+  // gets the generic 404 — no admin UI, no denied/sign-in message.
+  const [gate, setGate] = useState<"checking" | "hidden" | "verified">("checking");
   useEffect(() => {
-    if (!isAdmin) return;
-    // UI email check is not security: /api/admin re-verifies the JWT,
-    // allowlist, rate limit and session age server-side on every call.
+    if (loading) return;
+    if (!isSupabaseConfigured || !user || !isAdmin) {
+      setGate("hidden");
+      return;
+    }
+    let cancelled = false;
     verifyAdmin()
-      .then(() => { setServerVerified(true); void load(); })
-      .catch((e) => setError(errText(e)));
-  }, [isAdmin, load]);
+      .then(() => {
+        if (cancelled) return;
+        setGate("verified");
+        void load();
+      })
+      .catch(() => {
+        if (!cancelled) setGate("hidden");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [loading, user, isAdmin, load]);
 
   async function submitCircular() {
     if (!form.title.trim()) {
@@ -136,62 +152,15 @@ export default function AdminPage() {
     </div>
   );
 
-  if (!isSupabaseConfigured) {
-    return shell(
-      <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900">
-        <h2 className="font-bold">Supabase not configured</h2>
-        <p className="mt-1 text-sm">Set the Supabase env vars to use the admin panel.</p>
-      </div>,
-    );
-  }
-  if (loading) {
-    return shell(
-      <p className="mt-10 flex items-center gap-2 text-slate-500">
-        <Loader2 size={18} className="animate-spin" /> Loading…
-      </p>,
-    );
-  }
-  if (!user) {
-    return shell(
-      <div className="mt-6 qc-card px-5 py-7 text-center sm:px-8">
-        <ShieldAlert className="mx-auto text-indigo-500" size={28} />
-        <h2 className="mt-3 text-lg font-bold text-slate-900">Sign in required</h2>
-        <p className="mx-auto mt-1 max-w-sm text-sm text-slate-600">
-          Sign in with the admin account, then come back to /admin.
-        </p>
-        <Link
-          href="/login"
-          className="mt-5 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-500"
-        >
-          Go to login
-        </Link>
-      </div>,
-    );
-  }
-  if (!isAdmin) {
-    return shell(
-      <div className="mt-6 qc-card px-5 py-7 text-center sm:px-8">
-        <ShieldAlert className="mx-auto text-rose-500" size={28} />
-        <h2 className="mt-3 text-lg font-bold text-slate-900">Not an admin account</h2>
-        <p className="mx-auto mt-1 max-w-sm text-sm text-slate-600">
-          {user.email} does not have admin access.
-        </p>
-        <button
-          onClick={() => void signOut()}
-          className="mt-5 inline-flex min-h-[48px] items-center justify-center rounded-xl border border-slate-200 px-6 py-3 font-semibold text-slate-700"
-        >
-          Sign out
-        </button>
-      </div>,
-    );
-  }
+  if (gate === "hidden") notFound();
+  if (gate !== "verified" || !user) return null; // blank while verifying
 
   const published = (circulars ?? []).filter((c) => c.is_published).length;
 
   return shell(
     <>
       <p className="mt-1.5 text-sm text-slate-600">
-        Signed in as {user.email}{serverVerified ? " (server-verified)" : ""} · Admin sessions
+        Signed in as {user.email} (server-verified) · Admin sessions
         expire 24h after sign-in; sign out when done.{" "}
         <button onClick={() => void signOut()} className="font-medium text-indigo-600 hover:underline">
           Sign out
