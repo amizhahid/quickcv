@@ -86,6 +86,11 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   const name = data.fullName || "Your Name";
   const trackCls = (text: string, tracking: string) => (containsBengali(text) ? "" : `uppercase ${tracking}`);
   const bold = data.template === "bold";
+  const fontFamily = data.fontFamily === "serif"
+    ? '"Noto Serif Bengali", Georgia, "Times New Roman", serif'
+    : '"Noto Sans Bengali", ui-sans-serif, system-ui, -apple-system, sans-serif';
+  const fontScale = data.fontSize === "s" ? 0.94 : data.fontSize === "l" ? 1.06 : 1;
+  const fontStyle = { fontFamily, fontSize: `${fontScale * 100}%` } as const;
 
   const experienceBlock = (light?: boolean) =>
     hasExp && (
@@ -205,7 +210,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
       <div
         id={printId}
         className="grid min-h-[297mm] w-full grid-cols-[32%_1fr] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]"
-        style={{ width: "210mm" }}
+        style={{ width: "210mm", ...fontStyle }}
       >
         <aside className="p-7 text-white" style={{ backgroundColor: accent }}>
           <Photo src={photo} className="mb-4 h-24 w-24 rounded-full border-2 border-white/50" />
@@ -240,7 +245,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   /* ---------- MINIMAL ---------- */
   if (data.template === "minimal") {
     return (
-      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <div className="flex items-start justify-between gap-6">
           <div>
             <p className={`${containsBengali(name) ? "qc-bengali-serif" : "font-serif"} text-[26px] font-semibold text-slate-900`}>{name}</p>
@@ -267,7 +272,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   /* ---------- EXECUTIVE (serif, fine rules) ---------- */
   if (data.template === "executive") {
     return (
-      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <header className="flex items-start justify-between gap-6 border-b-2 pb-5" style={{ borderColor: accent }}>
           <div>
             <p className={`${containsBengali(name) ? "qc-bengali-serif" : "font-serif"} text-[28px] font-bold leading-tight text-slate-900`}>{name}</p>
@@ -295,7 +300,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   /* ---------- CREATIVE (coloured header band) ---------- */
   if (data.template === "creative") {
     return (
-      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <header className="flex items-center gap-5 p-8 text-white" style={{ backgroundColor: accent }}>
           <Photo src={photo} className="h-24 w-24 rounded-full border-4 border-white/60" />
           <div>
@@ -328,7 +333,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
       </div>
     );
     return (
-      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <header className="flex items-start justify-between gap-6 border-b border-slate-200 pb-5">
           <div className="min-w-0">
             <p className="text-[28px] font-bold leading-tight text-slate-900">{name}</p>
@@ -413,7 +418,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
         </section>
       );
     return (
-      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <div aria-hidden className="h-2.5 w-full" style={{ backgroundColor: accent }} />
         <div className="p-10 pt-8">
           <header className="flex items-start justify-between gap-6">
@@ -441,7 +446,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   /* ---------- COMPACT (dense, ATS-safe) ---------- */
   if (data.template === "compact") {
     return (
-      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <header className="flex items-start justify-between gap-4 border-b border-slate-300 pb-3">
           <div>
             <p className="text-[22px] font-bold leading-tight text-slate-900">{name}</p>
@@ -494,7 +499,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
     const td = "border border-slate-300 px-2 py-1.5 text-[10.5px] text-slate-700 align-top";
     const serifCls = isBn ? "qc-bengali-serif" : "font-serif";
     return (
-      <div id={printId} className={`min-h-[297mm] bg-white qc-cv-paper p-9 text-left shadow-xl [print-color-adjust:exact] ${serifCls}`} style={{ width: "210mm" }}>
+      <div id={printId} className={`min-h-[297mm] bg-white qc-cv-paper p-9 text-left shadow-xl [print-color-adjust:exact] ${serifCls}`} style={{ width: "210mm", ...fontStyle }}>
         <header className="relative border-b-[3px] pb-4 text-center" style={{ borderColor: accent }}>
           <p className="text-[26px] font-bold leading-tight text-slate-900">{name}</p>
           {data.title && <p className={`mt-1 text-[12px] font-semibold ${trackCls(data.title, "tracking-widest")}`} style={{ color: accent }}>{data.title}</p>}
@@ -606,7 +611,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
     const th = "border border-slate-300 bg-slate-50 px-2 py-1.5 text-[10.5px] font-bold text-slate-800";
     const td = "border border-slate-300 px-2 py-1.5 text-[10.5px] text-slate-700 align-top";
     return (
-      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <header className="flex items-center gap-5 p-7 text-white" style={{ backgroundColor: accent }}>
           <Photo src={photo} className="h-24 w-24 rounded-full border-4 border-white/60" />
           <div className="min-w-0">
@@ -731,7 +736,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
     const td = "border border-slate-300 px-2 py-1.5 text-[10.5px] text-slate-700 align-top";
     const expItems = data.experience.filter((e) => e.role || e.company);
     return (
-      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <header className="flex items-start justify-between gap-4">
           <div className="min-w-0 flex-1 border-2 px-4 py-3 text-center" style={{ borderColor: accent }}>
             <p className="text-[24px] font-bold leading-tight text-slate-900">{name}</p>
@@ -866,7 +871,7 @@ export default function CVPreview({ data, printArea = false, language }: { data:
     const th = "border border-slate-300 bg-slate-50 px-2 py-1.5 text-[10.5px] font-bold text-slate-800";
     const td = "border border-slate-300 px-2 py-1.5 text-[10.5px] text-slate-700 align-top";
     return (
-      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-8 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
         <header className="flex items-start justify-between gap-4 border-b-2 pb-4" style={{ borderColor: accent }}>
           <div className="min-w-0 flex-1">
             <p className="text-[24px] font-bold leading-tight text-slate-900">{name}</p>
@@ -996,8 +1001,118 @@ export default function CVPreview({ data, printArea = false, language }: { data:
   }
 
   /* ---------- PROFESSIONAL (default) ---------- */
+
+  if (data.template === "creative-dark") {
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
+        <header className="px-10 py-8 text-white [print-color-adjust:exact]" style={{ backgroundColor: "#1f2937", borderBottom: `4px solid ${accent}` }}>
+          <div className="flex items-center gap-5">
+            {photo && <img src={photo} alt="" className="h-20 w-20 rounded-full border-2 border-white/30 object-cover" />}
+            <div>
+              <p className="text-[28px] font-bold leading-tight">{name}</p>
+              {data.title && <p className="mt-1 text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: accent }}>{data.title}</p>}
+              {contact && <p className="mt-2 text-[11px] text-slate-300">{contact}</p>}
+            </div>
+          </div>
+        </header>
+        <div className="space-y-6 p-10">
+          {profileBlock()}
+          {experienceBlock()}
+          {educationBlock()}
+          {projectsBlock()}
+          <div className="grid grid-cols-2 gap-6">
+            {skillsBlock()}
+            {languagesBlock()}
+          </div>
+          {referencesBlock()}
+        </div>
+      </div>
+    );
+  }
+
+  if (data.template === "minimal-serif") {
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle, fontFamily: '"Noto Serif Bengali", Georgia, "Times New Roman", serif' }}>
+        <header className="border-b border-slate-300 pb-5 text-center">
+          {photo && <img src={photo} alt="" className="mx-auto mb-3 h-20 w-20 rounded-full object-cover" />}
+          <p className="text-[28px] font-bold leading-tight text-slate-900">{name}</p>
+          {data.title && <p className="mt-2 text-[12px] uppercase tracking-[0.2em] text-slate-600">{data.title}</p>}
+          {contact && <p className="mt-2 text-[11px] text-slate-500">{contact}</p>}
+        </header>
+        <div className="mt-6 space-y-6">
+          {profileBlock(true)}
+          {experienceBlock()}
+          {educationBlock()}
+          {projectsBlock()}
+          {referencesBlock()}
+          <div className="grid grid-cols-2 gap-6">
+            {skillsBlock()}
+            {languagesBlock()}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (data.template === "bd-govt-2") {
+    const rows = [
+      [labels.fatherName, data.bd?.fatherName], [labels.motherName, data.bd?.motherName],
+      [labels.dateOfBirth, data.bd?.dateOfBirth], [labels.nationality, data.bd?.nationality],
+      [labels.religion, data.bd?.religion], [labels.maritalStatus, data.bd?.maritalStatus],
+      [labels.presentAddress, data.bd?.presentAddress], [labels.permanentAddress, data.bd?.permanentAddress],
+    ].filter(([,v]) => String(v||"").trim());
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
+        <header className="border-b-2 pb-4" style={{ borderColor: accent }}>
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-[24px] font-bold text-slate-900">{name}</p>
+              {data.title && <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.14em]" style={{ color: accent }}>{data.title}</p>}
+              {contact && <p className="mt-2 text-[11px] text-slate-600">{contact}</p>}
+            </div>
+            {photo && <img src={photo} alt="" className="h-24 w-20 rounded object-cover border border-slate-200" />}
+          </div>
+        </header>
+        <div className="mt-5 space-y-5">
+          {(data.summary || data.careerObjective) && <section><SectionTitle accent={accent}>{labels.careerObjective}</SectionTitle><p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.summary || data.careerObjective}</p></section>}
+          {rows.length > 0 && <section><SectionTitle accent={accent}>{labels.personalDetails}</SectionTitle><div className="mt-2 grid grid-cols-1 gap-1">{rows.map(([k,v]) => <div key={String(k)} className="grid grid-cols-[180px_1fr] gap-2 text-[11px]"><span className="font-semibold text-slate-700">{k}</span><span className="text-slate-700">{String(v)}</span></div>)}</div></section>}
+          {educationBlock()}
+          {experienceBlock()}
+          {projectsBlock()}
+          <div className="grid grid-cols-2 gap-6">{skillsBlock()}{languagesBlock()}</div>
+          {referencesBlock()}
+          {(data.declaration || true) && <section><SectionTitle accent={accent}>{labels.declaration}</SectionTitle><p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.declaration || (data.language==="bn"?"আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সত্য ও সঠিক।":"I hereby declare that all the information stated above is true and correct to the best of my knowledge and belief.")}</p><p className="mt-6 text-[12px] font-semibold text-slate-900">{labels.signature}: {name}</p></section>}
+        </div>
+      </div>
+    );
+  }
+
+  if (data.template === "bank-modern") {
+    return (
+      <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
+        <header className="px-10 py-7 text-white [print-color-adjust:exact]" style={{ backgroundColor: accent }}>
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[26px] font-bold leading-tight">{name}</p>
+              {data.title && <p className="mt-1 text-[12px] uppercase tracking-[0.16em] text-white/90">{data.title}</p>}
+            </div>
+            {photo && <img src={photo} alt="" className="h-20 w-20 rounded-md border-2 border-white/30 object-cover bg-white" />}
+          </div>
+          {contact && <p className="mt-3 text-[10.5px] text-white/90">{contact}</p>}
+        </header>
+        <div className="space-y-6 p-10">
+          {(data.summary || data.careerObjective) && <section><SectionTitle accent={accent}>{labels.profile}</SectionTitle><p className="mt-2 text-[12px] leading-relaxed text-slate-700">{data.summary || data.careerObjective}</p></section>}
+          {experienceBlock()}
+          {educationBlock()}
+          {projectsBlock()}
+          <div className="grid grid-cols-2 gap-6">{skillsBlock()}{languagesBlock()}</div>
+          {referencesBlock()}
+        </div>
+      </div>
+    );
+  }
   return (
-    <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm" }}>
+    <div id={printId} className="min-h-[297mm] bg-white qc-cv-paper p-10 text-left shadow-xl [print-color-adjust:exact]" style={{ width: "210mm", ...fontStyle }}>
       <header className="border-b-2 pb-4 text-center" style={{ borderColor: accent }}>
         <Photo src={photo} className="mx-auto mb-3 h-20 w-20 rounded-full" />
         <p className="text-[26px] font-bold leading-tight text-slate-900">{name}</p>

@@ -1,4 +1,4 @@
-export const TEMPLATE_IDS = ["professional", "modern", "minimal", "executive", "creative", "compact", "timeline", "bold", "bd-govt", "bd-classic", "bd-modern", "asia-biodata"] as const;
+export const TEMPLATE_IDS = ["professional", "modern", "minimal", "executive", "creative", "compact", "timeline", "bold", "bd-govt", "bd-classic", "bd-modern", "asia-biodata", "bd-govt-2", "bank-modern", "creative-dark", "minimal-serif"] as const;
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
 
 export const CV_LANGUAGES = ["en", "pt", "es", "fr", "bn"] as const;
@@ -67,6 +67,9 @@ export interface Project {
   description: string;
 }
 
+export type CvFontFamily = "sans" | "serif";
+export type CvFontSize = "s" | "m" | "l";
+
 export interface CVData {
   fullName: string;
   title: string;
@@ -89,6 +92,8 @@ export interface CVData {
   declaration: string;
   references: Reference[];
   bd: BDPersonal;
+  fontFamily: CvFontFamily;
+  fontSize: CvFontSize;
 }
 
 /** Only bounded inline JPEG/PNG data is accepted. Remote image URLs are rejected
@@ -166,6 +171,8 @@ export function sanitizeCVData(value: unknown): CVData {
       nid: safeText(asRecord(raw.bd).nid, 60),
       bloodGroup: safeText(asRecord(raw.bd).bloodGroup, 20),
     },
+    fontFamily: raw.fontFamily === "serif" ? "serif" : "sans",
+    fontSize: raw.fontSize === "s" || raw.fontSize === "l" ? raw.fontSize : "m",
   };
 }
 
@@ -315,12 +322,48 @@ export const TEMPLATES: {
     seoDescription:
       "A free Asia biodata CV template with table-heavy personal details and education sections for Bangladesh, India and Pakistan applications. Download an A4 PDF in English or Bangla.",
   },
+  {
+    id: "bd-govt-2",
+    category: "bd-asia",
+    name: "BD Govt Classic 2",
+    blurb: "A second Bangladesh government classic with structured personal details, education table and formal declaration.",
+    bestFor: ["Bangladesh government jobs", "Bank applications", "Formal biodata CVs"],
+    seoDescription:
+      "A free Bangladesh government CV template (Classic 2) with structured personal details, education table and declaration. Download a clean A4 PDF in English or Bangla.",
+  },
+  {
+    id: "bank-modern",
+    category: "bd-asia",
+    name: "Bank Modern",
+    blurb: "Modern Bangladesh bank CV with a clean header, sharp sections and formal details for banking roles.",
+    bestFor: ["Bank jobs in Bangladesh", "Corporate BD roles", "Professional applications"],
+    seoDescription:
+      "A free modern Bangladesh bank CV template with clean header, structured sections and formal details. Download a clean A4 PDF in English or Bangla.",
+  },
+  {
+    id: "creative-dark",
+    category: "international",
+    name: "Creative Dark",
+    blurb: "Dark accent header with crisp white content blocks — bold, modern and still readable.",
+    bestFor: ["Design & creative roles", "Marketing portfolios", "Modern tech roles"],
+    seoDescription:
+      "A free creative dark CV template with a bold dark header and clean white content blocks. Download a polished one-page A4 PDF free.",
+  },
+  {
+    id: "minimal-serif",
+    category: "international",
+    name: "Minimal Serif",
+    blurb: "Elegant serif typography with airy spacing and fine rules for a calm, premium feel.",
+    bestFor: ["Senior professionals", "Academia & research", "Consulting roles"],
+    seoDescription:
+      "A free minimal serif CV template with elegant typography, airy spacing and fine rules. Download a clean one-page A4 PDF free.",
+  },
 ];
 
 export type TemplateCategory = "international" | "bd-asia";
 
 export function templateCategory(id: TemplateId): TemplateCategory {
-  return id === "bd-govt" || id === "bd-classic" || id === "bd-modern" || id === "asia-biodata" ? "bd-asia" : "international";
+  return id === "bd-govt" || id === "bd-classic" || id === "bd-modern" || id === "asia-biodata" || id === "bd-govt-2" || id === "bank-modern" ? "bd-asia" : "international";
 }
 
 /** Bangladeshi/Asian formats share the BD fields, education table and declaration. */
@@ -376,6 +419,8 @@ export function emptyCV(): CVData {
     declaration: "",
     references: [],
     bd: emptyBDPersonal(),
+    fontFamily: "sans",
+    fontSize: "m",
   };
 }
 
@@ -439,6 +484,8 @@ export const sampleCV: CVData = {
   declaration: "",
   references: [],
   bd: { fatherName: "", motherName: "", dateOfBirth: "", nationality: "", religion: "", maritalStatus: "", presentAddress: "", permanentAddress: "", nid: "", bloodGroup: "" },
+  fontFamily: "sans",
+  fontSize: "m"
 };
 
 /** Bangladeshi sample person (BD Govt format) — used when the UI is Bangla or a BD template is selected. */
@@ -567,7 +614,9 @@ export const sampleBDEN: CVData = {
     "permanentAddress": "Vill: Shibpur, P.O: Shibpur, Dist: Narsingdi",
     "nid": "",
     "bloodGroup": "B+"
-  }
+  },
+  fontFamily: "sans",
+  fontSize: "m"
 };
 
 export const sampleBDBN: CVData = {
@@ -695,7 +744,9 @@ export const sampleBDBN: CVData = {
     "permanentAddress": "গ্রাম: শিবপুর, ডাকঘর: শিবপুর, জেলা: নরসিংদী",
     "nid": "",
     "bloodGroup": "বি+"
-  }
+  },
+  fontFamily: "sans",
+  fontSize: "m"
 };
 
 /**

@@ -701,11 +701,11 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "Most people finish their first CV on QuickCV.cv in under ten minutes.",
     steps: [
       { title: "1. Fill in the form", text: "Name, experience, education, skills — type on the left and watch your CV appear live on the right. No design skills needed." },
-      { title: "2. Pick a template", text: "Twelve templates — international styles plus Bangladeshi/Asian formats like BD Govt/Bank — in ten colours, with an optional photo. Every template is clean and ready to send to employers." },
+      { title: "2. Pick a template", text: "Sixteen templates — international styles plus Bangladeshi/Asian formats like BD Govt/Bank — in ten colours, with an optional photo. Every template is clean and ready to send to employers." },
       { title: "3. Download or share", text: "Download a polished PDF for applications, or copy a share link for LinkedIn, WhatsApp and email. Done in minutes." },
     ],
     templatesTitle: "Pick your style",
-    templatesSub: "Twelve professional templates, ten accent colours and an optional photo. Switch anytime; your words stay the same.",
+    templatesSub: "Sixteen professional templates, ten accent colours and an optional photo. Switch anytime; your words stay the same.",
     useTemplate: "Use this template",
     featuresTitle: "Why QuickCV.cv?",
     features: [
@@ -728,7 +728,7 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     startCv: "Start your CV",
     examplesLink: "CV examples by job",
     guidesLink: "CV guides",
-    stats: ["12 templates", "20 job examples", "Free A4 PDF", "No watermark"],
+    stats: ["16 templates", "20 job examples", "Free A4 PDF", "No watermark"],
   },
   pt: {
     navHow: "Como funciona",
@@ -752,11 +752,11 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "A maioria das pessoas termina o primeiro CV no QuickCV.cv em menos de dez minutos.",
     steps: [
       { title: "1. Preencha o formulário", text: "Nome, experiência, educação, competências — preencha os seus dados e veja o CV atualizar em direto. Sem conhecimentos de design." },
-      { title: "2. Escolha um modelo", text: "Doze modelos — estilos internacionais e formatos de Bangladesh/Ásia como BD Governo/Banco — em dez cores, com fotografia opcional. Todos prontos a enviar aos empregadores." },
+      { title: "2. Escolha um modelo", text: "Dezasseis modelos — estilos internacionais e formatos de Bangladesh/Ásia como BD Governo/Banco — em dez cores, com fotografia opcional. Todos prontos a enviar aos empregadores." },
       { title: "3. Descarregue ou partilhe", text: "Descarregue um PDF cuidado para candidaturas ou copie um link para LinkedIn, WhatsApp e email. Feito em minutos." },
     ],
     templatesTitle: "Escolha o seu estilo",
-    templatesSub: "Doze modelos profissionais, dez cores e uma fotografia opcional. Mude quando quiser; as suas palavras ficam iguais.",
+    templatesSub: "Dezasseis modelos profissionais, dez cores e uma fotografia opcional. Mude quando quiser; as suas palavras ficam iguais.",
     useTemplate: "Usar este modelo",
     featuresTitle: "Porquê o QuickCV.cv?",
     features: [
@@ -803,11 +803,11 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "La mayoría termina su primer CV en QuickCV.cv en menos de diez minutos.",
     steps: [
       { title: "1. Completa el formulario", text: "Nombre, experiencia, educación, habilidades — completa tus datos y verás tu CV actualizarse en directo. Sin conocimientos de diseño." },
-      { title: "2. Elige una plantilla", text: "Doce plantillas — estilos internacionales y formatos de Bangladés/Asia como BD Gobierno/Banco — en diez colores, con foto opcional. Todas listas para enviar a empleadores." },
+      { title: "2. Elige una plantilla", text: "Dieciséis plantillas — estilos internacionales y formatos de Bangladés/Asia como BD Gobierno/Banco — en diez colores, con foto opcional. Todas listas para enviar a empleadores." },
       { title: "3. Descarga o comparte", text: "Descarga un PDF cuidado para postularte o copia un enlace para LinkedIn, WhatsApp y correo. En minutos." },
     ],
     templatesTitle: "Elige tu estilo",
-    templatesSub: "Doce plantillas profesionales, diez colores y una foto opcional. Cambia cuando quieras; tus palabras se mantienen.",
+    templatesSub: "Dieciséis plantillas profesionales, diez colores y una foto opcional. Cambia cuando quieras; tus palabras se mantienen.",
     useTemplate: "Usar esta plantilla",
     featuresTitle: "¿Por qué QuickCV.cv?",
     features: [
@@ -854,11 +854,11 @@ export const LANDING_STRINGS: Record<UiLang, LandingStrings> = {
     howSub: "La plupart des utilisateurs terminent leur premier CV sur QuickCV.cv en moins de dix minutes.",
     steps: [
       { title: "1. Remplissez le formulaire", text: "Nom, expérience, formation, compétences — renseignez vos informations et voyez votre CV se mettre à jour en direct. Aucune compétence en design requise." },
-      { title: "2. Choisissez un modèle", text: "Douze modèles — styles internationaux et formats Bangladesh/Asie comme BD Gouvernement/Banque — en dix couleurs, avec photo facultative. Tous prêts à être envoyés aux employeurs." },
+      { title: "2. Choisissez un modèle", text: "Seize modèles — styles internationaux et formats Bangladesh/Asie comme BD Gouvernement/Banque — en dix couleurs, avec photo facultative. Tous prêts à être envoyés aux employeurs." },
       { title: "3. Téléchargez ou partagez", text: "Téléchargez un PDF soigné pour vos candidatures, ou copiez un lien pour LinkedIn, WhatsApp et l’e-mail. En quelques minutes." },
     ],
     templatesTitle: "Choisissez votre style",
-    templatesSub: "Douze modèles professionnels, dix couleurs d’accent et une photo optionnelle. Changez à tout moment ; vos textes restent les mêmes.",
+    templatesSub: "Seize modèles professionnels, dix couleurs d’accent et une photo optionnelle. Changez à tout moment ; vos textes restent les mêmes.",
     useTemplate: "Utiliser ce modèle",
     featuresTitle: "Pourquoi QuickCV.cv ?",
     features: [
@@ -957,7 +957,7 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
   en: {
     eyebrow: "Free CV templates",
     title: "CV templates for every job — download free as PDF",
-    intro: "Twelve templates, ten accent colours and an optional photo. Every template generates a clean A4 PDF — no signup, no watermark. Switch anytime; your words stay the same.",
+    intro: "Sixteen templates, ten accent colours and an optional photo. Every template generates a clean A4 PDF — no signup, no watermark. Switch anytime; your words stay the same.",
     tplCatIntl: "International",
     tplCatBdAsia: "Bangladeshi / Asian",
     useTemplate: "Use this template",
@@ -981,12 +981,16 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
       "bd-classic": { name: "BD Classic", description: "Traditional Bangladeshi biodata style with serif headings, photo top-right, personal details and education tables, declaration and signature.", bestFor: ["Bangladesh government jobs", "Bank applications", "Formal biodata CVs"] },
       "bd-modern": { name: "BD Modern", description: "Bangladeshi CV with an accent photo header band, sidebar personal details and a clean education table.", bestFor: ["Bank and corporate jobs in Bangladesh", "Modern BD applications", "NGO / formal CVs"] },
       "asia-biodata": { name: "Asia Biodata", description: "Table-heavy biodata format used across Bangladesh, India and Pakistan for government and private applications.", bestFor: ["South Asian government applications", "Biodata requests", "Formal table formats"] },
+      "bd-govt-2": { name: "BD Govt Classic 2", description: "A second Bangladesh government classic with structured personal details, education table and formal declaration.", bestFor: ["Bangladesh government jobs", "Bank applications", "Formal biodata CVs"] },
+      "bank-modern": { name: "Bank Modern", description: "Modern Bangladesh bank CV with a clean header, sharp sections and formal details for banking roles.", bestFor: ["Bank jobs in Bangladesh", "Corporate BD roles", "Professional applications"] },
+      "creative-dark": { name: "Creative Dark", description: "Dark accent header with crisp white content blocks — bold, modern and still readable.", bestFor: ["Design & creative roles", "Marketing portfolios", "Modern tech roles"] },
+      "minimal-serif": { name: "Minimal Serif", description: "Elegant serif typography with airy spacing and fine rules for a calm, premium feel.", bestFor: ["Senior professionals", "Academia & research", "Consulting roles"] },
     },
   },
   pt: {
     eyebrow: "Modelos de CV gratuitos",
     title: "Modelos de CV para todas as profissões — descarregue grátis em PDF",
-    intro: "Doze modelos, dez cores de destaque e uma fotografia opcional. Cada modelo cria um PDF A4 limpo, sem registo nem marca de água. Mude quando quiser; o texto mantém-se.",
+    intro: "Dezasseis modelos, dez cores de destaque e uma fotografia opcional. Cada modelo cria um PDF A4 limpo, sem registo nem marca de água. Mude quando quiser; o texto mantém-se.",
     tplCatIntl: "Internacional",
     tplCatBdAsia: "Bangladesh / Ásia",
     useTemplate: "Usar este modelo",
@@ -1010,12 +1014,16 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
       "bd-classic": { name: "BD Clássico", description: "Estilo biodata tradicional de Bangladesh com títulos serifados, foto no canto superior direito, tabelas de dados pessoais e formação, declaração e assinatura.", bestFor: ["Empregos públicos em Bangladesh", "Candidaturas bancárias", "Biodata formal"] },
       "bd-modern": { name: "BD Moderno", description: "CV de Bangladesh com faixa de foto em cor de destaque, detalhes pessoais na barra lateral e tabela de formação limpa.", bestFor: ["Bancos e empresas em Bangladesh", "Candidaturas modernas", "ONG / CV formal"] },
       "asia-biodata": { name: "Biodata Ásia", description: "Formato biodata com muitas tabelas usado em Bangladesh, Índia e Paquistão para candidaturas públicas e privadas.", bestFor: ["Candidaturas públicas na Ásia do Sul", "Pedidos de biodata", "Formatos formais em tabela"] },
+      "bd-govt-2": { name: "BD Governo Clássico 2", description: "Segundo formato clássico de governo de Bangladesh com dados pessoais estruturados, tabela de formação e declaração formal.", bestFor: ["Empregos públicos em Bangladesh", "Candidaturas bancárias", "Biodata formal"] },
+      "bank-modern": { name: "Banco Moderno", description: "CV bancário moderno de Bangladesh com cabeçalho limpo, secções claras e dados formais para funções bancárias.", bestFor: ["Empregos bancários em Bangladesh", "Funções corporativas em BD", "Candidaturas profissionais"] },
+      "creative-dark": { name: "Criativo Escuro", description: "Cabeçalho escuro com blocos de conteúdo brancos — arrojado, moderno e legível.", bestFor: ["Design e áreas criativas", "Portfólios de marketing", "Funções tech modernas"] },
+      "minimal-serif": { name: "Minimalista Serif", description: "Tipografia serif elegante com espaço amplo e linhas finas para um visual calmo e premium.", bestFor: ["Profissionais seniores", "Academia e investigação", "Consultoria"] },
     },
   },
   es: {
     eyebrow: "Plantillas de CV gratis",
     title: "Plantillas de CV para cualquier empleo — descarga gratis en PDF",
-    intro: "Doce plantillas, doce colores de acento y una foto opcional. Cada plantilla genera un PDF A4 limpo, sin registro ni marca de agua. Cambia cuando quieras; tu texto se mantiene.",
+    intro: "Dieciséis plantillas, doce colores de acento y una foto opcional. Cada plantilla genera un PDF A4 limpo, sin registro ni marca de agua. Cambia cuando quieras; tu texto se mantiene.",
     tplCatIntl: "Internacional",
     tplCatBdAsia: "Bangladés / Asia",
     useTemplate: "Usar esta plantilla",
@@ -1039,12 +1047,16 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
       "bd-classic": { name: "BD Clásico", description: "Estilo biodata tradicional de Bangladesh con títulos serif, foto arriba a la derecha, tablas de datos personales y educación, declaración y firma.", bestFor: ["Empleos públicos en Bangladesh", "Solicitudes bancarias", "Biodata formal"] },
       "bd-modern": { name: "BD Moderno", description: "CV de Bangladesh con banda de foto en color de acento, datos personales en barra lateral y tabla de educación limpia.", bestFor: ["Bancos y empresas en Bangladesh", "Solicitudes modernas", "ONG / CV formal"] },
       "asia-biodata": { name: "Biodata Asia", description: "Formato biodata con muchas tablas usado en Bangladesh, India y Pakistán para solicitudes públicas y privadas.", bestFor: ["Solicitudes públicas en Asia del Sur", "Solicitudes de biodata", "Formatos formales en tabla"] },
+      "bd-govt-2": { name: "BD Gobierno Clásico 2", description: "Segundo formato clásico de gobierno de Bangladesh con datos personales estructurados, tabla de estudios y declaración formal.", bestFor: ["Empleos públicos en Bangladesh", "Solicitudes bancarias", "Biodata formal"] },
+      "bank-modern": { name: "Banco Moderno", description: "CV bancario moderno de Bangladesh con encabezado limpio, secciones claras y datos formales para banca.", bestFor: ["Empleos bancarios en Bangladesh", "Roles corporativos en BD", "Solicitudes profesionales"] },
+      "creative-dark": { name: "Creativo Oscuro", description: "Encabezado oscuro con bloques de contenido blancos — audaz, moderno y legible.", bestFor: ["Diseño y roles creativos", "Portafolios de marketing", "Roles tech modernos"] },
+      "minimal-serif": { name: "Minimalista Serif", description: "Tipografía serif elegante con espacio amplio y líneas finas para un aspecto calmado y premium.", bestFor: ["Profesionales senior", "Academia e investigación", "Consultoría"] },
     },
   },
   fr: {
     eyebrow: "Modèles de CV gratuits",
     title: "Des modèles de CV pour chaque métier — téléchargez gratuitement en PDF",
-    intro: "Douze modèles, douze couleurs d’accent et une photo facultative. Chaque modèle produit un PDF A4 propre, sans inscription ni filigrane. Changez à tout moment ; votre texte reste identique.",
+    intro: "Seize modèles, douze couleurs d’accent et une photo facultative. Chaque modèle produit un PDF A4 propre, sans inscription ni filigrane. Changez à tout moment ; votre texte reste identique.",
     tplCatIntl: "International",
     tplCatBdAsia: "Bangladesh / Asie",
     useTemplate: "Utiliser ce modèle",
@@ -1068,6 +1080,10 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
       "bd-classic": { name: "BD Classique", description: "Style biodata traditionnel du Bangladesh avec titres serif, photo en haut à droite, tableaux d'informations personnelles et d'études, déclaration et signature.", bestFor: ["Emplois publics au Bangladesh", "Candidatures bancaires", "Biodata formel"] },
       "bd-modern": { name: "BD Moderne", description: "CV du Bangladesh avec bandeau photo aux couleurs d'accent, informations personnelles en colonne latérale et tableau d'études épuré.", bestFor: ["Banques et entreprises au Bangladesh", "Candidatures modernes", "ONG / CV formel"] },
       "asia-biodata": { name: "Biodata Asie", description: "Format biodata riche en tableaux utilisé au Bangladesh, en Inde et au Pakistan pour les candidatures publiques et privées.", bestFor: ["Candidatures publiques en Asie du Sud", "Demandes de biodata", "Formats formels en tableaux"] },
+      "bd-govt-2": { name: "BD Gouvernement Classique 2", description: "Deuxième format classique gouvernemental du Bangladesh avec informations personnelles structurées, tableau d'études et déclaration formelle.", bestFor: ["Emplois publics au Bangladesh", "Candidatures bancaires", "Biodata formel"] },
+      "bank-modern": { name: "Banque Moderne", description: "CV bancaire moderne du Bangladesh avec en-tête propre, sections nettes et informations formelles pour la banque.", bestFor: ["Emplois bancaires au Bangladesh", "Postes corporate au BD", "Candidatures professionnelles"] },
+      "creative-dark": { name: "Créatif Sombre", description: "En-tête sombre avec blocs de contenu blancs — audacieux, moderne et lisible.", bestFor: ["Design et métiers créatifs", "Portfolios marketing", "Rôles tech modernes"] },
+      "minimal-serif": { name: "Minimal Serif", description: "Typographie serif élégante avec espacement aéré et filets fins pour un rendu calme et premium.", bestFor: ["Professionnels seniors", "Académie et recherche", "Conseil"] },
     },
   },
   bn: {
@@ -1097,6 +1113,10 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
       "bd-classic": { name: "বিডি ক্লাসিক", description: "সেরিফ শিরোনাম, উপরে-ডানে ছবি, ব্যক্তিগত তথ্য ও শিক্ষার সারণি, ঘোষণা ও স্বাক্ষরসহ প্রচলিত বাংলাদেশি বায়োডাটা স্টাইল।", bestFor: ["বাংলাদেশ সরকারি চাকরি", "ব্যাংক আবেদন", "আনুষ্ঠানিক বায়োডাটা"] },
       "bd-modern": { name: "বিডি মডার্ন", description: "অ্যাকসেন্ট রঙের ছবি হেডার ব্যান্ড, পাশে ব্যক্তিগত তথ্য ও পরিষ্কার শিক্ষা সারণিসহ বাংলাদেশি CV।", bestFor: ["বাংলাদেশে ব্যাংক ও কর্পোরেট চাকরি", "আধুনিক আবেদন", "এনজিও / আনুষ্ঠানিক CV"] },
       "asia-biodata": { name: "এশিয়া বায়োডাটা", description: "বাংলাদেশ, ভারত ও পাকিস্তানে সরকারি ও বেসরকারি আবেদনে ব্যবহৃত সারণি-নির্ভর বায়োডাটা ফরম্যাট।", bestFor: ["দক্ষিণ এশিয়ার সরকারি আবেদন", "বায়োডাটা চাহিদা", "আনুষ্ঠানিক সারণি ফরম্যাট"] },
+      "bd-govt-2": { name: "বিডি সরকারি ক্লাসিক ২", description: "বাংলাদেশ সরকারি চাকরির দ্বিতীয় ক্লাসিক ফরম্যাট—সুসংগঠিত ব্যক্তিগত তথ্য, শিক্ষার সারণি ও আনুষ্ঠানিক ঘোষণাসহ।", bestFor: ["বাংলাদেশ সরকারি চাকরি", "ব্যাংক আবেদন", "আনুষ্ঠানিক বায়োডাটা"] },
+      "bank-modern": { name: "ব্যাংক মডার্ন", description: "বাংলাদেশের ব্যাংক চাকরির জন্য আধুনিক CV—পরিষ্কার হেডার, স্পষ্ট সেকশন ও আনুষ্ঠানিক তথ্য।", bestFor: ["বাংলাদেশের ব্যাংক চাকরি", "কর্পোরেট বিডি ভূমিকা", "পেশাদার আবেদন"] },
+      "creative-dark": { name: "ক্রিয়েটিভ ডার্ক", description: "ডার্ক অ্যাকসেন্ট হেডার ও সাদা কনটেন্ট ব্লক—সাহসী, আধুনিক এবং পড়তে সহজ।", bestFor: ["ডিজাইন ও ক্রিয়েটিভ ভূমিকা", "মার্কেটিং পোর্টফোলিও", "আধুনিক টেক চাকরি"] },
+      "minimal-serif": { name: "মিনিমাল সেরিফ", description: "মার্জিত সেরিফ টাইপোগ্রাফি, প্রশস্ত ফাঁক ও সূক্ষ্ম লাইন—শান্ত ও প্রিমিয়াম অনুভূতি।", bestFor: ["সিনিয়র পেশাজীবী", "একাডেমিয়া ও গবেষণা", "কনসাল্টিং"] },
     },
   },
 };
@@ -1757,11 +1777,11 @@ export const GUIDES_INDEX_STRINGS = {
 
 
 export const PRICING_STRINGS = {
-en:{eyebrow:"Pricing",title:"Free forever. Pro when you need superpowers.",intro:"Everything you need to build and send a professional CV is free — no credit card, no watermark, no limits. Pro will add AI help for people applying to many jobs.",free:"Free",forever:"forever",noCard:"No credit card. Start instantly as a guest.",freeItems:["Unlimited CVs (guest + cloud)","All 12 templates × 10 colours","Photo upload with drag-to-crop","Unlimited one-page PDF downloads — no watermark","Share links + QR codes","Cloud saving, dashboard & view counts","ATS Match checker in the Builder","20 job examples + CV guides"],start:"Start building free",pro:"Pro",soon:"COMING SOON",from:"From €6",month:"/month planned",founders:"Founding members lock launch pricing. Cancel anytime.",proItems:["AI summary & bullet-point writer","AI job tailoring (match any advert in minutes)","Unlimited ATS deep-checks vs job descriptions","Premium templates (exclusive layouts & fonts)","Custom short-link slug of your choice","Priority support"],waitLabel:"Join the waitlist for launch updates:",faq:"Pricing FAQ",questions:["Is QuickCV really free?","When does Pro launch?","Will my CVs stay safe if I don’t upgrade?","Why charge at all?"],answers:["Yes — building, downloading PDFs, sharing links and ATS checks are free with no watermark and no account required. Cloud saving needs a free account.","We’re building the AI features now (summary/bullet writing and job tailoring). Join the waitlist above and we’ll email you at launch — founding members get the launch price locked.","Always. Free CVs are never deleted for billing reasons, and your data stays yours — private by default unless you share a public link.","Hosting, PDF generation and AI APIs cost money. Pro funds those while keeping the core builder free forever."]},
+en:{eyebrow:"Pricing",title:"Free forever. Pro when you need superpowers.",intro:"Everything you need to build and send a professional CV is free — no credit card, no watermark, no limits. Pro will add AI help for people applying to many jobs.",free:"Free",forever:"forever",noCard:"No credit card. Start instantly as a guest.",freeItems:["Unlimited CVs (guest + cloud)","All 16 templates × 10 colours","Photo upload with drag-to-crop","Unlimited one-page PDF downloads — no watermark","Share links + QR codes","Cloud saving, dashboard & view counts","ATS Match checker in the Builder","20 job examples + CV guides"],start:"Start building free",pro:"Pro",soon:"COMING SOON",from:"From €6",month:"/month planned",founders:"Founding members lock launch pricing. Cancel anytime.",proItems:["AI summary & bullet-point writer","AI job tailoring (match any advert in minutes)","Unlimited ATS deep-checks vs job descriptions","Premium templates (exclusive layouts & fonts)","Custom short-link slug of your choice","Priority support"],waitLabel:"Join the waitlist for launch updates:",faq:"Pricing FAQ",questions:["Is QuickCV really free?","When does Pro launch?","Will my CVs stay safe if I don’t upgrade?","Why charge at all?"],answers:["Yes — building, downloading PDFs, sharing links and ATS checks are free with no watermark and no account required. Cloud saving needs a free account.","We’re building the AI features now (summary/bullet writing and job tailoring). Join the waitlist above and we’ll email you at launch — founding members get the launch price locked.","Always. Free CVs are never deleted for billing reasons, and your data stays yours — private by default unless you share a public link.","Hosting, PDF generation and AI APIs cost money. Pro funds those while keeping the core builder free forever."]},
 pt:{eyebrow:"Preços",title:"Grátis para sempre. Pro quando precisar de mais.",intro:"Tudo o que precisa para criar e enviar um CV profissional é grátis — sem cartão, marca de água ou limites. O Pro acrescentará ajuda de IA para candidaturas a vários empregos.",free:"Grátis",forever:"para sempre",noCard:"Sem cartão. Comece já como convidado.",freeItems:["CVs ilimitados (convidado e nuvem)","12 modelos × 10 cores","Carregar e recortar foto","PDFs de uma página ilimitados, sem marca de água","Links de partilha e códigos QR","Nuvem, painel e contagem de visualizações","Verificador ATS no editor","20 exemplos de emprego e guias de CV"],start:"Criar CV grátis",pro:"Pro",soon:"EM BREVE",from:"Desde €6",month:"/mês previsto",founders:"Membros fundadores garantem o preço de lançamento. Cancele quando quiser.",proItems:["Resumo e tópicos com IA","Adaptação do CV a ofertas com IA","Verificações ATS ilimitadas e detalhadas","Modelos premium exclusivos","Slug personalizado para link curto","Suporte prioritário"],waitLabel:"Receba novidades do lançamento:",faq:"Perguntas sobre preços",questions:["O QuickCV é mesmo grátis?","Quando será lançado o Pro?","Os meus CVs ficam seguros sem atualizar?","Porque cobrar?"],answers:["Sim. Criar, descarregar PDFs, partilhar links e verificar ATS é grátis, sem marca de água ou conta. Guardar na nuvem exige uma conta gratuita.","Estamos a desenvolver as funções de IA. Entre na lista e enviaremos um e-mail no lançamento; os membros fundadores mantêm o preço inicial.","Sim. Os CVs gratuitos nunca são apagados por motivos de faturação e os seus dados continuam a ser seus — privados por predefinição.","Alojamento, PDFs e APIs de IA têm custos. O Pro financia-os e mantém o editor principal grátis."]},
 es:{eyebrow:"Precios",title:"Gratis para siempre. Pro cuando necesites más.",intro:"Todo lo necesario para crear y enviar un CV profesional es gratis: sin tarjeta, marca de agua ni límites. Pro añadirá ayuda de IA para solicitar muchos empleos.",free:"Gratis",forever:"para siempre",noCard:"Sin tarjeta. Empieza como invitado.",freeItems:["CV ilimitados (invitado y nube)","12 plantillas × 10 colores","Subida y recorte de foto","PDF de una página ilimitados, sin marca de agua","Enlaces y códigos QR","Nube, panel y visitas","Comprobador ATS en el editor","20 ejemplos de empleo y guías"],start:"Crear CV gratis",pro:"Pro",soon:"PRÓXIMAMENTE",from:"Desde 6 €",month:"/mes previsto",founders:"Los miembros fundadores fijan el precio de lanzamiento. Cancela cuando quieras.",proItems:["Resumen y viñetas con IA","Adaptación del CV a ofertas con IA","Revisiones ATS detalladas ilimitadas","Plantillas premium exclusivas","Slug personalizado para enlaces cortos","Soporte prioritario"],waitLabel:"Recibe novedades del lanzamiento:",faq:"Preguntas sobre precios",questions:["¿QuickCV es realmente gratis?","¿Cuándo sale Pro?","¿Mis CV estarán seguros si no actualizo?","¿Por qué cobrar?"],answers:["Sí. Crear, descargar PDF, compartir enlaces y revisar ATS es gratis, sin marca de agua ni cuenta. Guardar en la nube requiere una cuenta gratuita.","Estamos creando las funciones de IA. Apúntate y te avisaremos por correo; los miembros fundadores conservan el precio inicial.","Siempre. Nunca se borran CV gratis por motivos de pago y tus datos siguen siendo tuyos, privados salvo que compartas un enlace público.","El alojamiento, los PDF y las API de IA cuestan dinero. Pro los financia y mantiene gratis el editor principal."]},
 fr:{eyebrow:"Tarifs",title:"Gratuit pour toujours. Pro quand vous en avez besoin.",intro:"Tout le nécessaire pour créer et envoyer un CV professionnel est gratuit : sans carte, filigrane ni limite. Pro ajoutera une aide IA pour les candidatures multiples.",free:"Gratuit",forever:"pour toujours",noCard:"Sans carte bancaire. Commencez comme invité.",freeItems:["CV illimités (invité et cloud)","12 modèles × 10 couleurs","Ajout et recadrage de photo","PDF d’une page illimités, sans filigrane","Liens de partage et QR codes","Cloud, tableau de bord et vues","Vérificateur ATS dans l’éditeur","20 exemples de métiers et guides"],start:"Créer un CV gratuit",pro:"Pro",soon:"BIENTÔT",from:"Dès 6 €",month:"/mois prévu",founders:"Les membres fondateurs conservent le tarif de lancement. Résiliation libre.",proItems:["Résumé et puces rédigés par IA","Adaptation du CV aux offres par IA","Analyses ATS approfondies illimitées","Modèles premium exclusifs","Slug personnalisé pour lien court","Assistance prioritaire"],waitLabel:"Recevez les nouvelles du lancement :",faq:"Questions sur les tarifs",questions:["QuickCV est-il vraiment gratuit ?","Quand Pro sera-t-il lancé ?","Mes CV restent-ils en sécurité sans mise à niveau ?","Pourquoi faire payer ?"],answers:["Oui. Création, PDF, partage et vérification ATS sont gratuits, sans filigrane ni compte. La sauvegarde cloud demande un compte gratuit.","Nous développons les fonctions IA. Inscrivez-vous et nous vous écrirons au lancement ; les membres fondateurs gardent le tarif initial.","Toujours. Les CV gratuits ne sont jamais supprimés pour facturation et vos données restent les vôtres, privées sauf partage public.","L’hébergement, les PDF et les API IA coûtent de l’argent. Pro les finance tout en gardant l’éditeur principal gratuit."]},
-bn:{eyebrow:"মূল্য",title:"আজীবন বিনামূল্যে। বাড়তি সুবিধার জন্য Pro।",intro:"পেশাদার CV তৈরি ও পাঠানোর প্রয়োজনীয় সবকিছু বিনামূল্যে—কার্ড, ওয়াটারমার্ক বা সীমা নেই। অনেক চাকরিতে আবেদনের জন্য Pro-তে AI সহায়তা যোগ হবে।",free:"বিনামূল্যে",forever:"আজীবন",noCard:"কার্ড লাগবে না। অতিথি হিসেবে শুরু করুন।",freeItems:["সীমাহীন CV (অতিথি ও ক্লাউড)","১২টি টেমপ্লেট × ১০টি রং","ছবি আপলোড ও কাটছাঁট","ওয়াটারমার্ক ছাড়া সীমাহীন এক-পৃষ্ঠার PDF","শেয়ার লিংক ও QR কোড","ক্লাউড সেভ, ড্যাশবোর্ড ও ভিউ সংখ্যা","বিল্ডারে ATS মিল যাচাই","২০টি চাকরির উদাহরণ ও CV গাইড"],start:"বিনামূল্যে তৈরি করুন",pro:"Pro",soon:"শিগগিরই আসছে",from:"€৬ থেকে",month:"/মাস (পরিকল্পিত)",founders:"প্রথম সদস্যরা লঞ্চের মূল্য ধরে রাখতে পারবেন। যেকোনো সময় বাতিল করুন।",proItems:["AI সারসংক্ষেপ ও বুলেট লেখক","AI দিয়ে চাকরির বিজ্ঞপ্তি অনুযায়ী CV সাজানো","সীমাহীন বিস্তারিত ATS যাচাই","এক্সক্লুসিভ প্রিমিয়াম টেমপ্লেট","নিজস্ব শর্ট-লিংক নাম","অগ্রাধিকার সহায়তা"],waitLabel:"লঞ্চের খবর পেতে তালিকায় যোগ দিন:",faq:"মূল্য সম্পর্কে প্রশ্ন",questions:["QuickCV কি সত্যিই বিনামূল্যে?","Pro কবে আসবে?","আপগ্রেড না করলেও CV নিরাপদ থাকবে?","টাকা নেওয়া হবে কেন?"],answers:["হ্যাঁ। তৈরি, PDF ডাউনলোড, লিংক শেয়ার ও ATS যাচাই বিনামূল্যে; ওয়াটারমার্ক বা অ্যাকাউন্ট লাগে না। ক্লাউডে রাখতে বিনামূল্যের অ্যাকাউন্ট লাগবে।","AI সুবিধাগুলো তৈরি হচ্ছে। তালিকায় যোগ দিন; চালুর সময় ইমেইল পাবেন এবং প্রথম সদস্যরা শুরুর মূল্য পাবেন।","অবশ্যই। বিলের কারণে বিনামূল্যের CV মুছে ফেলা হয় না। পাবলিক লিংক না দিলে আপনার তথ্য ব্যক্তিগতই থাকে।","হোস্টিং, PDF তৈরি ও AI API-তে খরচ হয়। Pro সেই খরচ মেটাবে, মূল বিল্ডার বিনামূল্যে রেখেই।"]}
+bn:{eyebrow:"মূল্য",title:"আজীবন বিনামূল্যে। বাড়তি সুবিধার জন্য Pro।",intro:"পেশাদার CV তৈরি ও পাঠানোর প্রয়োজনীয় সবকিছু বিনামূল্যে—কার্ড, ওয়াটারমার্ক বা সীমা নেই। অনেক চাকরিতে আবেদনের জন্য Pro-তে AI সহায়তা যোগ হবে।",free:"বিনামূল্যে",forever:"আজীবন",noCard:"কার্ড লাগবে না। অতিথি হিসেবে শুরু করুন।",freeItems:["সীমাহীন CV (অতিথি ও ক্লাউড)","১৬টি টেমপ্লেট × ১০টি রং","ছবি আপলোড ও কাটছাঁট","ওয়াটারমার্ক ছাড়া সীমাহীন এক-পৃষ্ঠার PDF","শেয়ার লিংক ও QR কোড","ক্লাউড সেভ, ড্যাশবোর্ড ও ভিউ সংখ্যা","বিল্ডারে ATS মিল যাচাই","২০টি চাকরির উদাহরণ ও CV গাইড"],start:"বিনামূল্যে তৈরি করুন",pro:"Pro",soon:"শিগগিরই আসছে",from:"€৬ থেকে",month:"/মাস (পরিকল্পিত)",founders:"প্রথম সদস্যরা লঞ্চের মূল্য ধরে রাখতে পারবেন। যেকোনো সময় বাতিল করুন।",proItems:["AI সারসংক্ষেপ ও বুলেট লেখক","AI দিয়ে চাকরির বিজ্ঞপ্তি অনুযায়ী CV সাজানো","সীমাহীন বিস্তারিত ATS যাচাই","এক্সক্লুসিভ প্রিমিয়াম টেমপ্লেট","নিজস্ব শর্ট-লিংক নাম","অগ্রাধিকার সহায়তা"],waitLabel:"লঞ্চের খবর পেতে তালিকায় যোগ দিন:",faq:"মূল্য সম্পর্কে প্রশ্ন",questions:["QuickCV কি সত্যিই বিনামূল্যে?","Pro কবে আসবে?","আপগ্রেড না করলেও CV নিরাপদ থাকবে?","টাকা নেওয়া হবে কেন?"],answers:["হ্যাঁ। তৈরি, PDF ডাউনলোড, লিংক শেয়ার ও ATS যাচাই বিনামূল্যে; ওয়াটারমার্ক বা অ্যাকাউন্ট লাগে না। ক্লাউডে রাখতে বিনামূল্যের অ্যাকাউন্ট লাগবে।","AI সুবিধাগুলো তৈরি হচ্ছে। তালিকায় যোগ দিন; চালুর সময় ইমেইল পাবেন এবং প্রথম সদস্যরা শুরুর মূল্য পাবেন।","অবশ্যই। বিলের কারণে বিনামূল্যের CV মুছে ফেলা হয় না। পাবলিক লিংক না দিলে আপনার তথ্য ব্যক্তিগতই থাকে।","হোস্টিং, PDF তৈরি ও AI API-তে খরচ হয়। Pro সেই খরচ মেটাবে, মূল বিল্ডার বিনামূল্যে রেখেই।"]}
 } as const;
 
 export const ATS_PAGE_STRINGS = {

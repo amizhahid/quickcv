@@ -18,11 +18,15 @@ type FontRoles = {
   bengali: boolean;
 };
 
-export function makeFontRoles(needsBengali: boolean): FontRoles {
+export function makeFontRoles(needsBengali: boolean, pref: "sans" | "serif" = "sans"): FontRoles {
+  if (needsBengali) {
+    const family = pref === "serif" ? BENGALI_SERIF_FAMILY : BENGALI_SANS_FAMILY;
+    return { sans: family, serif: family, bengali: true };
+  }
   return {
-    sans: needsBengali ? BENGALI_SANS_FAMILY : "Helvetica",
-    serif: needsBengali ? BENGALI_SERIF_FAMILY : "Times-Bold",
-    bengali: needsBengali,
+    sans: pref === "serif" ? "Times-Roman" : "Helvetica",
+    serif: pref === "serif" ? "Times-Bold" : "Times-Bold",
+    bengali: false,
   };
 }
 
@@ -612,7 +616,7 @@ function GridList({ s, roles, title, items }: { s: Styles; roles: FontRoles; tit
 
 export default function CVDocument({ data }: { data: CVData }) {
   const accent = data.accent;
-  const roles = makeFontRoles(cvNeedsBengaliFont(data));
+  const roles = makeFontRoles(cvNeedsBengaliFont(data), data.fontFamily || "sans");
   const s = makeStyles(accent, data.template === "bold");
   const name = data.fullName.trim() || "Your Name";
   const docTitle = `${name}${data.title.trim() ? ` — ${data.title.trim()}` : ""} — CV`;
@@ -668,7 +672,7 @@ export default function CVDocument({ data }: { data: CVData }) {
     );
   }
 
-  if (data.template === "minimal") {
+  if (data.template === "minimal" || data.template === "minimal-serif") {
     const contacts = contactItems(data).map((c) => c.label).join("  ·  ");
     return (
       <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
@@ -750,7 +754,7 @@ export default function CVDocument({ data }: { data: CVData }) {
     );
   }
 
-  if (data.template === "creative") {
+  if (data.template === "creative" || data.template === "creative-dark") {
     const contacts = contactItems(data).map((c) => c.label).join("  ·  ");
     return (
       <Document title={docTitle} author={name} subject={data.title.trim() || "Curriculum Vitae"} creator="QuickCV.cv" keywords="CV, curriculum vitae, resume">
@@ -1070,7 +1074,7 @@ export default function CVDocument({ data }: { data: CVData }) {
     );
   }
 
-  if (data.template === "bd-modern") {
+  if (data.template === "bd-modern" || data.template === "bank-modern") {
     const bd = data.bd || { fatherName:"",motherName:"",dateOfBirth:"",nationality:"",religion:"",maritalStatus:"",presentAddress:"",permanentAddress:"",nid:"",bloodGroup:"" };
     const personalRows: [string, string][] = ([
       [labels.fatherName, bd.fatherName],
@@ -1442,7 +1446,7 @@ export default function CVDocument({ data }: { data: CVData }) {
     );
   }
 
-  if (data.template === "bd-govt") {
+  if (data.template === "bd-govt" || data.template === "bd-govt-2") {
     const bd = data.bd || { fatherName:"",motherName:"",dateOfBirth:"",nationality:"",religion:"",maritalStatus:"",presentAddress:"",permanentAddress:"",nid:"",bloodGroup:"" };
     const personalRows: [string, string][] = ([
       [labels.fatherName, bd.fatherName],
