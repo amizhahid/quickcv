@@ -1,6 +1,6 @@
 import { AlignmentType, BorderStyle, Document, Packer, Paragraph, TextRun } from "docx";
 import type { CoverLetterData } from "./cover-letter.ts";
-import { coverLetterSubject } from "./cover-letter.ts";
+import { coverLetterSubject, coverLetterYourName } from "./cover-letter.ts";
 
 const BODY = "334155";
 const INK = "0F172A";
@@ -10,10 +10,10 @@ function safeAccent(accent: string): string {
   return /^#[0-9a-fA-F]{6}$/.test(accent) ? accent.slice(1).toUpperCase() : "1E3A5F";
 }
 
-/** Build a Word (.docx) document for the cover letter (EN or BN). */
+/** Build a Word (.docx) document for the cover letter (EN/BN/PT/ES/FR). */
 export function buildCoverLetterDocx(data: CoverLetterData): Document {
   const accent = safeAccent(data.accent);
-  const name = data.signatureName.trim() || (data.language === "bn" ? "আপনার নাম" : "Your Name");
+  const name = data.signatureName.trim() || coverLetterYourName(data.language);
   const subject = coverLetterSubject(data);
   const contactLines = data.contact.split("\n").map((l) => l.trim()).filter(Boolean);
   const recipientLines = [data.recipientName, data.company, data.address].map((l) => l.trim()).filter(Boolean);

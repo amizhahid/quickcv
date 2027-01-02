@@ -152,7 +152,7 @@ export default function HomeClient() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { href: "/photo-resizer", label: t.photoResizer, plain: false, Icon: IdCard, benefit: lang==="bn" ? "ছবি ও signature exact pixel + KB সাইজে" : "Photo & signature at exact pixel + KB size" },
-            { href: "/cover-letter", label: t.coverLetter, plain: false, Icon: FileText, benefit: lang==="bn" ? "বাংলা / English, PDF + Word" : "Bangla / English, PDF + Word" },
+            { href: "/cover-letter", label: t.coverLetter, plain: false, Icon: FileText, benefit: { en: "English, বাংলা, Português, Español, Français — PDF + Word", bn: "বাংলা, English, Português, Español, Français — PDF + Word", pt: "Português, English, বাংলা, Español, Français — PDF + Word", es: "Español, English, বাংলা, Português, Français — PDF + Word", fr: "Français, English, বাংলা, Português, Español — PDF + Word" }[lang] },
             ...(lang === "bn" ? [
               { href: "/biodata", label: t.biodata, plain: true, Icon: IdCard, benefit: "বিয়ের বায়োডাটা ছবিসহ, সাথে সাথে PDF" },
               { href: "/circulars", label: t.circulars, plain: true, Icon: Newspaper, benefit: "BCS, ব্যাংক, সরকারি — deadline সহ" },

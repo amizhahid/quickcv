@@ -1,6 +1,6 @@
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import type { CoverLetterData } from "@/lib/cover-letter";
-import { coverLetterSubject } from "@/lib/cover-letter";
+import { coverLetterSubject, coverLetterYourName } from "@/lib/cover-letter";
 import { BENGALI_SANS_FAMILY, containsBengali, splitScriptRuns } from "@/lib/pdf/fonts";
 
 const INK = "#0f172a";
@@ -48,7 +48,7 @@ export default function CoverLetterDocument({ data }: { data: CoverLetterData })
   const accent = safeAccent(data.accent);
   const subject = coverLetterSubject(data);
   const bengali = data.language === "bn" || containsBengali("" + [data.signatureName, data.contact, data.recipientName, data.company, data.address, data.jobTitle, data.date, data.greeting, data.body, data.closing].join("\n"));
-  const name = data.signatureName.trim() || (data.language === "bn" ? "আপনার নাম" : "Your Name");
+  const name = data.signatureName.trim() || coverLetterYourName(data.language);
   const contactLines = data.contact.split("\n").map((l) => l.trim()).filter(Boolean);
   const paragraphs = data.body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   const recipientLines = [data.recipientName, data.company, data.address].map((l) => l.trim()).filter(Boolean);
