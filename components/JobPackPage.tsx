@@ -124,6 +124,20 @@ export default function JobPackPage({ slug }: { slug: string }) {
           </ol>
         </section>
 
+        {copy.interview && copy.interview.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-2xl font-bold">{{ en: "Interview questions for this role", bn: "এই পদের ইন্টারভিউ প্রশ্ন", pt: "Perguntas de entrevista para esta função", es: "Preguntas de entrevista para este puesto", fr: "Questions d'entretien pour ce poste" }[lang] ?? "Interview questions for this role"}</h2>
+            <div className="mt-4 space-y-3">
+              {copy.interview.map(([question, answer]) => (
+                <details key={question} className="rounded-xl border border-slate-200 bg-white p-4">
+                  <summary className="cursor-pointer font-semibold text-slate-900">{question}</summary>
+                  <p className="mt-2 break-words text-sm leading-relaxed text-slate-600">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className="mt-12 grid gap-4 sm:grid-cols-2">
           <Link href={localizedHref(`/examples/${pack.exampleSlug}`)} className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
             <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600">{t.relatedExample}</span>
