@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, BookOpen, Briefcase, Building2, ChevronDown, FileText, Gauge, GraduationCap, HelpCircle, IdCard, Image as ImageIcon, LayoutTemplate, Mail, Menu, PenLine, Sparkles, Tag, Target, X, type LucideIcon } from "lucide-react";
@@ -21,7 +22,7 @@ export default function SiteHeader({ active }: { active?: string }) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    const onClick = (e: MouseEvent) => { if (!headerRef.current?.contains(e.target as Node)) setOpen(false); };
+    const onClick = (e: MouseEvent) => { const t=e.target as HTMLElement; if (!headerRef.current?.contains(t) && !t.closest?.("#qc-mobile-navigation")) setOpen(false); };
     document.addEventListener("keydown", onKey); document.addEventListener("mousedown", onClick);
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
   }, [open]);
@@ -104,7 +105,7 @@ export default function SiteHeader({ active }: { active?: string }) {
           <button type="button" className="qc-mobile-menu shrink-0 min-[1440px]:hidden" aria-label={open ? t.closeMenu : t.openMenu} aria-expanded={open} aria-controls="qc-mobile-navigation" onClick={() => setOpen(v => !v)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </div>
-      {open && <>
+      {open && createPortal(<>
         <div aria-hidden onClick={() => setOpen(false)} className="qc-drawer-backdrop fixed inset-0 z-[60] bg-emerald-950/40 backdrop-blur-[2px] min-[1440px]:hidden" />
         <div id="qc-mobile-navigation" role="dialog" aria-modal="true" aria-label={t.mobileNavigation}
           className="qc-drawer fixed bottom-3 right-3 top-3 z-[61] flex w-[min(86vw,340px)] flex-col overflow-hidden rounded-[26px] border shadow-2xl min-[1440px]:hidden"
@@ -129,7 +130,7 @@ export default function SiteHeader({ active }: { active?: string }) {
             </div>
           </div>
         </div>
-      </>}
+      </>, document.body)}
     </header>
   );
 }
