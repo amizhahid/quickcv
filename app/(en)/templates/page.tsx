@@ -75,6 +75,21 @@ export default function TemplatesPage() {
           </div>
         </section>
 
+        <section className="mx-auto mt-16 max-w-3xl">
+          <h2 className="text-center text-2xl font-bold">{{en:"CV template questions",pt:"Perguntas sobre modelos de CV",es:"Preguntas sobre plantillas de CV",fr:"Questions sur les modèles de CV",bn:"CV টেমপ্লেট নিয়ে প্রশ্ন"}[lang]}</h2>
+          <div className="mt-6 space-y-3">
+            {([
+              {en:["Are these CV templates really free?","Yes. Every template is free in the builder — download PDF or Word with no signup and no watermark."],pt:["Estes modelos são mesmo gratuitos?","Sim. Todos são gratuitos no editor — descarregue PDF ou Word sem registo nem marca de água."],es:["¿Estas plantillas son realmente gratis?","Sí. Todas son gratis en el editor: descarga PDF o Word sin registro ni marca de agua."],fr:["Ces modèles sont-ils vraiment gratuits ?","Oui. Tous sont gratuits dans l’éditeur — téléchargez PDF ou Word sans inscription ni filigrane."],bn:["এই টেমপ্লেটগুলো কি সত্যিই ফ্রি?","হ্যাঁ। সব টেমপ্লেট বিল্ডারে ফ্রি — সাইনআপ বা ওয়াটারমার্ক ছাড়াই PDF বা Word ডাউনলোড করুন।"]},
+              {en:["Which template is best for ATS software?","Choose a clean single-column template such as Professional, Minimal or Compact, keep standard headings, and include keywords from the job advert."],pt:["Qual é o melhor modelo para ATS?","Escolha um modelo simples de uma coluna, use títulos padrão e inclua palavras-chave do anúncio."],es:["¿Qué plantilla es mejor para ATS?","Elige una plantilla sencilla de una columna, usa títulos estándar e incluye palabras clave de la oferta."],fr:["Quel modèle convient le mieux aux ATS ?","Choisissez un modèle simple en une colonne, avec des titres standard et les mots-clés de l’offre."],bn:["ATS-এর জন্য কোন টেমপ্লেট ভালো?","Professional, Minimal বা Compact-এর মতো এক-কলাম টেমপ্লেট বেছে নিন এবং চাকরির বিজ্ঞপ্তির কীওয়ার্ড যোগ করুন।"]},
+              {en:["Can I switch templates after writing my CV?","Yes. Your text stays the same when you switch templates or colours, and the PDF regenerates instantly."],pt:["Posso mudar de modelo depois?","Sim. O texto mantém-se ao mudar de modelo ou cor e o PDF é gerado de imediato."],es:["¿Puedo cambiar de plantilla después?","Sí. Tu texto se conserva al cambiar de plantilla o color y el PDF se regenera al instante."],fr:["Puis-je changer de modèle après ?","Oui. Votre texte est conservé et le PDF est régénéré immédiatement."],bn:["পরে টেমপ্লেট বদলাতে পারব?","হ্যাঁ। লেখা ঠিক থাকে এবং PDF সঙ্গে সঙ্গে নতুনভাবে তৈরি হয়।"]},
+            ] as const).map((item)=>{const [q,a]=item[lang];return <details key={q} className="rounded-2xl border border-slate-200 p-5 [&_summary::-webkit-details-marker]:hidden"><summary className="min-h-[28px] cursor-pointer font-semibold">{q}</summary><p className="mt-2 text-sm leading-relaxed text-slate-600">{a}</p></details>;})}
+          </div>
+          <p className="mt-6 text-center text-sm text-slate-600">
+            <Link href={localizedHref("/examples")} className="font-semibold text-indigo-600 hover:text-indigo-500">{{en:"See CV examples by job",pt:"Ver exemplos de CV",es:"Ver ejemplos de CV",fr:"Voir des exemples de CV",bn:"CV নমুনা দেখুন"}[lang]}</Link>
+            {" · "}
+            <Link href={localizedHref("/guides")} className="font-semibold text-indigo-600 hover:text-indigo-500">{{en:"Read CV guides",pt:"Ler guias de CV",es:"Leer guías de CV",fr:"Lire les guides CV",bn:"CV গাইড পড়ুন"}[lang]}</Link>
+          </p>
+        </section>
         <div className="mt-14 rounded-[28px] bg-gradient-to-br from-[#203d9b] via-[#3157d5] to-[#5578e8] px-6 py-12 text-center text-white shadow-xl shadow-blue-200/50">
           <h2 className="text-2xl font-bold sm:text-3xl">{t.unsureTitle}</h2>
           <p className="mx-auto mt-2 max-w-md text-indigo-100">{t.unsureBody.replace("Professional", t.templates.professional.name)}</p>

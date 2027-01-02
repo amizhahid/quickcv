@@ -40,6 +40,9 @@ export default function ExampleDetail({ slug }: { slug: string }) {
             <Link href={localizedHref("/cover-letter-examples")} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">Cover Letter Examples</Link>
             {lang === "bn" && <Link href={localizedHref("/govt-job-cv")} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">Government Job CV</Link>}
           </div>
+          <h2 className="mt-7 font-bold">{{en:"Sample summary & key skills",pt:"Resumo de exemplo e competências",es:"Resumen de ejemplo y habilidades",fr:"Exemple de résumé et compétences",bn:"নমুনা সারাংশ ও মূল দক্ষতা"}[lang]}</h2>
+          {ex.data.summary && <p className="mt-2 leading-relaxed text-slate-600">{ex.data.summary}</p>}
+          {ex.data.skills.length>0 && <ul className="mt-3 flex flex-wrap gap-2">{ex.data.skills.map((sk)=><li key={sk} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-700">{sk}</li>)}</ul>}
           <p className="mt-4 text-sm text-slate-500">{t.opens}</p>
         </div>
         <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-6">

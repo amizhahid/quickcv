@@ -81,7 +81,7 @@ export default function SiteFooter() {
         </div>
         {columns.map((column) => (
           <nav key={column.heading} aria-label={column.heading}>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--qc-ink)]">{column.heading}</h2>
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--qc-ink)]">{column.heading}</p>
             <ul className="mt-3">
               {column.links.map((link) => (
                 <li key={link.href}>
