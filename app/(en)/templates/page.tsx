@@ -34,7 +34,7 @@ export default function TemplatesPage() {
             const translated = t.templates[tpl.id];
             return (
               <article key={tpl.id} className="flex flex-col overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(25,39,75,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-xl">
-                <div className="border-b border-slate-100 bg-slate-50"><ScaledPreview data={{ ...(cat === "bd-asia" ? (lang === "bn" ? sampleBDBN : sampleBDEN) : sampleCV), template: tpl.id }} heightClass="h-[320px]" innerClassName="scale-[0.44] min-[400px]:scale-[0.52]" /></div>
+                <div className="border-b border-slate-100 bg-slate-50"><ScaledPreview data={{ ...(cat === "bd-asia" ? (lang === "bn" ? sampleBDBN : sampleBDEN) : sampleCV), template: tpl.id }} heightClass="h-[220px] sm:h-[320px]" innerClassName="scale-[0.44] min-[400px]:scale-[0.52]" /></div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="text-lg font-bold">{translated.name}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600">{translated.description}</p>
@@ -46,10 +46,10 @@ export default function TemplatesPage() {
                     ))}
                   </ul>
                   <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
-                    <Link href={localizedHref(`/builder?template=${tpl.id}`)} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7]">
+                    <Link href={localizedHref(`/builder?template=${tpl.id}`)} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#3157d5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7]">
                       {t.useTemplate} <ArrowRight size={15} />
                     </Link>
-                    <Link href={localizedHref(`/templates/${tpl.id}`)} className="font-semibold text-indigo-600 hover:text-indigo-500">{t.viewDetails}</Link>
+                    <Link href={localizedHref(`/templates/${tpl.id}`)} className="inline-flex min-h-[44px] items-center px-2 font-semibold text-indigo-600 hover:text-indigo-500">{t.viewDetails}</Link>
                   </div>
                 </div>
               </article>
@@ -65,7 +65,7 @@ export default function TemplatesPage() {
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {PRESETS.map((preset, index) => (
               <Link key={preset.template} href={localizedHref(`/builder?template=${preset.template}&accent=${encodeURIComponent(preset.accent)}`)} className="group overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(25,39,75,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-xl">
-                <div className="border-b border-slate-100 bg-slate-50"><ScaledPreview data={{ ...sampleCV, template: preset.template, accent: preset.accent }} heightClass="h-[320px]" innerClassName="scale-[0.44] min-[400px]:scale-[0.52]" /></div>
+                <div className="border-b border-slate-100 bg-slate-50"><ScaledPreview data={{ ...sampleCV, template: preset.template, accent: preset.accent }} heightClass="h-[220px] sm:h-[320px]" innerClassName="scale-[0.44] min-[400px]:scale-[0.52]" /></div>
                 <span className="flex items-center justify-between p-4">
                   <span className="font-bold">{t.presets[index]}</span>
                   <ArrowRight size={16} className="text-indigo-600 transition group-hover:translate-x-0.5" />
