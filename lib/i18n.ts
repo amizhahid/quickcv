@@ -1125,10 +1125,10 @@ export const TEMPLATE_PAGE_STRINGS: Record<UiLang, TemplatePageStrings> = {
       "bd-classic": { name: "বিডি ক্লাসিক", description: "সেরিফ শিরোনাম, উপরে-ডানে ছবি, ব্যক্তিগত তথ্য ও শিক্ষার সারণি, ঘোষণা ও স্বাক্ষরসহ প্রচলিত বাংলাদেশি বায়োডাটা স্টাইল।", bestFor: ["বাংলাদেশ সরকারি চাকরি", "ব্যাংক আবেদন", "আনুষ্ঠানিক বায়োডাটা"] },
       "bd-modern": { name: "বিডি মডার্ন", description: "অ্যাকসেন্ট রঙের ছবি হেডার ব্যান্ড, পাশে ব্যক্তিগত তথ্য ও পরিষ্কার শিক্ষা সারণিসহ বাংলাদেশি CV।", bestFor: ["বাংলাদেশে ব্যাংক ও কর্পোরেট চাকরি", "আধুনিক আবেদন", "এনজিও / আনুষ্ঠানিক CV"] },
       "asia-biodata": { name: "এশিয়া বায়োডাটা", description: "বাংলাদেশ, ভারত ও পাকিস্তানে সরকারি ও বেসরকারি আবেদনে ব্যবহৃত সারণি-নির্ভর বায়োডাটা ফরম্যাট।", bestFor: ["দক্ষিণ এশিয়ার সরকারি আবেদন", "বায়োডাটা চাহিদা", "আনুষ্ঠানিক সারণি ফরম্যাট"] },
-      "bd-govt-2": { name: "BD Govt Classic 2", description: "Second Bangladesh government format with personal details and education table.", bestFor: ["Bangladesh government jobs", "Bank applications"] },
-      "bank-modern": { name: "Bank Modern", description: "Modern bank CV format for Bangladesh with clean tables.", bestFor: ["Bank applications", "Corporate jobs"] },
-      "creative-dark": { name: "Creative Dark", description: "Dark creative header for design and marketing roles.", bestFor: ["Design & portfolios", "Marketing"] },
-      "minimal-serif": { name: "Minimal Serif", description: "Minimal serif layout, calm and formal.", bestFor: ["Formal applications", "Academia"] },
+      "bd-govt-2": { name: "বিডি সরকারি ক্লাসিক ২", description: "ব্যক্তিগত তথ্য ও শিক্ষার সারণিসহ বাংলাদেশ সরকারি ফরম্যাটের দ্বিতীয় সংস্করণ।", bestFor: ["বাংলাদেশ সরকারি চাকরি", "ব্যাংক আবেদন"] },
+      "bank-modern": { name: "ব্যাংক মডার্ন", description: "পরিষ্কার সারণিসহ বাংলাদেশের জন্য আধুনিক ব্যাংক CV ফরম্যাট।", bestFor: ["ব্যাংক আবেদন", "কর্পোরেট চাকরি"] },
+      "creative-dark": { name: "সৃজনশীল ডার্ক", description: "ডিজাইন ও মার্কেটিং পদের জন্য গাঢ় সৃজনশীল হেডার।", bestFor: ["ডিজাইন ও পোর্টফোলিও", "মার্কেটিং"] },
+      "minimal-serif": { name: "মিনিমাল সেরিফ", description: "মিনিমাল সেরিফ লেআউট, শান্ত ও আনুষ্ঠানিক।", bestFor: ["আনুষ্ঠানিক আবেদন", "শিক্ষাক্ষেত্র"] },
     },
   },
 };
@@ -3234,7 +3234,7 @@ export const COVER_LETTER_STRINGS: Record<UiLang, CoverLetterStrings> = {
   },
   pt: {
     eyebrow: "Ferramenta gratuita · sem registo",
-    title: "Cover Letter Maker",
+    title: "Criador de Carta de Apresentação",
     intro: "Escreva uma carta de apresentação clara e profissional em minutos. Escolha um modelo pronto para candidaturas gerais, bancárias/governamentais ou de recém-licenciado, preencha os campos e descarregue um PDF A4 ou Word limpo.",
     autosave: "O seu rascunho é guardado automaticamente neste navegador.",
     letterLanguage: "Idioma da carta",
@@ -3282,7 +3282,7 @@ export const COVER_LETTER_STRINGS: Record<UiLang, CoverLetterStrings> = {
   },
   es: {
     eyebrow: "Herramienta gratis · sin registro",
-    title: "Cover Letter Maker",
+    title: "Creador de Carta de Presentación",
     intro: "Escribe una carta de presentación clara y profesional en minutos. Elige una plantilla lista para solicitudes generales, de banca/gobierno o de recién graduado, completa los campos y descarga un PDF A4 o Word limpio.",
     autosave: "Tu borrador se guarda automáticamente en este navegador.",
     letterLanguage: "Idioma de la carta",
@@ -3330,7 +3330,7 @@ export const COVER_LETTER_STRINGS: Record<UiLang, CoverLetterStrings> = {
   },
   fr: {
     eyebrow: "Outil gratuit · sans inscription",
-    title: "Cover Letter Maker",
+    title: "Créateur de Lettre de Motivation",
     intro: "Rédigez une lettre de motivation claire et professionnelle en quelques minutes. Choisissez un modèle prêt pour une candidature générale, banque/administration ou débutant, remplissez les champs et téléchargez un PDF A4 ou Word propre.",
     autosave: "Votre brouillon est enregistré automatiquement dans ce navigateur.",
     letterLanguage: "Langue de la lettre",
@@ -3378,7 +3378,7 @@ export const COVER_LETTER_STRINGS: Record<UiLang, CoverLetterStrings> = {
   },
   bn: {
     eyebrow: "ফ্রি টুল · সাইন-আপ ছাড়া",
-    title: "Cover Letter Maker",
+    title: "কভার লেটার মেকার",
     intro: "কয়েক মিনিটেই একটি পরিষ্কার ও পেশাদার কভার লেটার লিখুন। সাধারণ, ব্যাংক/সরকারি বা ফ্রেশার আবেদনের জন্য প্রস্তুত টেমপ্লেট বেছে নিন, ঘরগুলো পূরণ করুন এবং পরিষ্কার A4 PDF বা Word ফাইল ডাউনলোড করুন।",
     autosave: "আপনার খসড়া এই ব্রাউজারে স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।",
     letterLanguage: "চিঠির ভাষা",
@@ -3960,3 +3960,29 @@ export const CV_IMPORT_STRINGS = {
     errGeneric: "ফাইলটি ইমপোর্ট করা যায়নি। অন্য ফাইল চেষ্টা করুন।",
   },
 } as const;
+
+export const TOOL_HEADING_STRINGS: Record<UiLang, {
+  circulars: { eyebrow: string; title: string };
+  resultAdmit: { eyebrow: string; title: string };
+}> = {
+  en: {
+    circulars: { eyebrow: "Job circulars", title: "Bangladesh job circulars" },
+    resultAdmit: { eyebrow: "Result & admit card", title: "Job result & admit card — official links" },
+  },
+  pt: {
+    circulars: { eyebrow: "Circulares de emprego", title: "Circulares de emprego no Bangladesh" },
+    resultAdmit: { eyebrow: "Resultado e cartão de admissão", title: "Resultado e cartão de admissão — ligações oficiais" },
+  },
+  es: {
+    circulars: { eyebrow: "Circulares de empleo", title: "Circulares de empleo en Bangladesh" },
+    resultAdmit: { eyebrow: "Resultado y tarjeta de admisión", title: "Resultado y tarjeta de admisión — enlaces oficiales" },
+  },
+  fr: {
+    circulars: { eyebrow: "Circulaires d'emploi", title: "Circulaires d'emploi au Bangladesh" },
+    resultAdmit: { eyebrow: "Résultat et carte d'admission", title: "Résultat et carte d'admission — liens officiels" },
+  },
+  bn: {
+    circulars: { eyebrow: "চাকরির সার্কুলার", title: "বাংলাদেশের চাকরির সার্কুলার" },
+    resultAdmit: { eyebrow: "রেজাল্ট ও অ্যাডমিট কার্ড", title: "চাকরির রেজাল্ট ও অ্যাডমিট কার্ড — অফিসিয়াল লিংক" },
+  },
+};

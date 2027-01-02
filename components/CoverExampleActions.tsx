@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Copy, PenLine } from "lucide-react";
-import { COVER_LETTER_DRAFT_KEY, defaultCoverLetter } from "@/lib/cover-letter";
+import { COVER_LETTER_DRAFT_KEY, defaultCoverLetter, type CoverLetterTemplateId } from "@/lib/cover-letter";
 
-export default function CoverExampleActions({ body, bn }: { body: string; bn?: boolean }) {
+export default function CoverExampleActions({ body, bn, template, jobTitle }: { body: string; bn?: boolean; template?: CoverLetterTemplateId; jobTitle?: string }) {
   const [copied, setCopied] = useState(false);
   const router = useRouter();
 
@@ -26,7 +26,7 @@ export default function CoverExampleActions({ body, bn }: { body: string; bn?: b
 
   function useInMaker() {
     try {
-      const draft = { ...defaultCoverLetter(bn ? "bn" : "en"), greeting: "", body, closing: "" };
+      const draft = { ...defaultCoverLetter(bn ? "bn" : "en"), greeting: "", body, closing: "", ...(template ? { template } : {}), ...(jobTitle ? { jobTitle } : {}) };
       localStorage.setItem(COVER_LETTER_DRAFT_KEY, JSON.stringify(draft));
     } catch {}
     router.push("/cover-letter");

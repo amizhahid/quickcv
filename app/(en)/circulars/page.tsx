@@ -5,6 +5,7 @@ import { CalendarClock, ExternalLink, Newspaper } from "lucide-react";
 import { getServerSupabase } from "@/lib/supabase";
 import type { Circular } from "@/lib/admin";
 import JobAlertForm from "@/components/JobAlertForm";
+import ToolPageHeading from "@/components/ToolPageHeading";
 
 export const metadata: Metadata = {
   title: "Bangladesh Job Circulars — BCS, Bank & Govt Jobs | QuickCV.cv",
@@ -57,10 +58,7 @@ export default async function CircularsPage() {
   return (
     <div className="qc-page">
       <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6">
-        <p className="qc-eyebrow">Job circulars</p>
-        <h1 className="qc-heading mt-1.5 text-[26px] leading-tight sm:text-4xl">
-          Bangladesh job circulars
-        </h1>
+        <ToolPageHeading page="circulars" />
         <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
           BCS, bank, government and teacher job circulars with deadlines. Always verify details on
           the official source before applying, then make your CV free — no signup.

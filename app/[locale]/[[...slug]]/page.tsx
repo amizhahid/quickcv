@@ -20,6 +20,9 @@ import TermsPage from "@/app/(en)/terms/page";
 import GovtCvPage from "@/app/(en)/govt-cv-format-bangladesh/page";
 import LoginPage from "@/app/(en)/login/page";
 import DashboardPage from "@/app/(en)/dashboard/page";
+import BiodataPage from "@/app/(en)/biodata/page";
+import CircularsPage from "@/app/(en)/circulars/page";
+import ResultAdmitCardPage from "@/app/(en)/result-admit-card/page";
 import JobPackPage from "@/components/JobPackPage";
 import { buildLocaleMetadata, getLocaleStaticParams, resolveLocaleRoute } from "@/lib/locale-routes";
 import { isUrlLocale } from "@/lib/locale-path";
@@ -91,5 +94,11 @@ export default async function LocalePage({
       return <LoginPage />;
     case "dashboard":
       return <DashboardPage />;
+    case "biodata":
+      return <BiodataPage />;
+    case "circulars":
+      return <CircularsPage />;
+    case "result-admit-card":
+      return <ResultAdmitCardPage />;
   }
 }

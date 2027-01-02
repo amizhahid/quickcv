@@ -6,7 +6,7 @@ import { Globe, LogOut } from "lucide-react";
 import { signOut, useUser } from "@/components/useUser";
 import { useLanguage } from "@/components/LanguageProvider";
 import { UI_LANGUAGES, type UiLang } from "@/lib/i18n";
-import { localizedPath, stripLocale } from "@/lib/locale-path";
+import { isLocalizablePath, localizedPath, stripLocale } from "@/lib/locale-path";
 
 /**
  * Header auth controls (visible at every screen size):
@@ -23,7 +23,9 @@ export default function AuthNav({ className = "" }: { className?: string }) {
   function changeLanguage(next: UiLang) {
     setLang(next);
     const base = stripLocale(pathname).path;
-    const target = localizedPath(base, next);
+    // Non-localized routes (admin, share links) keep their URL; only the
+    // language preference changes.
+    const target = isLocalizablePath(base) ? localizedPath(base, next) : base;
     const search = typeof window === "undefined" ? "" : window.location.search;
     if (target !== pathname) router.push(`${target}${search}`);
   }

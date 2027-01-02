@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { URL_LOCALES, stripLocale, localizedPath, hreflangLanguages, isUrlLocale } from "../lib/locale-path.ts";
+import { URL_LOCALES, stripLocale, localizedPath, hreflangLanguages, isUrlLocale, isLocalizablePath } from "../lib/locale-path.ts";
 import { buildLocaleMetadata, resolveLocaleRoute, getLocaleSitemapPaths, getLocaleStaticParams } from "../lib/locale-routes.ts";
 
 test("locale path helpers keep EN root paths and prefix other locales", () => {
@@ -54,6 +54,13 @@ test("locale routes cover requested scope and reject unknown paths", () => {
   assert.equal(resolveLocaleRoute(["templates", "modern"])?.kind, "template");
   assert.equal(resolveLocaleRoute(["examples", "teacher"])?.kind, "example");
   assert.equal(resolveLocaleRoute(["guides", "cv-summary"])?.kind, "guide");
+  for (const path of ["biodata", "circulars", "result-admit-card"]) {
+    assert.equal(resolveLocaleRoute([path])?.kind, path, path);
+    assert.equal(isLocalizablePath(`/${path}`), true, path);
+  }
+  assert.equal(isLocalizablePath("/admin"), false);
+  assert.equal(isLocalizablePath("/c/abc"), false);
+  assert.equal(isLocalizablePath("/"), true);
   assert.equal(resolveLocaleRoute(["nope"]), null);
   assert.equal(resolveLocaleRoute(["templates", "nope"]), null);
 });

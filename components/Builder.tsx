@@ -801,19 +801,19 @@ export default function Builder() {
       {/* Shared site header — identical to every other page (owner requirement). */}
       <SiteHeader />
       <div className="qc-builder-toolbar print:hidden">
-        <div className="mx-auto flex w-full max-w-[1600px] flex-nowrap items-center gap-2 px-3 py-2 sm:px-4">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-2 px-3 py-2 sm:flex-nowrap sm:px-4">
           <span className="hidden min-h-12 shrink-0 items-center rounded-xl bg-emerald-50 px-3 text-sm font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200 md:inline-flex" aria-label={`${BUILDER_STRINGS[lang].resumeScore} ${score}%`}>{score}%</span>
-          <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 truncate rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60">
-            <Download size={16} className="shrink-0" /> <span className="truncate">{pdfBusy ? t.preparingPdf : t.downloadPdf}</span>
+          <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex min-h-11 min-w-0 flex-1 basis-[calc(50%-4px)] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60 sm:basis-auto">
+            <Download size={16} className="shrink-0" /> <span>{pdfBusy ? t.preparingPdf : t.downloadPdf}</span>
           </button>
-          <button onClick={() => void downloadWord()} disabled={docxBusy} aria-label={docxBusy ? t.preparingWord : t.downloadWord} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
-            <FileText size={16} className="shrink-0" /> <span className="truncate">{docxBusy ? t.preparingWord : t.downloadWord}</span>
+          <button onClick={() => void downloadWord()} disabled={docxBusy} className="inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-4px)] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+            <FileText size={16} className="shrink-0" /> <span>{docxBusy ? t.preparingWord : t.downloadWord}</span>
           </button>
-          <button onClick={(e) => { shareButtonRef.current = e.currentTarget; share(); }} aria-label={copied ? t.copiedShare : t.copyShareLink} className={`inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 truncate rounded-xl px-3 py-2 text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900"}`}>
-            {copied ? <Check size={16} className="shrink-0" /> : <Link2 size={16} className="shrink-0" />} <span className="truncate">{copied ? t.linkCopied : t.share}</span>
+          <button onClick={(e) => { shareButtonRef.current = e.currentTarget; share(); }} title={copied ? t.copiedShare : t.copyShareLink} className={`inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-4px)] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 sm:basis-auto text-sm font-semibold text-white ${copied ? "bg-emerald-600" : "bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900"}`}>
+            {copied ? <Check size={16} className="shrink-0" /> : <Link2 size={16} className="shrink-0" />} <span>{copied ? t.linkCopied : t.share}</span>
           </button>
-          <button onClick={() => void saveCloud()} disabled={cloudBusy} aria-label={cloudBusy ? b.savingCloud : savedSlug ? b.updateCloud : b.saveCloud} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 disabled:opacity-60 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200">
-            <Save size={16} className="shrink-0" /> <span className="hidden min-[420px]:inline">{cloudBusy ? t.saving : t.save}</span>
+          <button onClick={() => void saveCloud()} disabled={cloudBusy} title={cloudBusy ? b.savingCloud : savedSlug ? b.updateCloud : b.saveCloud} className="inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-4px)] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-indigo-200 sm:flex-none sm:basis-auto bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 disabled:opacity-60 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200">
+            <Save size={16} className="shrink-0" /> <span>{cloudBusy ? t.saving : t.save}</span>
           </button>
         </div>
         <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-2 px-3 pb-2 sm:flex-nowrap sm:px-4">

@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { detectUiLang, UI_STRINGS, type UiLang } from "@/lib/i18n";
-import { localizedPath, stripLocale } from "@/lib/locale-path";
+import { isLocalizablePath, localizedPath, stripLocale } from "@/lib/locale-path";
 
 export const LANGUAGE_STORAGE_KEY = "quickcv-lang";
 
@@ -65,7 +65,7 @@ export default function LanguageProvider({ children, initialLang }: { children: 
   const localizedHref = useCallback((href: string) => {
     if (!pathLocale || !href.startsWith("/") || href.startsWith("//")) return href;
     const { path } = stripLocale(href);
-    return localizedPath(path, pathLocale);
+    return isLocalizablePath(path) ? localizedPath(path, pathLocale) : path;
   }, [pathLocale]);
 
   return (

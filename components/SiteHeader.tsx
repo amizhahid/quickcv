@@ -16,6 +16,14 @@ export default function SiteHeader({ active }: { active?: string }) {
   const cleanPath = pathname.replace(/^\/(bn|pt|es|fr)(?=\/|$)/, "") || "/";
   const [toolsOpen, setToolsOpen] = useState(false);
   const toolsRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onClick = (e: MouseEvent) => { if (!headerRef.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("keydown", onKey); document.addEventListener("mousedown", onClick);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
+  }, [open]);
   useEffect(() => {
     if (!toolsOpen) return;
     const close = () => setToolsOpen(false);
@@ -36,22 +44,22 @@ export default function SiteHeader({ active }: { active?: string }) {
     { href: "/#faq", key: "faq", label: t.faq },
   ];
   const tools = [
-    { href: "/biodata", key: "biodata", label: t.biodata, plain: true },
-    { href: "/result-admit-card", key: "resultAdmit", label: t.resultAdmit, plain: true },
-    { href: "/circulars", key: "circulars", label: t.circulars, plain: true },
-    { href: "/govt-job-cv", key: "govtJobCv", label: t.govtJobCv, plain: false },
-    { href: "/cv-score-checker", key: "cvScore", label: t.cvScore, plain: false },
-    { href: "/cover-letter-examples", key: "coverExamples", label: t.coverExamples, plain: false },
-    { href: "/photo-resizer", key: "photoResizer", label: t.photoResizer, plain: false },
-    { href: "/cover-letter", key: "coverLetter", label: t.coverLetter, plain: false },
-    { href: "/ats", key: "ats", label: t.ats, plain: false },
+    { href: "/biodata", key: "biodata", label: t.biodata },
+    { href: "/result-admit-card", key: "resultAdmit", label: t.resultAdmit },
+    { href: "/circulars", key: "circulars", label: t.circulars },
+    { href: "/govt-job-cv", key: "govtJobCv", label: t.govtJobCv },
+    { href: "/cv-score-checker", key: "cvScore", label: t.cvScore },
+    { href: "/cover-letter-examples", key: "coverExamples", label: t.coverExamples },
+    { href: "/photo-resizer", key: "photoResizer", label: t.photoResizer },
+    { href: "/cover-letter", key: "coverLetter", label: t.coverLetter },
+    { href: "/ats", key: "ats", label: t.ats },
   ];
   const derived = [...links, ...tools].find(i => !i.href.includes("#") && (cleanPath === i.href || cleanPath.startsWith(i.href + "/")))?.key;
   const current = active || derived;
   const toolsActive = tools.some(i => i.key === current);
   const linkClass = (key: string) => `rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-emerald-50 hover:text-emerald-800 ${current === key ? "bg-emerald-100 text-emerald-900 ring-1 ring-inset ring-emerald-300" : "text-slate-600"}`;
   return (
-    <header className="qc-site-header">
+    <header className="qc-site-header" ref={headerRef}>
       <div className="qc-site-header-inner">
         <Link href={localizedHref("/")} aria-label={t.home} onClick={() => setOpen(false)} className="flex-none whitespace-nowrap"><Logo markSize={34} /></Link>
         <nav aria-label={t.siteNavigation} className="hidden items-center gap-1 xl:flex">
@@ -59,7 +67,7 @@ export default function SiteHeader({ active }: { active?: string }) {
           <div className="group relative" ref={toolsRef} onMouseEnter={() => setToolsOpen(true)} onMouseLeave={() => setToolsOpen(false)}>
             <button type="button" aria-haspopup="true" aria-expanded={toolsOpen} onClick={() => setToolsOpen(v => !v)} className={linkClass(toolsActive ? current! : "tools") + " inline-flex items-center gap-1"}>{t.tools} <ChevronDown size={14} className="transition-transform group-hover:rotate-180" /></button>
             <div className={`absolute left-0 top-full z-50 w-64 pt-2 transition ${toolsOpen ? "visible opacity-100" : "invisible opacity-0"}`}><div className="grid gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-indigo-100">
-              {tools.map((item) => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} onClick={() => setToolsOpen(false)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
+              {tools.map((item) => <Link key={item.key} href={localizedHref(item.href)} onClick={() => setToolsOpen(false)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
             </div></div>
           </div>
         </nav>
@@ -73,7 +81,7 @@ export default function SiteHeader({ active }: { active?: string }) {
       {open && <div id="qc-mobile-navigation" className="max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-t border-slate-100 bg-white px-4 pb-5 pt-3 shadow-lg xl:hidden"><nav aria-label={t.mobileNavigation} className="mx-auto grid max-w-6xl gap-1">
         {links.map(item => <Link key={item.key} href={localizedHref(item.href)} onClick={() => setOpen(false)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
         <p className="px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-slate-400">{t.tools}</p>
-        {tools.map(item => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} onClick={() => setOpen(false)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
+        {tools.map(item => <Link key={item.key} href={localizedHref(item.href)} onClick={() => setOpen(false)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
         <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3"><AuthNav /><Link href={localizedHref("/builder")} onClick={() => setOpen(false)} className="qc-button-primary max-w-full whitespace-normal text-center">{t.create} <ArrowRight size={16} /></Link></div>
       </nav></div>}
     </header>

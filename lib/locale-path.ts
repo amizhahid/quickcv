@@ -28,6 +28,31 @@ export function localizedPath(path: string, locale: string): string {
   return clean === "/" ? `/${locale}` : `/${locale}${clean}`;
 }
 
+// Routes that exist under /bn, /pt, /es, /fr (keep in sync with
+// resolveLocaleRoute in lib/locale-routes.ts). Anything else (admin,
+// share links /c /s, unknown paths) must never get a locale prefix —
+// /bn/biodata used to 404 because biodata/circulars/result had no
+// localized route; they do now, and the switcher guards the rest.
+const LOCALIZABLE_SEGMENTS = new Set([
+  "templates", "examples", "guides", "builder", "cover-letter",
+  "photo-resizer", "ats", "cv-score-checker", "cover-letter-examples",
+  "pricing", "contact", "privacy", "terms", "govt-cv-format-bangladesh",
+  "login", "dashboard", "biodata", "circulars", "result-admit-card",
+  // job-pack slugs (lib/job-packs.ts)
+  "bank-job-cv", "bcs-cv", "primary-teacher-cv", "nurse-cv",
+  "garments-cv", "sales-cv", "accounts-cv", "engineer-cv",
+  "fresher-cv", "student-cv", "govt-job-cv",
+]);
+
+export function isLocalizablePath(path: string): boolean {
+  const { path: base } = stripLocale(path.split(/[?#]/)[0] || "/");
+  if (base === "/") return true;
+  const seg = base.split("/").filter(Boolean);
+  if (seg.length === 1) return LOCALIZABLE_SEGMENTS.has(seg[0]);
+  if (seg.length === 2) return ["templates", "examples", "guides"].includes(seg[0]);
+  return false;
+}
+
 export function hreflangLanguages(path: string): Record<string, string> {
   const clean = path.startsWith("/") ? path : `/${path}`;
   const languages: Record<string, string> = {

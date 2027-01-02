@@ -48,7 +48,8 @@ export default function CoverLetterMaker() {
   const [pdfBusy, setPdfBusy] = useState(false);
   const [docxBusy, setDocxBusy] = useState(false);
   const [pdfMsg, setPdfMsg] = useState("");
-  const [vpW, setVpW] = useState(1400);
+  const [paneW, setPaneW] = useState(794);
+  const paneRef = useRef<HTMLDivElement | null>(null);
   const [previewH, setPreviewH] = useState(1123);
   const measureRef = useRef<HTMLDivElement | null>(null);
   const appliedRef = useRef<{ greeting: string; body: string; closing: string } | null>(null);
@@ -112,10 +113,11 @@ export default function CoverLetterMaker() {
     return () => ro.disconnect();
   }, []);
   useEffect(() => {
-    const onResize = () => setVpW(window.innerWidth);
-    onResize();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    const el = paneRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setPaneW(el.clientWidth || 794));
+    ro.observe(el);
+    return () => ro.disconnect();
   }, []);
 
   const set = useCallback((patch: Partial<CoverLetterData>) => setData((d) => ({ ...d, ...patch })), []);
@@ -180,7 +182,9 @@ export default function CoverLetterMaker() {
     }
   }
 
-  const pScale = vpW < 400 ? 0.36 : vpW < 640 ? 0.42 : vpW < 1024 ? 0.68 : vpW < 1280 ? 0.75 : vpW < 1536 ? 0.92 : 1;
+  // Fit the 210mm (794px) sheet inside its container at any width —
+  // viewport breakpoints clipped the preview on phones.
+  const pScale = Math.min(1, paneW / 794);
   const subject = coverLetterSubject(data);
   const contactLines = data.contact.split("\n").map((l) => l.trim()).filter(Boolean);
   const recipientLines = [data.recipientName, data.company, data.address].map((l) => l.trim()).filter(Boolean);
@@ -308,9 +312,9 @@ export default function CoverLetterMaker() {
         </div>
 
         {/* Preview */}
-        <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
+        <div ref={paneRef} className="min-w-0 lg:sticky lg:top-20 lg:self-start">
           <p className="mb-2 text-center text-xs font-medium uppercase tracking-wide text-slate-400 print:hidden">{t.livePreview}</p>
-          <div className="qc-preview-pane relative mx-auto w-full overflow-visible print:hidden" style={{ height: Math.max(1123, previewH) * pScale, maxWidth: 794 * pScale }} tabIndex={0} role="region" aria-label={t.livePreview}>
+          <div className="qc-preview-pane relative mx-auto w-full overflow-hidden print:hidden" style={{ height: Math.max(1123, previewH) * pScale, maxWidth: 794 * pScale }} tabIndex={0} role="region" aria-label={t.livePreview}>
             <div ref={measureRef} className="absolute left-0 top-0 w-[210mm] origin-top-left" style={{ transform: `scale(${pScale})` }}>
               <article className="min-h-[297mm] bg-white qc-cv-paper p-14 text-left text-slate-800 shadow-xl" style={{ width: "210mm" }}>
                 <p className="text-[24px] font-bold leading-tight text-slate-900">{data.signatureName.trim() || (data.language === "bn" ? "আপনার নাম" : "Your Name")}</p>

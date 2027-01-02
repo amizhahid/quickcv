@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JobAlertForm from "@/components/JobAlertForm";
 import ResultAdmitList from "@/components/ResultAdmitList";
+import ToolPageHeading from "@/components/ToolPageHeading";
 
 export const metadata: Metadata = {
   title: "Job Result & Admit Card — BCS, Bank, Primary Teacher | QuickCV",
@@ -41,8 +42,7 @@ export default function ResultAdmitCardPage() {
   return (
     <div className="qc-page"><main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <p className="qc-eyebrow">Result &amp; admit card</p>
-      <h1 className="qc-heading mt-1.5 text-[26px] leading-tight sm:text-4xl">Job result &amp; admit card — official links</h1>
+      <ToolPageHeading page="resultAdmit" />
       <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
         Download your admit card and check results only from official portals below — they are always free.
         অ্যাডমিট কার্ড ও রেজাল্ট শুধু অফিসিয়াল ওয়েবসাইট থেকে নিন — সম্পূর্ণ ফ্রি। Applying for a new circular? <Link href="/circulars" className="font-semibold text-indigo-600">See running circulars</Link> and <Link href="/govt-job-cv" className="font-semibold text-indigo-600">make your CV free</Link>.
