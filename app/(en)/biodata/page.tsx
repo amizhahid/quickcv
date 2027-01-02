@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import Link from "next/link";
 import BiodataMaker from "@/components/BiodataMaker";
 
 export const metadata: Metadata = {
   title: "Biodata Maker — বিয়ের বায়োডাটা ফরমেট বাংলা ও English | QuickCV",
   description: "Make a marriage biodata (বায়োডাটা) free in Bangla or English. Classic Bangla and modern styles, photo, instant PDF print. No signup, nothing uploaded.",
-  alternates: { canonical: "https://quickcv.cv/biodata" },
+  alternates: { canonical: "https://quickcv.cv/biodata", languages: hreflangLanguages("/biodata") },
   keywords: ["biodata maker", "marriage biodata maker", "বিয়ের বায়োডাটা", "biodata format bangla", "বায়োডাটা ফরমেট", "biodata for marriage bangladesh"],
 };
 

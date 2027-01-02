@@ -1,3 +1,4 @@
+import { metaDescription } from "./meta-description.ts";
 import { sampleBDBN, sampleBDEN, sampleCV, type CVData, type Education, type TemplateId } from "./cv.ts";
 import { getJobExample } from "./examples.ts";
 
@@ -1930,7 +1931,7 @@ export function jobPackMetadata(slug: string): { title: string; description: str
   if (!pack) return undefined;
   return {
     title: pack.en.seoTitle,
-    description: pack.en.seoDescription,
+    description: metaDescription(pack.en.seoDescription),
     canonical: `https://quickcv.cv/${pack.slug}`,
   };
 }
@@ -1946,7 +1947,7 @@ export function jobPackJsonLd(slug: string) {
         "@type": "WebPage",
         name: pack.en.title,
         url: canonical,
-        description: pack.en.seoDescription,
+        description: metaDescription(pack.en.seoDescription),
         inLanguage: ["en", "bn"],
       },
       {

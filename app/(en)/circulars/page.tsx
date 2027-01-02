@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { CalendarClock, ExternalLink, Newspaper } from "lucide-react";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "Govt Job Circular 2027 Bangladesh — সরকারি চাকরির সার্কুলার | QuickCV",
   description:
     "Latest Bangladesh job circulars: BCS, bank, government and primary teacher jobs with deadlines and apply links. Make your CV free with QuickCV.",
-  alternates: { canonical: "https://quickcv.cv/circulars" },
+  alternates: { canonical: "https://quickcv.cv/circulars", languages: hreflangLanguages("/circulars") },
 };
 
 async function fetchCirculars(): Promise<{ circulars: Circular[]; today: string }> {

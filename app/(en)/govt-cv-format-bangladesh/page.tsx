@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Bangladesh Govt CV Format (PDF) — Free BD Job CV Maker | QuickCV",
   description:
     "Free Bangladesh government and bank CV format. Fill personal details, education table, declaration and references, then download a clean A4 PDF in English or Bangla.",
-  alternates: { canonical: URL },
+  alternates: { canonical: URL, languages: hreflangLanguages("/govt-cv-format-bangladesh") },
   openGraph: {
     title: "Bangladesh Govt CV Format (PDF) — Free BD Job CV Maker",
     description:

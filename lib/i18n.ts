@@ -2262,7 +2262,7 @@ export const EXAMPLE_CARD_STRINGS = {
       "description": "শ্রেণিকক্ষের ফলাফলসহ বাংলা সহকারী শিক্ষক CV।"
     },
     "garments-merchandiser-bd": {
-      "title": "গার্মেন্টস মার্চেন্ডাইজার CV-এর উদাহরণ",
+      "title": "বাংলাদেশ গার্মেন্টস মার্চেন্ডাইজার CV-এর উদাহরণ (RMG)",
       "description": "বায়ার ও অর্ডার ফলো-আপসহ বাংলা RMG মার্চেন্ডাইজার CV।"
     },
   },

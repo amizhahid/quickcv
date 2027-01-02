@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import CoverLetterMaker from "@/components/CoverLetterMaker";
 
 const BASE = "https://quickcv.cv";
 const URL = `${BASE}/cover-letter`;
-const DESCRIPTION =
-  "Free Cover Letter Maker. Pick a ready template (general, bank/government or fresher), fill your details, preview an A4 letter live and download as PDF or Word in English or Bangla — no signup, no watermark.";
+const DESCRIPTION = "Free cover letter maker with ready templates for general, bank/government and fresher applications. Download a clean A4 PDF or Word file.";
 
 export const metadata: Metadata = {
   title: "Cover Letter Maker — Free Cover Letter PDF & Word (English / Bangla) | QuickCV",
   description: DESCRIPTION,
-  alternates: { canonical: URL },
+  alternates: { canonical: URL, languages: hreflangLanguages("/cover-letter") },
   keywords: ["cover letter maker", "cover letter format", "application letter", "bangla cover letter", "cover letter pdf", "cover letter word"],
   openGraph: {
     title: "Cover Letter Maker — Free Cover Letter PDF & Word",

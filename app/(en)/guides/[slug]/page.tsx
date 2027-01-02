@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import { notFound } from "next/navigation";
 import GuideArticle from "@/components/GuideArticle";
 import { GUIDES, getGuide } from "@/lib/guides";
+import { metaDescription } from "@/lib/meta-description";
 
 export async function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -13,8 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!g) return {};
   return {
     title: `${g.title} | QuickCV.cv`,
-    description: g.description,
-    alternates: { canonical: `https://quickcv.cv/guides/${g.slug}` },
+    description: metaDescription(g.description),
+    alternates: { canonical: `https://quickcv.cv/guides/${g.slug}`, languages: hreflangLanguages(`/guides/${g.slug}`) },
     openGraph: { title: g.title, description: g.description, url: `/guides/${g.slug}`, type: "article" },
     twitter: { card: "summary_large_image", title: `${g.title} | QuickCV.cv`, description: g.description, images: ["/opengraph-image"] },
   };

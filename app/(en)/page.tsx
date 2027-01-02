@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import HomeClient from "@/components/HomeClient";
 
 export const metadata: Metadata = {
   title: "Free CV Maker Online — No Signup, PDF Download | QuickCV.cv",
   description: "Create a professional CV for free with no signup. Choose a template, edit your resume, and download a clean PDF with no watermark in minutes.",
-  alternates: { canonical: "https://quickcv.cv/" },
+  alternates: { canonical: "https://quickcv.cv/", languages: hreflangLanguages("/") },
   openGraph: { title: "Free CV Maker Online — No Signup, PDF Download | QuickCV.cv", description: "Create a professional CV for free with no signup. Choose a template, edit your resume, and download a clean PDF with no watermark in minutes.", url: "https://quickcv.cv/", images: ["/opengraph-image"], type: "website" },
   twitter: { card: "summary_large_image", title: "Free CV Maker Online — No Signup, PDF Download | QuickCV.cv", description: "Create a professional CV for free with no signup. Choose a template, edit your resume, and download a clean PDF with no watermark in minutes.", images: ["/og-image.png"] },
 };

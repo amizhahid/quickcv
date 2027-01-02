@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import Link from "next/link";
 import AtsTool from "@/components/AtsTool";
 
 const URL = "https://quickcv.cv/cv-score-checker";
-const DESCRIPTION = "Free CV score checker: paste your CV and a job circular to get an instant score, matched and missing keywords, section checks and fixes. Runs in your browser — nothing is uploaded. English and Bangla friendly.";
+const DESCRIPTION = "Free CV score checker: compare your CV with a job description, see your match score and missing keywords, and fix gaps before applying.";
 export const metadata: Metadata = {
   title: "Free CV Score Checker — Check Your CV Score Online | QuickCV.cv",
   description: DESCRIPTION,
-  alternates: { canonical: URL },
+  alternates: { canonical: URL, languages: hreflangLanguages("/cv-score-checker") },
   keywords: ["cv score checker","resume score checker","cv checker bangladesh","ats score checker","cv score","check cv online free"],
   openGraph: { title: "Free CV Score Checker | QuickCV.cv", description: DESCRIPTION, url: URL, type: "website" },
   twitter: { card: "summary_large_image", title: "Free CV Score Checker | QuickCV.cv", description: DESCRIPTION, images: ["/opengraph-image"] },

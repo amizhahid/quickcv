@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import ScaledPreview from "@/components/ScaledPreview";
 import { ACCENTS, TEMPLATES, TEMPLATE_IDS, isTemplateId, sampleCV, type TemplateId } from "@/lib/cv";
+import { metaDescription } from "@/lib/meta-description";
 
 export async function generateStaticParams() {
   return TEMPLATE_IDS.map((template) => ({ template }));
@@ -20,8 +22,8 @@ export async function generateMetadata({
   const title = `${tpl.name} CV Template — Free Download | QuickCV.cv`;
   return {
     title,
-    description: tpl.seoDescription,
-    alternates: { canonical: `https://quickcv.cv/templates/${tpl.id}` },
+    description: metaDescription(tpl.seoDescription),
+    alternates: { canonical: `https://quickcv.cv/templates/${tpl.id}`, languages: hreflangLanguages(`/templates/${tpl.id}`) },
     openGraph: {
       title,
       description: tpl.seoDescription,

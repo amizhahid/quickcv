@@ -7,6 +7,7 @@ import { URL_LOCALES, getLocaleSitemapPaths, hreflangLanguages, localizedPath } 
 
 const BASE = "https://quickcv.cv";
 const LAST_MODIFIED = new Date("2027-01-02T00:00:00.000Z");
+const alt = (path: string) => ({ alternates: { languages: hreflangLanguages(path) } });
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const localeEntries = URL_LOCALES.flatMap((locale) =>
@@ -15,52 +16,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_MODIFIED,
       changeFrequency: path === "/" || path === "/templates" || path === "/examples" || path === "/guides" ? ("weekly" as const) : ("monthly" as const),
       priority: path === "/" ? 0.9 : 0.6,
-      alternates: { languages: hreflangLanguages(path) },
+      ...alt(path),
     })),
   );
+  const en = (path: string, changeFrequency: "weekly" | "monthly" | "yearly", priority: number) => ({
+    url: `${BASE}${path === "/" ? "/" : path}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency,
+    priority,
+    ...alt(path),
+  });
   return [
-    { url: `${BASE}/`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 1 },
-    { url: `${BASE}/builder`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.95, alternates: { languages: hreflangLanguages("/builder") } },
-    { url: `${BASE}/templates`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/govt-cv-format-bangladesh`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.8 },
-    ...TEMPLATE_IDS.map((id) => ({
-      url: `${BASE}/templates/${id}`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    { url: `${BASE}/examples`, lastModified: LAST_MODIFIED, changeFrequency: "weekly" as const, priority: 0.85 },
-    ...JOB_EXAMPLES.map((e) => ({
-      url: `${BASE}/examples/${e.slug}`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "monthly" as const,
-      priority: 0.75,
-    })),
-    ...JOB_PACKS.map((p) => ({
-      url: `${BASE}/${p.slug}`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    { url: `${BASE}/guides`, lastModified: LAST_MODIFIED, changeFrequency: "weekly" as const, priority: 0.85 },
-    ...GUIDES.map((g) => ({
-      url: `${BASE}/guides/${g.slug}`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-    { url: `${BASE}/biodata`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/result-admit-card`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${BASE}/circulars`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${BASE}/cv-score-checker`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/cover-letter-examples`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE}/ats`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/photo-resizer`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/cover-letter`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/pricing`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/privacy`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/terms`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/contact`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.4 },
+    en("/", "weekly", 1),
+    en("/builder", "weekly", 0.95),
+    en("/templates", "weekly", 0.9),
+    en("/govt-cv-format-bangladesh", "monthly", 0.8),
+    ...TEMPLATE_IDS.map((id) => en(`/templates/${id}`, "monthly", 0.8)),
+    en("/examples", "weekly", 0.85),
+    ...JOB_EXAMPLES.map((e) => en(`/examples/${e.slug}`, "monthly", 0.75)),
+    ...JOB_PACKS.map((p) => en(`/${p.slug}`, "monthly", 0.8)),
+    en("/guides", "weekly", 0.85),
+    ...GUIDES.map((g) => en(`/guides/${g.slug}`, "monthly", 0.7)),
+    en("/biodata", "monthly", 0.85),
+    en("/result-admit-card", "weekly", 0.85),
+    en("/circulars", "weekly", 0.85),
+    en("/cv-score-checker", "monthly", 0.85),
+    en("/cover-letter-examples", "monthly", 0.8),
+    en("/ats", "monthly", 0.85),
+    en("/photo-resizer", "monthly", 0.85),
+    en("/cover-letter", "monthly", 0.85),
+    en("/pricing", "monthly", 0.7),
+    en("/privacy", "yearly", 0.3),
+    en("/terms", "yearly", 0.3),
+    en("/contact", "yearly", 0.4),
     ...localeEntries,
   ];
 }

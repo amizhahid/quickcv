@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import Link from "next/link";
 import JobAlertForm from "@/components/JobAlertForm";
 
 export const metadata: Metadata = {
   title: "Admit Card Download & Result Check BD — BCS, Bank, Primary | QuickCV",
-  description: "Official links to download admit cards and check results for BCS, Bangladesh Bank, primary teacher and govt jobs in Bangladesh, plus how to recover your user ID and password.",
-  alternates: { canonical: "https://quickcv.cv/result-admit-card" },
+  description: "Official links to download admit cards and check results for BCS, Bangladesh Bank, primary teacher and govt jobs in Bangladesh.",
+  alternates: { canonical: "https://quickcv.cv/result-admit-card", languages: hreflangLanguages("/result-admit-card") },
   keywords: ["admit card download", "bcs admit card", "bank job result", "primary teacher admit card", "govt job result bangladesh"],
 };
 

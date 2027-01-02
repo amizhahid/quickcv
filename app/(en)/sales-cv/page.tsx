@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import JobPackPage from "@/components/JobPackPage";
 import { jobPackMetadata } from "@/lib/job-packs";
 
@@ -7,7 +8,7 @@ const meta = jobPackMetadata("sales-cv")!;
 export const metadata: Metadata = {
   title: meta.title,
   description: meta.description,
-  alternates: { canonical: meta.canonical },
+  alternates: { canonical: meta.canonical, languages: hreflangLanguages(meta.canonical.replace("https://quickcv.cv", "") || "/") },
   openGraph: {
     title: meta.title,
     description: meta.description,

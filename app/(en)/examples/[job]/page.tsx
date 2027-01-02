@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import { notFound } from "next/navigation";
 import { JOB_EXAMPLES, getJobExample } from "@/lib/examples";
 import ExampleDetail from "@/components/ExampleDetail";
+import { metaDescription } from "@/lib/meta-description";
 
 export async function generateStaticParams() {
   return JOB_EXAMPLES.map((e) => ({ job: e.slug }));
@@ -14,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ job: stri
   const title = `${ex.heading} — Free, Editable | QuickCV.cv`;
   return {
     title,
-    description: ex.description,
-    alternates: { canonical: `https://quickcv.cv/examples/${ex.slug}` },
+    description: metaDescription(ex.description),
+    alternates: { canonical: `https://quickcv.cv/examples/${ex.slug}`, languages: hreflangLanguages(`/examples/${ex.slug}`) },
     openGraph: { title, description: ex.description, url: `/examples/${ex.slug}`, type: "website" },
     twitter: { card: "summary_large_image", title, description: ex.description, images: ["/opengraph-image"] },
   };

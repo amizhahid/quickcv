@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import PhotoResizer from "@/components/PhotoResizer";
 
 const BASE = "https://quickcv.cv";
 const URL = `${BASE}/photo-resizer`;
-const DESCRIPTION =
-  "Free browser-only Photo Resizer. Crop and resize a photo or signature to 300x300 (100 KB), 300x80 (60 KB), 413x531 passport size or custom pixels under a KB limit. Download JPG or PNG — no upload.";
+const DESCRIPTION = "Free Photo Resizer: crop and resize photo or signature to 300x300 (100 KB), 300x80 (60 KB) or passport size. Browser-only, no upload.";
 
 export const metadata: Metadata = {
   title: "Teletalk Photo Resize 300x300 & Signature 300x80 — ছবি রিসাইজ | QuickCV",
   description: DESCRIPTION,
-  alternates: { canonical: URL },
+  alternates: { canonical: URL, languages: hreflangLanguages("/photo-resizer") },
   keywords: ["teletalk photo resize", "teletalk photo size 300x300", "bcs photo size", "signature size 300x80", "ছবি রিসাইজ", "photo 100kb resize", "passport size photo maker", "signature resize bangladesh"],
   openGraph: {
     title: "Photo Resizer — Resize Photo & Signature to Exact Pixels and KB",

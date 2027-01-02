@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { hreflangLanguages } from "@/lib/locale-path";
 import Link from "next/link";
 
 const URL = "https://quickcv.cv/cover-letter-examples";
-const DESCRIPTION = "Cover letter examples for Bangladesh: bank job, government job, primary teacher and fresher application letters in English and Bangla, with format tips. Copy, adapt and download free.";
+const DESCRIPTION = "কভার লেটার নমুনা ও আবেদন পত্র লেখার নিয়ম — ready cover letter examples for Bangladesh govt, bank and fresher jobs. Copy or edit free.";
 export const metadata: Metadata = {
   title: "কভার লেটার নমুনা — চাকরির আবেদন পত্র লেখার নিয়ম | QuickCV",
   description: DESCRIPTION,
-  alternates: { canonical: URL },
+  alternates: { canonical: URL, languages: hreflangLanguages("/cover-letter-examples") },
   keywords: ["cover letter example bangladesh","bank job cover letter","govt job application letter","primary teacher cover letter","bangla cover letter example","fresher cover letter"],
   openGraph: { title: "Cover Letter Examples Bangladesh | QuickCV.cv", description: DESCRIPTION, url: URL, type: "website" },
   twitter: { card: "summary_large_image", title: "Cover Letter Examples Bangladesh | QuickCV.cv", description: DESCRIPTION, images: ["/opengraph-image"] },
