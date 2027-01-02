@@ -12,6 +12,7 @@ import {
   applyCoverLetterTemplate,
   coverLetterFilename,
   coverLetterSubject,
+  coverLetterYourName,
   defaultCoverLetter,
   sanitizeCoverLetter,
   type CoverLetterData,
@@ -66,7 +67,7 @@ export default function CoverLetterMaker() {
     }
     const cv = readCvPrefill();
     if (!next) {
-      const letterLang: CoverLetterLanguage = lang === "bn" ? "bn" : "en";
+      const letterLang: CoverLetterLanguage = lang;
       const base = defaultCoverLetter(letterLang);
       const withCv = { ...base, signatureName: cv.name, contact: cv.contact };
       const parts = applyCoverLetterTemplate(withCv.template, withCv);
@@ -237,7 +238,7 @@ export default function CoverLetterMaker() {
             </fieldset>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className={labelCls + " mb-0"}>{t.letterLanguage}:</span>
-              {(["en", "bn"] as const).map((l) => (
+              {(["en", "bn", "pt", "es", "fr"] as const).map((l) => (
                 <button
                   key={l}
                   type="button"
@@ -245,7 +246,7 @@ export default function CoverLetterMaker() {
                   onClick={() => changeLetterLanguage(l)}
                   className={`min-h-9 rounded-full border px-3 text-xs font-semibold ${data.language === l ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 dark:border-slate-600 dark:text-slate-200"}`}
                 >
-                  {l === "en" ? t.english : t.bangla}
+                  {{ en: t.english, bn: t.bangla, pt: "Português", es: "Español", fr: "Français" }[l]}
                 </button>
               ))}
             </div>
@@ -317,7 +318,7 @@ export default function CoverLetterMaker() {
           <div className="qc-preview-pane relative mx-auto w-full overflow-hidden print:hidden" style={{ height: Math.max(1123, previewH) * pScale, maxWidth: 794 * pScale }} tabIndex={0} role="region" aria-label={t.livePreview}>
             <div ref={measureRef} className="absolute left-0 top-0 w-[210mm] origin-top-left" style={{ transform: `scale(${pScale})` }}>
               <article className="min-h-[297mm] bg-white qc-cv-paper p-14 text-left text-slate-800 shadow-xl" style={{ width: "210mm" }}>
-                <p className="text-[24px] font-bold leading-tight text-slate-900">{data.signatureName.trim() || (data.language === "bn" ? "আপনার নাম" : "Your Name")}</p>
+                <p className="text-[24px] font-bold leading-tight text-slate-900">{data.signatureName.trim() || coverLetterYourName(data.language)}</p>
                 {contactLines.length > 0 && <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-500">{contactLines.join("  ·  ")}</p>}
                 <div className="mt-3 h-[2px] w-full" style={{ backgroundColor: data.accent }} />
                 {data.date.trim() && <p className="mt-4 text-right text-[11px] text-slate-500">{data.date.trim()}</p>}
@@ -336,7 +337,7 @@ export default function CoverLetterMaker() {
                   ))}
                 </div>
                 {data.closing.trim() && <p className="mt-4 text-[12px] text-slate-700">{data.closing.trim()}</p>}
-                <p className="mt-6 text-[12.5px] font-bold text-slate-900">{data.signatureName.trim() || (data.language === "bn" ? "আপনার নাম" : "Your Name")}</p>
+                <p className="mt-6 text-[12.5px] font-bold text-slate-900">{data.signatureName.trim() || coverLetterYourName(data.language)}</p>
               </article>
             </div>
           </div>
@@ -372,7 +373,7 @@ export default function CoverLetterMaker() {
 
 function defaultDate(language: CoverLetterLanguage): string {
   try {
-    return new Date().toLocaleDateString(language === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+    return new Date().toLocaleDateString({ en: "en-GB", bn: "bn-BD", pt: "pt-PT", es: "es-ES", fr: "fr-FR" }[language], { day: "numeric", month: "long", year: "numeric" });
   } catch {
     return new Date().toISOString().slice(0, 10);
   }
