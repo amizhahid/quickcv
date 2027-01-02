@@ -803,7 +803,7 @@ export default function Builder() {
       <div className="qc-builder-toolbar print:hidden">
         <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-2 px-3 py-2 sm:flex-nowrap sm:px-4">
           <span className="hidden min-h-12 shrink-0 items-center rounded-xl bg-emerald-50 px-3 text-sm font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200 md:inline-flex" aria-label={`${BUILDER_STRINGS[lang].resumeScore} ${score}%`}>{score}%</span>
-          <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex min-h-11 min-w-0 flex-1 basis-[calc(50%-4px)] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#3157d5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2446b7] disabled:opacity-60 sm:basis-auto">
+          <button onClick={() => void downloadPdf()} disabled={pdfBusy} className="flex min-h-11 min-w-0 flex-1 basis-[calc(50%-4px)] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-emerald-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-60 sm:basis-auto">
             <Download size={16} className="shrink-0" /> <span>{pdfBusy ? t.preparingPdf : t.downloadPdf}</span>
           </button>
           <button onClick={() => void downloadWord()} disabled={docxBusy} className="inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-4px)] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
@@ -816,28 +816,45 @@ export default function Builder() {
             <Save size={16} className="shrink-0" /> <span>{cloudBusy ? t.saving : t.save}</span>
           </button>
         </div>
-        <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-2 px-3 pb-2 sm:flex-nowrap sm:px-4">
-          <button onClick={() => setConfirmAction("sample")} className="inline-flex min-h-10 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:basis-auto sm:px-3 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+        <div className="mx-auto hidden w-full max-w-[1600px] flex-wrap items-center gap-2 px-3 pb-2 sm:flex sm:flex-nowrap sm:px-4">
+          <button onClick={() => setConfirmAction("sample")} className="inline-flex min-h-11 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:basis-auto sm:px-3 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
             <Sparkles size={15} className="shrink-0" /> <span className="truncate">{t.sample}</span>
           </button>
-          <button onClick={() => setImportOpen(true)} className="inline-flex min-h-10 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-2 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 sm:basis-auto sm:px-3 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200">
+          <button onClick={() => setImportOpen(true)} className="inline-flex min-h-11 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-2 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 sm:basis-auto sm:px-3 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200">
             <Upload size={15} className="shrink-0" /> <span className="truncate">{CV_IMPORT_STRINGS[lang].importCv}</span>
           </button>
-          <button onClick={() => void exportBackup()} className="inline-flex min-h-10 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:basis-auto sm:px-3 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+          <button onClick={() => void exportBackup()} className="inline-flex min-h-11 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:basis-auto sm:px-3 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
             <Download size={15} className="shrink-0" /> <span className="truncate">{CV_IMPORT_STRINGS[lang].exportBackup}</span>
           </button>
           <span aria-hidden="true" className="hidden h-6 w-px shrink-0 bg-slate-200 sm:block dark:bg-slate-700" />
-          <button onClick={() => setConfirmAction("clear")} aria-label={b.clearAction} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 sm:px-3 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-200">
+          <button onClick={() => setConfirmAction("clear")} aria-label={b.clearAction} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 sm:px-3 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-200">
             <Eraser size={15} className="shrink-0" /> <span className="truncate">{t.clear}</span>
           </button>
         </div>
+        <details className="border-t border-slate-100 px-3 dark:border-slate-700 sm:hidden">
+          <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-center text-sm font-semibold text-slate-700 dark:text-slate-100">{lang === "bn" ? "আরো অপশন" : lang === "pt" ? "Mais ações" : lang === "es" ? "Más acciones" : lang === "fr" ? "Plus d'actions" : "More actions"}</summary>
+          <div className="flex flex-wrap items-center gap-2 pb-2">
+            <button onClick={() => setConfirmAction("sample")} className="inline-flex min-h-11 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+              <Sparkles size={15} className="shrink-0" /> <span className="truncate">{t.sample}</span>
+            </button>
+            <button onClick={() => setImportOpen(true)} className="inline-flex min-h-11 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-2 text-sm font-semibold text-indigo-700 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-200">
+              <Upload size={15} className="shrink-0" /> <span className="truncate">{CV_IMPORT_STRINGS[lang].importCv}</span>
+            </button>
+            <button onClick={() => void exportBackup()} className="inline-flex min-h-11 min-w-0 flex-1 basis-[42%] items-center justify-center gap-1.5 truncate rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+              <Download size={15} className="shrink-0" /> <span className="truncate">{CV_IMPORT_STRINGS[lang].exportBackup}</span>
+            </button>
+            <button onClick={() => setConfirmAction("clear")} aria-label={b.clearAction} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-2 text-sm font-semibold text-rose-700 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-200">
+              <Eraser size={15} className="shrink-0" /> <span className="truncate">{t.clear}</span>
+            </button>
+          </div>
+        </details>
         <p className="qc-builder-status border-t border-slate-100 px-4 py-1.5 text-center text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-200 md:hidden">
           {score}% {t.complete}
           {savedLabel ? ` · ${b.savedAtLabel} ${savedLabel}` : ""} · {b.savedPdf}
         </p>
-        <nav aria-label={t.buildYourCv} className="mx-auto flex w-full max-w-[1600px] gap-1 overflow-x-auto px-3 pb-2 sm:px-4">
+        <nav aria-label={t.buildYourCv} className="mx-auto flex w-full max-w-[1600px] snap-x gap-1 overflow-x-auto px-3 pb-2 [mask-image:linear-gradient(to_right,black_82%,transparent_98%)] sm:px-4 sm:[mask-image:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {[[t.templateColour,"#template-section"],[t.personalDetails,"#personal-section"],[t.workExperience,"#experience-section"],[t.education,"#education-section"],[t.skillsLanguages,"#skills-section"]].map(([label,href],i)=>(
-            <a key={href} href={href} aria-current={activeStep===i?"step":undefined} onClick={()=>{setMobileView("edit");setActiveStep(i);}} className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold ${activeStep===i?"border-emerald-600 bg-emerald-600 text-white":"border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:text-emerald-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"}`}><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[11px] text-white">{i+1}</span>{label}</a>
+            <a key={href} href={href} aria-current={activeStep===i?"step":undefined} onClick={()=>{setMobileView("edit");setActiveStep(i);}} className={`inline-flex min-h-11 shrink-0 snap-start items-center gap-1.5 rounded-full border px-3 text-xs font-semibold ${activeStep===i?"border-emerald-600 bg-emerald-600 text-white":"border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:text-emerald-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"}`}><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[11px] text-white">{i+1}</span>{label}</a>
           ))}
         </nav>
       </div>
@@ -927,7 +944,7 @@ export default function Builder() {
                   key={a.id}
                   title={b.accentNames[ACCENTS.findIndex((item) => item.id === a.id)]} aria-label={b.accentNames[ACCENTS.findIndex((item) => item.id === a.id)]}
                   onClick={() => set({ accent: a.value })}
-                  className={`h-8 w-8 rounded-full border-2 transition ${data.accent === a.value ? "scale-110 border-slate-900" : "border-transparent hover:scale-105"}`}
+                  className={`h-11 w-11 rounded-full border-2 transition ${data.accent === a.value ? "scale-110 border-slate-900" : "border-transparent hover:scale-105"}`}
                   style={{ backgroundColor: a.value }}
                 />
               ))}
@@ -1546,7 +1563,7 @@ export default function Builder() {
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur dark:border-slate-700 dark:bg-slate-900/95 lg:hidden print:hidden">
         <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
           <button type="button" aria-pressed={mobileView==="edit"} onClick={()=>setMobileView("edit")} className={`min-h-12 rounded-xl text-sm font-bold ${mobileView==="edit"?"bg-emerald-600 text-white":"border border-slate-300 text-slate-700 dark:border-slate-600 dark:text-slate-100"}`}>{lang==="bn"?"এডিট":"Edit"}</button>
-          <button type="button" aria-pressed={mobileView==="preview"} onClick={()=>{setMobileView("preview"); window.scrollTo({top:0,behavior:"smooth"});}} className={`min-h-12 rounded-xl text-sm font-bold ${mobileView==="preview"?"bg-emerald-600 text-white":"border border-slate-300 text-slate-700 dark:border-slate-600 dark:text-slate-100"}`}>{t.livePreview}</button>
+          <button type="button" aria-pressed={mobileView==="preview"} aria-label={t.livePreview} onClick={()=>{setMobileView("preview"); window.scrollTo({top:0,behavior:"smooth"});}} className={`min-h-12 rounded-xl px-1 text-[12px] font-bold leading-tight ${mobileView==="preview"?"bg-emerald-600 text-white":"border border-slate-300 text-slate-700 dark:border-slate-600 dark:text-slate-100"}`}>{t.livePreview}</button>
           <button type="button" disabled={pdfBusy} onClick={()=>void downloadPdf()} className="min-h-12 rounded-xl bg-slate-900 text-sm font-bold text-white disabled:opacity-60 dark:bg-slate-100 dark:text-slate-900">PDF</button>
         </div>
       </div>

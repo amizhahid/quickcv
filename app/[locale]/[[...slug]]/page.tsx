@@ -77,7 +77,7 @@ export default async function LocalePage({
     case "ats":
       return <AtsPage />;
     case "cv-score-checker":
-      return <CvScoreCheckerPage />;
+      return <CvScoreCheckerPage locale={locale} />;
     case "cover-letter-examples":
       return <CoverLetterExamplesPage />;
     case "pricing":
@@ -89,16 +89,16 @@ export default async function LocalePage({
     case "terms":
       return <TermsPage />;
     case "govt":
-      return <GovtCvPage />;
+      return <GovtCvPage locale={locale} />;
     case "login":
       return <LoginPage />;
     case "dashboard":
       return <DashboardPage />;
     case "biodata":
-      return <BiodataPage />;
+      return <BiodataPage locale={locale} />;
     case "circulars":
-      return <CircularsPage />;
+      return <CircularsPage locale={locale} />;
     case "result-admit-card":
-      return <ResultAdmitCardPage />;
+      return <ResultAdmitCardPage locale={locale} />;
   }
 }

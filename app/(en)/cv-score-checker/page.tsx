@@ -19,7 +19,7 @@ const faq = [
   { q: "What is a good CV score?", a: "Aim for 70 or above against the specific circular. Add only keywords that truthfully describe your skills and experience." },
   { q: "Does it work for Bangladesh govt and bank circulars?", a: "Yes. Paste the circular text (English works best for keyword matching) and your CV, then fix the missing sections and keywords it flags." },
 ];
-export default function CvScoreCheckerPage() {
+export default function CvScoreCheckerPage({ locale = "en" }: { locale?: string }) {
   const jsonLd = { "@context": "https://schema.org", "@graph": [
     { "@type": "WebApplication", name: "QuickCV CV Score Checker", url: URL, applicationCategory: "BusinessApplication", operatingSystem: "Any (browser)", description: DESCRIPTION, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
@@ -31,7 +31,7 @@ export default function CvScoreCheckerPage() {
         <p className="text-center text-sm font-semibold uppercase tracking-wide text-indigo-600">Free tool · browser only</p>
         <h1 className="mx-auto mt-2 max-w-2xl text-center text-3xl font-bold leading-tight sm:text-4xl">Free CV Score Checker</h1>
         <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">Paste your CV and the job circular to see your score, matched and missing keywords, and section-by-section fixes — instantly, free, and private.</p>
-        <p className="mx-auto mt-2 max-w-xl text-center text-slate-600" lang="bn">আপনার CV ও চাকরির সার্কুলার পেস্ট করে স্কোর, মিলে যাওয়া ও বাদ পড়া কীওয়ার্ড এবং সংশোধনের পরামর্শ দেখুন — সম্পূর্ণ ফ্রি ও ব্যক্তিগত।</p>
+        {(locale === "en" || locale === "bn") && <p className="mx-auto mt-2 max-w-xl text-center text-slate-600" lang="bn">আপনার CV ও চাকরির সার্কুলার পেস্ট করে স্কোর, মিলে যাওয়া ও বাদ পড়া কীওয়ার্ড এবং সংশোধনের পরামর্শ দেখুন — সম্পূর্ণ ফ্রি ও ব্যক্তিগত।</p>}
         <div className="mt-10 rounded-[24px] border border-slate-200/80 bg-white p-4 shadow-[0_10px_34px_rgba(25,39,75,.06)] sm:p-8"><AtsTool /></div>
         <section className="mx-auto mt-16 max-w-3xl">
           <h2 className="text-2xl font-bold">How to improve your CV score</h2>

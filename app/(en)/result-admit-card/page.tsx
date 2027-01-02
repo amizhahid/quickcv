@@ -35,7 +35,7 @@ const faq = [
   { q: "Where is the result published first?", a: "On the official organisation website and the Teletalk portal. Avoid unofficial sites asking for money — official admit cards and results are always free." },
 ];
 
-export default function ResultAdmitCardPage() {
+export default function ResultAdmitCardPage({ locale = "en" }: { locale?: string }) {
   const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
   return (
@@ -44,8 +44,8 @@ export default function ResultAdmitCardPage() {
       <p className="qc-eyebrow">Result &amp; admit card</p>
       <h1 className="qc-heading mt-1.5 text-[26px] leading-tight sm:text-4xl">Job result &amp; admit card — official links</h1>
       <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
-        Download your admit card and check results only from official portals below — they are always free.
-        অ্যাডমিট কার্ড ও রেজাল্ট শুধু অফিসিয়াল ওয়েবসাইট থেকে নিন — সম্পূর্ণ ফ্রি। Applying for a new circular? <Link href="/circulars" className="font-semibold text-indigo-600">See running circulars</Link> and <Link href="/govt-job-cv" className="font-semibold text-indigo-600">make your CV free</Link>.
+        Download your admit card and check results only from official portals below — they are always free.{" "}
+        {(locale === "en" || locale === "bn") && <span lang="bn">অ্যাডমিট কার্ড ও রেজাল্ট শুধু অফিসিয়াল ওয়েবসাইট থেকে নিন — সম্পূর্ণ ফ্রি। </span>}Applying for a new circular? <Link href="/circulars" className="font-semibold text-indigo-600">See running circulars</Link> and <Link href="/govt-job-cv" className="font-semibold text-indigo-600">make your CV free</Link>.
       </p>
       {SECTIONS.map((s) => (
         <section key={s.title} className="mt-8">
