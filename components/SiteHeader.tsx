@@ -12,6 +12,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SITE_CHROME_STRINGS } from "@/lib/i18n";
 import { CALC_STRINGS } from "@/lib/calculator";
+import { LETTER_STRINGS } from "@/lib/letters";
 
 export default function SiteHeader({ active }: { active?: string }) {
   const [open, setOpen] = useState(false);
@@ -68,6 +69,8 @@ export default function SiteHeader({ active }: { active?: string }) {
     { href: "/photo-resizer", key: "photoResizer", label: t.photoResizer },
     { href: "/cover-letter", key: "coverLetter", label: t.coverLetter },
     { href: "/salary-calculator", key: "salaryCalc", label: CALC_STRINGS[lang].title.split("—")[0].trim() },
+    { href: "/resignation-letter", key: "resignation", label: LETTER_STRINGS[lang].resignation.nav },
+    { href: "/reference-letter", key: "reference", label: LETTER_STRINGS[lang].reference.nav },
     { href: "/ats", key: "ats", label: t.ats },
   ];
   const derived = [...links, ...tools].find(i => !i.href.includes("#") && (cleanPath === i.href || cleanPath.startsWith(i.href + "/")))?.key;

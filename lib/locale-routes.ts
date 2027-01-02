@@ -31,6 +31,7 @@ export {
 } from "./locale-path.ts";
 export type { UrlLocale, Locale } from "./locale-path.ts";
 import { CALC_STRINGS } from "./calculator.ts";
+import { LETTER_STRINGS } from "./letters.ts";
 import { URL_LOCALES, BASE_URL, localizedPath, hreflangLanguages } from "./locale-path.ts";
 import type { UrlLocale } from "./locale-path.ts";
 
@@ -46,6 +47,8 @@ export type LocaleRoute =
   | { kind: "builder" }
   | { kind: "cover-letter" }
   | { kind: "salary-calculator" }
+  | { kind: "resignation-letter" }
+  | { kind: "reference-letter" }
   | { kind: "photo-resizer" }
   | { kind: "ats" }
   | { kind: "cv-score-checker" }
@@ -74,6 +77,8 @@ export function resolveLocaleRoute(segments?: string[]): LocaleRoute | null {
     if (key === "builder") return { kind: "builder" };
     if (key === "cover-letter") return { kind: "cover-letter" };
     if (key === "salary-calculator") return { kind: "salary-calculator" };
+    if (key === "resignation-letter") return { kind: "resignation-letter" };
+    if (key === "reference-letter") return { kind: "reference-letter" };
     if (key === "photo-resizer") return { kind: "photo-resizer" };
     if (key === "ats") return { kind: "ats" };
     if (key === "cv-score-checker") return { kind: "cv-score-checker" };
@@ -217,6 +222,14 @@ const TOOL_TITLES: Record<string, Partial<Record<UiLang, string>>> = {
     bn: "কভার লেটার নমুনা — আবেদন পত্র লেখার নিয়ম", pt: "Exemplos de Carta de Apresentação Bangladesh",
     es: "Ejemplos de Carta de Presentación Bangladesh", fr: "Exemples de Lettre de Motivation Bangladesh",
   },
+  "resignation-letter": {
+    bn: "পদত্যাগ পত্র তৈরি করুন — ফ্রি PDF", pt: "Carta de Demissão — Criador Grátis",
+    es: "Carta de Renuncia — Creador Gratis", fr: "Lettre de Démission — Créateur Gratuit",
+  },
+  "reference-letter": {
+    bn: "সুপারিশ পত্র তৈরি করুন — ফ্রি", pt: "Carta de Referência — Criador Grátis",
+    es: "Carta de Referencia — Creador Gratis", fr: "Lettre de Recommandation — Créateur Gratuit",
+  },
   "photo-resizer": {
     bn: "Teletalk Photo Resize 300x300 ও Signature 300x80 — ছবি রিসাইজ",
     pt: "Redimensionador de Foto e Assinatura", es: "Redimensionador de Foto y Firma",
@@ -329,6 +342,10 @@ function getLocalePageMeta(locale: UiLang, route: LocaleRoute): { title: string;
       };
     case "salary-calculator":
       return { title: `${CALC_STRINGS[locale].title} | QuickCV.cv`, description: CALC_STRINGS[locale].metaDesc };
+    case "resignation-letter":
+      return { title: `${LETTER_STRINGS[locale].resignation.title} | QuickCV.cv`, description: LETTER_STRINGS[locale].resignation.metaDesc };
+    case "reference-letter":
+      return { title: `${LETTER_STRINGS[locale].reference.title} | QuickCV.cv`, description: LETTER_STRINGS[locale].reference.metaDesc };
     case "photo-resizer":
       return {
         title: `${TOOL_TITLES["photo-resizer"][locale] ?? PHOTO_RESIZER_STRINGS[locale].title} | QuickCV.cv`,
@@ -454,6 +471,8 @@ export function getLocaleSitemapPaths(): string[] {
     "/photo-resizer",
     "/cover-letter",
     "/salary-calculator",
+    "/resignation-letter",
+    "/reference-letter",
     "/pricing",
     "/govt-cv-format-bangladesh",
     "/biodata",
