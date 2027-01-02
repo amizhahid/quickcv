@@ -7,6 +7,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
 import ThemeToggle from "@/components/ThemeToggle";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SITE_CHROME_STRINGS } from "@/lib/i18n";
 
@@ -74,11 +75,7 @@ export default function SiteHeader({ active }: { active?: string }) {
           </div>
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
-          <div className="flex shrink-0 items-center min-[1440px]:hidden" aria-label="Language">
-            {([["en", "EN"], ["bn", "BN"], ["pt", "PT"], ["es", "ES"], ["fr", "FR"]] as const).map(([code, label]) => (
-              <Link key={code} href={code === "en" ? cleanPath : `/${code}${cleanPath === "/" ? "" : cleanPath}`} aria-current={(pathLocale || "en") === code ? "true" : undefined} className={`${(code === "es" || code === "fr") ? "hidden min-[430px]:inline-flex" : "inline-flex"} min-h-[44px] items-center px-1 text-[11px] font-extrabold ${((pathLocale || "en") === code) ? "text-emerald-700 underline underline-offset-4" : "text-slate-500"}`}>{label}</Link>
-            ))}
-          </div>
+          <LanguageSwitcher />
           <ThemeToggle compact />
           <div className="hidden min-[1440px]:block"><AuthNav /></div>
           <Link href={localizedHref("/builder")} className="qc-button-primary hidden whitespace-nowrap min-[1440px]:inline-flex">{t.create} <ArrowRight size={16} /></Link>

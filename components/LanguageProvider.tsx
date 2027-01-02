@@ -32,12 +32,18 @@ export default function LanguageProvider({ children, initialLang }: { children: 
   const pathname = usePathname();
   const pathLocale = stripLocale(pathname).locale;
 
-  // Locale URL wins on /bn, /pt, /es, /fr; EN pages keep the stored/browser preference.
+  // URL is the source of truth on localizable pages: /bn|pt|es|fr = that
+  // language, no prefix = English. (Stored/browser preference used to leak
+  // into EN pages, so switching back to EN appeared not to work.)
+  // Non-localizable routes (admin, share links) keep stored preference.
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    if (initialLang) {
-      setLangState(initialLang);
-      document.documentElement.lang = initialLang;
+    const { locale, path } = stripLocale(pathname);
+    if (locale || isLocalizablePath(path)) {
+      const resolved = locale ?? "en";
+      setLangState(resolved);
+      document.documentElement.lang = resolved;
+      try { window.localStorage.setItem(LANGUAGE_STORAGE_KEY, resolved); } catch { /* ignore */ }
       return;
     }
     let stored: string | null = null;
@@ -49,7 +55,7 @@ export default function LanguageProvider({ children, initialLang }: { children: 
     const detected = detectUiLang(stored, navigator.language);
     setLangState(detected);
     document.documentElement.lang = detected;
-  }, [initialLang]);
+  }, [initialLang, pathname]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const setLang = useCallback((next: UiLang) => {

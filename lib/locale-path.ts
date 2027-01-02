@@ -41,7 +41,9 @@ const LOCALIZABLE_SEGMENTS = new Set([
   // job-pack slugs (lib/job-packs.ts)
   "bank-job-cv", "bcs-cv", "primary-teacher-cv", "nurse-cv",
   "garments-cv", "sales-cv", "accounts-cv", "engineer-cv",
-  "fresher-cv", "student-cv", "govt-job-cv",
+  "fresher-cv", "student-cv", "govt-job-cv", "driver-cv", "data-entry-cv",
+  "ngo-cv", "pharma-rep-cv", "hr-cv", "graphic-designer-cv",
+  "digital-marketer-cv", "electrician-cv", "call-center-cv", "admin-cv",
 ]);
 
 export function isLocalizablePath(path: string): boolean {
