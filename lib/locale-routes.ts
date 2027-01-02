@@ -31,6 +31,8 @@ export {
 } from "./locale-path.ts";
 export type { UrlLocale, Locale } from "./locale-path.ts";
 import { CALC_STRINGS } from "./calculator.ts";
+import { LINKEDIN_STRINGS } from "./linkedin.ts";
+import { EMAIL_STRINGS } from "./email-templates.ts";
 import { LETTER_STRINGS } from "./letters.ts";
 import { LOCAL_HUBS } from "./local-hubs.ts";
 import { URL_LOCALES, BASE_URL, localizedPath, hreflangLanguages } from "./locale-path.ts";
@@ -48,6 +50,8 @@ export type LocaleRoute =
   | { kind: "builder" }
   | { kind: "cover-letter" }
   | { kind: "salary-calculator" }
+  | { kind: "linkedin" }
+  | { kind: "email-templates" }
   | { kind: "resignation-letter" }
   | { kind: "reference-letter" }
   | { kind: "photo-resizer" }
@@ -81,6 +85,8 @@ export function resolveLocaleRoute(segments?: string[]): LocaleRoute | null {
     if (key === "builder") return { kind: "builder" };
     if (key === "cover-letter") return { kind: "cover-letter" };
     if (key === "salary-calculator") return { kind: "salary-calculator" };
+    if (key === "linkedin-summary-generator") return { kind: "linkedin" };
+    if (key === "email-templates") return { kind: "email-templates" };
     if (key === "resignation-letter") return { kind: "resignation-letter" };
     if (key === "reference-letter") return { kind: "reference-letter" };
     if (key === "photo-resizer") return { kind: "photo-resizer" };
@@ -349,6 +355,10 @@ function getLocalePageMeta(locale: UiLang, route: LocaleRoute): { title: string;
       };
     case "salary-calculator":
       return { title: `${CALC_STRINGS[locale].title} | QuickCV.cv`, description: CALC_STRINGS[locale].metaDesc };
+    case "linkedin":
+      return { title: `${LINKEDIN_STRINGS[locale].title} | QuickCV.cv`, description: LINKEDIN_STRINGS[locale].metaDesc };
+    case "email-templates":
+      return { title: `${EMAIL_STRINGS[locale].title} | QuickCV.cv`, description: EMAIL_STRINGS[locale].metaDesc };
     case "resignation-letter":
       return { title: `${LETTER_STRINGS[locale].resignation.title} | QuickCV.cv`, description: LETTER_STRINGS[locale].resignation.metaDesc };
     case "reference-letter":
@@ -484,6 +494,8 @@ export function getLocaleSitemapPaths(): string[] {
     "/photo-resizer",
     "/cover-letter",
     "/salary-calculator",
+    "/linkedin-summary-generator",
+    "/email-templates",
     "/resignation-letter",
     "/reference-letter",
     "/pricing",

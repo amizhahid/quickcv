@@ -10,6 +10,8 @@ import GuidePage from "@/app/(en)/guides/[slug]/page";
 import BuilderPage from "@/app/(en)/builder/page";
 import CoverLetterPage from "@/app/(en)/cover-letter/page";
 import SalaryCalculatorPage from "@/app/(en)/salary-calculator/page";
+import LinkedinSummaryGeneratorPage from "@/app/(en)/linkedin-summary-generator/page";
+import EmailTemplatesPage from "@/app/(en)/email-templates/page";
 import ResignationLetterPage from "@/app/(en)/resignation-letter/page";
 import ReferenceLetterPage from "@/app/(en)/reference-letter/page";
 import PhotoResizerPage from "@/app/(en)/photo-resizer/page";
@@ -78,6 +80,10 @@ export default async function LocalePage({
       return <CoverLetterPage />;
     case "salary-calculator":
       return <SalaryCalculatorPage />;
+    case "linkedin":
+      return <LinkedinSummaryGeneratorPage />;
+    case "email-templates":
+      return <EmailTemplatesPage />;
     case "resignation-letter":
       return <ResignationLetterPage />;
     case "reference-letter":
