@@ -37,6 +37,7 @@ export default function SiteHeader({ active }: { active?: string }) {
   }, [toolsOpen]);
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => { const mq = window.matchMedia("(min-width: 1024px)"); const on = () => { if (mq.matches) setOpen(false); }; mq.addEventListener("change", on); return () => mq.removeEventListener("change", on); }, []);
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -79,20 +80,20 @@ export default function SiteHeader({ active }: { active?: string }) {
         className={`flex min-h-[54px] items-center gap-2.5 rounded-2xl border px-3 py-2 text-[13px] font-semibold leading-tight transition active:scale-[.98] ${activeTile ? "border-emerald-600 bg-emerald-600 text-white shadow-md shadow-emerald-600/25" : "hover:border-emerald-300"}`}
         style={activeTile ? undefined : { background: "var(--qc-surface2)", borderColor: "var(--qc-line)", color: "var(--qc-ink)" }}>
         <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-xl ${activeTile ? "bg-white/20 text-white" : "bg-emerald-600/10 text-emerald-700 dark:text-emerald-300"}`}><Icon size={16} /></span>
-        <span className="min-w-0">{item.label}</span>
+        <span className="min-w-0 break-words">{item.label}</span>
       </Link>
     );
   };
-  const linkClass = (key: string) => `rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-emerald-50 hover:text-emerald-800 ${current === key ? "bg-emerald-100 text-emerald-900 ring-1 ring-inset ring-emerald-300" : "text-slate-600"}`;
+  const linkClass = (key: string) => `whitespace-nowrap rounded-xl px-2 py-2.5 text-[13px] font-semibold transition-colors hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 xl:px-3 xl:text-sm dark:hover:bg-emerald-900/40 dark:hover:text-emerald-200 ${current === key ? "bg-emerald-100 text-emerald-900 ring-1 ring-inset ring-emerald-300 dark:bg-emerald-900/50 dark:text-emerald-100" : "text-slate-600 dark:text-slate-300"}`;
   return (
     <header className="qc-site-header" ref={headerRef}>
       <div className="qc-site-header-inner">
         <Link href={localizedHref("/")} aria-label={t.home} onClick={() => setOpen(false)} className="flex-none whitespace-nowrap"><Logo markSize={34} /></Link>
-        <nav aria-label={t.siteNavigation} className="hidden items-center gap-1 min-[1440px]:flex">
+        <nav aria-label={t.siteNavigation} className="hidden items-center gap-1 lg:flex">
           {links.map((item) => <Link key={item.key} href={localizedHref(item.href)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
           <div className="group relative" ref={toolsRef} onMouseEnter={() => setToolsOpen(true)} onMouseLeave={() => setToolsOpen(false)}>
             <button type="button" aria-haspopup="true" aria-expanded={toolsOpen} onClick={() => setToolsOpen(v => !v)} className={linkClass(toolsActive ? current! : "tools") + " inline-flex items-center gap-1"}>{t.tools} <ChevronDown size={14} className="transition-transform group-hover:rotate-180" /></button>
-            <div className={`absolute left-0 top-full z-50 w-64 pt-2 transition ${toolsOpen ? "visible opacity-100" : "invisible opacity-0"}`}><div className="grid gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-indigo-100">
+            <div className={`absolute right-0 top-full z-50 w-64 pt-2 transition ${toolsOpen ? "visible opacity-100" : "invisible opacity-0"}`}><div className="grid gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-indigo-100 dark:border-slate-700 dark:shadow-black/40">
               {tools.map((item) => <Link key={item.key} href={localizedHref(item.href)} onClick={() => setToolsOpen(false)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
             </div></div>
           </div>
@@ -100,15 +101,15 @@ export default function SiteHeader({ active }: { active?: string }) {
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           <LanguageSwitcher />
           <ThemeToggle compact />
-          <div className="hidden min-[1440px]:block"><AuthNav /></div>
+          <div className="hidden lg:block"><AuthNav /></div>
           <Link href={localizedHref("/builder")} className="qc-button-primary hidden whitespace-nowrap min-[1440px]:inline-flex">{t.create} <ArrowRight size={16} /></Link>
-          <button type="button" className="qc-mobile-menu shrink-0 min-[1440px]:hidden" aria-label={open ? t.closeMenu : t.openMenu} aria-expanded={open} aria-controls="qc-mobile-navigation" onClick={() => setOpen(v => !v)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+          <button type="button" className="qc-mobile-menu shrink-0 lg:hidden" aria-label={open ? t.closeMenu : t.openMenu} aria-expanded={open} aria-controls="qc-mobile-navigation" onClick={() => setOpen(v => !v)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </div>
       {open && createPortal(<>
-        <div aria-hidden onClick={() => setOpen(false)} className="qc-drawer-backdrop fixed inset-0 z-[60] bg-emerald-950/40 backdrop-blur-[2px] min-[1440px]:hidden" />
+        <div aria-hidden onClick={() => setOpen(false)} className="qc-drawer-backdrop fixed inset-0 z-[60] bg-emerald-950/40 backdrop-blur-[2px] lg:hidden" />
         <div id="qc-mobile-navigation" role="dialog" aria-modal="true" aria-label={t.mobileNavigation}
-          className="qc-drawer fixed bottom-3 right-3 top-3 z-[61] flex w-[min(86vw,340px)] flex-col overflow-hidden rounded-[26px] border shadow-2xl min-[1440px]:hidden"
+          className="qc-drawer fixed bottom-3 right-3 top-3 z-[61] flex w-[min(86vw,340px)] flex-col overflow-hidden rounded-[26px] border shadow-2xl lg:hidden"
           style={{ background: "var(--qc-surface)", borderColor: "var(--qc-line)", color: "var(--qc-ink)" }}>
           <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-4">
             <Logo markSize={30} />
@@ -126,8 +127,8 @@ export default function SiteHeader({ active }: { active?: string }) {
             <div className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-1 rounded-full border py-0.5 pl-3 pr-1" style={{ background: "var(--qc-surface)", borderColor: "var(--qc-line)" }}><LanguageSwitcher /></span>
               <ThemeToggle compact />
-              <span onClick={() => setOpen(false)} className="ml-auto"><AuthNav /></span>
             </div>
+            <div onClick={() => setOpen(false)} className="mt-2 flex min-h-[44px] items-center border-t pt-2" style={{ borderColor: "var(--qc-line)" }}><AuthNav className="w-full justify-between" /></div>
           </div>
         </div>
       </>, document.body)}

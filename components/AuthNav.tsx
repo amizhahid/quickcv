@@ -14,7 +14,7 @@ export default function AuthNav({ className = "" }: { className?: string }) {
 
   if (loading) {
     return (
-      <span className={`inline-flex items-center gap-3 whitespace-nowrap ${className}`}>
+      <span className={`inline-flex items-center gap-3 ${className}`}>
         <span aria-hidden="true" className="inline-block h-5 w-14 animate-pulse rounded-md bg-slate-200/80 dark:bg-slate-700/60" />
       </span>
     );
@@ -22,10 +22,10 @@ export default function AuthNav({ className = "" }: { className?: string }) {
 
   if (!user) {
     return (
-      <span className={`inline-flex items-center gap-3 whitespace-nowrap ${className}`}>
+      <span className={`inline-flex items-center gap-3 ${className}`}>
         <Link
           href={localizedHref("/login")}
-          className="text-sm font-semibold text-slate-700 hover:text-indigo-600"
+          className="inline-flex min-h-[44px] items-center text-sm font-semibold text-slate-700 hover:text-indigo-600 dark:text-slate-200"
         >
           {t.signIn}
         </Link>
@@ -36,8 +36,8 @@ export default function AuthNav({ className = "" }: { className?: string }) {
   const initial = (user.email || "?").trim().charAt(0).toUpperCase();
 
   return (
-    <span className={`inline-flex items-center gap-3 whitespace-nowrap ${className}`}>
-      <Link href={localizedHref("/dashboard")} className="text-sm font-semibold text-slate-700 hover:text-indigo-600">
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      <Link href={localizedHref("/dashboard")} className="inline-flex min-h-[44px] items-center text-sm font-semibold text-slate-700 hover:text-indigo-600 dark:text-slate-200">
         {t.dashboard}
       </Link>
       <span
@@ -53,7 +53,7 @@ export default function AuthNav({ className = "" }: { className?: string }) {
           router.push(localizedHref("/"));
           router.refresh();
         }}
-        className="flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-rose-600"
+        className="flex min-h-[44px] items-center gap-1 whitespace-nowrap text-sm font-semibold text-slate-600 hover:text-rose-600 dark:text-slate-300"
         title={`Log out (${user.email})`}
         aria-label={`Log out (${user.email})`}
       >
