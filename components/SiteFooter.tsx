@@ -2,24 +2,114 @@
 
 import Link from "next/link";
 import Logo from "@/components/Logo";
-import AuthNav from "@/components/AuthNav";
 import { useLanguage } from "@/components/LanguageProvider";
 import { JOB_PACK_STRINGS, SITE_CHROME_STRINGS } from "@/lib/i18n";
+
+type FooterLink = { href: string; label: string };
 
 export default function SiteFooter() {
   const { lang, localizedHref } = useLanguage();
   const t = SITE_CHROME_STRINGS[lang];
-  return <footer className="mt-auto border-t border-slate-200 bg-white py-9 text-sm text-slate-600">
-    <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-[1.3fr_1fr_1fr]">
-      <div><Logo markSize={30} /><p className="mt-3 max-w-xs leading-relaxed">{t.tagline}</p></div>
-      <div><h2 className="font-bold text-slate-900">{t.product}</h2><nav className="mt-3 grid gap-2"><Link href={localizedHref("/templates")}>{t.templates}</Link><Link href={localizedHref("/builder")}>{t.create}</Link>{lang === "bn" && <><Link href={localizedHref("/govt-job-cv")}>{t.govtJobCv}</Link><Link href={localizedHref("/circulars")}>{t.circulars}</Link><Link href={localizedHref("/result-admit-card")}>{t.resultAdmit}</Link><Link href={localizedHref("/biodata")}>{t.biodata}</Link></>}<Link href={localizedHref("/examples")}>{t.examples}</Link><Link href={localizedHref("/guides")}>{t.guides}</Link><Link href={localizedHref("/ats")}>{t.ats}</Link><Link href={localizedHref("/cv-score-checker")}>{t.cvScore}</Link><Link href={localizedHref("/cover-letter-examples")}>{t.coverExamples}</Link><Link href={localizedHref("/photo-resizer")}>{t.photoResizer}</Link><Link href={localizedHref("/cover-letter")}>{t.coverLetter}</Link><Link href={localizedHref("/pricing")}>{t.pricing}</Link></nav></div>
-      <div><h2 className="font-bold text-slate-900">{t.legal}</h2><nav className="mt-3 grid gap-2"><Link href={localizedHref("/privacy")}>{t.privacy}</Link><Link href={localizedHref("/terms")}>{t.terms}</Link><Link href={localizedHref("/contact")}>{t.contact}</Link></nav><div className="mt-4"><AuthNav /></div></div>
-    </div>
-    <div className="mx-auto mt-8 max-w-6xl border-t border-slate-100 px-4 pt-6">
-      <h2 className="font-bold text-slate-900">{t.cvByJob}</h2>
-      <nav aria-label={t.cvByJob} className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3 lg:grid-cols-5">
-        {Object.keys(JOB_PACK_STRINGS.en.jobs).map((slug) => <Link key={slug} href={localizedHref(`/${slug}`)}>{(JOB_PACK_STRINGS[lang].jobs as Record<string,string>)[slug]}</Link>)}
-      </nav>
-    </div>
-  </footer>;
+
+  const columns: { heading: string; links: FooterLink[] }[] = [
+    {
+      heading: t.product,
+      links: [
+        { href: "/builder", label: t.create },
+        { href: "/templates", label: t.templates },
+        { href: "/examples", label: t.examples },
+        { href: "/pricing", label: t.pricing },
+      ],
+    },
+    {
+      heading: t.tools,
+      links: [
+        { href: "/ats", label: t.ats },
+        { href: "/cv-score-checker", label: t.cvScore },
+        { href: "/cover-letter", label: t.coverLetter },
+        { href: "/photo-resizer", label: t.photoResizer },
+      ],
+    },
+    {
+      heading: t.resources,
+      links: [
+        { href: "/guides", label: t.guides },
+        { href: "/cover-letter-examples", label: t.coverExamples },
+        { href: "/#how", label: t.how },
+        { href: "/#faq", label: t.faq },
+        ...(lang === "bn"
+          ? [
+              { href: "/govt-job-cv", label: t.govtJobCv },
+              { href: "/circulars", label: t.circulars },
+              { href: "/result-admit-card", label: t.resultAdmit },
+              { href: "/biodata", label: t.biodata },
+            ]
+          : []),
+      ],
+    },
+    {
+      heading: t.legal,
+      links: [
+        { href: "/privacy", label: t.privacy },
+        { href: "/terms", label: t.terms },
+        { href: "/contact", label: t.contact },
+      ],
+    },
+  ];
+
+  const linkClass =
+    "block rounded-md py-1.5 leading-snug transition-colors hover:text-[var(--qc-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--qc-primary)]";
+
+  return (
+    <footer className="mt-auto border-t border-[var(--qc-border)] bg-[var(--qc-surface)] text-sm text-[var(--qc-muted)]">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 lg:grid-cols-[1.5fr_repeat(4,1fr)] lg:gap-x-10">
+        <div className="col-span-2 lg:col-span-1">
+          <Logo markSize={30} />
+          <p className="mt-3 max-w-xs leading-relaxed">{t.tagline}</p>
+          <Link href={localizedHref("/builder")} className="qc-button-primary mt-5">
+            {t.create}
+          </Link>
+        </div>
+        {columns.map((column) => (
+          <nav key={column.heading} aria-label={column.heading}>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--qc-ink)]">{column.heading}</h2>
+            <ul className="mt-3">
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={localizedHref(link.href)} className={linkClass}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+
+      <div className="border-t border-[var(--qc-border)]">
+        <div className="mx-auto max-w-6xl px-4">
+          <details className="group">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-[var(--qc-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--qc-primary)] [&::-webkit-details-marker]:hidden">
+              {t.cvByJob}
+              <span aria-hidden="true" className="text-base leading-none transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <nav aria-label={t.cvByJob} className="grid grid-cols-2 gap-x-6 pb-6 sm:grid-cols-3 lg:grid-cols-5">
+              {Object.keys(JOB_PACK_STRINGS.en.jobs).map((slug) => (
+                <Link key={slug} href={localizedHref(`/${slug}`)} className={linkClass}>
+                  {(JOB_PACK_STRINGS[lang].jobs as Record<string, string>)[slug]}
+                </Link>
+              ))}
+            </nav>
+          </details>
+        </div>
+      </div>
+
+      <div className="border-t border-[var(--qc-border)]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs">
+          <p>© QuickCV.cv</p>
+          <Link href={localizedHref("/contact")} className="rounded-md py-1 hover:text-[var(--qc-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--qc-primary)]">
+            {t.contact}
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
 }
