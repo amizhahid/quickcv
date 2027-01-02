@@ -9,6 +9,8 @@ import GuidesPage from "@/app/(en)/guides/page";
 import GuidePage from "@/app/(en)/guides/[slug]/page";
 import BuilderPage from "@/app/(en)/builder/page";
 import CoverLetterPage from "@/app/(en)/cover-letter/page";
+import ResignationLetterPage from "@/app/(en)/resignation-letter/page";
+import ReferenceLetterPage from "@/app/(en)/reference-letter/page";
 import PhotoResizerPage from "@/app/(en)/photo-resizer/page";
 import AtsPage from "@/app/(en)/ats/page";
 import CvScoreCheckerPage from "@/app/(en)/cv-score-checker/page";
@@ -72,6 +74,10 @@ export default async function LocalePage({
       return <BuilderPage />;
     case "cover-letter":
       return <CoverLetterPage />;
+    case "resignation-letter":
+      return <ResignationLetterPage />;
+    case "reference-letter":
+      return <ReferenceLetterPage />;
     case "photo-resizer":
       return <PhotoResizerPage />;
     case "ats":

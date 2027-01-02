@@ -4,6 +4,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import { useLanguage } from "@/components/LanguageProvider";
 import { JOB_PACK_STRINGS, SITE_CHROME_STRINGS } from "@/lib/i18n";
+import { LETTER_STRINGS } from "@/lib/letters";
 
 type FooterLink = { href: string; label: string };
 
@@ -27,6 +28,8 @@ export default function SiteFooter() {
         { href: "/ats", label: t.ats },
         { href: "/cv-score-checker", label: t.cvScore },
         { href: "/cover-letter", label: t.coverLetter },
+        { href: "/resignation-letter", label: LETTER_STRINGS[lang].resignation.nav },
+        { href: "/reference-letter", label: LETTER_STRINGS[lang].reference.nav },
         { href: "/photo-resizer", label: t.photoResizer },
       ],
     },

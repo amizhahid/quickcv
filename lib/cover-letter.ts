@@ -19,6 +19,9 @@ export interface CoverLetterData {
   contact: string;
   accent: string;
   language: CoverLetterLanguage;
+  /** Shared letter engine: custom subject line + filename label (resignation/reference letters). */
+  subjectLine?: string;
+  fileLabel?: string;
 }
 
 export const COVER_LETTER_DRAFT_KEY = "quickcv:cover-letter-draft:v1";
@@ -156,6 +159,8 @@ export function sanitizeCoverLetter(value: unknown): CoverLetterData {
     contact: safeText(raw.contact, 400),
     accent: typeof raw.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(raw.accent) ? raw.accent : DEFAULT_LETTER_ACCENT,
     language,
+    subjectLine: safeText(raw.subjectLine, 200) || undefined,
+    fileLabel: safeText(raw.fileLabel, 60) || undefined,
   };
 }
 
@@ -168,6 +173,7 @@ export function coverLetterNeedsBengali(data: CoverLetterData): boolean {
 }
 
 export function coverLetterFilename(data: CoverLetterData): string {
+  const label = (data.fileLabel || "Cover-Letter").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "Cover-Letter";
   const base = (data.signatureName || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -175,11 +181,12 @@ export function coverLetterFilename(data: CoverLetterData): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 60)
     .replace(/-+$/g, "");
-  return `${base || "QuickCV"}-Cover-Letter.pdf`;
+  return `${base || "QuickCV"}-${label}.pdf`;
 }
 
 /** Subject line for the letter (empty when no job title yet). */
-export function coverLetterSubject(data: Pick<CoverLetterData, "jobTitle" | "language">): string {
+export function coverLetterSubject(data: Pick<CoverLetterData, "jobTitle" | "language" | "subjectLine">): string {
+  if (data.subjectLine?.trim()) return data.subjectLine.trim();
   const job = data.jobTitle.trim();
   if (!job) return "";
   return data.language === "bn" ? `বিষয়: ${job} পদে আবেদন` : `Subject: Application for ${job}`;
