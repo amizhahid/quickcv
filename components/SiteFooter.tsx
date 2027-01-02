@@ -4,6 +4,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import { useLanguage } from "@/components/LanguageProvider";
 import { JOB_PACK_STRINGS, SITE_CHROME_STRINGS } from "@/lib/i18n";
+import { LOCAL_HUBS } from "@/lib/local-hubs";
 
 type FooterLink = { href: string; label: string };
 
@@ -45,6 +46,9 @@ export default function SiteFooter() {
               { href: "/biodata", label: t.biodata },
             ]
           : []),
+        ...(lang === "pt" ? [{ href: "/concurso", label: LOCAL_HUBS.concurso.nav }] : []),
+        ...(lang === "es" ? [{ href: "/oposiciones", label: LOCAL_HUBS.oposiciones.nav }] : []),
+        ...(lang === "fr" ? [{ href: "/concours", label: LOCAL_HUBS.concours.nav }] : []),
       ],
     },
     {

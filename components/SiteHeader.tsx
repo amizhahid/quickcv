@@ -11,6 +11,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SITE_CHROME_STRINGS } from "@/lib/i18n";
+import { LOCAL_HUBS } from "@/lib/local-hubs";
 
 export default function SiteHeader({ active }: { active?: string }) {
   const [open, setOpen] = useState(false);
@@ -67,6 +68,9 @@ export default function SiteHeader({ active }: { active?: string }) {
     { href: "/photo-resizer", key: "photoResizer", label: t.photoResizer },
     { href: "/cover-letter", key: "coverLetter", label: t.coverLetter },
     { href: "/ats", key: "ats", label: t.ats },
+    ...(lang === "pt" ? [{ href: "/concurso", key: "concurso", label: LOCAL_HUBS.concurso.nav }] : []),
+    ...(lang === "es" ? [{ href: "/oposiciones", key: "oposiciones", label: LOCAL_HUBS.oposiciones.nav }] : []),
+    ...(lang === "fr" ? [{ href: "/concours", key: "concours", label: LOCAL_HUBS.concours.nav }] : []),
   ];
   const derived = [...links, ...tools].find(i => !i.href.includes("#") && (cleanPath === i.href || cleanPath.startsWith(i.href + "/")))?.key;
   const current = active || derived;

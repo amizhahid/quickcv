@@ -5,8 +5,9 @@ import Link from "next/link";
 import { ArrowRight, Download, ImageUp, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PHOTO_RESIZER_STRINGS } from "@/lib/i18n";
+import { LOCALE_PRESETS, type LocalePresetId } from "@/lib/photo-presets";
 
-type PresetId = "photo" | "signature" | "sigbank" | "passport" | "bcs" | "bank" | "custom";
+type PresetId = "photo" | "signature" | "sigbank" | "passport" | "bcs" | "bank" | "custom" | LocalePresetId;
 type Format = "jpg" | "png";
 
 const PRESETS: Record<Exclude<PresetId, "custom">, { w: number; h: number; maxKb: number }> = {
@@ -16,6 +17,10 @@ const PRESETS: Record<Exclude<PresetId, "custom">, { w: number; h: number; maxKb
   passport: { w: 413, h: 531, maxKb: 0 },
   bcs: { w: 300, h: 300, maxKb: 100 },
   bank: { w: 200, h: 200, maxKb: 50 },
+  foto34: { w: 354, h: 472, maxKb: 100 },
+  carnet: { w: 413, h: 531, maxKb: 0 },
+  identite: { w: 413, h: 531, maxKb: 0 },
+  linkedin: { w: 400, h: 400, maxKb: 0 },
 };
 
 interface ResultInfo {
@@ -283,7 +288,7 @@ export default function PhotoResizer() {
             <fieldset>
               <legend className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.presetLabel}</legend>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                {(["photo", "signature", "sigbank", "passport", "bcs", "bank", "custom"] as const).map((id) => (
+                {([...(["photo", "signature", "sigbank", "passport", "bcs", "bank", "custom"] as const), ...(LOCALE_PRESETS[lang].map((p) => p.id) as LocalePresetId[])] as PresetId[]).map((id) => { const lp = LOCALE_PRESETS[lang].find((p) => p.id === id); return (
                   <button
                     key={id}
                     type="button"
@@ -291,10 +296,10 @@ export default function PhotoResizer() {
                     onClick={() => choosePreset(id)}
                     className={`min-h-12 rounded-xl border px-3 py-2 text-left transition ${preset === id ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}
                   >
-                    <span className="block text-sm font-semibold">{t.presets[id].label}</span>
-                    <span className="mt-0.5 block text-[11px] leading-snug opacity-75">{t.presets[id].hint}</span>
+                    <span className="block text-sm font-semibold">{lp ? lp.label : t.presets[id as keyof typeof t.presets].label}</span>
+                    <span className="mt-0.5 block text-[11px] leading-snug opacity-75">{lp ? lp.hint : t.presets[id as keyof typeof t.presets].hint}</span>
                   </button>
-                ))}
+                ); })}
               </div>
             </fieldset>
 

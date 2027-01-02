@@ -49,6 +49,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     en("/privacy", "yearly", 0.3),
     en("/terms", "yearly", 0.3),
     en("/contact", "yearly", 0.4),
+    { url: `${BASE}/pt/concurso`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/es/oposiciones`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/fr/concours`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.8 },
     ...localeEntries,
   ];
 }

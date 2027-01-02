@@ -22,6 +22,7 @@ import LoginPage from "@/app/(en)/login/page";
 import DashboardPage from "@/app/(en)/dashboard/page";
 import BiodataPage from "@/app/(en)/biodata/page";
 import CircularsPage from "@/app/(en)/circulars/page";
+import LocalHub from "@/components/LocalHub";
 import ResultAdmitCardPage from "@/app/(en)/result-admit-card/page";
 import JobPackPage from "@/components/JobPackPage";
 import { buildLocaleMetadata, getLocaleStaticParams, resolveLocaleRoute } from "@/lib/locale-routes";
@@ -100,5 +101,14 @@ export default async function LocalePage({
       return <CircularsPage locale={locale} />;
     case "result-admit-card":
       return <ResultAdmitCardPage locale={locale} />;
+    case "concurso":
+      if (locale !== "pt") notFound();
+      return <div className="qc-page"><main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6"><LocalHub kind="concurso" /></main></div>;
+    case "oposiciones":
+      if (locale !== "es") notFound();
+      return <div className="qc-page"><main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6"><LocalHub kind="oposiciones" /></main></div>;
+    case "concours":
+      if (locale !== "fr") notFound();
+      return <div className="qc-page"><main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6"><LocalHub kind="concours" /></main></div>;
   }
 }
