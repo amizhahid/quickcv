@@ -6,9 +6,9 @@ const BASE = "https://quickcv.cv";
 const URL = `${BASE}/govt-cv-format-bangladesh`;
 
 export const metadata: Metadata = {
-  title: "Bangladesh Govt CV Format (PDF) — Free BD Job CV Maker | QuickCV",
+  title: "Govt CV Format Bangladesh — Free PDF | QuickCV",
   description:
-    "Free Bangladesh government and bank CV format. Fill personal details, education table, declaration and references, then download a clean A4 PDF in English or Bangla.",
+    "Bangladesh government job CV format with photo, signature and declaration. Fill online and download PDF free — BCS, bank and govt jobs.",
   alternates: { canonical: URL },
   openGraph: {
     title: "Bangladesh Govt CV Format (PDF) — Free BD Job CV Maker",
@@ -40,6 +40,7 @@ const STRINGS: Record<string, S> = {
       { q: "What is the Bangladesh government CV format?", a: "A formal CV format commonly used for government, bank and NGO applications in Bangladesh. It usually includes personal details, a career objective, education in a table (SSC/HSC/Honours/Masters), experience, skills, references, and a declaration with signature/date." },
       { q: "Can I make a BD govt CV in Bangla?", a: "Yes. QuickCV supports Bangla CV headings and text. The PDF embeds Bengali fonts so Bangla text renders and stays selectable." },
       { q: "Is this free?", a: "Yes. You can build and download the PDF for free. No signup is required to download." },
+      { q: "What photo and signature size does Teletalk require?", a: "Photo 300×300 px (usually under 100 KB) and signature 300×80 px. Use the free Photo Resizer to match the exact size before applying." },
       { q: "Should I include my NID in a CV?", a: "Only if the job circular asks for it. QuickCV keeps the NID field optional and you can leave it blank." },
       { q: "Can I download as PDF?", a: "Yes. The builder downloads a clean A4 PDF. The text stays selectable." },
     ],
