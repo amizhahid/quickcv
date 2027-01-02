@@ -12,6 +12,8 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SITE_CHROME_STRINGS } from "@/lib/i18n";
 import { CALC_STRINGS } from "@/lib/calculator";
+import { LINKEDIN_STRINGS } from "@/lib/linkedin";
+import { EMAIL_STRINGS } from "@/lib/email-templates";
 import { LETTER_STRINGS } from "@/lib/letters";
 import { LOCAL_HUBS } from "@/lib/local-hubs";
 
@@ -70,6 +72,8 @@ export default function SiteHeader({ active }: { active?: string }) {
     { href: "/photo-resizer", key: "photoResizer", label: t.photoResizer },
     { href: "/cover-letter", key: "coverLetter", label: t.coverLetter },
     { href: "/salary-calculator", key: "salaryCalc", label: CALC_STRINGS[lang].title.split("—")[0].trim() },
+    { href: "/linkedin-summary-generator", key: "linkedin", label: LINKEDIN_STRINGS[lang].title.split("—")[0].trim() },
+    { href: "/email-templates", key: "emailTemplates", label: EMAIL_STRINGS[lang].title.split("—")[0].trim() },
     { href: "/resignation-letter", key: "resignation", label: LETTER_STRINGS[lang].resignation.nav },
     { href: "/reference-letter", key: "reference", label: LETTER_STRINGS[lang].reference.nav },
     { href: "/ats", key: "ats", label: t.ats },
