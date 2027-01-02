@@ -4,6 +4,8 @@ import { JOB_EXAMPLES } from "@/lib/examples";
 import { GUIDES } from "@/lib/guides";
 import { JOB_PACKS } from "@/lib/job-packs";
 import { URL_LOCALES, getLocaleSitemapPaths, hreflangLanguages, localizedPath } from "@/lib/locale-routes";
+import { COVER_JOB_SLUGS } from "@/lib/cover-letter-jobs";
+import { ATS_JOB_SLUGS } from "@/lib/ats-jobs";
 
 const BASE = "https://quickcv.cv";
 const LAST_MODIFIED = new Date("2027-01-02T00:00:00.000Z");
@@ -48,6 +50,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     en("/salary-calculator", "monthly", 0.85),
     en("/resignation-letter", "monthly", 0.85),
     en("/reference-letter", "monthly", 0.8),
+    { url: `${BASE}/europass-cv`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.75 },
+    ...COVER_JOB_SLUGS.map((slug) => ({ url: `${BASE}/${slug}`, lastModified: LAST_MODIFIED, changeFrequency: "monthly" as const, priority: 0.75 })),
+    ...ATS_JOB_SLUGS.map((slug) => ({ url: `${BASE}/${slug}`, lastModified: LAST_MODIFIED, changeFrequency: "monthly" as const, priority: 0.75 })),
     en("/pricing", "monthly", 0.7),
     en("/privacy", "yearly", 0.3),
     en("/terms", "yearly", 0.3),
