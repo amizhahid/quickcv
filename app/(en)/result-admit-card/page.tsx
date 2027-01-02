@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JobAlertForm from "@/components/JobAlertForm";
-import ResultAdmitList from "@/components/ResultAdmitList";
-import ToolPageHeading from "@/components/ToolPageHeading";
 
 export const metadata: Metadata = {
-  title: "Job Result & Admit Card — BCS, Bank, Primary Teacher | QuickCV",
+  title: "Admit Card Download & Result Check BD — BCS, Bank, Primary | QuickCV",
   description: "Official links to download admit cards and check results for BCS, Bangladesh Bank, primary teacher and govt jobs in Bangladesh, plus how to recover your user ID and password.",
   alternates: { canonical: "https://quickcv.cv/result-admit-card" },
   keywords: ["admit card download", "bcs admit card", "bank job result", "primary teacher admit card", "govt job result bangladesh"],
@@ -42,13 +40,25 @@ export default function ResultAdmitCardPage() {
   return (
     <div className="qc-page"><main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ToolPageHeading page="resultAdmit" />
+      <p className="qc-eyebrow">Result &amp; admit card</p>
+      <h1 className="qc-heading mt-1.5 text-[26px] leading-tight sm:text-4xl">Job result &amp; admit card — official links</h1>
       <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
         Download your admit card and check results only from official portals below — they are always free.
         অ্যাডমিট কার্ড ও রেজাল্ট শুধু অফিসিয়াল ওয়েবসাইট থেকে নিন — সম্পূর্ণ ফ্রি। Applying for a new circular? <Link href="/circulars" className="font-semibold text-indigo-600">See running circulars</Link> and <Link href="/govt-job-cv" className="font-semibold text-indigo-600">make your CV free</Link>.
       </p>
-      <p role="note" className="mt-5 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">⚠️ টাকা চাইলে সেটা অফিসিয়াল নয় — অ্যাডমিট কার্ড ও রেজাল্ট সবসময় ফ্রি। If a site asks for money, it is not official.</p>
-      <ResultAdmitList sections={SECTIONS} />
+      {SECTIONS.map((s) => (
+        <section key={s.title} className="mt-8">
+          <h2 className="text-lg font-bold text-slate-900">{s.title}</h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {s.items.map((i) => (
+              <a key={i.href + i.label} href={i.href} target="_blank" rel="noopener noreferrer" className="qc-card block px-5 py-4 hover:border-indigo-300">
+                <span className="font-semibold text-indigo-700">{i.label} ↗</span>
+                <span className="mt-1 block text-sm text-slate-600">{i.note}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
       <JobAlertForm />
       <section className="mt-10 max-w-3xl">
         <h2 className="text-xl font-bold text-slate-900">Frequently asked questions</h2>

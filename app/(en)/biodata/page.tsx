@@ -3,16 +3,16 @@ import Link from "next/link";
 import BiodataMaker from "@/components/BiodataMaker";
 
 export const metadata: Metadata = {
-  title: "Biodata Maker — Marriage Biodata in Bangla & English Free | QuickCV",
+  title: "Biodata Maker — বিয়ের বায়োডাটা ফরমেট বাংলা ও English | QuickCV",
   description: "Make a marriage biodata (বায়োডাটা) free in Bangla or English. Classic Bangla and modern styles, photo, instant PDF print. No signup, nothing uploaded.",
   alternates: { canonical: "https://quickcv.cv/biodata" },
-  keywords: ["biodata maker", "marriage biodata", "বায়োডাটা", "biodata format bangla", "biye biodata"],
+  keywords: ["biodata maker", "marriage biodata maker", "বিয়ের বায়োডাটা", "biodata format bangla", "বায়োডাটা ফরমেট", "biodata for marriage bangladesh"],
 };
 
 const faq = [
-  { q: "বায়োডাটা মেকার কি ফ্রি? / Is the biodata maker free?", a: "হ্যাঁ — সম্পূর্ণ ফ্রি, সাইনআপ নেই, watermark নেই। Yes — free with no signup and no watermark. Fill the form and print or save as PDF." },
-  { q: "বাংলায় বায়োডাটা করা যাবে? / Can I make biodata in Bangla?", a: "হ্যাঁ। বাংলা ও English বদলানো যায়, ক্লাসিক বাংলা বা মডার্ন style বেছে নিন। Yes — switch between বাংলা and English, Classic Bangla or Modern style." },
-  { q: "আমার তথ্য কি আপলোড হয়? / Is my information uploaded?", a: "না। ছবিসহ সব তথ্য আপনার ব্রাউজারেই থাকে। No — everything, including your photo, stays in your browser." },
+  { q: "Is the biodata maker free?", a: "Yes — free with no signup and no watermark. Fill the form and print or save as PDF." },
+  { q: "Can I make biodata in Bangla?", a: "Yes. Switch between বাংলা and English, and choose the Classic Bangla or Modern style." },
+  { q: "Is my information uploaded?", a: "No. Everything, including your photo, stays in your browser." },
 ];
 
 export default function BiodataPage() {
@@ -28,7 +28,7 @@ export default function BiodataPage() {
       <p className="mb-6 mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">বিয়ের বায়োডাটা তৈরি করুন ফ্রিতে — বাংলা বা ইংরেজিতে, ছবিসহ, সাথে সাথে PDF. Need a job CV instead? <Link href="/govt-job-cv" className="font-semibold text-indigo-600">Make a govt job CV</Link>.</p>
       <BiodataMaker />
       <section className="mt-10 max-w-3xl">
-        <h2 className="text-xl font-bold text-slate-900">সাধারণ প্রশ্ন / Frequently asked questions</h2>
+        <h2 className="text-xl font-bold text-slate-900">Frequently asked questions</h2>
         {faq.map((f) => <div key={f.q} className="mt-4"><h3 className="font-semibold text-slate-800">{f.q}</h3><p className="mt-1 text-sm text-slate-600">{f.a}</p></div>)}
       </section>
     </main></div>

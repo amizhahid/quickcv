@@ -54,10 +54,7 @@ export type LocaleRoute =
   | { kind: "terms" }
   | { kind: "govt" }
   | { kind: "login" }
-  | { kind: "dashboard" }
-  | { kind: "biodata" }
-  | { kind: "circulars" }
-  | { kind: "result-admit-card" };
+  | { kind: "dashboard" };
 
 const JOB_PACK_SLUGS = new Set(JOB_PACKS.map((p) => p.slug));
 
@@ -80,9 +77,6 @@ export function resolveLocaleRoute(segments?: string[]): LocaleRoute | null {
     if (key === "privacy") return { kind: "privacy" };
     if (key === "terms") return { kind: "terms" };
     if (key === "govt-cv-format-bangladesh") return { kind: "govt" };
-    if (key === "biodata") return { kind: "biodata" };
-    if (key === "circulars") return { kind: "circulars" };
-    if (key === "result-admit-card") return { kind: "result-admit-card" };
     if (key === "login") return { kind: "login" };
     if (key === "dashboard") return { kind: "dashboard" };
     if (JOB_PACK_SLUGS.has(key)) return { kind: "job", slug: key };
@@ -120,8 +114,8 @@ const HOME_SEO: Record<UiLang, { title: string; description: string }> = {
     description: "Créez un CV professionnel gratuitement sans inscription. Choisissez un modèle, modifiez votre CV et téléchargez un PDF propre sans filigrane en quelques minutes.",
   },
   bn: {
-    title: "ফ্রি CV মেকার অনলাইন — সাইনআপ ছাড়াই PDF ডাউনলোড | QuickCV.cv",
-    description: "সাইনআপ ছাড়াই বিনামূল্যে পেশাদার CV তৈরি করুন। টেমপ্লেট বেছে নিন, নিজের তথ্য লিখুন এবং কয়েক মিনিটেই ওয়াটারমার্ক ছাড়া পরিচ্ছন্ন PDF ডাউনলোড করুন।",
+    title: "ফ্রি সিভি মেকার — বাংলা সিভি বানানো ও PDF ডাউনলোড | QuickCV",
+    description: "অনলাইনে ফ্রি সিভি বানানো — বাংলা ও ইংরেজি সিভি, সরকারি চাকরি ও ব্যাংক জব ফরম্যাট, সাইনআপ ছাড়াই ওয়াটারমার্ক ছাড়া PDF ডাউনলোড। বাংলাদেশের চাকরিপ্রার্থীদের জন্য।",
   },
 };
 
@@ -224,18 +218,6 @@ function getLocalePageMeta(locale: UiLang, route: LocaleRoute): { title: string;
       };
       return seo;
     }
-    case "biodata":
-      return locale === "bn"
-        ? { title: "বায়োডাটা মেকার — বাংলায় ও ইংরেজিতে ফ্রি | QuickCV", description: "বিয়ের বায়োডাটা তৈরি করুন ফ্রিতে — বাংলা বা ইংরেজিতে, ছবিসহ, সাথে সাথে PDF। সাইনআপ নেই, ওয়াটারমার্ক নেই।" }
-        : { title: "Biodata Maker — Marriage Biodata in Bangla & English Free | QuickCV", description: "Make a marriage biodata free in Bangla or English. Classic Bangla and modern styles, photo, instant PDF print. No signup, nothing uploaded." };
-    case "circulars":
-      return locale === "bn"
-        ? { title: "বাংলাদেশ চাকরির সার্কুলার — BCS, ব্যাংক ও সরকারি চাকরি | QuickCV", description: "সর্বশেষ বাংলাদেশ চাকরির সার্কুলার: BCS, ব্যাংক, সরকারি ও প্রাথমিক শিক্ষক চাকরি, আবেদনের শেষ তারিখ ও লিংকসহ।" }
-        : { title: "Bangladesh Job Circulars — BCS, Bank & Govt Jobs | QuickCV.cv", description: "Latest Bangladesh job circulars: BCS, bank, government and primary teacher jobs with deadlines and apply links. Make your CV free with QuickCV." };
-    case "result-admit-card":
-      return locale === "bn"
-        ? { title: "চাকরির রেজাল্ট ও অ্যাডমিট কার্ড — BCS, ব্যাংক, প্রাথমিক শিক্ষক | QuickCV", description: "BCS, বাংলাদেশ ব্যাংক, প্রাথমিক শিক্ষক ও সরকারি চাকরির অ্যাডমিট কার্ড ডাউনলোড ও রেজাল্ট দেখার অফিসিয়াল লিংক।" }
-        : { title: "Job Result & Admit Card — BCS, Bank, Primary Teacher | QuickCV", description: "Official links to download admit cards and check results for BCS, Bangladesh Bank, primary teacher and govt jobs in Bangladesh." };
     case "login":
       return { title: "QuickCV.cv", description: "QuickCV.cv", noindex: true };
     case "dashboard":
@@ -288,9 +270,6 @@ export function getLocaleSitemapPaths(): string[] {
     "/cover-letter-examples",
     "/photo-resizer",
     "/cover-letter",
-    "/biodata",
-    "/circulars",
-    "/result-admit-card",
     "/pricing",
     "/govt-cv-format-bangladesh",
     "/privacy",

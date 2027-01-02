@@ -6,7 +6,7 @@ import { JOB_PACKS } from "@/lib/job-packs";
 import { URL_LOCALES, getLocaleSitemapPaths, hreflangLanguages, localizedPath } from "@/lib/locale-routes";
 
 const BASE = "https://quickcv.cv";
-const LAST_MODIFIED = new Date("2026-12-31T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2027-01-02T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const localeEntries = URL_LOCALES.flatMap((locale) =>
