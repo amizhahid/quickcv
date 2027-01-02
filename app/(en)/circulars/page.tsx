@@ -84,7 +84,7 @@ export default async function CircularsPage({ locale = "en" }: { locale?: string
         </h1>
         <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">{t.intro}</p>
 
-        <div className="mt-4 flex flex-wrap gap-2">{([["বাংলা সিভি মেকার","/bn"],["CV Builder",`${lp}/builder`],["BCS CV",`${lp}/bcs-cv`],["Bank CV",`${lp}/bank-job-cv`],["Govt CV",`${lp}/govt-job-cv`],["Teacher CV",`${lp}/primary-teacher-cv`],["Photo & signature",`${lp}/photo-resizer`]] as [string,string][]).filter(([label]) => label !== "বাংলা সিভি মেকার" || locale === "en" || locale === "bn").map(([l,h])=><Link key={h} href={h} className="inline-flex min-h-[44px] items-center rounded-full bg-indigo-50 px-4 text-sm font-semibold text-indigo-700">{l}</Link>)}</div>
+        <div className="mt-4 flex flex-wrap gap-2">{([["বাংলা সিভি মেকার","/bn"],["CV Builder",`${lp}/builder`],["BCS CV",`${lp}/bcs-cv`],["Bank CV",`${lp}/bank-job-cv`],["Govt CV",`${lp}/govt-job-cv`],["Teacher CV",`${lp}/primary-teacher-cv`],["Photo & signature",`${lp}/photo-resizer`],["Teletalk photo guide",`${lp}/teletalk-photo-signature`]] as [string,string][]).filter(([label]) => label !== "বাংলা সিভি মেকার" || locale === "en" || locale === "bn").map(([l,h])=><Link key={h} href={h} className="inline-flex min-h-[44px] items-center rounded-full bg-indigo-50 px-4 text-sm font-semibold text-indigo-700">{l}</Link>)}</div>
         {circulars.length === 0 ? (
           <div className="qc-card mt-6 px-5 py-7 text-center sm:px-8">
             <Newspaper className="mx-auto text-indigo-500" size={28} />

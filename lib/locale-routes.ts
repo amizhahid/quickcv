@@ -64,6 +64,7 @@ export type LocaleRoute =
   | { kind: "biodata" }
   | { kind: "circulars" }
   | { kind: "result-admit-card" }
+  | { kind: "teletalk-photo" }
   | { kind: "concurso" }
   | { kind: "oposiciones" }
   | { kind: "concours" };
@@ -363,6 +364,10 @@ function getLocalePageMeta(locale: UiLang, route: LocaleRoute): { title: string;
         title: `${ATS_PAGE_STRINGS[locale].title} | QuickCV.cv`,
         description: ATS_PAGE_STRINGS[locale].intro,
       };
+    case "teletalk-photo":
+      return locale === "bn"
+        ? { title: "টেলিটক ছবি ও স্বাক্ষরের সাইজ — রিসাইজ গাইড | QuickCV", description: "টেলিটক আবেদনের জন্য ছবির সাইজ ৩০০x৩০০ ও স্বাক্ষর ৩০০x৮০ (সাধারণ নিয়ম) — নিজের সার্কুলার যাচাই করুন। ফ্রিতে রিসাইজ করুন।" }
+        : { title: "Teletalk Photo & Signature Size — Resize Guide (Bangladesh) | QuickCV", description: "Common Teletalk photo and signature size for Bangladesh govt job applications. Resize free and verify against your circular." };
     case "cv-score-checker":
       return { title: `${TOOL_TITLES["cv-score-checker"][locale] ?? "Free CV Score Checker"} | QuickCV.cv`, description: ATS_PAGE_STRINGS[locale].intro };
     case "cover-letter-examples":
