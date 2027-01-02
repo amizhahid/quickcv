@@ -54,7 +54,10 @@ export type LocaleRoute =
   | { kind: "terms" }
   | { kind: "govt" }
   | { kind: "login" }
-  | { kind: "dashboard" };
+  | { kind: "dashboard" }
+  | { kind: "biodata" }
+  | { kind: "circulars" }
+  | { kind: "result-admit-card" };
 
 const JOB_PACK_SLUGS = new Set(JOB_PACKS.map((p) => p.slug));
 
@@ -79,6 +82,9 @@ export function resolveLocaleRoute(segments?: string[]): LocaleRoute | null {
     if (key === "govt-cv-format-bangladesh") return { kind: "govt" };
     if (key === "login") return { kind: "login" };
     if (key === "dashboard") return { kind: "dashboard" };
+    if (key === "biodata") return { kind: "biodata" };
+    if (key === "circulars") return { kind: "circulars" };
+    if (key === "result-admit-card") return { kind: "result-admit-card" };
     if (JOB_PACK_SLUGS.has(key)) return { kind: "job", slug: key };
     return null;
   }
@@ -222,6 +228,36 @@ function getLocalePageMeta(locale: UiLang, route: LocaleRoute): { title: string;
       return { title: "QuickCV.cv", description: "QuickCV.cv", noindex: true };
     case "dashboard":
       return { title: "QuickCV.cv", description: "QuickCV.cv", noindex: true };
+    case "biodata":
+      return locale === "bn"
+        ? {
+            title: "বিয়ের বায়োডাটা ফরমেট — ফ্রি বায়োডাটা মেকার | QuickCV",
+            description: "বাংলা ও ইংরেজিতে বিয়ের বায়োডাটা ফরমেট তৈরি করুন ফ্রি, PDF ডাউনলোড করুন।",
+          }
+        : {
+            title: "Marriage Biodata Maker — Free Biodata Format | QuickCV",
+            description: "Create a marriage biodata in Bangla or English for free and download a clean PDF.",
+          };
+    case "circulars":
+      return locale === "bn"
+        ? {
+            title: "Govt Job Circular 2027 — সরকারি চাকরির সার্কুলার | QuickCV",
+            description: "সরকারি চাকরি, BCS ও ব্যাংক জব সার্কুলার ২০২৭ — আবেদনের শেষ তারিখ ও লিংকসহ।",
+          }
+        : {
+            title: "Govt Job Circular 2027 Bangladesh — BCS & Bank Jobs | QuickCV",
+            description: "Latest Bangladesh government, BCS and bank job circulars with deadlines and apply links.",
+          };
+    case "result-admit-card":
+      return locale === "bn"
+        ? {
+            title: "Admit Card Download & Result Check BD | QuickCV",
+            description: "বাংলাদেশের সরকারি চাকরির অ্যাডমিট কার্ড ডাউনলোড ও রেজাল্ট চেকের অফিসিয়াল লিংক।",
+          }
+        : {
+            title: "Admit Card Download & Result Check BD | QuickCV",
+            description: "Official links to download admit cards and check results for Bangladesh government jobs.",
+          };
   }
 }
 
@@ -272,6 +308,9 @@ export function getLocaleSitemapPaths(): string[] {
     "/cover-letter",
     "/pricing",
     "/govt-cv-format-bangladesh",
+    "/biodata",
+    "/circulars",
+    "/result-admit-card",
     "/privacy",
     "/terms",
     "/contact",
