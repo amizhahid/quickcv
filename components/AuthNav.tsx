@@ -50,7 +50,7 @@ export default function AuthNav({ className = "" }: { className?: string }) {
     return (
       <span className={`inline-flex items-center gap-3 whitespace-nowrap ${className}`}>
         {switcher}
-        <span className="text-sm text-slate-400">…</span>
+        <span aria-hidden="true" className="inline-block h-5 w-14 animate-pulse rounded-md bg-slate-200/80 dark:bg-slate-700/60" />
       </span>
     );
   }

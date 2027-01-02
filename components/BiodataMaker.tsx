@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { Download, Heart } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 type Lang = "bn" | "en";
 type Style = "classic" | "modern";
@@ -26,7 +27,9 @@ const FIELDS: { key: string; bn: string; en: string; ph?: string }[] = [
 ];
 
 export default function BiodataMaker() {
-  const [lang, setLang] = useState<Lang>("bn");
+  const { lang: siteLang } = useLanguage();
+  const [lang, setLang] = useState<Lang>("en");
+  useEffect(() => { setLang(siteLang === "bn" ? "bn" : "en"); }, [siteLang]);
   const [style, setStyle] = useState<Style>("classic");
   const [photo, setPhoto] = useState("");
   const [v, setV] = useState<Record<string, string>>({});
@@ -84,7 +87,7 @@ export default function BiodataMaker() {
         <p className="mt-2 text-xs text-slate-500">{lang === "bn" ? "সব তথ্য আপনার ব্রাউজারেই থাকে, কোথাও আপলোড হয় না।" : "Everything stays in your browser — nothing is uploaded."}</p>
       </div>
 
-      <div className="qc-card qc-cv-paper bg-white text-slate-800 px-6 py-6" style={style === "classic" ? { borderTop: `6px double ${accent}` } : { borderTop: `6px solid ${accent}` }}>
+      <div className="qc-card qc-cv-paper flex min-h-[560px] flex-col bg-white text-slate-800 px-6 py-6" style={style === "classic" ? { borderTop: `6px double ${accent}` } : { borderTop: `6px solid ${accent}` }}>
         <h2 className="flex items-center justify-center gap-2 text-center text-2xl font-extrabold" style={{ color: accent }}>
           <Heart size={20} /> {title}
         </h2>
@@ -101,7 +104,7 @@ export default function BiodataMaker() {
           </table>
           {photo && /* eslint-disable-next-line @next/next/no-img-element */ <img src={photo} alt="" className="h-40 w-[130px] shrink-0 rounded-lg border border-slate-200 object-cover" />}
         </div>
-        <p className="mt-6 text-center text-xs text-slate-400">Made free with QuickCV.cv</p>
+        <p className="mt-auto pt-6 text-center text-xs text-slate-400">Made free with QuickCV.cv</p>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CoverExampleActions from "@/components/CoverExampleActions";
 
 const URL = "https://quickcv.cv/cover-letter-examples";
 const DESCRIPTION = "Cover letter examples for Bangladesh: bank job, government job, primary teacher and fresher application letters in English and Bangla, with format tips. Copy, adapt and download free.";
@@ -38,6 +39,7 @@ export default function CoverLetterExamplesPage() {
           <section key={e.title} className="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
             <h2 className="text-xl font-bold">{e.title}</h2>
             <pre className="mt-3 whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-700">{e.body}</pre>
+            <CoverExampleActions body={e.body} bn={/[\u0980-\u09FF]/.test(e.title)} />
           </section>
         ))}
         <section className="mt-12">

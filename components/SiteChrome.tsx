@@ -11,6 +11,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = stripLocale(usePathname()).path;
   if (pathname === "/builder" || pathname.startsWith("/builder/")) return <>{children}</>;
   const showBanner = pathname !== "/admin" && !pathname.startsWith("/admin/");
-  const active = pathname === "/" ? "home" : pathname.startsWith("/templates") ? "templates" : pathname.startsWith("/examples") ? "examples" : pathname.startsWith("/guides") ? "guides" : pathname === "/ats" ? "ats" : pathname === "/pricing" ? "pricing" : undefined;
+  const map: Record<string,string> = {"/":"home","/templates":"templates","/examples":"examples","/guides":"guides","/pricing":"pricing","/ats":"ats","/biodata":"biodata","/result-admit-card":"resultAdmit","/circulars":"circulars","/govt-job-cv":"govtJobCv","/cv-score-checker":"cvScore","/cover-letter-examples":"coverExamples","/photo-resizer":"photoResizer","/cover-letter":"coverLetter","/builder":"builder"};
+  const active = map[pathname] ?? (pathname.startsWith("/templates/")?"templates":pathname.startsWith("/examples/")?"examples":pathname.startsWith("/guides/")?"guides":pathname.endsWith("-cv")||pathname==="/govt-cv-format-bangladesh"?"govtJobCv":undefined);
   return <>{showBanner && <AnnouncementBanner />}<SiteHeader key={pathname} active={active} /><div className="flex-1">{children}</div><SiteFooter /></>;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
@@ -14,6 +14,17 @@ export default function SiteHeader({ active }: { active?: string }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname() || "/";
   const cleanPath = pathname.replace(/^\/(bn|pt|es|fr)(?=\/|$)/, "") || "/";
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const toolsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!toolsOpen) return;
+    const close = () => setToolsOpen(false);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    const onClick = (e: MouseEvent) => { if (!toolsRef.current?.contains(e.target as Node)) close(); };
+    document.addEventListener("keydown", onKey); document.addEventListener("mousedown", onClick);
+    window.addEventListener("scroll", close, { passive: true });
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); window.removeEventListener("scroll", close); };
+  }, [toolsOpen]);
   const { lang, localizedHref } = useLanguage();
   const t = SITE_CHROME_STRINGS[lang];
   const links = [
@@ -45,10 +56,10 @@ export default function SiteHeader({ active }: { active?: string }) {
         <Link href={localizedHref("/")} aria-label={t.home} onClick={() => setOpen(false)} className="flex-none whitespace-nowrap"><Logo markSize={34} /></Link>
         <nav aria-label={t.siteNavigation} className="hidden items-center gap-1 xl:flex">
           {links.map((item) => <Link key={item.key} href={localizedHref(item.href)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
-          <div className="group relative">
-            <button type="button" aria-haspopup="true" className={linkClass(toolsActive ? current! : "tools") + " inline-flex items-center gap-1"}>{t.tools} <ChevronDown size={14} className="transition-transform group-hover:rotate-180" /></button>
-            <div className="invisible absolute left-0 top-full z-50 w-64 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"><div className="grid gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-indigo-100">
-              {tools.map((item) => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
+          <div className="group relative" ref={toolsRef} onMouseEnter={() => setToolsOpen(true)} onMouseLeave={() => setToolsOpen(false)}>
+            <button type="button" aria-haspopup="true" aria-expanded={toolsOpen} onClick={() => setToolsOpen(v => !v)} className={linkClass(toolsActive ? current! : "tools") + " inline-flex items-center gap-1"}>{t.tools} <ChevronDown size={14} className="transition-transform group-hover:rotate-180" /></button>
+            <div className={`absolute left-0 top-full z-50 w-64 pt-2 transition ${toolsOpen ? "visible opacity-100" : "invisible opacity-0"}`}><div className="grid gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-indigo-100">
+              {tools.map((item) => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} onClick={() => setToolsOpen(false)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
             </div></div>
           </div>
         </nav>

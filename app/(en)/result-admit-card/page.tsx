@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JobAlertForm from "@/components/JobAlertForm";
+import ResultAdmitList from "@/components/ResultAdmitList";
 
 export const metadata: Metadata = {
   title: "Job Result & Admit Card — BCS, Bank, Primary Teacher | QuickCV",
@@ -47,19 +48,7 @@ export default function ResultAdmitCardPage() {
         অ্যাডমিট কার্ড ও রেজাল্ট শুধু অফিসিয়াল ওয়েবসাইট থেকে নিন — সম্পূর্ণ ফ্রি। Applying for a new circular? <Link href="/circulars" className="font-semibold text-indigo-600">See running circulars</Link> and <Link href="/govt-job-cv" className="font-semibold text-indigo-600">make your CV free</Link>.
       </p>
       <p role="note" className="mt-5 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">⚠️ টাকা চাইলে সেটা অফিসিয়াল নয় — অ্যাডমিট কার্ড ও রেজাল্ট সবসময় ফ্রি। If a site asks for money, it is not official.</p>
-      {SECTIONS.map((s) => (
-        <section key={s.title} className="mt-8">
-          <h2 className="text-lg font-bold text-slate-900">{s.title}</h2>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {s.items.map((i) => (
-              <a key={i.href + i.label} href={i.href} target="_blank" rel="noopener noreferrer" className="qc-card flex min-h-[76px] flex-col justify-center px-5 py-4 hover:border-emerald-600">
-                <span className="text-base font-bold text-emerald-800">{i.label} <span aria-hidden="true">↗</span><span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-emerald-800">Official · Free</span></span>
-                <span className="mt-1 block text-sm text-slate-600">{i.note}</span>
-              </a>
-            ))}
-          </div>
-        </section>
-      ))}
+      <ResultAdmitList sections={SECTIONS} />
       <JobAlertForm />
       <section className="mt-10 max-w-3xl">
         <h2 className="text-xl font-bold text-slate-900">Frequently asked questions</h2>

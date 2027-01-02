@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import ScaledPreview from "@/components/ScaledPreview";
 import { useLanguage } from "@/components/LanguageProvider";
-import { TEMPLATES, sampleCV, type TemplateId } from "@/lib/cv";
+import { TEMPLATES, sampleBDEN, sampleBDBN, sampleCV, type TemplateId } from "@/lib/cv";
 import { TEMPLATE_PAGE_STRINGS } from "@/lib/i18n";
 
 const PRESETS: { template: TemplateId; accent: string }[] = [
@@ -34,7 +34,7 @@ export default function TemplatesPage() {
             const translated = t.templates[tpl.id];
             return (
               <article key={tpl.id} className="flex flex-col overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(25,39,75,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-xl">
-                <ScaledPreview data={{ ...sampleCV, template: tpl.id }} heightClass="h-[240px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
+                <div className="border-b border-slate-100 bg-slate-50"><ScaledPreview data={{ ...(cat === "bd-asia" ? (lang === "bn" ? sampleBDBN : sampleBDEN) : sampleCV), template: tpl.id }} heightClass="h-[320px]" innerClassName="scale-[0.44] min-[400px]:scale-[0.52]" /></div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="text-lg font-bold">{translated.name}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600">{translated.description}</p>
@@ -65,7 +65,7 @@ export default function TemplatesPage() {
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {PRESETS.map((preset, index) => (
               <Link key={preset.template} href={localizedHref(`/builder?template=${preset.template}&accent=${encodeURIComponent(preset.accent)}`)} className="group overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(25,39,75,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-xl">
-                <ScaledPreview data={{ ...sampleCV, template: preset.template, accent: preset.accent }} heightClass="h-[240px]" innerClassName="scale-[0.34] min-[400px]:scale-[0.42]" />
+                <div className="border-b border-slate-100 bg-slate-50"><ScaledPreview data={{ ...sampleCV, template: preset.template, accent: preset.accent }} heightClass="h-[320px]" innerClassName="scale-[0.44] min-[400px]:scale-[0.52]" /></div>
                 <span className="flex items-center justify-between p-4">
                   <span className="font-bold">{t.presets[index]}</span>
                   <ArrowRight size={16} className="text-indigo-600 transition group-hover:translate-x-0.5" />

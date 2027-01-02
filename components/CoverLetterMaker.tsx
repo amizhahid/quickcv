@@ -310,8 +310,8 @@ export default function CoverLetterMaker() {
         {/* Preview */}
         <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
           <p className="mb-2 text-center text-xs font-medium uppercase tracking-wide text-slate-400 print:hidden">{t.livePreview}</p>
-          <div className="qc-preview-pane relative mx-auto w-full max-w-[210mm] overflow-y-auto overflow-x-hidden print:hidden" style={{ height: Math.max(1123, previewH) * pScale }} tabIndex={0} role="region" aria-label={t.livePreview}>
-            <div ref={measureRef} className="absolute left-1/2 top-0 w-[210mm] origin-top -translate-x-1/2 scale-[0.36] min-[400px]:scale-[0.42] sm:scale-[0.68] lg:scale-[0.75] xl:scale-[0.92] 2xl:scale-100">
+          <div className="qc-preview-pane relative mx-auto w-full overflow-visible print:hidden" style={{ height: Math.max(1123, previewH) * pScale, maxWidth: 794 * pScale }} tabIndex={0} role="region" aria-label={t.livePreview}>
+            <div ref={measureRef} className="absolute left-0 top-0 w-[210mm] origin-top-left" style={{ transform: `scale(${pScale})` }}>
               <article className="min-h-[297mm] bg-white qc-cv-paper p-14 text-left text-slate-800 shadow-xl" style={{ width: "210mm" }}>
                 <p className="text-[24px] font-bold leading-tight text-slate-900">{data.signatureName.trim() || (data.language === "bn" ? "আপনার নাম" : "Your Name")}</p>
                 {contactLines.length > 0 && <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-500">{contactLines.join("  ·  ")}</p>}

@@ -95,6 +95,8 @@ export interface UiStrings {
   exampleLoaded: string;
   confirmSample: string;
   sampleLoaded: string;
+  sampleBanner: string;
+  startBlank: string;
   validationEmail: string;
   validationExperience: string;
   more: string;
@@ -192,6 +194,8 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     exampleLoaded: "{job} example loaded.",
     confirmSample: "Replace your current CV with the sample? You can undo this change.",
     sampleLoaded: "Sample CV loaded.",
+    sampleBanner: "This is sample data, not your CV. Edit it, or start blank.",
+    startBlank: "Start blank",
     validationEmail: "Please correct the email address.",
     validationExperience: "Please complete or remove the incomplete experience entry (and check its dates).",
     more: "More",
@@ -279,6 +283,8 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     exampleLoaded: "Exemplo {job} carregado.",
     confirmSample: "Substituir o CV atual pelo exemplo? Pode desfazer esta alteração.",
     sampleLoaded: "Exemplo de CV carregado.",
+    sampleBanner: "Isto é um exemplo, não é o seu CV. Edite ou comece em branco.",
+    startBlank: "Começar em branco",
     validationEmail: "Corrija o endereço de e-mail.",
     validationExperience: "Complete ou remova a experiência incompleta e verifique as datas.",
     more: "Mais",
@@ -366,6 +372,8 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     exampleLoaded: "Ejemplo {job} cargado.",
     confirmSample: "¿Reemplazar tu CV actual por el ejemplo? Puedes deshacer este cambio.",
     sampleLoaded: "Ejemplo de CV cargado.",
+    sampleBanner: "Esto es un ejemplo, no es tu CV. Edítalo o empieza en blanco.",
+    startBlank: "Empezar en blanco",
     validationEmail: "Corrige la dirección de correo electrónico.",
     validationExperience: "Completa o elimina la experiencia incompleta y revisa las fechas.",
     more: "Más",
@@ -453,6 +461,8 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     exampleLoaded: "Exemple {job} chargé.",
     confirmSample: "Remplacer votre CV actuel par l’exemple ? Vous pouvez annuler cette action.",
     sampleLoaded: "Exemple de CV chargé.",
+    sampleBanner: "Ceci est un exemple, pas votre CV. Modifiez-le ou partez de zéro.",
+    startBlank: "Partir de zéro",
     validationEmail: "Veuillez corriger l’adresse e-mail.",
     validationExperience: "Complétez ou supprimez l’expérience incomplète et vérifiez les dates.",
     more: "Plus",
@@ -540,6 +550,8 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     exampleLoaded: "{job} উদাহরণ লোড হয়েছে।",
     confirmSample: "বর্তমান CV-এর পরিবর্তে নমুনা CV ব্যবহার করবেন? পরিবর্তনটি ফিরিয়ে আনা যাবে।",
     sampleLoaded: "নমুনা CV লোড হয়েছে।",
+    sampleBanner: "এটা নমুনা তথ্য, আপনার CV নয়। এডিট করুন, অথবা খালি থেকে শুরু করুন।",
+    startBlank: "খালি থেকে শুরু",
     validationEmail: "ইমেইল ঠিকানাটি সঠিক করুন।",
     validationExperience: "অসম্পূর্ণ কাজের অভিজ্ঞতা পূরণ করুন বা মুছে ফেলুন এবং তারিখ যাচাই করুন।",
     more: "আরও",
@@ -2258,6 +2270,9 @@ export const EXAMPLE_CARD_STRINGS = {
 
 export const GUIDE_CARD_STRINGS = {
   "en": {
+    "govt-job-salary-bangladesh": {"title":"Government Job Salary in Bangladesh (Pay Scale Guide)","description":"National pay scale, basic pay and allowances.","minutes":"5","readTimeLabel":"min read"},
+    "bank-job-salary-bangladesh": {"title":"Bank Job Salary in Bangladesh","description":"Officer and trainee salary ranges.","minutes":"5","readTimeLabel":"min read"},
+    "primary-teacher-salary-bangladesh": {"title":"Primary Teacher Salary in Bangladesh","description":"Assistant teacher pay scale and allowances.","minutes":"5","readTimeLabel":"min read"},
     "cv-summary": {
       "title": "How to Write a CV Summary (With Examples)",
       "description": "A CV summary is 2–4 lines that tell recruiters who you are, what you have achieved and why you fit the role. Learn a quick structure with ready-to-use examples.",
@@ -2302,6 +2317,9 @@ export const GUIDE_CARD_STRINGS = {
     }
   },
   "pt": {
+    "govt-job-salary-bangladesh": {"title":"Government Job Salary in Bangladesh","description":"Pay scale guide.","minutes":"5","readTimeLabel":"min read"},
+    "bank-job-salary-bangladesh": {"title":"Bank Job Salary in Bangladesh","description":"Salary ranges.","minutes":"5","readTimeLabel":"min read"},
+    "primary-teacher-salary-bangladesh": {"title":"Primary Teacher Salary in Bangladesh","description":"Pay scale.","minutes":"5","readTimeLabel":"min read"},
     "cv-summary": {
       "title": "Como escrever um resumo de CV (com exemplos)",
       "description": "O resumo do CV apresenta, em 2–4 linhas, quem é, o que alcançou e porque se adequa à função. Aprenda uma estrutura rápida com exemplos.",
@@ -2346,6 +2364,9 @@ export const GUIDE_CARD_STRINGS = {
     }
   },
   "es": {
+    "govt-job-salary-bangladesh": {"title":"Government Job Salary in Bangladesh","description":"Pay scale guide.","minutes":"5","readTimeLabel":"min read"},
+    "bank-job-salary-bangladesh": {"title":"Bank Job Salary in Bangladesh","description":"Salary ranges.","minutes":"5","readTimeLabel":"min read"},
+    "primary-teacher-salary-bangladesh": {"title":"Primary Teacher Salary in Bangladesh","description":"Pay scale.","minutes":"5","readTimeLabel":"min read"},
     "cv-summary": {
       "title": "Cómo escribir un resumen de CV (con ejemplos)",
       "description": "El resumen explica en 2–4 líneas quién eres, qué has logrado y por qué encajas. Aprende una estructura rápida con ejemplos prácticos.",
@@ -2390,6 +2411,9 @@ export const GUIDE_CARD_STRINGS = {
     }
   },
   "fr": {
+    "govt-job-salary-bangladesh": {"title":"Government Job Salary in Bangladesh","description":"Pay scale guide.","minutes":"5","readTimeLabel":"min read"},
+    "bank-job-salary-bangladesh": {"title":"Bank Job Salary in Bangladesh","description":"Salary ranges.","minutes":"5","readTimeLabel":"min read"},
+    "primary-teacher-salary-bangladesh": {"title":"Primary Teacher Salary in Bangladesh","description":"Pay scale.","minutes":"5","readTimeLabel":"min read"},
     "cv-summary": {
       "title": "Comment rédiger un résumé de CV (avec exemples)",
       "description": "En 2 à 4 lignes, le résumé présente votre profil, vos résultats et votre adéquation au poste. Découvrez une méthode rapide et des exemples.",
@@ -2434,6 +2458,9 @@ export const GUIDE_CARD_STRINGS = {
     }
   },
   "bn": {
+    "govt-job-salary-bangladesh": {"title":"বাংলাদেশে সরকারি চাকরির বেতন (বেতন স্কেল গাইড)","description":"জাতীয় বেতন স্কেল, মূল বেতন ও ভাতা — সার্কুলারে যা যাচাই করবেন।","minutes":"5","readTimeLabel":"মিনিট পড়তে"},
+    "bank-job-salary-bangladesh": {"title":"বাংলাদেশে ব্যাংক চাকরির বেতন","description":"অফিসার ও ট্রেইনি পদের বেতনের ধারণা।","minutes":"5","readTimeLabel":"মিনিট পড়তে"},
+    "primary-teacher-salary-bangladesh": {"title":"প্রাথমিক শিক্ষকের বেতন","description":"সহকারী শিক্ষকের বেতন স্কেল ও ভাতা।","minutes":"5","readTimeLabel":"মিনিট পড়তে"},
     "cv-summary": {
       "title": "CV-এর সারসংক্ষেপ কীভাবে লিখবেন (উদাহরণসহ)",
       "description": "২–৪ লাইনে নিজের পরিচয়, অর্জন ও পদের উপযোগিতা তুলে ধরুন। দ্রুত লেখার কাঠামো ও ব্যবহারযোগ্য উদাহরণ জানুন।",

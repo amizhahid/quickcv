@@ -62,7 +62,7 @@ test("example card translations cover all 20 slugs in all supported languages", 
 });
 test("guide card translations cover every guide and include localized read-time labels", () => {
   assertDictionaryParity("GUIDE_CARD_STRINGS", GUIDE_CARD_STRINGS);
-  for (const lang of languages) assert.equal(Object.keys(GUIDE_CARD_STRINGS[lang]).length, 7);
+  for (const lang of languages) assert.equal(Object.keys(GUIDE_CARD_STRINGS[lang]).length, 10);
 });
 
 test("builder strings have complete translations in all supported languages", () => assertDictionaryParity("BUILDER_STRINGS", BUILDER_STRINGS));

@@ -376,7 +376,7 @@ export default function PhotoResizer() {
                   onPointerMove={onPointerMove}
                   onPointerUp={onPointerUp}
                   onPointerCancel={onPointerUp}
-                  className="max-h-[340px] w-auto max-w-full cursor-grab touch-none rounded-md border border-slate-200 bg-white object-contain shadow-sm active:cursor-grabbing"
+                  className={`${dims.w>dims.h?"w-full":"w-auto"} max-h-[340px] max-w-full cursor-grab touch-none rounded-md border border-slate-200 bg-white object-contain shadow-sm active:cursor-grabbing`}
                   style={{ aspectRatio: `${dims.w} / ${dims.h}` }}
                 />
               ) : (

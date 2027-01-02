@@ -135,7 +135,7 @@ export default function Builder() {
   const [cloudBusy, setCloudBusy] = useState(false);
   const [cloudCopied, setCloudCopied] = useState(false);
   const [showBd, setShowBd] = useState(false);
-  const [mobileView, setMobileView] = useState<"edit"|"preview">("edit");
+  const [mobileView, setMobileView] = useState<"edit"|"preview">("edit"); const [activeStep, setActiveStep] = useState(0);
   const [tplCatManual, setTplCatManual] = useState<TemplateCategory | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
   const [docxBusy, setDocxBusy] = useState(false);
@@ -785,6 +785,7 @@ export default function Builder() {
   const cvl = cvLabels(lang);
   const bdTpl = isBDTemplate(data.template);
   const tplCat = tplCatManual ?? templateCategory(data.template);
+  const isSampleData = data.email === "ana.silva@email.com" || data.email === "rahim.uddin@email.com" || data.experience.some((e) => e.id.startsWith("sample-"));
   const pScale = vpW < 400 ? 0.36 : vpW < 640 ? 0.42 : vpW < 1024 ? 0.68 : vpW < 1280 ? 0.75 : vpW < 1536 ? 0.92 : 1;
   const PAGE_H = 1123; // 297mm at 96dpi
   const previewPages = previewBreaks.length > 0 ? previewBreaks.length + 1 : Math.max(1, Math.ceil((previewH - 1) / PAGE_H));
@@ -836,7 +837,7 @@ export default function Builder() {
         </p>
         <nav aria-label={t.buildYourCv} className="mx-auto flex w-full max-w-[1600px] gap-1 overflow-x-auto px-3 pb-2 sm:px-4">
           {[[t.templateColour,"#template-section"],[t.personalDetails,"#personal-section"],[t.workExperience,"#experience-section"],[t.education,"#education-section"],[t.skillsLanguages,"#skills-section"]].map(([label,href],i)=>(
-            <a key={href} href={href} onClick={()=>setMobileView("edit")} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-emerald-300 hover:text-emerald-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[11px] text-white">{i+1}</span>{label}</a>
+            <a key={href} href={href} aria-current={activeStep===i?"step":undefined} onClick={()=>{setMobileView("edit");setActiveStep(i);}} className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold ${activeStep===i?"border-emerald-600 bg-emerald-600 text-white":"border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:text-emerald-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"}`}><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[11px] text-white">{i+1}</span>{label}</a>
           ))}
         </nav>
       </div>
@@ -845,6 +846,12 @@ export default function Builder() {
         <h1 className="sr-only">{t.buildYourCv}</h1>
         {/* ---------- FORM ---------- */}
         <div className={`space-y-5 ${mobileView==="preview" ? "hidden lg:block" : ""}`}>
+          {isSampleData && (
+            <div role="note" className="flex flex-wrap items-center gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/40 dark:text-amber-100">
+              <span className="min-w-0 flex-1">{t.sampleBanner}</span>
+              <button type="button" onClick={() => setConfirmAction("clear")} className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl bg-amber-600 px-4 py-2 font-bold text-white hover:bg-amber-500">{t.startBlank}</button>
+            </div>
+          )}
           {/* Job preset */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_5px_22px_rgba(25,39,75,.045)]">
             <h2 className="font-bold text-slate-900">{BUILDER_STRINGS[lang].startJob}</h2>

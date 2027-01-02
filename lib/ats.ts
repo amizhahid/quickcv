@@ -81,13 +81,13 @@ function sectionScores(cvText: string, keywords: string[], matched: string[]): A
   const email = /[\w.+-]+@[\w-]+\.[\w.]+/.test(cvText);
   const phone = /(\+\d[\d\s()-]{6,}|\b\d{3}[\s-]\d{3,}\b)/.test(cvText);
   const contact = (email ? 50 : 0) + (phone ? 50 : 0);
-  const experience = achievementScore(experienceText(cvText));
+  const expText = experienceText(cvText); const experience = achievementScore(expText.trim() ? expText : cvText);
   const skillsPresent = /(^|\n)\s*(skills|technical skills|core competencies)\s*[:\n]/i.test(cvText);
   const skills = keywords.length ? Math.round(matched.length / keywords.length * 100) : (skillsPresent ? 60 : 30);
   const summaryText = cvText.match(/(?:profile|summary|professional summary)\s*\n([\s\S]*?)(?=\n(?:experience|employment|education|skills|projects)\s*\n|$)/i);
   const summaryLength = summaryText && summaryText[1] ? summaryText[1].trim().length : 0;
-  const summary = summaryLength >= 80 ? 100 : summaryLength >= 35 ? 65 : 20;
-  const education = /(^|\n)\s*(education|qualifications)\s*[:\n]/i.test(cvText) ? 80 : 25;
+  const summary = summaryLength >= 80 ? 100 : summaryLength >= 35 ? 65 : /(summary|profile|objective)/i.test(cvText) ? 50 : 20;
+  const education = /(education|qualifications|bachelor|master|degree|university|college|hsc|ssc|b\.sc|m\.sc|bba|mba)/i.test(cvText) ? 80 : 25;
   return [
     { label: "Contact information", score: contact, tip: contact === 100 ? "Email and phone are present." : "Add a professional email and phone number." },
     { label: "Experience evidence", score: experience, tip: experience >= 60 ? "Several experience bullets show outcomes or measurable evidence." : "Describe what you did and the result; include truthful numbers where possible." },

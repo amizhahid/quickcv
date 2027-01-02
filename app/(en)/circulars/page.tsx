@@ -66,11 +66,11 @@ export default async function CircularsPage() {
           the official source before applying, then make your CV free — no signup.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">{[["BCS CV","/bcs-cv"],["Bank CV","/bank-job-cv"],["Govt CV","/govt-job-cv"],["Teacher CV","/primary-teacher-cv"],["Photo & signature","/photo-resizer"]].map(([l,h])=><Link key={h} href={h} className="inline-flex min-h-[48px] items-center rounded-full bg-indigo-50 px-4 text-sm font-semibold text-indigo-700">{l}</Link>)}</div>
+        <div className="mt-4 flex flex-wrap gap-2">{([["bcs","BCS CV","/bcs-cv"],["bank","Bank CV","/bank-job-cv"],["govt","Govt CV","/govt-job-cv"],["teacher","Teacher CV","/primary-teacher-cv"]] as const).filter(([k]) => count(k) > 0).map(([,l,h])=><Link key={h} href={h} className="inline-flex min-h-[48px] items-center rounded-full bg-indigo-50 px-4 text-sm font-semibold text-indigo-700">{l}</Link>)}<Link href="/photo-resizer" className="inline-flex min-h-[48px] items-center rounded-full bg-indigo-50 px-4 text-sm font-semibold text-indigo-700">Photo &amp; signature</Link></div>
         <div className="qc-circ-filter mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter circulars">
           {([["all","সব / All"],["bcs","BCS"],["bank","Bank"],["govt","Govt"],["teacher","Teacher"]] as const).map(([k,l]) => (
-            <label key={k} className="qc-circ-chip-btn">
-              <input type="radio" name="circ-cat" value={k} defaultChecked={k === "all"} className="sr-only" />
+            <label key={k} className={`qc-circ-chip-btn ${k !== "all" && count(k) === 0 ? "cursor-not-allowed opacity-45" : ""}`} aria-disabled={k !== "all" && count(k) === 0 || undefined} title={k !== "all" && count(k) === 0 ? "No circulars in this category yet" : undefined}>
+              <input type="radio" name="circ-cat" value={k} defaultChecked={k === "all"} disabled={k !== "all" && count(k) === 0} className="sr-only" />
               {l} <span className="opacity-75">({count(k)})</span>
             </label>
           ))}
@@ -102,7 +102,7 @@ export default async function CircularsPage() {
             {circulars.map((c) => {
               const expired = Boolean(c.deadline && c.deadline < today); const daysLeft = c.deadline ? Math.ceil((Date.parse(c.deadline)-Date.parse(today))/86400000) : null;
               return (
-                <article key={c.id} data-cat={c.category} className={`qc-card px-4 py-4 sm:px-5 ${expired?"opacity-60":""}`}>
+                <article key={c.id} data-cat={c.category} className={`qc-card flex flex-col px-4 py-4 sm:px-5 ${expired?"opacity-60":""}`}>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-indigo-700">
                       {CATEGORY_LABEL[c.category]}
@@ -119,7 +119,7 @@ export default async function CircularsPage() {
                   {c.description && (
                     <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{c.description}</p>
                   )}
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-auto flex flex-wrap gap-2 pt-3">
                     {c.apply_url && (
                       <a href={c.apply_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
                         Apply <ExternalLink size={14} />
@@ -130,6 +130,7 @@ export default async function CircularsPage() {
                         Official circular <ExternalLink size={14} />
                       </a>
                     )}
+                    {!c.apply_url && !c.source_url && <span className="inline-flex min-h-[48px] items-center rounded-lg bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-500">Apply link: official circular দেখুন</span>}
                     <Link href={CATEGORY_CV[c.category]} className="inline-flex min-h-[48px] items-center rounded-lg bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700">
                       Make CV for this job
                     </Link>

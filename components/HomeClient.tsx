@@ -155,6 +155,10 @@ export default function HomeClient() {
             { href: "/cover-letter", label: t.coverLetter, plain: false, Icon: FileText, benefit: lang==="bn" ? "বাংলা / English, PDF + Word" : "Bangla / English, PDF + Word" },
             { href: "/biodata", label: t.biodata, plain: true, Icon: IdCard, benefit: lang==="bn" ? "বিয়ের বায়োডাটা ছবিসহ, সাথে সাথে PDF" : "Marriage biodata with photo, instant PDF" },
             { href: "/circulars", label: t.circulars, plain: true, Icon: Newspaper, benefit: lang==="bn" ? "BCS, ব্যাংক, সরকারি — deadline সহ" : "BCS, bank, govt — with deadlines" },
+            { href: "/cv-score-checker", label: t.cvScore, plain: false, Icon: Sparkles, benefit: lang==="bn" ? "Circular অনুযায়ী CV score ও missing keyword" : "CV score & missing keywords vs the circular" },
+            { href: "/govt-job-cv", label: t.govtJobCv, plain: false, Icon: Briefcase, benefit: lang==="bn" ? "সরকারি ফরম্যাটে CV, declaration সহ" : "Govt-format CV with declaration" },
+            { href: "/result-admit-card", label: t.resultAdmit, plain: true, Icon: Trophy, benefit: lang==="bn" ? "Official admit card ও result link" : "Official admit card & result links" },
+            { href: "/cover-letter-examples", label: t.coverExamples, plain: false, Icon: FileText, benefit: lang==="bn" ? "Bank, govt, teacher উদাহরণ" : "Bank, govt & teacher examples" },
           ].map((c) => (
             <Link key={c.href} href={c.plain ? c.href : localizedHref(c.href)} className="qc-card group flex min-h-[132px] flex-col p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><c.Icon size={22} /></span>
