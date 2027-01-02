@@ -9,6 +9,7 @@ const DESC = "Build your CV online for free: live preview, 16 professional templ
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
+  robots: { index: true, follow: true },
   alternates: { canonical: URL, languages: hreflangLanguages("/builder") },
   openGraph: { title: TITLE, description: DESC, url: URL, images: ["/opengraph-image"], type: "website" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/og-image.png"] },
