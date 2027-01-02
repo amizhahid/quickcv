@@ -30,6 +30,7 @@ export {
   hreflangLanguages,
 } from "./locale-path.ts";
 export type { UrlLocale, Locale } from "./locale-path.ts";
+import { CALC_STRINGS } from "./calculator.ts";
 import { URL_LOCALES, BASE_URL, localizedPath, hreflangLanguages } from "./locale-path.ts";
 import type { UrlLocale } from "./locale-path.ts";
 
@@ -44,6 +45,7 @@ export type LocaleRoute =
   | { kind: "job"; slug: string }
   | { kind: "builder" }
   | { kind: "cover-letter" }
+  | { kind: "salary-calculator" }
   | { kind: "photo-resizer" }
   | { kind: "ats" }
   | { kind: "cv-score-checker" }
@@ -71,6 +73,7 @@ export function resolveLocaleRoute(segments?: string[]): LocaleRoute | null {
     if (key === "guides") return { kind: "guides" };
     if (key === "builder") return { kind: "builder" };
     if (key === "cover-letter") return { kind: "cover-letter" };
+    if (key === "salary-calculator") return { kind: "salary-calculator" };
     if (key === "photo-resizer") return { kind: "photo-resizer" };
     if (key === "ats") return { kind: "ats" };
     if (key === "cv-score-checker") return { kind: "cv-score-checker" };
@@ -324,6 +327,8 @@ function getLocalePageMeta(locale: UiLang, route: LocaleRoute): { title: string;
         title: `${COVER_LETTER_STRINGS[locale].title} | QuickCV.cv`,
         description: COVER_LETTER_STRINGS[locale].intro,
       };
+    case "salary-calculator":
+      return { title: `${CALC_STRINGS[locale].title} | QuickCV.cv`, description: CALC_STRINGS[locale].metaDesc };
     case "photo-resizer":
       return {
         title: `${TOOL_TITLES["photo-resizer"][locale] ?? PHOTO_RESIZER_STRINGS[locale].title} | QuickCV.cv`,
@@ -448,6 +453,7 @@ export function getLocaleSitemapPaths(): string[] {
     "/cover-letter-examples",
     "/photo-resizer",
     "/cover-letter",
+    "/salary-calculator",
     "/pricing",
     "/govt-cv-format-bangladesh",
     "/biodata",

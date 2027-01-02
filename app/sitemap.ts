@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     en("/ats", "monthly", 0.85),
     en("/photo-resizer", "monthly", 0.85),
     en("/cover-letter", "monthly", 0.85),
+    en("/salary-calculator", "monthly", 0.85),
     en("/pricing", "monthly", 0.7),
     en("/privacy", "yearly", 0.3),
     en("/terms", "yearly", 0.3),

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import { useLanguage } from "@/components/LanguageProvider";
 import { JOB_PACK_STRINGS, SITE_CHROME_STRINGS } from "@/lib/i18n";
+import { CALC_STRINGS } from "@/lib/calculator";
 
 type FooterLink = { href: string; label: string };
 
@@ -27,6 +28,7 @@ export default function SiteFooter() {
         { href: "/ats", label: t.ats },
         { href: "/cv-score-checker", label: t.cvScore },
         { href: "/cover-letter", label: t.coverLetter },
+        { href: "/salary-calculator", label: CALC_STRINGS[lang].title.split("—")[0].trim() },
         { href: "/photo-resizer", label: t.photoResizer },
       ],
     },

@@ -11,6 +11,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SITE_CHROME_STRINGS } from "@/lib/i18n";
+import { CALC_STRINGS } from "@/lib/calculator";
 
 export default function SiteHeader({ active }: { active?: string }) {
   const [open, setOpen] = useState(false);
@@ -66,6 +67,7 @@ export default function SiteHeader({ active }: { active?: string }) {
     { href: "/cover-letter-examples", key: "coverExamples", label: t.coverExamples },
     { href: "/photo-resizer", key: "photoResizer", label: t.photoResizer },
     { href: "/cover-letter", key: "coverLetter", label: t.coverLetter },
+    { href: "/salary-calculator", key: "salaryCalc", label: CALC_STRINGS[lang].title.split("—")[0].trim() },
     { href: "/ats", key: "ats", label: t.ats },
   ];
   const derived = [...links, ...tools].find(i => !i.href.includes("#") && (cleanPath === i.href || cleanPath.startsWith(i.href + "/")))?.key;
