@@ -54,7 +54,7 @@ export function buildCoverLetterDocx(data: CoverLetterData): Document {
 
   return new Document({
     creator: "QuickCV.cv",
-    title: `${name} — Cover Letter`,
+    title: `${name} — ${data.fileLabel?.trim() || "Cover Letter"}`,
     description: "Created with QuickCV.cv",
     sections: [{ properties: { page: { margin: { top: 1000, bottom: 1000, left: 1100, right: 1100 } } }, children }],
   });
@@ -68,7 +68,8 @@ export function coverLetterDocxFilename(data: CoverLetterData): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 60)
     .replace(/-+$/g, "");
-  return `${base || "QuickCV"}-Cover-Letter.docx`;
+  const label = (data.fileLabel || "Cover-Letter").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "Cover-Letter";
+  return `${base || "QuickCV"}-${label}.docx`;
 }
 
 /** Generate the .docx in the browser and trigger a download. */

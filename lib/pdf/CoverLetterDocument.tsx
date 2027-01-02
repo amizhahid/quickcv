@@ -53,7 +53,7 @@ export default function CoverLetterDocument({ data }: { data: CoverLetterData })
   const paragraphs = data.body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   const recipientLines = [data.recipientName, data.company, data.address].map((l) => l.trim()).filter(Boolean);
   return (
-    <Document title={`${name} — Cover Letter`} author={name} creator="QuickCV.cv" subject={data.jobTitle.trim() || "Cover Letter"}>
+    <Document title={`${name} — ${data.fileLabel?.trim() || "Cover Letter"}`} author={name} creator="QuickCV.cv" subject={data.jobTitle.trim() || "Cover Letter"}>
       <Page size="A4" style={styles.page}>
         <View>
           <T bengali={bengali} st={styles.name}>{name}</T>
