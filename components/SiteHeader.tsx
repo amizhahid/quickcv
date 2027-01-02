@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
@@ -11,6 +12,8 @@ import { SITE_CHROME_STRINGS } from "@/lib/i18n";
 
 export default function SiteHeader({ active }: { active?: string }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname() || "/";
+  const cleanPath = pathname.replace(/^\/(bn|pt|es|fr)(?=\/|$)/, "") || "/";
   const { lang, localizedHref } = useLanguage();
   const t = SITE_CHROME_STRINGS[lang];
   const links = [
@@ -32,17 +35,20 @@ export default function SiteHeader({ active }: { active?: string }) {
     { href: "/cover-letter", key: "coverLetter", label: t.coverLetter, plain: false },
     { href: "/ats", key: "ats", label: t.ats, plain: false },
   ];
-  const linkClass = (key: string) => `rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-indigo-50 hover:text-[#5148e5] ${active === key ? "bg-[#eeecff] text-[#5148e5] ring-1 ring-inset ring-[#d9d6ff]" : "text-slate-600"}`;
+  const derived = [...links, ...tools].find(i => !i.href.includes("#") && (cleanPath === i.href || cleanPath.startsWith(i.href + "/")))?.key;
+  const current = active || derived;
+  const toolsActive = tools.some(i => i.key === current);
+  const linkClass = (key: string) => `rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-emerald-50 hover:text-emerald-800 ${current === key ? "bg-emerald-100 text-emerald-900 ring-1 ring-inset ring-emerald-300" : "text-slate-600"}`;
   return (
     <header className="qc-site-header">
       <div className="qc-site-header-inner">
         <Link href={localizedHref("/")} aria-label={t.home} onClick={() => setOpen(false)} className="flex-none whitespace-nowrap"><Logo markSize={34} /></Link>
         <nav aria-label={t.siteNavigation} className="hidden items-center gap-1 xl:flex">
-          {links.map((item) => <Link key={item.key} href={localizedHref(item.href)} aria-current={active === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
+          {links.map((item) => <Link key={item.key} href={localizedHref(item.href)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
           <div className="group relative">
-            <button type="button" aria-haspopup="true" className={linkClass("tools") + " inline-flex items-center gap-1"}>{t.tools} <ChevronDown size={14} className="transition-transform group-hover:rotate-180" /></button>
+            <button type="button" aria-haspopup="true" className={linkClass(toolsActive ? current! : "tools") + " inline-flex items-center gap-1"}>{t.tools} <ChevronDown size={14} className="transition-transform group-hover:rotate-180" /></button>
             <div className="invisible absolute left-0 top-full z-50 w-64 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"><div className="grid gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-indigo-100">
-              {tools.map((item) => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} className={linkClass(item.key)}>{item.label}</Link>)}
+              {tools.map((item) => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
             </div></div>
           </div>
         </nav>
@@ -54,9 +60,9 @@ export default function SiteHeader({ active }: { active?: string }) {
         </div>
       </div>
       {open && <div id="qc-mobile-navigation" className="max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-t border-slate-100 bg-white px-4 pb-5 pt-3 shadow-lg xl:hidden"><nav aria-label={t.mobileNavigation} className="mx-auto grid max-w-6xl gap-1">
-        {links.map(item => <Link key={item.key} href={localizedHref(item.href)} onClick={() => setOpen(false)} aria-current={active === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
+        {links.map(item => <Link key={item.key} href={localizedHref(item.href)} onClick={() => setOpen(false)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
         <p className="px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-slate-400">{t.tools}</p>
-        {tools.map(item => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} onClick={() => setOpen(false)} className={linkClass(item.key)}>{item.label}</Link>)}
+        {tools.map(item => <Link key={item.key} href={item.plain ? item.href : localizedHref(item.href)} onClick={() => setOpen(false)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key)}>{item.label}</Link>)}
         <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3"><AuthNav /><Link href={localizedHref("/builder")} onClick={() => setOpen(false)} className="qc-button-primary max-w-full whitespace-normal text-center">{t.create} <ArrowRight size={16} /></Link></div>
       </nav></div>}
     </header>

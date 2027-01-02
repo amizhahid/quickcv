@@ -307,18 +307,3 @@ html.dark{--qc-bg:#0b1511;--qc-surface:#121d18;--qc-surface2:#18261f;--qc-ink:#e
 html.dark .qc-builder-toolbar{background:rgba(6,40,30,.96);border-bottom-color:#14532d}
 @media (max-width:640px){.qc-builder section[id]{scroll-margin-top:230px}}
 @media (prefers-reduced-motion:reduce){.qc-builder *{scroll-behavior:auto!important;transition:none!important}}
-
-/* Phase C tools + circulars */
-.qc-circ-chip-btn{display:inline-flex;min-height:48px;align-items:center;gap:6px;border:1.5px solid var(--qc-line);border-radius:999px;padding:10px 16px;font-size:.9rem;font-weight:700;cursor:pointer;color:var(--qc-ink);background:var(--qc-surface)}
-.qc-circ-chip-btn:hover{border-color:var(--qc-green)}
-.qc-circ-chip-btn:has(input:checked){background:#047857;border-color:#047857;color:#fff}
-.qc-circ-chip-btn:has(input:focus-visible){outline:3px solid rgba(4,120,87,.4);outline-offset:2px}
-[data-cat-empty]{display:none}
-main:has(input[name="circ-cat"][value="bcs"]:checked) article[data-cat]:not([data-cat="bcs"]),
-main:has(input[name="circ-cat"][value="bank"]:checked) article[data-cat]:not([data-cat="bank"]),
-main:has(input[name="circ-cat"][value="govt"]:checked) article[data-cat]:not([data-cat="govt"]),
-main:has(input[name="circ-cat"][value="teacher"]:checked) article[data-cat]:not([data-cat="teacher"]){display:none}
-main:has(input[name="circ-cat"][value="bcs"]:checked) [data-cat-empty="bcs"],
-main:has(input[name="circ-cat"][value="bank"]:checked) [data-cat-empty="bank"],
-main:has(input[name="circ-cat"][value="govt"]:checked) [data-cat-empty="govt"],
-main:has(input[name="circ-cat"][value="teacher"]:checked) [data-cat-empty="teacher"]{display:block}
