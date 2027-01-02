@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, BookOpen, Briefcase, Building2, ChevronDown, FileText, Gauge, GraduationCap, HelpCircle, IdCard, Image as ImageIcon, LayoutTemplate, Mail, Menu, PenLine, Sparkles, Tag, Target, X, type LucideIcon } from "lucide-react";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -34,6 +34,15 @@ export default function SiteHeader({ active }: { active?: string }) {
     window.addEventListener("scroll", close, { passive: true });
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); window.removeEventListener("scroll", close); };
   }, [toolsOpen]);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => { document.body.style.overflow = prev; };
+  }, [open]);
   const { lang, localizedHref, pathLocale } = useLanguage();
   const t = SITE_CHROME_STRINGS[lang];
   const links = [
@@ -60,6 +69,19 @@ export default function SiteHeader({ active }: { active?: string }) {
   const derived = [...links, ...tools].find(i => !i.href.includes("#") && (cleanPath === i.href || cleanPath.startsWith(i.href + "/")))?.key;
   const current = active || derived;
   const toolsActive = tools.some(i => i.key === current);
+  const icons: Record<string, LucideIcon> = { how: Sparkles, templates: LayoutTemplate, examples: FileText, guides: BookOpen, pricing: Tag, faq: HelpCircle, biodata: IdCard, resultAdmit: GraduationCap, circulars: Briefcase, govtJobCv: Building2, cvScore: Gauge, coverExamples: Mail, photoResizer: ImageIcon, coverLetter: PenLine, ats: Target };
+  const tile = (item: { href: string; key: string; label: string }) => {
+    const Icon = icons[item.key] || FileText;
+    const activeTile = current === item.key;
+    return (
+      <Link key={item.key} href={localizedHref(item.href)} onClick={() => setOpen(false)} aria-current={activeTile ? "page" : undefined}
+        className={`flex min-h-[54px] items-center gap-2.5 rounded-2xl border px-3 py-2 text-[13px] font-semibold leading-tight transition active:scale-[.98] ${activeTile ? "border-emerald-600 bg-emerald-600 text-white shadow-md shadow-emerald-600/25" : "hover:border-emerald-300"}`}
+        style={activeTile ? undefined : { background: "var(--qc-surface2)", borderColor: "var(--qc-line)", color: "var(--qc-ink)" }}>
+        <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-xl ${activeTile ? "bg-white/20 text-white" : "bg-emerald-600/10 text-emerald-700 dark:text-emerald-300"}`}><Icon size={16} /></span>
+        <span className="min-w-0">{item.label}</span>
+      </Link>
+    );
+  };
   const linkClass = (key: string) => `rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-emerald-50 hover:text-emerald-800 ${current === key ? "bg-emerald-100 text-emerald-900 ring-1 ring-inset ring-emerald-300" : "text-slate-600"}`;
   return (
     <header className="qc-site-header" ref={headerRef}>
@@ -82,12 +104,32 @@ export default function SiteHeader({ active }: { active?: string }) {
           <button type="button" className="qc-mobile-menu shrink-0 min-[1440px]:hidden" aria-label={open ? t.closeMenu : t.openMenu} aria-expanded={open} aria-controls="qc-mobile-navigation" onClick={() => setOpen(v => !v)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </div>
-      {open && <div id="qc-mobile-navigation" className="max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-t border-slate-100 bg-white px-4 pb-5 pt-3 shadow-lg min-[1440px]:hidden"><nav aria-label={t.mobileNavigation} className="mx-auto grid max-w-6xl gap-1">
-        {links.map(item => <Link key={item.key} href={localizedHref(item.href)} onClick={() => setOpen(false)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key) + " flex min-h-[44px] items-center"}>{item.label}</Link>)}
-        <p className="px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-slate-400">{t.tools}</p>
-        {tools.map(item => <Link key={item.key} href={localizedHref(item.href)} onClick={() => setOpen(false)} aria-current={current === item.key ? "page" : undefined} className={linkClass(item.key) + " flex min-h-[44px] items-center"}>{item.label}</Link>)}
-        <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3"><AuthNav /><Link href={localizedHref("/builder")} onClick={() => setOpen(false)} className="qc-button-primary max-w-full whitespace-normal text-center">{t.create} <ArrowRight size={16} /></Link></div>
-      </nav></div>}
+      {open && <>
+        <div aria-hidden onClick={() => setOpen(false)} className="qc-drawer-backdrop fixed inset-0 z-[60] bg-emerald-950/40 backdrop-blur-[2px] min-[1440px]:hidden" />
+        <div id="qc-mobile-navigation" role="dialog" aria-modal="true" aria-label={t.mobileNavigation}
+          className="qc-drawer fixed bottom-3 right-3 top-3 z-[61] flex w-[min(86vw,340px)] flex-col overflow-hidden rounded-[26px] border shadow-2xl min-[1440px]:hidden"
+          style={{ background: "var(--qc-surface)", borderColor: "var(--qc-line)", color: "var(--qc-ink)" }}>
+          <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-4">
+            <Logo markSize={30} />
+            <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label={t.closeMenu}
+              className="flex h-11 w-11 flex-none items-center justify-center rounded-full border transition active:scale-95"
+              style={{ background: "var(--qc-surface2)", borderColor: "var(--qc-line)", color: "var(--qc-ink)" }}><X size={19} /></button>
+          </div>
+          <nav aria-label={t.mobileNavigation} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4">
+            <Link href={localizedHref("/builder")} onClick={() => setOpen(false)} className="qc-button-primary mb-4 flex w-full !min-h-[52px] text-[15px]">{t.create} <ArrowRight size={17} /></Link>
+            <div className="grid grid-cols-2 gap-2">{links.map(tile)}</div>
+            <p className="px-1 pb-2 pt-5 text-[11px] font-extrabold uppercase tracking-[.14em]" style={{ color: "var(--qc-muted)" }}>{t.tools}</p>
+            <div className="grid grid-cols-2 gap-2">{tools.map(tile)}</div>
+          </nav>
+          <div className="border-t px-4 py-3" style={{ borderColor: "var(--qc-line)", background: "var(--qc-surface2)" }}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-1 rounded-full border py-0.5 pl-3 pr-1" style={{ background: "var(--qc-surface)", borderColor: "var(--qc-line)" }}><LanguageSwitcher /></span>
+              <ThemeToggle compact />
+              <span onClick={() => setOpen(false)} className="ml-auto"><AuthNav /></span>
+            </div>
+          </div>
+        </div>
+      </>}
     </header>
   );
 }

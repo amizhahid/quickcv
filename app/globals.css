@@ -321,3 +321,10 @@ main:has(input[name="circ-cat"][value="bcs"]:checked) [data-cat-empty="bcs"],
 main:has(input[name="circ-cat"][value="bank"]:checked) [data-cat-empty="bank"],
 main:has(input[name="circ-cat"][value="govt"]:checked) [data-cat-empty="govt"],
 main:has(input[name="circ-cat"][value="teacher"]:checked) [data-cat-empty="teacher"]{display:block}
+
+/* Mobile menu drawer (2027-01-02): floating sheet, not full-screen */
+@keyframes qc-drawer-in { from { opacity:0; transform:translateX(28px) scale(.985); } to { opacity:1; transform:none; } }
+@keyframes qc-backdrop-in { from { opacity:0; } to { opacity:1; } }
+.qc-drawer { animation:qc-drawer-in .24s cubic-bezier(.22,.9,.3,1) both; box-shadow:0 24px 60px rgba(6,40,30,.28); }
+.qc-drawer-backdrop { animation:qc-backdrop-in .2s ease both; }
+#qc-mobile-navigation nav a { min-height:54px; }
