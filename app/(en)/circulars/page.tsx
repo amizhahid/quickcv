@@ -52,9 +52,18 @@ const CATEGORY_CV: Record<Circular["category"], string> = {
 
 export default async function CircularsPage() {
   const { circulars, today } = await fetchCirculars();
+  const jsonLd = { "@context": "https://schema.org", "@graph": [
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://quickcv.cv/" },
+      { "@type": "ListItem", position: 2, name: "Job Circulars", item: "https://quickcv.cv/circulars" },
+    ] },
+    { "@type": "ItemList", name: "Bangladesh job circulars", url: "https://quickcv.cv/circulars",
+      numberOfItems: circulars.length,
+      itemListElement: circulars.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.title, ...(c.apply_url || c.source_url ? { url: c.apply_url || c.source_url } : {}) })) },
+  ] };
 
   return (
-    <div className="qc-page">
+    <div className="qc-page"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6">
         <p className="qc-eyebrow">Job circulars</p>
         <h1 className="qc-heading mt-1.5 text-[26px] leading-tight sm:text-4xl">
@@ -65,7 +74,7 @@ export default async function CircularsPage() {
           the official source before applying, then make your CV free — no signup.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">{[["BCS CV","/bcs-cv"],["Bank CV","/bank-job-cv"],["Govt CV","/govt-job-cv"],["Teacher CV","/primary-teacher-cv"],["Photo & signature","/photo-resizer"]].map(([l,h])=><Link key={h} href={h} className="inline-flex min-h-[40px] items-center rounded-full bg-indigo-50 px-4 text-sm font-semibold text-indigo-700">{l}</Link>)}</div>
+        <div className="mt-4 flex flex-wrap gap-2">{[["বাংলা সিভি মেকার","/bn"],["CV Builder","/builder"],["BCS CV","/bcs-cv"],["Bank CV","/bank-job-cv"],["Govt CV","/govt-job-cv"],["Teacher CV","/primary-teacher-cv"],["Photo & signature","/photo-resizer"]].map(([l,h])=><Link key={h} href={h} className="inline-flex min-h-[40px] items-center rounded-full bg-indigo-50 px-4 text-sm font-semibold text-indigo-700">{l}</Link>)}</div>
         {circulars.length === 0 ? (
           <div className="qc-card mt-6 px-5 py-7 text-center sm:px-8">
             <Newspaper className="mx-auto text-indigo-500" size={28} />

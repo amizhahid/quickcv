@@ -30,7 +30,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       { "@type": "ListItem", position: 2, name: "CV Guides", item: "https://quickcv.cv/guides" },
       { "@type": "ListItem", position: 3, name: article.title, item: "https://quickcv.cv/guides/" + article.slug },
     ] },
-    { "@type": "Article", headline: article.title, description: article.description, author: { "@type": "Organization", name: "QuickCV.cv" }, publisher: { "@type": "Organization", name: "QuickCV.cv" }, mainEntityOfPage: "https://quickcv.cv/guides/" + article.slug },
+    { "@type": "Article", headline: article.title, description: article.description, author: { "@type": "Organization", name: "QuickCV.cv" }, publisher: { "@type": "Organization", name: "QuickCV.cv" }, image: "https://quickcv.cv/og-image.png", inLanguage: "en", mainEntityOfPage: "https://quickcv.cv/guides/" + article.slug },
   ] };
   return <div className="min-h-screen bg-white text-slate-900"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} /><GuideArticle slug={slug} /></div>;
 }
