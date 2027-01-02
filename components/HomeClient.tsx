@@ -29,7 +29,7 @@ export default function HomeClient() {
   const t = SITE_CHROME_STRINGS[lang];
   const templateCopy = TEMPLATE_PAGE_STRINGS[lang].templates;
   const tplPage = TEMPLATE_PAGE_STRINGS[lang];
-  const [cat, setCat] = useState<"international"|"bd-asia">("bd-asia");
+  const [cat, setCat] = useState<"international"|"bd-asia">(lang === "bn" ? "bd-asia" : "international");
   return (
     <div className="qc-page overflow-x-clip">
       {/* Nav */}
@@ -108,7 +108,7 @@ export default function HomeClient() {
         <h2 className="text-center text-3xl font-extrabold tracking-tight sm:text-4xl">{L.templatesTitle}</h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">{L.templatesSub}</p>
         <div className="mt-8 flex justify-center gap-2" role="tablist" aria-label="Template category">
-          {(["bd-asia","international"] as const).map((c)=>(
+          {(lang === "bn" ? (["bd-asia","international"] as const) : (["international"] as const)).map((c)=>(
             <button key={c} role="tab" aria-selected={cat===c} onClick={()=>setCat(c)} className={`min-h-[48px] rounded-full px-5 text-sm font-bold transition active:scale-[.98] ${cat===c?"bg-emerald-700 text-white shadow-lg shadow-emerald-200":"bg-white text-slate-700 ring-1 ring-slate-200"}`}>{c==="bd-asia"?tplPage.tplCatBdAsia:tplPage.tplCatIntl}</button>
           ))}
         </div>
@@ -134,9 +134,9 @@ export default function HomeClient() {
           <Link href={localizedHref("/guides")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-500">
             {L.guidesLink} <ArrowRight size={16} />
           </Link>
-          <Link href={localizedHref("/govt-job-cv")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-500">
+          {lang === "bn" && <Link href={localizedHref("/govt-job-cv")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-500">
             {t.govtJobCv} <ArrowRight size={16} />
-          </Link>
+          </Link>}
           <Link href={localizedHref("/cv-score-checker")} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-500">
             {t.cvScore} <ArrowRight size={16} />
           </Link>
@@ -153,8 +153,13 @@ export default function HomeClient() {
           {[
             { href: "/photo-resizer", label: t.photoResizer, plain: false, Icon: IdCard, benefit: lang==="bn" ? "ছবি ও signature exact pixel + KB সাইজে" : "Photo & signature at exact pixel + KB size" },
             { href: "/cover-letter", label: t.coverLetter, plain: false, Icon: FileText, benefit: lang==="bn" ? "বাংলা / English, PDF + Word" : "Bangla / English, PDF + Word" },
-            { href: "/biodata", label: t.biodata, plain: true, Icon: IdCard, benefit: lang==="bn" ? "বিয়ের বায়োডাটা ছবিসহ, সাথে সাথে PDF" : "Marriage biodata with photo, instant PDF" },
-            { href: "/circulars", label: t.circulars, plain: true, Icon: Newspaper, benefit: lang==="bn" ? "BCS, ব্যাংক, সরকারি — deadline সহ" : "BCS, bank, govt — with deadlines" },
+            ...(lang === "bn" ? [
+              { href: "/biodata", label: t.biodata, plain: true, Icon: IdCard, benefit: "বিয়ের বায়োডাটা ছবিসহ, সাথে সাথে PDF" },
+              { href: "/circulars", label: t.circulars, plain: true, Icon: Newspaper, benefit: "BCS, ব্যাংক, সরকারি — deadline সহ" },
+            ] : [
+              { href: "/ats", label: t.ats, plain: false, Icon: ShieldCheck, benefit: "Check your CV against ATS filters" },
+              { href: "/cv-score-checker", label: t.cvScore, plain: false, Icon: Trophy, benefit: "Score your CV against a job description" },
+            ]),
           ].map((c) => (
             <Link key={c.href} href={c.plain ? c.href : localizedHref(c.href)} className="qc-card group flex min-h-[132px] flex-col p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><c.Icon size={22} /></span>
@@ -163,7 +168,7 @@ export default function HomeClient() {
             </Link>
           ))}
         </div>
-        <div className="qc-circ-strip mt-6">
+        {lang === "bn" && <div className="qc-circ-strip mt-6">
           <div>
             <h3 className="text-xl font-bold">{lang==="bn" ? "চলমান সার্কুলার — deadline মিস করবেন না" : "Running circulars — don't miss the deadline"}</h3>
             <p className="mt-1 text-sm opacity-90">{lang==="bn" ? "Official source যাচাই করে আবেদন করুন, CV বানান এখানেই ফ্রিতে।" : "Verify on the official source, make your CV here free."}</p>
@@ -173,9 +178,8 @@ export default function HomeClient() {
               <span className="qc-circ-chip">BPSC Non-Cadre · <b>20 Jan</b></span>
             </div>
           </div>
-          {lang!=="bn" && <Link href="/bn" className="qc-btn-amber">বাংলা সিভি মেকার →</Link>}
-          <Link href="/circulars" className="qc-btn-amber">{lang==="bn" ? "সব সার্কুলার →" : "All circulars →"}</Link>
-        </div>
+          <Link href="/circulars" className="qc-btn-amber">সব সার্কুলার →</Link>
+        </div>}
       </section>
 
       {/* Features */}

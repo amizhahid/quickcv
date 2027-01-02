@@ -71,7 +71,7 @@ export default function GuideArticle({ slug }: { slug: string }) {
           <Link href={localizedHref("/examples")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">{t.examples}</Link><Link href={localizedHref("/templates")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Free CV templates</Link>
           <Link href={localizedHref("/cv-score-checker")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">CV Score Checker</Link>
           <Link href={localizedHref("/cover-letter-examples")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Cover Letter Examples</Link>
-          <Link href={localizedHref("/govt-job-cv")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Government Job CV</Link>
+          {lang === "bn" && <Link href={localizedHref("/govt-job-cv")} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Government Job CV</Link>}
         </div>
       </div>
       <section className="mt-14">

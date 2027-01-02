@@ -44,10 +44,12 @@ export default function SiteHeader({ active }: { active?: string }) {
     { href: "/#faq", key: "faq", label: t.faq },
   ];
   const tools = [
-    { href: "/biodata", key: "biodata", label: t.biodata },
-    { href: "/result-admit-card", key: "resultAdmit", label: t.resultAdmit },
-    { href: "/circulars", key: "circulars", label: t.circulars },
-    { href: "/govt-job-cv", key: "govtJobCv", label: t.govtJobCv },
+    ...(lang === "bn" ? [
+      { href: "/biodata", key: "biodata", label: t.biodata },
+      { href: "/result-admit-card", key: "resultAdmit", label: t.resultAdmit },
+      { href: "/circulars", key: "circulars", label: t.circulars },
+      { href: "/govt-job-cv", key: "govtJobCv", label: t.govtJobCv },
+    ] : []),
     { href: "/cv-score-checker", key: "cvScore", label: t.cvScore },
     { href: "/cover-letter-examples", key: "coverExamples", label: t.coverExamples },
     { href: "/photo-resizer", key: "photoResizer", label: t.photoResizer },

@@ -26,7 +26,7 @@ export default function TemplatesPage() {
         <h1 className="mx-auto mt-2 max-w-2xl text-center text-3xl font-bold leading-tight sm:text-4xl">{t.title}</h1>
         <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">{t.intro}</p>
 
-        {(["international", "bd-asia"] as const).map((cat) => (
+        {(lang === "bn" ? (["international", "bd-asia"] as const) : (["international"] as const)).map((cat) => (
         <section key={cat} className="mt-12 first:mt-10">
           <h2 className="text-xl font-bold text-slate-900">{cat === "international" ? t.tplCatIntl : t.tplCatBdAsia}</h2>
           <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
