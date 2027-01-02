@@ -30,7 +30,9 @@ export {
   hreflangLanguages,
 } from "./locale-path.ts";
 export type { UrlLocale, Locale } from "./locale-path.ts";
+import { CALC_STRINGS } from "./calculator.ts";
 import { LETTER_STRINGS } from "./letters.ts";
+import { LOCAL_HUBS } from "./local-hubs.ts";
 import { URL_LOCALES, BASE_URL, localizedPath, hreflangLanguages } from "./locale-path.ts";
 import type { UrlLocale } from "./locale-path.ts";
 
@@ -45,6 +47,7 @@ export type LocaleRoute =
   | { kind: "job"; slug: string }
   | { kind: "builder" }
   | { kind: "cover-letter" }
+  | { kind: "salary-calculator" }
   | { kind: "resignation-letter" }
   | { kind: "reference-letter" }
   | { kind: "photo-resizer" }
@@ -60,7 +63,10 @@ export type LocaleRoute =
   | { kind: "dashboard" }
   | { kind: "biodata" }
   | { kind: "circulars" }
-  | { kind: "result-admit-card" };
+  | { kind: "result-admit-card" }
+  | { kind: "concurso" }
+  | { kind: "oposiciones" }
+  | { kind: "concours" };
 
 const JOB_PACK_SLUGS = new Set(JOB_PACKS.map((p) => p.slug));
 
@@ -74,6 +80,7 @@ export function resolveLocaleRoute(segments?: string[]): LocaleRoute | null {
     if (key === "guides") return { kind: "guides" };
     if (key === "builder") return { kind: "builder" };
     if (key === "cover-letter") return { kind: "cover-letter" };
+    if (key === "salary-calculator") return { kind: "salary-calculator" };
     if (key === "resignation-letter") return { kind: "resignation-letter" };
     if (key === "reference-letter") return { kind: "reference-letter" };
     if (key === "photo-resizer") return { kind: "photo-resizer" };
@@ -90,6 +97,9 @@ export function resolveLocaleRoute(segments?: string[]): LocaleRoute | null {
     if (key === "biodata") return { kind: "biodata" };
     if (key === "circulars") return { kind: "circulars" };
     if (key === "result-admit-card") return { kind: "result-admit-card" };
+    if (key === "concurso") return { kind: "concurso" };
+    if (key === "oposiciones") return { kind: "oposiciones" };
+    if (key === "concours") return { kind: "concours" };
     if (JOB_PACK_SLUGS.has(key)) return { kind: "job", slug: key };
     return null;
   }
@@ -337,6 +347,8 @@ function getLocalePageMeta(locale: UiLang, route: LocaleRoute): { title: string;
         title: `${COVER_LETTER_STRINGS[locale].title} | QuickCV.cv`,
         description: COVER_LETTER_STRINGS[locale].intro,
       };
+    case "salary-calculator":
+      return { title: `${CALC_STRINGS[locale].title} | QuickCV.cv`, description: CALC_STRINGS[locale].metaDesc };
     case "resignation-letter":
       return { title: `${LETTER_STRINGS[locale].resignation.title} | QuickCV.cv`, description: LETTER_STRINGS[locale].resignation.metaDesc };
     case "reference-letter":
@@ -416,6 +428,12 @@ function getLocalePageMeta(locale: UiLang, route: LocaleRoute): { title: string;
             title: TOOL_TITLES["result-admit-card"][locale] ?? "Admit Card Download & Result Check BD | QuickCV",
             description: "Official links to download admit cards and check results for Bangladesh government jobs.",
           };
+    case "concurso":
+      return { title: `${LOCAL_HUBS.concurso.title} | QuickCV`, description: LOCAL_HUBS.concurso.metaDesc };
+    case "oposiciones":
+      return { title: `${LOCAL_HUBS.oposiciones.title} | QuickCV`, description: LOCAL_HUBS.oposiciones.metaDesc };
+    case "concours":
+      return { title: `${LOCAL_HUBS.concours.title} | QuickCV`, description: LOCAL_HUBS.concours.metaDesc };
   }
 }
 
@@ -465,6 +483,7 @@ export function getLocaleSitemapPaths(): string[] {
     "/cover-letter-examples",
     "/photo-resizer",
     "/cover-letter",
+    "/salary-calculator",
     "/resignation-letter",
     "/reference-letter",
     "/pricing",

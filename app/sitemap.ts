@@ -45,12 +45,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     en("/ats", "monthly", 0.85),
     en("/photo-resizer", "monthly", 0.85),
     en("/cover-letter", "monthly", 0.85),
+    en("/salary-calculator", "monthly", 0.85),
     en("/resignation-letter", "monthly", 0.85),
     en("/reference-letter", "monthly", 0.8),
     en("/pricing", "monthly", 0.7),
     en("/privacy", "yearly", 0.3),
     en("/terms", "yearly", 0.3),
     en("/contact", "yearly", 0.4),
+    { url: `${BASE}/pt/concurso`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/es/oposiciones`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/fr/concours`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.8 },
     ...localeEntries,
   ];
 }
